@@ -8,7 +8,7 @@
     "dev": "vitepress dev site",
     "build": "node --max-old-space-size=8192 node_modules/vitepress/bin/vitepress.js build site",
     "preview": "vitepress preview site",
-    "deploy": "npm run build && wrangler pages deploy site/.vitepress/dist --project-name=sylvode-docs"
+    "deploy": "npm run build && wrangler pages deploy site/.vitepress/dist --project-name=openprx-docs"
   },
   "devDependencies": {
     "vitepress": "^1.6.4",
