@@ -2,7 +2,6 @@
 title: Referencia de configuracion
 description: Referencia completa campo por campo de todas las secciones y opciones de configuracion de PRX.
 ---
-
 # Referencia de configuracion
 
 Esta pagina documenta cada seccion y campo de configuracion en `config.toml` de PRX. Los campos marcados con un valor por defecto pueden omitirse -- PRX usara el valor por defecto.

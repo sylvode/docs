@@ -2,7 +2,6 @@
 title: SD Overview
 description: SD is an open-source antivirus engine written in Rust. Multi-layer detection pipeline with hash matching, 38,800+ YARA rules, heuristic analysis, real-time protection, and cross-platform support.
 ---
-
 # SD
 
 **SD** is a high-performance, open-source antivirus engine written in Rust. It combines hash-based signature matching, 38,800+ YARA rules, file-type-aware heuristic analysis, and optional ML inference into a single multi-layer detection pipeline. SD ships as a command-line tool (`sd`), a system daemon for real-time protection, and a Tauri + Vue 3 desktop GUI.
@@ -100,28 +99,28 @@ Then update the signature database:
 sd update
 ```
 
-See the [Installation Guide](./getting-started/installation) for all methods including Docker and building from source.
+See the [Installation Guide](/en/sd/getting-started/installation) for all methods including Docker and building from source.
 
 ## Documentation Sections
 
 | Section | Description |
 |---------|-------------|
-| [Installation](./getting-started/installation) | Install SD on Linux, macOS, or Windows WSL2 |
-| [Quick Start](./getting-started/quickstart) | Get SD scanning in 5 minutes |
-| [File & Directory Scanning](./scanning/file-scan) | Full reference for the `sd scan` command |
-| [Memory Scanning](./scanning/memory-scan) | Scan running process memory for threats |
-| [Rootkit Detection](./scanning/rootkit) | Detect kernel and userspace rootkits |
-| [USB Scanning](./scanning/usb-scan) | Scan removable media automatically |
-| [Detection Engine](./detection/) | How the multi-layer pipeline works |
-| [Hash Matching](./detection/hash-matching) | LMDB hash database and data sources |
-| [YARA Rules](./detection/yara-rules) | 38,800+ rules from 8 sources |
-| [Heuristic Analysis](./detection/heuristics) | File-type-aware behavioral analysis |
-| [Supported File Types](./detection/file-types) | File format matrix and magic detection |
-| [Real-Time Monitoring](./realtime/monitor) | Watch directories for changes |
-| [Daemon Mode](./realtime/daemon) | Run as background service |
-| [Quarantine](./quarantine/) | Encrypted quarantine vault |
-| [Configuration](./configuration/) | Engine settings reference |
-| [Alerting](./alerts/webhook) | Webhook and email alerts |
+| [Installation](/en/sd/getting-started/installation) | Install SD on Linux, macOS, or Windows WSL2 |
+| [Quick Start](/en/sd/getting-started/installation#quickstart) | Get SD scanning in 5 minutes |
+| [File & Directory Scanning](/en/sd/scanning/#file-scan) | Full reference for the `sd scan` command |
+| [Memory Scanning](/en/sd/scanning/#memory-scan) | Scan running process memory for threats |
+| [Rootkit Detection](/en/sd/scanning/#rootkit) | Detect kernel and userspace rootkits |
+| [USB Scanning](/en/sd/scanning/#usb-scan) | Scan removable media automatically |
+| [Detection Engine](/en/sd/detection/) | How the multi-layer pipeline works |
+| [Hash Matching](/en/sd/detection/#hash-matching) | LMDB hash database and data sources |
+| [YARA Rules](/en/sd/detection/#yara-rules) | 38,800+ rules from 8 sources |
+| [Heuristic Analysis](/en/sd/detection/#heuristics) | File-type-aware behavioral analysis |
+| [Supported File Types](/en/sd/detection/#file-types) | File format matrix and magic detection |
+| [Real-Time Monitoring](/en/sd/realtime/#monitor) | Watch directories for changes |
+| [Daemon Mode](/en/sd/realtime/#daemon) | Run as background service |
+| [Quarantine](/en/sd/quarantine/) | Encrypted quarantine vault |
+| [Configuration](/en/sd/configuration/) | Engine settings reference |
+| [Alerting](/en/sd/alerts/#webhook) | Webhook and email alerts |
 
 ## Project Info
 

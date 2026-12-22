@@ -2,7 +2,6 @@
 title: Troubleshooting
 description: Solutions for common WAF issues including database connection, rule loading, false positives, cluster synchronization, SSL certificates, and performance tuning.
 ---
-
 # Troubleshooting
 
 This page covers the most common issues encountered when running WAF, along with their causes and solutions.
@@ -347,6 +346,6 @@ If none of the above solutions resolve your issue:
 
 ## Next Steps
 
-- [Configuration Reference](../configuration/reference) -- Fine-tune all settings
-- [Rule Engine](../rules/) -- Understand how rules are evaluated
-- [Cluster Mode](../cluster/) -- Cluster-specific troubleshooting
+- [Configuration Reference](/en/waf/configuration/#reference) -- Fine-tune all settings
+- [Rule Engine](/en/waf/rules/) -- Understand how rules are evaluated
+- [Cluster Mode](/en/waf/cluster/) -- Cluster-specific troubleshooting

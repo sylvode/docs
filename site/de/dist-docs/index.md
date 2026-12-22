@@ -2,7 +2,6 @@
 title: Dist Übersicht
 description: "Dist ist eine selbst gehostete Multi-Plattform-App-Distributionsplattform. iOS-, Android-, macOS-, Windows- und Linux-Builds hochladen, Installationsseiten mit QR-Codes generieren und Releases über ein übersichtliches Admin-Panel verwalten."
 ---
-
 # Dist
 
 **Dist** (分发, „verteilen" auf Chinesisch) ist eine selbst gehostete App-Distributionsplattform für iOS, Android, macOS, Windows und Linux. Builds hochladen, Installationsseiten mit QR-Codes erhalten und Releases über ein übersichtliches Admin-Panel verwalten -- alles aus einem einzigen Go-Binary mit eingebettetem Frontend und SQLite-Speicher.
@@ -98,28 +97,28 @@ docker run -d --name dist -p 8000:8000 dist/dist:latest
 
 `http://localhost:8000/admin` besuchen und mit dem Token `dev-admin-token` anmelden.
 
-Vollständige Anweisungen für Docker Compose, Quellcode-Builds und Produktionskonfiguration finden sich im [Installationshandbuch](./getting-started/installation).
+Vollständige Anweisungen für Docker Compose, Quellcode-Builds und Produktionskonfiguration finden sich im [Installationshandbuch](/de/dist/getting-started/installation).
 
 ## Dokumentationsabschnitte
 
 | Abschnitt | Beschreibung |
 |-----------|-------------|
-| [Installation](./getting-started/installation) | Dist mit Docker installieren oder aus dem Quellcode bauen |
-| [Schnellstart](./getting-started/quickstart) | Dist starten und ersten Build in 5 Minuten hochladen |
-| [Produktverwaltung](./products/) | Multi-Plattform-Produkte erstellen und verwalten |
-| [Plattform-Varianten](./products/variants) | iOS-, Android- und Desktop-Varianten konfigurieren |
-| [Release-Verwaltung](./products/releases) | Releases hochladen, versionieren und verwalten |
-| [Distributions-Übersicht](./distribution/) | Wie Dist Apps an Endbenutzer verteilt |
-| [iOS-Distribution](./distribution/ios) | iOS OTA-Installation, Manifest-Generierung, UDID-Bindung |
-| [Android-Distribution](./distribution/android) | Android APK-Distribution |
-| [Desktop-Distribution](./distribution/desktop) | macOS-, Windows- und Linux-Distribution |
-| [API-Übersicht](./api/) | REST-API-Referenz |
-| [Upload-API](./api/upload) | Builds über API oder CI/CD hochladen |
-| [Admin-API](./api/admin) | Vollständige Admin-API-Referenz |
-| [Konfiguration](./configuration/) | Alle Konfigurationsoptionen |
-| [Docker-Deployment](./deployment/docker) | Docker und Docker Compose Deployment |
-| [Produktions-Deployment](./deployment/production) | Reverse Proxy, TLS, Backups und Monitoring |
-| [Fehlerbehebung](./troubleshooting/) | Häufige Probleme und Lösungen |
+| [Installation](/de/dist/getting-started/installation) | Dist mit Docker installieren oder aus dem Quellcode bauen |
+| [Schnellstart](/de/dist/getting-started/installation#quickstart) | Dist starten und ersten Build in 5 Minuten hochladen |
+| [Produktverwaltung](/de/dist/products/) | Multi-Plattform-Produkte erstellen und verwalten |
+| [Plattform-Varianten](/de/dist/products/#variants) | iOS-, Android- und Desktop-Varianten konfigurieren |
+| [Release-Verwaltung](/de/dist/products/#releases) | Releases hochladen, versionieren und verwalten |
+| [Distributions-Übersicht](/de/dist/distribution/) | Wie Dist Apps an Endbenutzer verteilt |
+| [iOS-Distribution](/de/dist/distribution/#ios) | iOS OTA-Installation, Manifest-Generierung, UDID-Bindung |
+| [Android-Distribution](/de/dist/distribution/#android) | Android APK-Distribution |
+| [Desktop-Distribution](/de/dist/distribution/#desktop) | macOS-, Windows- und Linux-Distribution |
+| [API-Übersicht](/de/dist/api/) | REST-API-Referenz |
+| [Upload-API](/de/dist/api/#upload) | Builds über API oder CI/CD hochladen |
+| [Admin-API](/de/dist/api/#admin) | Vollständige Admin-API-Referenz |
+| [Konfiguration](/de/dist/deployment/#configuration) | Alle Konfigurationsoptionen |
+| [Docker-Deployment](/de/dist/deployment/#docker) | Docker und Docker Compose Deployment |
+| [Produktions-Deployment](/de/dist/deployment/#production) | Reverse Proxy, TLS, Backups und Monitoring |
+| [Fehlerbehebung](/de/dist/troubleshooting/) | Häufige Probleme und Lösungen |
 
 ## Projektinfo
 

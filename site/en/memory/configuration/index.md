@@ -2,7 +2,6 @@
 title: Configuration Reference
 description: Complete reference for all Memory environment variables covering transport, storage, embedding, reranking, governance, and observability.
 ---
-
 # Configuration Reference
 
 Memory is configured entirely through environment variables. This page documents every variable grouped by category.
@@ -138,6 +137,6 @@ PRX_ALERT_TOOL_ERROR_RATIO_CRIT=0.15
 
 ## Next Steps
 
-- [Installation](../getting-started/installation) -- Build and install Memory
-- [MCP Integration](../mcp/) -- Configure your MCP client
-- [Troubleshooting](../troubleshooting/) -- Common configuration issues
+- [Installation](/en/memory/getting-started/installation) -- Build and install Memory
+- [MCP Integration](/en/memory/mcp/) -- Configure your MCP client
+- [Troubleshooting](/en/memory/troubleshooting/) -- Common configuration issues

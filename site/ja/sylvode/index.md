@@ -2,10 +2,9 @@
 title: Sylvode 概要
 description: Sylvode は、組み込みのガバナンス、汎用業務フォーム、WASM プラグイン、共同編集用の Flow ページ、AI エージェント向けの MCP サーバーを備えたオープンソースのプロジェクト管理プラットフォームです。Rust（Axum + SeaORM）、SvelteKit、PostgreSQL で構築されています。
 ---
-
 # Sylvode
 
-> Sylvode の旧名称は OpenPR です。名称が変わったものと互換性の期間については [OpenPR からの移行](./getting-started/migrating-from-openpr) を参照してください。
+> Sylvode の旧名称は OpenPR です。名称が変わったものと互換性の期間については [OpenPR からの移行](/ja/sylvode/getting-started/installation#migrating-from-openpr) を参照してください。
 
 **Sylvode** は、透明なガバナンス、AI 支援ワークフロー、プロジェクトデータの完全な管理を求めるチーム向けの、オープンソースでセルフホスト型のプロジェクト管理プラットフォームです。イシュー追跡、スプリント、カンバンボード、そしてガバナンスセンター（提案、投票、信頼スコア、拒否権、エスカレーション）に加えて、汎用業務フォームエンジン、WASM プラグイン、そしてページ・ナビゲーター・Collections からなる共同作業スペース Flow を一つにまとめています。
 
@@ -93,33 +92,33 @@ bash scripts/start.sh
 - API: `http://localhost:8081`
 - MCP サーバー: `http://localhost:8090`
 
-Web UI にはサインアップページがありません。最初のアカウント（システム管理者になります）は、[クイックスタート](./getting-started/quickstart) に示すとおり API で作成してください。
+Web UI にはサインアップページがありません。最初のアカウント（システム管理者になります）は、[クイックスタート](/ja/sylvode/getting-started/installation#quickstart) に示すとおり API で作成してください。
 
-すべてのデプロイ方法については [インストールガイド](./getting-started/installation) を参照してください。
+すべてのデプロイ方法については [インストールガイド](/ja/sylvode/getting-started/installation) を参照してください。
 
 ## ドキュメントセクション
 
 | セクション | 説明 |
 |---------|-------------|
-| [インストール](./getting-started/installation) | Docker Compose、Podman、ソースビルド |
-| [クイックスタート](./getting-started/quickstart) | 最初の管理者、ワークスペース、プロジェクト、イシュー |
-| [OpenPR からの移行](./getting-started/migrating-from-openpr) | 名称の変更点、互換性の期間、アップグレード手順 |
-| [ワークスペース管理](./workspace/) | ワークスペース、プロジェクト、メンバー、ボットトークン |
-| [イシューと追跡](./issues/) | イシュー、ワークフロー状態、スプリント、ラベル |
-| [ガバナンスセンター](./governance/) | 提案、投票、決定、信頼スコア |
-| [REST API](./api/) | 認証、エンドポイント、レスポンス形式 |
-| [MCP サーバー](./mcp-server/) | トランスポート、認証、ツール、リソース |
-| [CLI](./cli/) | `sylvode` コマンドラインツール |
-| [設定](./configuration/) | TOML 設定ファイル |
-| [デプロイメント](./deployment/docker) | Docker と本番環境へのデプロイ |
-| [トラブルシューティング](./troubleshooting/) | よくある問題と解決策 |
+| [インストール](/ja/sylvode/getting-started/installation) | Docker Compose、Podman、ソースビルド |
+| [クイックスタート](/ja/sylvode/getting-started/installation#quickstart) | 最初の管理者、ワークスペース、プロジェクト、イシュー |
+| [OpenPR からの移行](/ja/sylvode/getting-started/installation#migrating-from-openpr) | 名称の変更点、互換性の期間、アップグレード手順 |
+| [ワークスペース管理](/ja/sylvode/workspace/) | ワークスペース、プロジェクト、メンバー、ボットトークン |
+| [イシューと追跡](/ja/sylvode/issues/) | イシュー、ワークフロー状態、スプリント、ラベル |
+| [ガバナンスセンター](/ja/sylvode/governance/) | 提案、投票、決定、信頼スコア |
+| [REST API](/ja/sylvode/api/) | 認証、エンドポイント、レスポンス形式 |
+| [MCP サーバー](/ja/sylvode/mcp-server/) | トランスポート、認証、ツール、リソース |
+| [CLI](/ja/sylvode/cli/) | `sylvode` コマンドラインツール |
+| [設定](/ja/sylvode/configuration/) | TOML 設定ファイル |
+| [デプロイメント](/ja/sylvode/deployment/#docker) | Docker と本番環境へのデプロイ |
+| [トラブルシューティング](/ja/sylvode/troubleshooting/) | よくある問題と解決策 |
 
 ## 関連プロジェクト
 
 | リポジトリ | 説明 |
 |------------|-------------|
 | [sylvode](https://github.com/sylvode/sylvode) | Sylvode コアプラットフォーム（このプロジェクト） |
-| [openpr-webhook](https://github.com/sylvode/sylvode) | [Sylvode Webhook](/ja/sylvode-webhook/)。Sylvode の Webhook 配信をエージェントへディスパッチするレシーバー |
+| [openpr-webhook](https://github.com/sylvode/sylvode) | Sylvode Webhook。Sylvode の Webhook 配信をエージェントへディスパッチするレシーバー |
 | [prx](https://github.com/sylvode/prx) | AI アシスタントフレームワーク |
 | [memory](https://github.com/sylvode/memory) | コーディングエージェント向けのローカルファースト MCP メモリ |
 

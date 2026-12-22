@@ -2,7 +2,6 @@
 title: MCP 서버
 description: "Sylvode MCP 서버는 HTTP, stdio, SSE를 통해 140개의 도구, 4개의 정적 리소스, 22개의 리소스 템플릿을 노출합니다. 모든 HTTP 및 SSE 요청은 호출자 자신의 워크스페이스 봇으로 동작합니다."
 ---
-
 # MCP 서버
 
 Sylvode에는 AI 어시스턴트가 프로젝트, 이슈, 스프린트, 레이블, 댓글, 제안, 폼, 플러그인, Flow 객체 등을 다룰 수 있게 해 주는 내장 **MCP(Model Context Protocol) 서버**가 포함되어 있습니다. 서버는 **140개의 도구**를 노출합니다. 도구 개수와 정렬된 도구 이름의 해시는 `apps/mcp-server/tool-registry-baseline.json`에 고정되어 있으며 실제 레지스트리와 대조하여 검사됩니다.
@@ -25,7 +24,7 @@ Sylvode에는 AI 어시스턴트가 프로젝트, 이슈, 스프린트, 레이�
 
 stdio 전송과 CLI에는 요청별 헤더가 없으므로 설정 파일의 `mcp.bot_token`으로 동작합니다.
 
-봇 토큰은 하나의 워크스페이스에 속하고 `opr_` 접두사를 가지며 권한을 포함합니다. `read`(안전한 HTTP 메서드), `write`(안전하지 않은 메서드 추가), `admin`(워크스페이스 관리자로도 간주)이 있습니다. 또한 토큰은 하나의 전송 표면에 묶여 있어 API는 다른 표면에서 사용된 토큰을 거부합니다. stdio 클라이언트에는 `mcp_stdio`를, 공유 HTTP 또는 SSE 서버의 클라이언트에는 `mcp_http` 또는 `mcp_sse`를 사용하세요. 웹 UI에서 만든 토큰은 `rest` 표면을 사용하므로, MCP 토큰은 `POST /api/v1/workspaces/{workspace_id}/bots`에 `transport_surface`를 지정해 생성하세요. [봇 토큰](../workspace/members#bot-tokens)을 참조하세요. 원본 토큰은 생성 시 한 번만 표시됩니다.
+봇 토큰은 하나의 워크스페이스에 속하고 `opr_` 접두사를 가지며 권한을 포함합니다. `read`(안전한 HTTP 메서드), `write`(안전하지 않은 메서드 추가), `admin`(워크스페이스 관리자로도 간주)이 있습니다. 또한 토큰은 하나의 전송 표면에 묶여 있어 API는 다른 표면에서 사용된 토큰을 거부합니다. stdio 클라이언트에는 `mcp_stdio`를, 공유 HTTP 또는 SSE 서버의 클라이언트에는 `mcp_http` 또는 `mcp_sse`를 사용하세요. 웹 UI에서 만든 토큰은 `rest` 표면을 사용하므로, MCP 토큰은 `POST /api/v1/workspaces/{workspace_id}/bots`에 `transport_surface`를 지정해 생성하세요. [봇 토큰](/ko/sylvode/workspace/#bot-tokens)을 참조하세요. 원본 토큰은 생성 시 한 번만 표시됩니다.
 
 ## 설정
 
@@ -40,7 +39,7 @@ transport = "stdio"                   # stdio | http | sse
 bind_addr = "127.0.0.1:8090"          # http and sse only
 ```
 
-전체 파일은 [설정 레퍼런스](../configuration/)를 참조하세요. `--api-url`, `--bot-token`, `--workspace-id`, `--transport`, `--bind-addr`는 파일 값을 재정의합니다. `argv`에 있는 값은 다른 로컬 프로세스가 읽을 수 있으므로 토큰은 파일에 두세요.
+전체 파일은 [설정 레퍼런스](/ko/sylvode/configuration/)를 참조하세요. `--api-url`, `--bot-token`, `--workspace-id`, `--transport`, `--bind-addr`는 파일 값을 재정의합니다. `argv`에 있는 값은 다른 로컬 프로세스가 읽을 수 있으므로 토큰은 파일에 두세요.
 
 ### Claude Desktop / Cursor / Codex (stdio)
 
@@ -219,7 +218,7 @@ MCP 서버나 CLI가 API를 호출할 때는 `X-Sylvode-MCP-Tool`과 `X-Sylvode-
 
 ## 다음 단계
 
-- [CLI](../cli/) -- `sylvode` 워크스페이스 명령어와 `tools call`
-- [API 개요](../api/) -- REST API
-- [멤버 및 권한](../workspace/members) -- 봇 토큰
-- [설정](../configuration/) -- `[mcp]` 섹션
+- [CLI](/ko/sylvode/cli/) -- `sylvode` 워크스페이스 명령어와 `tools call`
+- [API 개요](/ko/sylvode/api/) -- REST API
+- [멤버 및 권한](/ko/sylvode/workspace/#members) -- 봇 토큰
+- [설정](/ko/sylvode/configuration/) -- `[mcp]` 섹션

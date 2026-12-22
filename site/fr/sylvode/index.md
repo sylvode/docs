@@ -2,10 +2,9 @@
 title: Présentation de Sylvode
 description: "Sylvode est une plateforme de gestion de projet open-source avec gouvernance intégrée, formulaires métier universels, plugins WASM, pages Flow collaboratives et un serveur MCP pour les agents IA. Construite avec Rust (Axum + SeaORM), SvelteKit et PostgreSQL."
 ---
-
 # Sylvode
 
-> Sylvode s'appelait auparavant OpenPR. Consultez [Migrer depuis OpenPR](./getting-started/migrating-from-openpr) pour les noms renommés et la période de compatibilité.
+> Sylvode s'appelait auparavant OpenPR. Consultez [Migrer depuis OpenPR](/fr/sylvode/getting-started/installation#migrating-from-openpr) pour les noms renommés et la période de compatibilité.
 
 **Sylvode** est une plateforme de gestion de projet open-source et auto-hébergée, destinée aux équipes qui veulent une gouvernance transparente, des workflows assistés par IA et un contrôle total sur leurs données de projet. Elle combine le suivi des problèmes, les sprints, un tableau kanban et un centre de gouvernance -- propositions, vote, scores de confiance, veto et escalade -- avec un moteur de formulaires métier universel, des plugins WASM et Flow, un espace collaboratif de pages, de navigateurs et de Collections.
 
@@ -93,33 +92,33 @@ bash scripts/start.sh
 - API : `http://localhost:8081`
 - Serveur MCP : `http://localhost:8090`
 
-L'interface web n'a pas de page d'inscription. Créez le premier compte, qui devient administrateur système, via l'API comme indiqué dans le [Démarrage rapide](./getting-started/quickstart).
+L'interface web n'a pas de page d'inscription. Créez le premier compte, qui devient administrateur système, via l'API comme indiqué dans le [Démarrage rapide](/fr/sylvode/getting-started/installation#quickstart).
 
-Consultez le [Guide d'installation](./getting-started/installation) pour toutes les méthodes de déploiement.
+Consultez le [Guide d'installation](/fr/sylvode/getting-started/installation) pour toutes les méthodes de déploiement.
 
 ## Sections de la documentation
 
 | Section | Description |
 |---------|-------------|
-| [Installation](./getting-started/installation) | Docker Compose, Podman et compilation depuis les sources |
-| [Démarrage rapide](./getting-started/quickstart) | Premier administrateur, espace de travail, projet et problèmes |
-| [Migrer depuis OpenPR](./getting-started/migrating-from-openpr) | Noms renommés, période de compatibilité et étapes de mise à niveau |
-| [Gestion de l'espace de travail](./workspace/) | Espaces de travail, projets, membres et jetons bot |
-| [Problèmes & Suivi](./issues/) | Problèmes, états du workflow, sprints et étiquettes |
-| [Centre de gouvernance](./governance/) | Propositions, vote, décisions et scores de confiance |
-| [API REST](./api/) | Authentification, endpoints et format de réponse |
-| [Serveur MCP](./mcp-server/) | Transports, authentification, outils et ressources |
-| [CLI](./cli/) | L'outil en ligne de commande `sylvode` |
-| [Configuration](./configuration/) | Le fichier de configuration TOML |
-| [Déploiement](./deployment/docker) | Déploiement Docker et en production |
-| [Dépannage](./troubleshooting/) | Problèmes courants et solutions |
+| [Installation](/fr/sylvode/getting-started/installation) | Docker Compose, Podman et compilation depuis les sources |
+| [Démarrage rapide](/fr/sylvode/getting-started/installation#quickstart) | Premier administrateur, espace de travail, projet et problèmes |
+| [Migrer depuis OpenPR](/fr/sylvode/getting-started/installation#migrating-from-openpr) | Noms renommés, période de compatibilité et étapes de mise à niveau |
+| [Gestion de l'espace de travail](/fr/sylvode/workspace/) | Espaces de travail, projets, membres et jetons bot |
+| [Problèmes & Suivi](/fr/sylvode/issues/) | Problèmes, états du workflow, sprints et étiquettes |
+| [Centre de gouvernance](/fr/sylvode/governance/) | Propositions, vote, décisions et scores de confiance |
+| [API REST](/fr/sylvode/api/) | Authentification, endpoints et format de réponse |
+| [Serveur MCP](/fr/sylvode/mcp-server/) | Transports, authentification, outils et ressources |
+| [CLI](/fr/sylvode/cli/) | L'outil en ligne de commande `sylvode` |
+| [Configuration](/fr/sylvode/configuration/) | Le fichier de configuration TOML |
+| [Déploiement](/fr/sylvode/deployment/#docker) | Déploiement Docker et en production |
+| [Dépannage](/fr/sylvode/troubleshooting/) | Problèmes courants et solutions |
 
 ## Projets associés
 
 | Dépôt | Description |
 |-------|-------------|
 | [sylvode](https://github.com/sylvode/sylvode) | Plateforme principale de Sylvode (ce projet) |
-| [openpr-webhook](https://github.com/sylvode/sylvode) | [Sylvode Webhook](/fr/sylvode-webhook/), un récepteur qui distribue les livraisons de webhooks Sylvode à des agents |
+| [openpr-webhook](https://github.com/sylvode/sylvode) | Sylvode Webhook, un récepteur qui distribue les livraisons de webhooks Sylvode à des agents |
 | [prx](https://github.com/sylvode/prx) | Framework d'assistant IA |
 | [memory](https://github.com/sylvode/memory) | Mémoire MCP local-first pour les agents de développement |
 

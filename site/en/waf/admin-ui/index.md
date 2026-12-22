@@ -2,7 +2,6 @@
 title: Admin UI
 description: WAF Vue 3 admin dashboard. JWT + TOTP authentication, host management, rule management, security event monitoring, real-time WebSocket dashboard, and notification configuration.
 ---
-
 # Admin UI
 
 WAF includes a Vue 3 + Tailwind CSS admin dashboard embedded in the binary. It provides a graphical interface for managing hosts, rules, certificates, security events, and cluster status.
@@ -191,6 +190,6 @@ The admin UI source code is located at `web/admin-ui/` in the repository.
 
 ## Next Steps
 
-- [Quick Start](../getting-started/quickstart) -- Set up your first protected host
-- [Configuration Reference](../configuration/reference) -- Admin security settings
-- [CLI Reference](../cli/) -- Alternative command-line management
+- [Quick Start](/en/waf/getting-started/installation#quickstart) -- Set up your first protected host
+- [Configuration Reference](/en/waf/configuration/#reference) -- Admin security settings
+- [CLI Reference](/en/waf/cli/) -- Alternative command-line management

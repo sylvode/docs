@@ -2,7 +2,6 @@
 title: Configuration Reference
 description: Complete field-by-field reference for all PRX configuration sections and options.
 ---
-
 # Configuration Reference
 
 This page documents every configuration section and field in PRX's `config.toml`. Fields marked with a default value can be omitted -- PRX will use the default.

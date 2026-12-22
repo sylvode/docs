@@ -2,7 +2,6 @@
 title: 配置参考
 description: Sylvode 从一个 TOML 文件（config/sylvode.toml）读取全部设置，不读取任何环境变量。本页是各配置段、compose 配置文件、compose 变量和日志的参考。
 ---
-
 # 配置参考
 
 **一个 TOML 文件，没有环境变量。** `api`、`worker`、`mcp-server` 和 `sylvode` 这几个二进制都从同一个配置文件读取全部设置，完全不读取任何环境变量。
@@ -46,7 +45,7 @@ openssl rand -hex 32
 轮换 `auth.jwt_secret` 会使所有已签发的访问令牌和刷新令牌失效。
 
 ::: warning 已退役的键
-`mcp.auth_token`（MCP 服务器旧的共享入站密钥）已被移除。仍包含该键的文件会在启动时被拒绝：请删除这一行。HTTP 和 SSE 调用方现在使用各自的 Bot Token 认证（参见 [MCP 服务器](../mcp-server/#authentication)）。
+`mcp.auth_token`（MCP 服务器旧的共享入站密钥）已被移除。仍包含该键的文件会在启动时被拒绝：请删除这一行。HTTP 和 SSE 调用方现在使用各自的 Bot Token 认证（参见 [MCP 服务器](/zh/sylvode/mcp-server/#authentication)）。
 :::
 
 ### 示例：API 和 Worker
@@ -133,10 +132,10 @@ compose 文件以 `--transport http --bind-addr 0.0.0.0:8090` 运行 MCP 服务�
 | `SYLVODE_RUNTIME_BASE` | `debian:bookworm-slim`；`scripts/start.sh` 会让它与 Debian 宿主机匹配 | `Dockerfile.prebuilt` 的运行时基础镜像；其 glibc 版本必须不低于宿主机 |
 | `SYLVODE_FRONTEND_DOCKERFILE` | `Dockerfile` | `Dockerfile.prebuilt` 直接提供已有的 `frontend/build`，而不进行构建 |
 | `SYLVODE_APP_CONFIG_PATH`, `SYLVODE_MCP_CONFIG_PATH` | `./config/sylvode.compose.toml`, `./config/sylvode.compose.mcp.toml` | 要挂载的配置文件；由 `scripts/start.sh` 设置 |
-| `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` | `9090`, `ghcr.io/sylvode/sylvode-webhook:latest`, `./config/sylvode-webhook.example.toml` | `connectors` profile 中可选的 `webhook` 服务；该镜像名从 0.3.3 之后的首个 Sylvode Webhook 版本起才存在，参见 [Docker 部署](../deployment/docker#webhook) |
+| `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` | `9090`, `ghcr.io/sylvode/sylvode-webhook:latest`, `./config/sylvode-webhook.example.toml` | `connectors` profile 中可选的 `webhook` 服务；该镜像名从 0.3.3 之后的首个 Sylvode Webhook 版本起才存在，参见 [Docker 部署](/zh/sylvode/deployment/#webhook) |
 | `SYLVODE_COMPOSE_STAGED` | `0` | 设为 `1` 时，`scripts/start.sh` 会逐个启动服务（适用于 podman-compose） |
 
-`scripts/start.sh` 仍会读取遗留的 `OPENPR_*` 和 `MCP_SERVER_PORT` 名称，并输出弃用警告；参见[从 OpenPR 迁移](../getting-started/migrating-from-openpr)。
+`scripts/start.sh` 仍会读取遗留的 `OPENPR_*` 和 `MCP_SERVER_PORT` 名称，并输出弃用警告；参见[从 OpenPR 迁移](/zh/sylvode/getting-started/installation#migrating-from-openpr)。
 
 ## 日志
 
@@ -153,6 +152,6 @@ output = "stderr"
 
 ## 下一步
 
-- [Docker 部署](../deployment/docker) -- compose 栈
-- [生产环境部署](../deployment/production) -- 反向代理、密钥和备份
-- [安装](../getting-started/installation) -- 入门指南
+- [Docker 部署](/zh/sylvode/deployment/#docker) -- compose 栈
+- [生产环境部署](/zh/sylvode/deployment/#production) -- 反向代理、密钥和备份
+- [安装](/zh/sylvode/getting-started/installation) -- 入门指南

@@ -2,7 +2,6 @@
 title: Dist 概览
 description: Dist 是自托管的多平台应用分发平台。上传 iOS、Android、macOS、Windows 和 Linux 构建包，生成带二维码的安装页面，通过管理面板管理发布。
 ---
-
 # Dist
 
 **Dist**（分发）是自托管的应用分发平台，支持 iOS、Android、macOS、Windows 和 Linux。上传构建包即可获得安装页面和二维码，通过管理后台统一管理发布 -- 一个 Go 二进制文件内嵌前端，搭配 SQLite 存储，开箱即用。
@@ -98,28 +97,28 @@ docker run -d --name dist -p 8000:8000 dist/dist:latest
 
 访问 `http://localhost:8000/admin`，使用 Token `dev-admin-token` 登录。
 
-详见 [安装指南](./getting-started/installation) 了解 Docker Compose、源码构建和生产环境配置。
+详见 [安装指南](/zh/dist/getting-started/installation) 了解 Docker Compose、源码构建和生产环境配置。
 
 ## 文档导航
 
 | 章节 | 说明 |
 |------|------|
-| [安装](./getting-started/installation) | Docker 安装或源码构建 |
-| [快速上手](./getting-started/quickstart) | 5 分钟内运行 Dist 并上传第一个构建 |
-| [产品管理](./products/) | 创建和管理多平台产品 |
-| [平台变体](./products/variants) | 配置 iOS、Android 和桌面端变体 |
-| [发布管理](./products/releases) | 上传、版本管理和发布管理 |
-| [分发概述](./distribution/) | Dist 如何将应用分发给终端用户 |
-| [iOS 分发](./distribution/ios) | iOS OTA 安装、manifest 生成、UDID 绑定 |
-| [Android 分发](./distribution/android) | Android APK 分发 |
-| [桌面端分发](./distribution/desktop) | macOS、Windows 和 Linux 分发 |
-| [API 概述](./api/) | REST API 参考 |
-| [上传 API](./api/upload) | 通过 API 或 CI/CD 上传构建 |
-| [管理 API](./api/admin) | 完整管理 API 参考 |
-| [配置参考](./configuration/) | 所有配置选项 |
-| [Docker 部署](./deployment/docker) | Docker 和 Docker Compose 部署 |
-| [生产环境部署](./deployment/production) | 反向代理、TLS、备份和监控 |
-| [故障排除](./troubleshooting/) | 常见问题和解决方案 |
+| [安装](/zh/dist/getting-started/installation) | Docker 安装或源码构建 |
+| [快速上手](/zh/dist/getting-started/installation#quickstart) | 5 分钟内运行 Dist 并上传第一个构建 |
+| [产品管理](/zh/dist/products/) | 创建和管理多平台产品 |
+| [平台变体](/zh/dist/products/#variants) | 配置 iOS、Android 和桌面端变体 |
+| [发布管理](/zh/dist/products/#releases) | 上传、版本管理和发布管理 |
+| [分发概述](/zh/dist/distribution/) | Dist 如何将应用分发给终端用户 |
+| [iOS 分发](/zh/dist/distribution/#ios) | iOS OTA 安装、manifest 生成、UDID 绑定 |
+| [Android 分发](/zh/dist/distribution/#android) | Android APK 分发 |
+| [桌面端分发](/zh/dist/distribution/#desktop) | macOS、Windows 和 Linux 分发 |
+| [API 概述](/zh/dist/api/) | REST API 参考 |
+| [上传 API](/zh/dist/api/#upload) | 通过 API 或 CI/CD 上传构建 |
+| [管理 API](/zh/dist/api/#admin) | 完整管理 API 参考 |
+| [配置参考](/zh/dist/deployment/#configuration) | 所有配置选项 |
+| [Docker 部署](/zh/dist/deployment/#docker) | Docker 和 Docker Compose 部署 |
+| [生产环境部署](/zh/dist/deployment/#production) | 反向代理、TLS、备份和监控 |
+| [故障排除](/zh/dist/troubleshooting/) | 常见问题和解决方案 |
 
 ## 项目信息
 

@@ -2,7 +2,6 @@
 title: WAF
 description: "Pingora(클라우드플레어의 Rust HTTP 프록시 라이브러리)를 기반으로 구축된 오픈소스 웹 애플리케이션 방화벽으로, 16단계 탐지 파이프라인, OWASP CRS 통합, 클러스터 모드를 제공합니다."
 ---
-
 # WAF
 
 WAF는 [Pingora](https://github.com/cloudflare/pingora)(클라우드플레어의 Rust HTTP 프록시 라이브러리)를 기반으로 구축된 오픈소스 **웹 애플리케이션 방화벽(WAF)**입니다. SQL 인젝션, XSS, 경로 순회, 알려진 CVE 공격, 봇 트래픽에 대한 프로덕션급 보호를 제공합니다.
@@ -70,11 +69,11 @@ docker compose up -d
 - **관리자 UI**: `http://localhost:9527` (대시보드)
 - **PostgreSQL**: `localhost:5432` (내부)
 
-자세한 설정 지침은 [설치 가이드](./getting-started/installation)를 참조하세요.
+자세한 설정 지침은 [설치 가이드](/ko/waf/getting-started/installation)를 참조하세요.
 
 ## 다음 단계
 
-- [설치](./getting-started/installation) — Docker, Cargo, 소스 빌드 옵션
-- [빠른 시작](./getting-started/quickstart) — 6단계로 첫 번째 앱 보호
-- [규칙 엔진](./rules/) — 규칙 작동 방식 이해
-- [설정 레퍼런스](./configuration/reference) — 모든 설정 키
+- [설치](/ko/waf/getting-started/installation) — Docker, Cargo, 소스 빌드 옵션
+- [빠른 시작](/ko/waf/getting-started/installation#quickstart) — 6단계로 첫 번째 앱 보호
+- [규칙 엔진](/ko/waf/rules/) — 규칙 작동 방식 이해
+- [설정 레퍼런스](/ko/waf/configuration/#reference) — 모든 설정 키

@@ -2,7 +2,6 @@
 title: CLI Command Reference
 description: Complete reference for all WAF CLI commands and subcommands. Server management, rule operations, CrowdSec integration, and bot detection.
 ---
-
 # CLI Command Reference
 
 The `waf` command-line interface provides commands for server management, rule operations, CrowdSec integration, and bot detection.
@@ -222,6 +221,6 @@ waf crowdsec decisions
 
 ## Next Steps
 
-- [Quick Start](../getting-started/quickstart) -- Get started with WAF
-- [Rule Engine](../rules/) -- Understand the detection pipeline
-- [Configuration Reference](../configuration/reference) -- All configuration keys
+- [Quick Start](/en/waf/getting-started/installation#quickstart) -- Get started with WAF
+- [Rule Engine](/en/waf/rules/) -- Understand the detection pipeline
+- [Configuration Reference](/en/waf/configuration/#reference) -- All configuration keys

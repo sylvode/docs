@@ -2,7 +2,6 @@
 title: 설정 레퍼런스
 description: "전송, 스토리지, 임베딩, 리랭킹, 거버넌스, 관찰 가능성을 포함한 모든 Memory 환경 변수의 완전한 레퍼런스."
 ---
-
 # 설정 레퍼런스
 
 Memory는 환경 변수를 통해 완전히 설정됩니다. 이 페이지는 카테고리별로 그룹화된 모든 변수를 문서화합니다.
@@ -138,6 +137,6 @@ PRX_ALERT_TOOL_ERROR_RATIO_CRIT=0.15
 
 ## 다음 단계
 
-- [설치](../getting-started/installation) -- Memory 빌드 및 설치
-- [MCP 통합](../mcp/) -- MCP 클라이언트 설정
-- [문제 해결](../troubleshooting/) -- 일반적인 설정 문제
+- [설치](/ko/memory/getting-started/installation) -- Memory 빌드 및 설치
+- [MCP 통합](/ko/memory/mcp/) -- MCP 클라이언트 설정
+- [문제 해결](/ko/memory/troubleshooting/) -- 일반적인 설정 문제

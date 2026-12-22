@@ -2,7 +2,6 @@
 title: 문제 해결
 description: "일반적인 Sylvode 문제의 해결 방법 -- 설정 오류, 데이터베이스 연결, 인증, 봇 토큰, Docker와 Podman, MCP 서버, 프론트엔드."
 ---
-
 # 문제 해결
 
 이 페이지는 Sylvode 실행 시 발생하는 일반적인 문제와 해결 방법을 다룹니다.
@@ -23,7 +22,7 @@ Error: configuration file not found at /path/./config/sylvode.toml. Sylvode is c
 
 새 파일과 레거시 파일이 모두 존재하며, Sylvode는 둘 중 하나를 조용히 고르지 않습니다.
 
-**해결책**: 둘 중 하나를 제거하거나 보관하고, 또는 `--config`를 명시적으로 전달하세요. [OpenPR에서 마이그레이션](../getting-started/migrating-from-openpr)을 참조하세요.
+**해결책**: 둘 중 하나를 제거하거나 보관하고, 또는 `--config`를 명시적으로 전달하세요. [OpenPR에서 마이그레이션](/ko/sylvode/getting-started/installation#migrating-from-openpr)을 참조하세요.
 
 ### "unknown field" 또는 사용할 수 없는 값 목록과 함께 시작 실패
 
@@ -70,7 +69,7 @@ docker compose exec postgres psql -U openpr -d openpr \
 
 봇 토큰은 하나의 전송 표면에 묶입니다. 웹 UI에서 만든 토큰은 `rest`를 사용하므로, MCP 서버나 CLI를 통해 제시하면 거부됩니다.
 
-**해결책**: 올바른 `transport_surface`(`mcp_stdio`, `mcp_http`, `mcp_sse` 또는 `cli`)로 토큰을 생성하세요. [봇 토큰](../workspace/members#bot-tokens)을 참조하세요.
+**해결책**: 올바른 `transport_surface`(`mcp_stdio`, `mcp_http`, `mcp_sse` 또는 `cli`)로 토큰을 생성하세요. [봇 토큰](/ko/sylvode/workspace/#bot-tokens)을 참조하세요.
 
 ## Docker / Podman
 

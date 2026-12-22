@@ -2,7 +2,6 @@
 title: Konfigurationsreferenz
 description: Vollständige Feld-für-Feld-Referenz für alle PRX-Konfigurationsabschnitte und -Optionen.
 ---
-
 # Konfigurationsreferenz
 
 Diese Seite dokumentiert jeden Konfigurationsabschnitt und jedes Feld in der PRX-Datei `config.toml`. Felder mit einem Standardwert können weggelassen werden -- PRX verwendet dann den Standardwert.

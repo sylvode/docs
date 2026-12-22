@@ -2,7 +2,6 @@
 title: Moteur d'Arbre Causal
 description: Apercu du Moteur d'Arbre Causal (CTE) de PRX — prediction speculative multi-branche avec repetition, notation et disjoncteur automatique.
 ---
-
 # Moteur d'Arbre Causal
 
 Le Moteur d'Arbre Causal (Causal Tree Engine, CTE) est un systeme d'execution speculative qui evalue plusieurs strategies de reponse en parallele avant de valider la meilleure. Il s'integre dans le pipeline de l'agent PRX entre la classification d'intention et l'invocation du LLM.
@@ -40,7 +39,7 @@ Ajoutez a votre fichier de configuration PRX (`~/.prx/config.toml`) :
 enabled = true
 ```
 
-Tous les autres parametres ont des valeurs par defaut raisonnables. Consultez la [Reference de configuration](./configuration) pour la liste complete.
+Tous les autres parametres ont des valeurs par defaut raisonnables. Consultez la [Reference de configuration](#configuration) pour la liste complete.
 
 ## Disjoncteur
 
@@ -61,7 +60,77 @@ Tous les autres parametres ont des valeurs par defaut raisonnables. Consultez la
 
 ## Pages associees
 
-- [Reference de configuration](./configuration)
+- [Reference de configuration](#configuration)
 - [Runtime de l'agent](/fr/prx/agent/runtime)
 - [Routeur LLM](/fr/prx/router/)
 - [Observabilite](/fr/prx/observability/)
+
+---
+
+## Reference de configuration CTE {#configuration}
+
+Le Moteur d'Arbre Causal est configure via la section `[causal_tree]` de votre fichier de configuration PRX.
+
+> **Le CTE est desactive par defaut.** Tous les parametres ci-dessous ne prennent effet que lorsque `causal_tree.enabled = true`.
+
+### Exemple complet
+
+```toml
+[causal_tree]
+enabled = true
+
+w_confidence = 0.50
+w_cost = 0.25
+w_latency = 0.25
+
+write_decision_log = true
+write_metrics = true
+
+[causal_tree.policy]
+max_branches = 3
+commit_threshold = 0.62
+extra_token_ratio_limit = 0.35
+extra_latency_budget_ms = 300
+rehearsal_timeout_ms = 5000
+default_side_effect_mode = "read_only"
+circuit_breaker_threshold = 5
+circuit_breaker_cooldown_secs = 60
+```
+
+### Reference des parametres
+
+#### Parametres de niveau superieur
+
+| Parametre | Type | Par defaut | Description |
+|-----------|------|-----------|------------|
+| `enabled` | bool | `false` | Interrupteur principal. Si `false`, le CTE est completement contourne. |
+| `w_confidence` | f32 | `0.50` | Poids de notation pour la dimension confiance. |
+| `w_cost` | f32 | `0.25` | Poids de notation pour la penalite de cout. |
+| `w_latency` | f32 | `0.25` | Poids de notation pour la penalite de latence. |
+| `write_decision_log` | bool | `true` | Si active, emet un log structure pour chaque decision CTE. |
+| `write_metrics` | bool | `true` | Si active, collecte les metriques de performance CTE. |
+
+#### Parametres de politique (`[causal_tree.policy]`)
+
+| Parametre | Type | Par defaut | Description |
+|-----------|------|-----------|------------|
+| `max_branches` | usize | `3` | Nombre maximal de branches candidates par requete. |
+| `commit_threshold` | f32 | `0.62` | Score composite minimum pour valider une branche. |
+| `extra_token_ratio_limit` | f32 | `0.35` | Ratio maximal de tokens supplementaires CTE par rapport a la requete de base. |
+| `extra_latency_budget_ms` | u64 | `300` | Latence supplementaire maximale du pipeline CTE (millisecondes). |
+| `rehearsal_timeout_ms` | u64 | `5000` | Delai d'attente par repetition individuelle (millisecondes). |
+| `default_side_effect_mode` | string | `"read_only"` | Mode d'effets secondaires. `"read_only"` / `"dry_run"` / `"live"`. |
+| `circuit_breaker_threshold` | u32 | `5` | Echecs consecutifs pour declencher le disjoncteur. |
+| `circuit_breaker_cooldown_secs` | u64 | `60` | Periode de refroidissement du disjoncteur (secondes). |
+
+### Configuration minimale
+
+```toml
+[causal_tree]
+enabled = true
+```
+
+### Pages associees
+
+- [Apercu du Moteur d'Arbre Causal](/fr/prx/causal-tree/)
+- [Reference complete de configuration](/fr/prx/config/reference)

@@ -2,7 +2,6 @@
 title: CrowdSec統合
 description: "協調的な脅威インテリジェンスのためのWAF CrowdSec統合。インメモリ決定キャッシュを持つバウンサーモード、リアルタイムHTTP分析のためのAppSecモード、コミュニティ共有のためのログプッシャー。"
 ---
-
 # CrowdSec統合
 
 WAFは[CrowdSec](https://www.crowdsec.net/)と統合し、協調的なコミュニティ駆動の脅威インテリジェンスをWAF検出パイプラインに直接取り込みます。ローカルルールとヒューリスティックのみに依存するのではなく、WAFはCrowdSecネットワーク（数千のマシンがリアルタイムで攻撃シグナルを共有）を活用し、既知の悪意のあるIPをブロックし、アプリケーション層の攻撃を検出し、WAFイベントをコミュニティに貢献できます。
@@ -730,7 +729,7 @@ sudo cscli machines add waf-pusher --password "new-password" --force
 
 ## 次のステップ
 
-- [設定リファレンス](../configuration/reference) -- 完全なTOML設定リファレンス
-- [CLIリファレンス](../cli/) -- CrowdSecサブコマンドを含むすべてのCLIコマンド
-- [ルールエンジン](../rules/) -- CrowdSecが検出パイプラインにどのように適合するか
-- [管理UI](../admin-ui/) -- ダッシュボードからのCrowdSec管理
+- [設定リファレンス](/ja/waf/configuration/#reference) -- 完全なTOML設定リファレンス
+- [CLIリファレンス](/ja/waf/cli/) -- CrowdSecサブコマンドを含むすべてのCLIコマンド
+- [ルールエンジン](/ja/waf/rules/) -- CrowdSecが検出パイプラインにどのように適合するか
+- [管理UI](/ja/waf/admin-ui/) -- ダッシュボードからのCrowdSec管理

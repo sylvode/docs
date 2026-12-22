@@ -2,10 +2,9 @@
 title: Sylvode 概览
 description: Sylvode 是开源项目管理平台，内置治理中心、通用业务表单、WASM 插件、协作式 Flow 页面以及面向 AI 代理的 MCP 服务器。使用 Rust (Axum + SeaORM)、SvelteKit 和 PostgreSQL 构建。
 ---
-
 # Sylvode
 
-> Sylvode 原名 OpenPR。改名项和兼容窗口请参阅[从 OpenPR 迁移](./getting-started/migrating-from-openpr)。
+> Sylvode 原名 OpenPR。改名项和兼容窗口请参阅[从 OpenPR 迁移](/zh/sylvode/getting-started/installation#migrating-from-openpr)。
 
 **Sylvode** 是一个开源、可自托管的项目管理平台，专为需要透明治理、AI 辅助工作流和完全掌控项目数据的团队而设计。它把 Issue 跟踪、Sprint、看板和治理中心——提案、投票、信任分、否决与升级——与通用业务表单引擎、WASM 插件以及 Flow（由页面、导航器和 Collection 组成的协作空间）整合在一起。
 
@@ -93,33 +92,33 @@ bash scripts/start.sh
 - API：`http://localhost:8081`
 - MCP 服务器：`http://localhost:8090`
 
-Web 界面没有注册页面。第一个账号（会成为系统管理员）需要按[快速上手](./getting-started/quickstart)中的方法通过 API 创建。
+Web 界面没有注册页面。第一个账号（会成为系统管理员）需要按[快速上手](/zh/sylvode/getting-started/installation#quickstart)中的方法通过 API 创建。
 
-所有部署方式请参阅[安装指南](./getting-started/installation)。
+所有部署方式请参阅[安装指南](/zh/sylvode/getting-started/installation)。
 
 ## 文档目录
 
 | 章节 | 说明 |
 |---------|-------------|
-| [安装](./getting-started/installation) | Docker Compose、Podman 和源码构建 |
-| [快速上手](./getting-started/quickstart) | 首个管理员、工作区、项目和 Issue |
-| [从 OpenPR 迁移](./getting-started/migrating-from-openpr) | 改名项、兼容窗口与升级步骤 |
-| [工作区管理](./workspace/) | 工作区、项目、成员和 Bot Token |
-| [Issue 与跟踪](./issues/) | Issue、工作流状态、Sprint 和标签 |
-| [治理中心](./governance/) | 提案、投票、决策和信任分 |
-| [REST API](./api/) | 认证、端点和响应格式 |
-| [MCP 服务器](./mcp-server/) | 传输方式、认证、工具和资源 |
-| [CLI](./cli/) | `sylvode` 命令行工具 |
-| [配置参考](./configuration/) | TOML 配置文件 |
-| [部署](./deployment/docker) | Docker 和生产环境部署 |
-| [故障排除](./troubleshooting/) | 常见问题与解决方案 |
+| [安装](/zh/sylvode/getting-started/installation) | Docker Compose、Podman 和源码构建 |
+| [快速上手](/zh/sylvode/getting-started/installation#quickstart) | 首个管理员、工作区、项目和 Issue |
+| [从 OpenPR 迁移](/zh/sylvode/getting-started/installation#migrating-from-openpr) | 改名项、兼容窗口与升级步骤 |
+| [工作区管理](/zh/sylvode/workspace/) | 工作区、项目、成员和 Bot Token |
+| [Issue 与跟踪](/zh/sylvode/issues/) | Issue、工作流状态、Sprint 和标签 |
+| [治理中心](/zh/sylvode/governance/) | 提案、投票、决策和信任分 |
+| [REST API](/zh/sylvode/api/) | 认证、端点和响应格式 |
+| [MCP 服务器](/zh/sylvode/mcp-server/) | 传输方式、认证、工具和资源 |
+| [CLI](/zh/sylvode/cli/) | `sylvode` 命令行工具 |
+| [配置参考](/zh/sylvode/configuration/) | TOML 配置文件 |
+| [部署](/zh/sylvode/deployment/#docker) | Docker 和生产环境部署 |
+| [故障排除](/zh/sylvode/troubleshooting/) | 常见问题与解决方案 |
 
 ## 相关项目
 
 | 仓库 | 说明 |
 |------------|-------------|
 | [sylvode](https://github.com/sylvode/sylvode) | Sylvode 核心平台（本项目） |
-| [openpr-webhook](https://github.com/sylvode/sylvode) | [Sylvode Webhook](/zh/sylvode-webhook/)，把 Sylvode 的 Webhook 投递分派给代理的接收器 |
+| [openpr-webhook](https://github.com/sylvode/sylvode) | Sylvode Webhook，把 Sylvode 的 Webhook 投递分派给代理的接收器 |
 | [prx](https://github.com/sylvode/prx) | AI 助手框架 |
 | [memory](https://github.com/sylvode/memory) | 面向编码代理的本地优先 MCP 记忆 |
 

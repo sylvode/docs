@@ -2,7 +2,6 @@
 title: Email მიმოხილვა
 description: Email არის Rust-ში დაწერილი self-hosted ელ.ფოსტის კლიენტის plugin-ი. მხარს უჭერს IMAP/SMTP-ს, OAuth ავთენტიფიკაციას (Gmail/Outlook), SQLite შენახვას, WASM plugin ინტეგრაციას და წარმოება-გამაგრებულ outbox-ს retry ლოგიკით.
 ---
-
 # Email
 
 **Email** Rust-ში დაწერილი self-hosted ელ.ფოსტის კლიენტის plugin-ია SQLite persistence-ით და წარმოება-გამაგრებული primitive-ებით. ის უზრუნველყოფს IMAP inbox სინქრონიზაციას, SMTP გაგზავნას ატომური outbox pipeline-ით, OAuth 2.0 ავთენტიფიკაციას Gmail-ისა და Outlook-ისთვის, დანართების მმართველობასა და WASM plugin ინტერფეისს PRX ეკოსისტემაში ინტეგრაციისთვის.
@@ -94,22 +93,22 @@ cargo build --release
 prx_email = { git = "https://github.com/sylvode/email.git" }
 ```
 
-იხილეთ [ინსტალაციის სახელმძღვანელო](./getting-started/installation) WASM plugin-ის კომპილაციის ჩათვლით სრული კონფიგურაციის ინსტრუქციებისთვის.
+იხილეთ [ინსტალაციის სახელმძღვანელო](/ka/email/getting-started/installation) WASM plugin-ის კომპილაციის ჩათვლით სრული კონფიგურაციის ინსტრუქციებისთვის.
 
 ## დოკუმენტაციის სექციები
 
 | სექცია | აღწერა |
 |--------|--------|
-| [ინსტალაცია](./getting-started/installation) | Email-ის ინსტალაცია, დეპენდენციების კონფიგურაცია და WASM plugin-ის build |
-| [სწრაფი დაწყება](./getting-started/quickstart) | პირველი ანგარიშის კონფიგურაცია და ელ.ფოსტის გაგზავნა 5 წუთში |
-| [ანგარიშის მართვა](./accounts/) | ელ.ფოსტის ანგარიშების დამატება, კონფიგურაცია და მართვა |
-| [IMAP კონფიგურაცია](./accounts/imap) | IMAP სერვერის პარამეტრები, TLS და საქაღალდის სინქ |
-| [SMTP კონფიგურაცია](./accounts/smtp) | SMTP სერვერის პარამეტრები, TLS და გაგზავნის pipeline |
-| [OAuth ავთენტიფიკაცია](./accounts/oauth) | OAuth 2.0 კონფიგურაცია Gmail-ისა და Outlook-ისთვის |
-| [SQLite შენახვა](./storage/) | მონაცემთა ბაზის სქემა, WAL რეჟიმი, შესრულების tuning და ტექნიკური მომსახურება |
-| [WASM Plugins](./plugins/) | WASM plugin-ის build-ი და განასახება WIT host-call-ებით |
-| [კონფიგურაციის ცნობარი](./configuration/) | ყველა გარემოს ცვლადი, runtime პარამეტრები და policy პარამეტრები |
-| [პრობლემების მოგვარება](./troubleshooting/) | გავრცელებული პრობლემები და გადაწყვეტები |
+| [ინსტალაცია](/ka/email/getting-started/installation) | Email-ის ინსტალაცია, დეპენდენციების კონფიგურაცია და WASM plugin-ის build |
+| [სწრაფი დაწყება](/ka/email/getting-started/installation#quickstart) | პირველი ანგარიშის კონფიგურაცია და ელ.ფოსტის გაგზავნა 5 წუთში |
+| [ანგარიშის მართვა](/ka/email/accounts/) | ელ.ფოსტის ანგარიშების დამატება, კონფიგურაცია და მართვა |
+| [IMAP კონფიგურაცია](/ka/email/accounts/#imap) | IMAP სერვერის პარამეტრები, TLS და საქაღალდის სინქ |
+| [SMTP კონფიგურაცია](/ka/email/accounts/#smtp) | SMTP სერვერის პარამეტრები, TLS და გაგზავნის pipeline |
+| [OAuth ავთენტიფიკაცია](/ka/email/accounts/#oauth) | OAuth 2.0 კონფიგურაცია Gmail-ისა და Outlook-ისთვის |
+| [SQLite შენახვა](/ka/email/storage/) | მონაცემთა ბაზის სქემა, WAL რეჟიმი, შესრულების tuning და ტექნიკური მომსახურება |
+| [WASM Plugins](/ka/email/storage/#plugins) | WASM plugin-ის build-ი და განასახება WIT host-call-ებით |
+| [კონფიგურაციის ცნობარი](/ka/email/configuration/) | ყველა გარემოს ცვლადი, runtime პარამეტრები და policy პარამეტრები |
+| [პრობლემების მოგვარება](/ka/email/troubleshooting/) | გავრცელებული პრობლემები და გადაწყვეტები |
 
 ## პროექტის ინფო
 

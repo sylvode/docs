@@ -2,7 +2,6 @@
 title: 配置参考
 description: Email 完整配置参考，包括传输设置、存储选项、附件策略、环境变量和运行时调优。
 ---
-
 # 配置参考
 
 本页是 Email 所有配置选项、环境变量和运行时设置的完整参考。
@@ -178,6 +177,6 @@ Email 以以下格式输出结构化日志到 stderr：
 
 ## 后续步骤
 
-- [安装](../getting-started/installation) —— 设置 Email
-- [账户管理](../accounts/) —— 配置账户和功能
-- [故障排除](../troubleshooting/) —— 解决配置问题
+- [安装](/zh/email/getting-started/installation) —— 设置 Email
+- [账户管理](/zh/email/accounts/) —— 配置账户和功能
+- [故障排除](/zh/email/troubleshooting/) —— 解决配置问题

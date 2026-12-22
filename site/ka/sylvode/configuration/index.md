@@ -2,7 +2,6 @@
 title: კონფიგურაციის ცნობარი
 description: Sylvode ყველა პარამეტრს ერთი TOML ფაილიდან (config/sylvode.toml) კითხულობს და გარემოს ცვლადებს არ იყენებს. ცნობარი ყველა სექციის, compose-ის ფაილების, compose-ის ცვლადებისა და ჟურნალირების შესახებ.
 ---
-
 # კონფიგურაციის ცნობარი
 
 **ერთი TOML ფაილი, გარემოს ცვლადების გარეშე.** ბინარული ფაილები `api`, `worker`, `mcp-server` და `sylvode` ყველა პარამეტრს ერთი კონფიგურაციის ფაილიდან კითხულობენ და საერთოდ არცერთ გარემოს ცვლადს არ იყენებენ.
@@ -46,7 +45,7 @@ openssl rand -hex 32
 `auth.jwt_secret`-ის როტაცია ყველა გაცემულ access და refresh ტოკენს აუქმებს.
 
 ::: warning გაუქმებული გასაღები
-`mcp.auth_token`, MCP სერვერის ძველი საზიარო შემომავალი საიდუმლო, წაშლილია. ფაილი, რომელიც მას ჯერ კიდევ შეიცავს, გაშვებისას უარყოფილია: წაშალეთ ეს ხაზი. HTTP და SSE გამომძახებლები ახლა საკუთარი ბოტ-ტოკენით ავთენტიფიცირდებიან (იხილეთ [MCP სერვერი](../mcp-server/#authentication)).
+`mcp.auth_token`, MCP სერვერის ძველი საზიარო შემომავალი საიდუმლო, წაშლილია. ფაილი, რომელიც მას ჯერ კიდევ შეიცავს, გაშვებისას უარყოფილია: წაშალეთ ეს ხაზი. HTTP და SSE გამომძახებლები ახლა საკუთარი ბოტ-ტოკენით ავთენტიფიცირდებიან (იხილეთ [MCP სერვერი](/ka/sylvode/mcp-server/#authentication)).
 :::
 
 ### მაგალითი: API და worker
@@ -133,10 +132,10 @@ Compose-ის ფაილი MCP სერვერს უშვებს `--t
 | `SYLVODE_RUNTIME_BASE` | `debian:bookworm-slim`; `scripts/start.sh` მას Debian-ის ჰოსტს უსადაგებს | `Dockerfile.prebuilt`-ის გაშვების საბაზო იმიჯი; უნდა შეიცავდეს glibc-ს, სულ მცირე ჰოსტისაზე არანაკლებ ახალს |
 | `SYLVODE_FRONTEND_DOCKERFILE` | `Dockerfile` | `Dockerfile.prebuilt` აწყობის ნაცვლად უკვე არსებულ `frontend/build`-ს ემსახურება |
 | `SYLVODE_APP_CONFIG_PATH`, `SYLVODE_MCP_CONFIG_PATH` | `./config/sylvode.compose.toml`, `./config/sylvode.compose.mcp.toml` | დასამონტაჟებელი კონფიგურაციის ფაილები; მათ `scripts/start.sh` აყენებს |
-| `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` | `9090`, `ghcr.io/sylvode/sylvode-webhook:latest`, `./config/sylvode-webhook.example.toml` | `connectors` პროფილის არასავალდებულო `webhook` სერვისი; ეს იმიჯის სახელი არსებობს 0.3.3-ის შემდეგ Sylvode Webhook-ის პირველი რელიზიდან, იხილეთ [Docker-ით განთავსება](../deployment/docker#webhook) |
+| `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` | `9090`, `ghcr.io/sylvode/sylvode-webhook:latest`, `./config/sylvode-webhook.example.toml` | `connectors` პროფილის არასავალდებულო `webhook` სერვისი; ეს იმიჯის სახელი არსებობს 0.3.3-ის შემდეგ Sylvode Webhook-ის პირველი რელიზიდან, იხილეთ [Docker-ით განთავსება](/ka/sylvode/deployment/#webhook) |
 | `SYLVODE_COMPOSE_STAGED` | `0` | `1` აიძულებს `scripts/start.sh`-ს სერვისები სათითაოდ გაუშვას (podman-compose-ისთვის) |
 
-ძველ სახელებს `OPENPR_*` და `MCP_SERVER_PORT` `scripts/start.sh` ჯერ კიდევ კითხულობს, მოძველების გაფრთხილებით; იხილეთ [OpenPR-დან მიგრაცია](../getting-started/migrating-from-openpr).
+ძველ სახელებს `OPENPR_*` და `MCP_SERVER_PORT` `scripts/start.sh` ჯერ კიდევ კითხულობს, მოძველების გაფრთხილებით; იხილეთ [OpenPR-დან მიგრაცია](/ka/sylvode/getting-started/installation#migrating-from-openpr).
 
 ## ჟურნალირება
 
@@ -153,6 +152,6 @@ output = "stderr"
 
 ## შემდეგი ნაბიჯები
 
-- [Docker-ით განთავსება](../deployment/docker) -- Compose-ის სტეკი
-- [საწარმოო განთავსება](../deployment/production) -- Reverse proxy, საიდუმლოებები და სარეზერვო ასლები
-- [ინსტალაცია](../getting-started/installation) -- დაწყება
+- [Docker-ით განთავსება](/ka/sylvode/deployment/#docker) -- Compose-ის სტეკი
+- [საწარმოო განთავსება](/ka/sylvode/deployment/#production) -- Reverse proxy, საიდუმლოებები და სარეზერვო ასლები
+- [ინსტალაცია](/ka/sylvode/getting-started/installation) -- დაწყება

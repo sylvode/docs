@@ -2,7 +2,6 @@
 title: WAF概要
 description: "WAFはPingoraを基盤とした高性能Webアプリケーションファイアウォール。YAMLルール、OWASP CRS、ModSecurityインポート、CrowdSec統合、WASMプラグイン、クラスターモード、Vue 3管理UIを備えたマルチフェーズ検出パイプライン。"
 ---
-
 # WAF
 
 **WAF**は[Pingora](https://github.com/cloudflare/pingora)（CloudflareのRust HTTPプロキシライブラリ）を基盤とした本番環境対応のWebアプリケーションファイアウォールプロキシです。16フェーズの攻撃検出パイプライン、Rhaiスクリプティングエンジン、OWASP CRSサポート、ModSecurityルールインポート、CrowdSec統合、WASMプラグイン、Vue 3管理UIを1つのデプロイ可能なバイナリに統合しています。
@@ -109,28 +108,28 @@ docker compose up -d
 
 管理UI：`http://localhost:9527`（デフォルト認証情報：`admin` / `admin`）
 
-Cargoインストールやソースからのビルドを含むすべての方法については[インストールガイド](./getting-started/installation)を参照してください。
+Cargoインストールやソースからのビルドを含むすべての方法については[インストールガイド](/ja/waf/getting-started/installation)を参照してください。
 
 ## ドキュメントセクション
 
 | セクション | 説明 |
 |---------|-------------|
-| [インストール](./getting-started/installation) | Docker、Cargo、またはソースビルドでWAFをインストール |
-| [クイックスタート](./getting-started/quickstart) | 5分でWAFでアプリを保護 |
-| [ルールエンジン](./rules/) | YAMLルールエンジンの仕組み |
-| [YAML構文](./rules/yaml-syntax) | 完全なYAMLルールスキーマリファレンス |
-| [内蔵ルール](./rules/builtin-rules) | OWASP CRS、ModSecurity、CVEパッチ |
-| [カスタムルール](./rules/custom-rules) | 独自の検出ルールを作成 |
-| [ゲートウェイ](./gateway/) | Pingoraリバースプロキシ概要 |
-| [リバースプロキシ](./gateway/reverse-proxy) | バックエンドルーティングと負荷分散 |
-| [SSL/TLS](./gateway/ssl-tls) | HTTPS、Let's Encrypt、HTTP/3 |
-| [クラスターモード](./cluster/) | マルチノードデプロイメント概要 |
-| [クラスターデプロイメント](./cluster/deployment) | ステップバイステップのクラスターセットアップ |
-| [管理UI](./admin-ui/) | Vue 3管理ダッシュボード |
-| [設定](./configuration/) | 設定概要 |
-| [設定リファレンス](./configuration/reference) | すべてのTOMLキーのドキュメント |
-| [CLIリファレンス](./cli/) | すべてのCLIコマンドとサブコマンド |
-| [トラブルシューティング](./troubleshooting/) | 一般的な問題と解決策 |
+| [インストール](/ja/waf/getting-started/installation) | Docker、Cargo、またはソースビルドでWAFをインストール |
+| [クイックスタート](/ja/waf/getting-started/installation#quickstart) | 5分でWAFでアプリを保護 |
+| [ルールエンジン](/ja/waf/rules/) | YAMLルールエンジンの仕組み |
+| [YAML構文](/ja/waf/rules/#yaml-syntax) | 完全なYAMLルールスキーマリファレンス |
+| [内蔵ルール](/ja/waf/rules/#builtin-rules) | OWASP CRS、ModSecurity、CVEパッチ |
+| [カスタムルール](/ja/waf/rules/#custom-rules) | 独自の検出ルールを作成 |
+| [ゲートウェイ](/ja/waf/gateway/) | Pingoraリバースプロキシ概要 |
+| [リバースプロキシ](/ja/waf/gateway/#reverse-proxy) | バックエンドルーティングと負荷分散 |
+| [SSL/TLS](/ja/waf/gateway/#ssl-tls) | HTTPS、Let's Encrypt、HTTP/3 |
+| [クラスターモード](/ja/waf/cluster/) | マルチノードデプロイメント概要 |
+| [クラスターデプロイメント](/ja/waf/cluster/#deployment) | ステップバイステップのクラスターセットアップ |
+| [管理UI](/ja/waf/admin-ui/) | Vue 3管理ダッシュボード |
+| [設定](/ja/waf/configuration/) | 設定概要 |
+| [設定リファレンス](/ja/waf/configuration/#reference) | すべてのTOMLキーのドキュメント |
+| [CLIリファレンス](/ja/waf/cli/) | すべてのCLIコマンドとサブコマンド |
+| [トラブルシューティング](/ja/waf/troubleshooting/) | 一般的な問題と解決策 |
 
 ## プロジェクト情報
 

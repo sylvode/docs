@@ -2,7 +2,6 @@
 title: Reference de la configuration
 description: Reference complete champ par champ de toutes les sections et options de configuration PRX.
 ---
-
 # Reference de la configuration
 
 Cette page documente chaque section et champ de la configuration dans le fichier `config.toml` de PRX. Les champs marques avec une valeur par defaut peuvent etre omis -- PRX utilisera la valeur par defaut.

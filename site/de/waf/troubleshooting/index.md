@@ -2,7 +2,6 @@
 title: Fehlerbehebung
 description: "Lösungen für häufige WAF-Probleme, einschließlich Datenbankverbindung, Regelladung, Falsch-Positive, Cluster-Synchronisierung, SSL-Zertifikate und Performance-Optimierung."
 ---
-
 # Fehlerbehebung
 
 Diese Seite behandelt die häufigsten Probleme beim Betrieb von WAF, zusammen mit deren Ursachen und Lösungen.
@@ -343,6 +342,6 @@ Wenn keine der oben genannten Lösungen das Problem behebt:
 
 ## Nächste Schritte
 
-- [Konfigurationsreferenz](../configuration/reference) -- Alle Einstellungen feinabstimmen
-- [Regel-Engine](../rules/) -- Verstehen, wie Regeln ausgewertet werden
-- [Cluster-Modus](../cluster/) -- Clusterspezifische Fehlerbehebung
+- [Konfigurationsreferenz](/de/waf/configuration/#reference) -- Alle Einstellungen feinabstimmen
+- [Regel-Engine](/de/waf/rules/) -- Verstehen, wie Regeln ausgewertet werden
+- [Cluster-Modus](/de/waf/cluster/) -- Clusterspezifische Fehlerbehebung

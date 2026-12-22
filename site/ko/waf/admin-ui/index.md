@@ -2,7 +2,6 @@
 title: 관리자 UI
 description: "JWT + TOTP 인증, 실시간 대시보드, 보안 이벤트, 규칙 관리, CrowdSec 통합을 갖춘 WAF 관리자 대시보드 가이드."
 ---
-
 # 관리자 UI
 
 WAF에는 **Vue 3** + **Tailwind CSS**로 구축된 관리자 대시보드가 포함되어 있으며, JWT + TOTP 인증과 함께 제공됩니다.
@@ -153,6 +152,6 @@ GET /api/cluster/status
 
 ## 다음 단계
 
-- [CrowdSec 통합](../crowdsec/) — 위협 인텔리전스 설정
-- [규칙 엔진](../rules/) — 탐지 규칙 관리
-- [설정 레퍼런스](../configuration/reference) — 관리 API 설정
+- [CrowdSec 통합](/ko/waf/crowdsec/) — 위협 인텔리전스 설정
+- [규칙 엔진](/ko/waf/rules/) — 탐지 규칙 관리
+- [설정 레퍼런스](/ko/waf/configuration/#reference) — 관리 API 설정

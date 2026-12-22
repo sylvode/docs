@@ -2,7 +2,6 @@
 title: Справочник CLI
 description: Инструмент командной строки sylvode -- команды Flow и команды рабочего пространства, глобальные параметры, конфигурация, форматы вывода и коды выхода -- а также устаревшие имена CLI mcp-server.
 ---
-
 # Справочник CLI
 
 `sylvode` — инструмент командной строки Sylvode. Он содержит два семейства команд:
@@ -10,7 +9,7 @@ description: Инструмент командной строки sylvode -- к�
 - **Команды Flow** -- `features`, `objects`, `collections`, `records`, `collab`, `deliveries` -- для объектов Flow, коллекций (Collections), записей и диагностики совместной работы.
 - **Команды рабочего пространства** -- `projects`, `work-items`, `comments`, `labels`, `sprints`, `search`, `files`, `operation-logs`, `tools` -- для проектов, задач и остальной части рабочего пространства.
 
-Каждая команда подключается к работающему Sylvode API; CLI не хранит локального состояния. У `sylvode` нет команды `serve`: MCP-сервер запускается командой `mcp-server serve` (см. [MCP-сервер](../mcp-server/)).
+Каждая команда подключается к работающему Sylvode API; CLI не хранит локального состояния. У `sylvode` нет команды `serve`: MCP-сервер запускается командой `mcp-server serve` (см. [MCP-сервер](/ru/sylvode/mcp-server/)).
 
 ## Установка
 
@@ -36,7 +35,7 @@ workspace_id = "your-workspace-uuid"     # required
 
 Файл — `config/sylvode.toml` относительно рабочего каталога, если `--config` не указывает другой. Если нового файла нет, используется устаревший `config/openpr.toml` с предупреждением об устаревании в stderr; если существуют оба, команда завершается ошибкой, пока `--config` не выберет один из них.
 
-CLI предъявляет свой токен через транспорт `cli`, а токен бота работает только на той транспортной поверхности, для которой он был создан. Создайте токен через `POST /api/v1/workspaces/{workspace_id}/bots` с `"transport_surface": "cli"`; см. [Токены ботов](../workspace/members#bot-tokens).
+CLI предъявляет свой токен через транспорт `cli`, а токен бота работает только на той транспортной поверхности, для которой он был создан. Создайте токен через `POST /api/v1/workspaces/{workspace_id}/bots` с `"transport_surface": "cli"`; см. [Токены ботов](/ru/sylvode/workspace/#bot-tokens).
 
 ## Глобальные параметры
 
@@ -169,7 +168,7 @@ sylvode tools call --name forms.list --args-json '{"project_id":"<project-uuid>"
 warning: `mcp-server projects list` is deprecated; use `sylvode projects list` instead (the mcp-server CLI subcommands are not removed before Sylvode v2.0)
 ```
 
-`mcp-server serve` не выдаёт предупреждения. Команды Flow существуют только в `sylvode`. Устаревшие имена CLI не будут удалены до Sylvode v2.0; см. [Миграция с OpenPR](../getting-started/migrating-from-openpr).
+`mcp-server serve` не выдаёт предупреждения. Команды Flow существуют только в `sylvode`. Устаревшие имена CLI не будут удалены до Sylvode v2.0; см. [Миграция с OpenPR](/ru/sylvode/getting-started/installation#migrating-from-openpr).
 
 ## Пример использования в скриптах
 
@@ -184,6 +183,6 @@ echo "exit code: $?"
 
 ## См. также
 
-- [MCP-сервер](../mcp-server/) -- Инструменты MCP, которые вызывают команды рабочего пространства
-- [Конфигурация](../configuration/) -- Раздел `[mcp]`
-- [Справочник API](../api/) -- REST API
+- [MCP-сервер](/ru/sylvode/mcp-server/) -- Инструменты MCP, которые вызывают команды рабочего пространства
+- [Конфигурация](/ru/sylvode/configuration/) -- Раздел `[mcp]`
+- [Справочник API](/ru/sylvode/api/) -- REST API

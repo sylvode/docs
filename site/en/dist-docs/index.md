@@ -2,7 +2,6 @@
 title: Dist Overview
 description: Dist is a self-hosted multi-platform app distribution platform. Upload iOS, Android, macOS, Windows, and Linux builds, generate install pages with QR codes, and manage releases through a clean admin panel.
 ---
-
 # Dist
 
 **Dist** (分发, "distribute" in Chinese) is a self-hosted app distribution platform for iOS, Android, macOS, Windows, and Linux. Upload builds, get install pages with QR codes, and manage releases through a clean admin panel -- all from a single Go binary with embedded frontend and SQLite storage.
@@ -98,28 +97,28 @@ docker run -d --name dist -p 8000:8000 dist/dist:latest
 
 Visit `http://localhost:8000/admin` and log in with token `dev-admin-token`.
 
-See the [Installation Guide](./getting-started/installation) for Docker Compose, source builds, and production configuration.
+See the [Installation Guide](/en/dist/getting-started/installation) for Docker Compose, source builds, and production configuration.
 
 ## Documentation Sections
 
 | Section | Description |
 |---------|-------------|
-| [Installation](./getting-started/installation) | Install Dist with Docker or build from source |
-| [Quick Start](./getting-started/quickstart) | Get Dist running and upload your first build in 5 minutes |
-| [Product Management](./products/) | Create and manage multi-platform products |
-| [Platform Variants](./products/variants) | Configure iOS, Android, and desktop variants |
-| [Release Management](./products/releases) | Upload, version, and manage releases |
-| [Distribution Overview](./distribution/) | How Dist distributes apps to end users |
-| [iOS Distribution](./distribution/ios) | iOS OTA install, manifest generation, UDID binding |
-| [Android Distribution](./distribution/android) | Android APK distribution |
-| [Desktop Distribution](./distribution/desktop) | macOS, Windows, and Linux distribution |
-| [API Overview](./api/) | REST API reference |
-| [Upload API](./api/upload) | Upload builds via API or CI/CD |
-| [Admin API](./api/admin) | Full admin API reference |
-| [Configuration](./configuration/) | All configuration options |
-| [Docker Deployment](./deployment/docker) | Docker and Docker Compose deployment |
-| [Production Deployment](./deployment/production) | Reverse proxy, TLS, backups, and monitoring |
-| [Troubleshooting](./troubleshooting/) | Common issues and solutions |
+| [Installation](/en/dist/getting-started/installation) | Install Dist with Docker or build from source |
+| [Quick Start](/en/dist/getting-started/installation#quickstart) | Get Dist running and upload your first build in 5 minutes |
+| [Product Management](/en/dist/products/) | Create and manage multi-platform products |
+| [Platform Variants](/en/dist/products/#variants) | Configure iOS, Android, and desktop variants |
+| [Release Management](/en/dist/products/#releases) | Upload, version, and manage releases |
+| [Distribution Overview](/en/dist/distribution/) | How Dist distributes apps to end users |
+| [iOS Distribution](/en/dist/distribution/#ios) | iOS OTA install, manifest generation, UDID binding |
+| [Android Distribution](/en/dist/distribution/#android) | Android APK distribution |
+| [Desktop Distribution](/en/dist/distribution/#desktop) | macOS, Windows, and Linux distribution |
+| [API Overview](/en/dist/api/) | REST API reference |
+| [Upload API](/en/dist/api/#upload) | Upload builds via API or CI/CD |
+| [Admin API](/en/dist/api/#admin) | Full admin API reference |
+| [Configuration](/en/dist/deployment/#configuration) | All configuration options |
+| [Docker Deployment](/en/dist/deployment/#docker) | Docker and Docker Compose deployment |
+| [Production Deployment](/en/dist/deployment/#production) | Reverse proxy, TLS, backups, and monitoring |
+| [Troubleshooting](/en/dist/troubleshooting/) | Common issues and solutions |
 
 ## Project Info
 

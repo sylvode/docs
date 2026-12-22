@@ -2,7 +2,6 @@
 title: REST API 完整参考
 description: PRX 网关所有 REST API 端点的完整参考，包含请求/响应示例。
 ---
-
 # REST API 完整参考
 
 本页列出 PRX 网关暴露的所有 REST API 端点，包括请求参数、响应格式和示例。
@@ -474,9 +473,9 @@ curl "http://localhost:16830/api/v1/logs?level=warn&limit=50" \
 
 ## 相关文档
 
-- [网关概览](./)
-- [HTTP API](./http-api) -- 快速参考
-- [WebSocket](./websocket) -- 实时双向通信
-- [Webhook](./webhooks) -- 出站事件通知
-- [中间件](./middleware) -- 认证、速率限制、CORS
+- [网关概览](/zh/prx/gateway/)
+- [HTTP API](/zh/prx/gateway/#http-api) -- 快速参考
+- [WebSocket](/zh/prx/gateway/#websocket) -- 实时双向通信
+- [Webhook](/zh/prx/gateway/#webhooks) -- 出站事件通知
+- [中间件](/zh/prx/gateway/#middleware) -- 认证、速率限制、CORS
 - [完整配置参考](/zh/prx/config/reference)

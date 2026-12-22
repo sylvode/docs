@@ -2,7 +2,6 @@
 title: 設定リファレンス
 description: "Sylvodeはすべての設定を1つのTOMLファイル（config/sylvode.toml）から読み込み、環境変数は一切使用しません。各セクション、Composeファイル、Compose変数、ロギングのリファレンスです。"
 ---
-
 # 設定リファレンス
 
 **TOMLファイル1つ、環境変数なし。** `api`、`worker`、`mcp-server`、`sylvode` の各バイナリは、すべての設定を単一の設定ファイルから読み込み、環境変数は一切参照しません。
@@ -46,7 +45,7 @@ openssl rand -hex 32
 `auth.jwt_secret` をローテーションすると、発行済みのすべてのアクセストークンとリフレッシュトークンが無効になります。
 
 ::: warning 廃止されたキー
-MCPサーバーの旧来の共有受信シークレットである `mcp.auth_token` は削除されました。このキーを含むファイルは起動時に拒否されるため、該当行を削除してください。HTTPおよびSSEの呼び出し元は、現在はそれぞれ自身のボットトークンで認証します（[MCPサーバー](../mcp-server/#authentication) を参照）。
+MCPサーバーの旧来の共有受信シークレットである `mcp.auth_token` は削除されました。このキーを含むファイルは起動時に拒否されるため、該当行を削除してください。HTTPおよびSSEの呼び出し元は、現在はそれぞれ自身のボットトークンで認証します（[MCPサーバー](/ja/sylvode/mcp-server/#authentication) を参照）。
 :::
 
 ### 例：APIとワーカー
@@ -133,10 +132,10 @@ ComposeファイルはMCPサーバーを `--transport http --bind-addr 0.0.0.0:8
 | `SYLVODE_RUNTIME_BASE` | `debian:bookworm-slim`。`scripts/start.sh` がDebianホストに合わせて調整 | `Dockerfile.prebuilt` のランタイムベースイメージ。ホスト以上に新しいglibcを含む必要がある |
 | `SYLVODE_FRONTEND_DOCKERFILE` | `Dockerfile` | `Dockerfile.prebuilt` はビルドせずに既存の `frontend/build` を配信する |
 | `SYLVODE_APP_CONFIG_PATH`、`SYLVODE_MCP_CONFIG_PATH` | `./config/sylvode.compose.toml`、`./config/sylvode.compose.mcp.toml` | マウントする設定ファイル。`scripts/start.sh` が設定する |
-| `SYLVODE_WEBHOOK_PORT`、`SYLVODE_WEBHOOK_IMAGE`、`SYLVODE_WEBHOOK_CONFIG` | `9090`、`ghcr.io/sylvode/sylvode-webhook:latest`、`./config/sylvode-webhook.example.toml` | `connectors` プロファイルの任意の `webhook` サービス。このイメージ名は 0.3.3 より後の最初の Sylvode Webhook リリース以降にのみ存在します。[Docker デプロイ](../deployment/docker#webhook) を参照してください |
+| `SYLVODE_WEBHOOK_PORT`、`SYLVODE_WEBHOOK_IMAGE`、`SYLVODE_WEBHOOK_CONFIG` | `9090`、`ghcr.io/sylvode/sylvode-webhook:latest`、`./config/sylvode-webhook.example.toml` | `connectors` プロファイルの任意の `webhook` サービス。このイメージ名は 0.3.3 より後の最初の Sylvode Webhook リリース以降にのみ存在します。[Docker デプロイ](/ja/sylvode/deployment/#webhook) を参照してください |
 | `SYLVODE_COMPOSE_STAGED` | `0` | `1` にすると `scripts/start.sh` がサービスを1つずつ起動する（podman-compose向け） |
 
-旧来の `OPENPR_*` および `MCP_SERVER_PORT` という名前も、非推奨の警告付きで引き続き `scripts/start.sh` に読み込まれます。[OpenPR からの移行](../getting-started/migrating-from-openpr) を参照してください。
+旧来の `OPENPR_*` および `MCP_SERVER_PORT` という名前も、非推奨の警告付きで引き続き `scripts/start.sh` に読み込まれます。[OpenPR からの移行](/ja/sylvode/getting-started/installation#migrating-from-openpr) を参照してください。
 
 ## ロギング
 
@@ -153,6 +152,6 @@ output = "stderr"
 
 ## 次のステップ
 
-- [Dockerデプロイメント](../deployment/docker) -- Composeスタック
-- [プロダクションデプロイメント](../deployment/production) -- リバースプロキシ、シークレット、バックアップ
-- [インストール](../getting-started/installation) -- はじめに
+- [Dockerデプロイメント](/ja/sylvode/deployment/#docker) -- Composeスタック
+- [プロダクションデプロイメント](/ja/sylvode/deployment/#production) -- リバースプロキシ、シークレット、バックアップ
+- [インストール](/ja/sylvode/getting-started/installation) -- はじめに

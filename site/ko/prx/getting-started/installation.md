@@ -2,7 +2,6 @@
 title: 설치
 description: 설치 스크립트, Cargo, 소스 빌드 또는 Docker를 사용하여 Linux, macOS 또는 Windows WSL2에 PRX를 설치합니다.
 ---
-
 # 설치
 
 PRX는 `prx`라는 단일 정적 바이너리로 제공됩니다. 작업 흐름에 맞는 설치 방법을 선택하세요.
@@ -152,7 +151,7 @@ services:
 ```
 
 ::: tip
-Docker에서 실행할 때 LLM API 키는 환경 변수를 통해 설정하거나 설정 파일을 마운트하세요. 자세한 내용은 [설정](../config/)을 참조하세요.
+Docker에서 실행할 때 LLM API 키는 환경 변수를 통해 설정하거나 설정 파일을 마운트하세요. 자세한 내용은 [설정](/ko/prx/config/)을 참조하세요.
 :::
 
 ## 설치 확인
@@ -243,6 +242,6 @@ rm -rf ~/.local/share/prx
 
 ## 다음 단계
 
-- [빠른 시작](./quickstart) -- 5분 만에 PRX 실행하기
-- [온보딩 마법사](./onboarding) -- LLM 프로바이더 구성
-- [설정](../config/) -- 전체 설정 레퍼런스
+- [빠른 시작](/ko/prx/getting-started/quickstart) -- 5분 만에 PRX 실행하기
+- [온보딩 마법사](/ko/prx/getting-started/quickstart#onboarding) -- LLM 프로바이더 구성
+- [설정](/ko/prx/config/) -- 전체 설정 레퍼런스

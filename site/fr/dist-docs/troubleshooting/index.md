@@ -2,7 +2,6 @@
 title: Dépannage
 description: "Problèmes courants et solutions lors de l'exécution de Dist, y compris les échecs d'installation iOS, les erreurs de téléversement et les problèmes Docker."
 ---
-
 # Dépannage
 
 Cette page couvre les problèmes courants rencontrés lors de l'exécution de Dist et leurs solutions.
@@ -16,7 +15,7 @@ Cette page couvre les problèmes courants rencontrés lors de l'exécution de Di
 **Causes et solutions :**
 
 1. **HTTPS non configuré.** iOS nécessite HTTPS avec un certificat TLS valide pour l'installation OTA. Les certificats auto-signés ne fonctionnent pas.
-   - **Correction :** Configurez un proxy inverse avec un certificat TLS valide. Voir [Déploiement en production](../deployment/production).
+   - **Correction :** Configurez un proxy inverse avec un certificat TLS valide. Voir [Déploiement en production](/fr/dist/deployment/#production).
    - **Pour les tests :** Utilisez `ngrok` pour créer un tunnel HTTPS : `ngrok http 8000`
 
 2. **Mauvais primary_domain.** Le manifeste plist contient des URLs de téléchargement basées sur `primary_domain`. Si c'est incorrect, iOS ne peut pas récupérer l'IPA.
@@ -146,7 +145,7 @@ docker start dist
 ```
 
 ::: tip Prévention
-Mettez en place des sauvegardes automatiques quotidiennes. Voir [Déploiement en production](../deployment/production) pour un script de sauvegarde.
+Mettez en place des sauvegardes automatiques quotidiennes. Voir [Déploiement en production](/fr/dist/deployment/#production) pour un script de sauvegarde.
 :::
 
 ## Problèmes réseau

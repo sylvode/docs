@@ -2,7 +2,6 @@
 title: Intégration CrowdSec
 description: "Intégration CrowdSec de WAF pour l'intelligence sur les menaces collaborative. Mode bouncer avec cache de décisions en mémoire, mode AppSec pour l'analyse HTTP en temps réel et log pusher pour le partage communautaire."
 ---
-
 # Intégration CrowdSec
 
 WAF s'intègre avec [CrowdSec](https://www.crowdsec.net/) pour apporter l'intelligence sur les menaces collaborative et communautaire directement dans le pipeline de détection WAF. Au lieu de s'appuyer uniquement sur des règles locales et des heuristiques, WAF peut exploiter le réseau CrowdSec -- où des milliers de machines partagent des signaux d'attaque en temps réel -- pour bloquer les IPs malveillantes connues, détecter les attaques au niveau application et contribuer les événements WAF à la communauté.
@@ -730,7 +729,7 @@ Mettez à jour `pusher_login` et `pusher_password` dans la configuration en cons
 
 ## Étapes suivantes
 
-- [Référence de configuration](../configuration/reference) -- Référence complète de configuration TOML
-- [Référence CLI](../cli/) -- Toutes les commandes CLI y compris les sous-commandes CrowdSec
-- [Moteur de règles](../rules/) -- Comment CrowdSec s'intègre dans le pipeline de détection
-- [Interface d'administration](../admin-ui/) -- Gestion de CrowdSec depuis le tableau de bord
+- [Référence de configuration](/fr/waf/configuration/#reference) -- Référence complète de configuration TOML
+- [Référence CLI](/fr/waf/cli/) -- Toutes les commandes CLI y compris les sous-commandes CrowdSec
+- [Moteur de règles](/fr/waf/rules/) -- Comment CrowdSec s'intègre dans le pipeline de détection
+- [Interface d'administration](/fr/waf/admin-ui/) -- Gestion de CrowdSec depuis le tableau de bord

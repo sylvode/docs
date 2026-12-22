@@ -2,7 +2,6 @@
 title: مرجع API
 description: مرجع REST API الكامل لبوابة PRX -- الجلسات، القنوات، hooks، MCP، plugins، skills، الحالة، الإعدادات، والسجلات.
 ---
-
 # مرجع API
 
 توثّق هذه الصفحة جميع نقاط نهاية REST API التي تعرضها بوابة PRX. الواجهة مبنية على Axum وتستخدم JSON لأجسام الطلبات والاستجابات. جميع نقاط النهاية لها البادئة `/api/v1`.
@@ -550,8 +549,8 @@ X-RateLimit-Reset: 1711015230
 
 ## صفحات ذات صلة
 
-- [نظرة عامة على البوابة](./)
-- [HTTP API](./http-api) -- نظرة عامة على طبقة HTTP API
-- [WebSocket](./websocket) -- WebSocket API فوري
-- [Webhooks](./webhooks) -- إعداد webhooks الصادرة
-- [Middleware](./middleware) -- خط middleware للطلبات/الاستجابات
+- [نظرة عامة على البوابة](/ar/prx/gateway/)
+- [HTTP API](/ar/prx/gateway/#http-api) -- نظرة عامة على طبقة HTTP API
+- [WebSocket](/ar/prx/gateway/#websocket) -- WebSocket API فوري
+- [Webhooks](/ar/prx/gateway/#webhooks) -- إعداد webhooks الصادرة
+- [Middleware](/ar/prx/gateway/#middleware) -- خط middleware للطلبات/الاستجابات

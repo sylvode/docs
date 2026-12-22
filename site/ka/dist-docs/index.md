@@ -2,7 +2,6 @@
 title: Dist მიმოხილვა
 description: Dist არის self-hosted მრავალ-პლატფორმიანი აპლიკაციის განაწილების პლატფორმა. ატვირთეთ iOS, Android, macOS, Windows და Linux build-ები, გენერირეთ ინსტალაციის გვერდები QR კოდებით და მართეთ release-ები სუფთა admin panel-ით.
 ---
-
 # Dist
 
 **Dist** (分发, "განაწილება" ჩინური) iOS, Android, macOS, Windows და Linux-ისთვის self-hosted აპლიკაციის განაწილების პლატფორმაა. ატვირთეთ build-ები, მიიღეთ ინსტალაციის გვერდები QR კოდებით და მართეთ release-ები სუფთა admin panel-ის მეშვეობით -- ყველაფერი ერთი Go ბინარულიდან embedded frontend-ითა და SQLite შენახვით.
@@ -98,28 +97,28 @@ docker run -d --name dist -p 8000:8000 dist/dist:latest
 
 ეწვიეთ `http://localhost:8000/admin` და შედით `dev-admin-token` token-ით.
 
-სრული კონფიგურაციის ინსტრუქციებისთვის Docker Compose-ის, source build-ებისა და production კონფიგურაციის ჩათვლით იხილეთ [ინსტალაციის სახელმძღვანელო](./getting-started/installation).
+სრული კონფიგურაციის ინსტრუქციებისთვის Docker Compose-ის, source build-ებისა და production კონფიგურაციის ჩათვლით იხილეთ [ინსტალაციის სახელმძღვანელო](/ka/dist/getting-started/installation).
 
 ## დოკუმენტაციის სექციები
 
 | სექცია | აღწერა |
 |--------|--------|
-| [ინსტალაცია](./getting-started/installation) | Dist-ს Docker-ით ინსტალაცია ან source-დან build |
-| [სწრაფი დაწყება](./getting-started/quickstart) | Dist-ს გაშვება და პირველი build-ის ატვირთვა 5 წუთში |
-| [პროდუქტის მართვა](./products/) | მრავალ-პლატფორმიანი პროდუქტების შექმნა და მართვა |
-| [პლატფორმის Variant-ები](./products/variants) | iOS, Android და desktop variant-ების კონფიგურაცია |
-| [Release მართვა](./products/releases) | Release-ების ატვირთვა, ვერსიები და მართვა |
-| [განაწილების მიმოხილვა](./distribution/) | Dist-ს მეშვეობით მომხმარებლებამდე აპლიკაციების მიწოდება |
-| [iOS განაწილება](./distribution/ios) | iOS OTA ინსტალაცია, manifest გენერაცია, UDID binding |
-| [Android განაწილება](./distribution/android) | Android APK განაწილება |
-| [Desktop განაწილება](./distribution/desktop) | macOS, Windows და Linux განაწილება |
-| [API მიმოხილვა](./api/) | REST API ცნობარი |
-| [Upload API](./api/upload) | Build-ების ატვირთვა API-ს ან CI/CD-ის მეშვეობით |
-| [Admin API](./api/admin) | სრული admin API ცნობარი |
-| [კონფიგურაცია](./configuration/) | ყველა კონფიგურაციის პარამეტრი |
-| [Docker განასახება](./deployment/docker) | Docker და Docker Compose განასახება |
-| [Production განასახება](./deployment/production) | Reverse proxy, TLS, backup-ები და მონიტორინგი |
-| [პრობლემების მოგვარება](./troubleshooting/) | გავრცელებული პრობლემები და გადაწყვეტები |
+| [ინსტალაცია](/ka/dist/getting-started/installation) | Dist-ს Docker-ით ინსტალაცია ან source-დან build |
+| [სწრაფი დაწყება](/ka/dist/getting-started/installation#quickstart) | Dist-ს გაშვება და პირველი build-ის ატვირთვა 5 წუთში |
+| [პროდუქტის მართვა](/ka/dist/products/) | მრავალ-პლატფორმიანი პროდუქტების შექმნა და მართვა |
+| [პლატფორმის Variant-ები](/ka/dist/products/#variants) | iOS, Android და desktop variant-ების კონფიგურაცია |
+| [Release მართვა](/ka/dist/products/#releases) | Release-ების ატვირთვა, ვერსიები და მართვა |
+| [განაწილების მიმოხილვა](/ka/dist/distribution/) | Dist-ს მეშვეობით მომხმარებლებამდე აპლიკაციების მიწოდება |
+| [iOS განაწილება](/ka/dist/distribution/#ios) | iOS OTA ინსტალაცია, manifest გენერაცია, UDID binding |
+| [Android განაწილება](/ka/dist/distribution/#android) | Android APK განაწილება |
+| [Desktop განაწილება](/ka/dist/distribution/#desktop) | macOS, Windows და Linux განაწილება |
+| [API მიმოხილვა](/ka/dist/api/) | REST API ცნობარი |
+| [Upload API](/ka/dist/api/#upload) | Build-ების ატვირთვა API-ს ან CI/CD-ის მეშვეობით |
+| [Admin API](/ka/dist/api/#admin) | სრული admin API ცნობარი |
+| [კონფიგურაცია](/ka/dist/deployment/#configuration) | ყველა კონფიგურაციის პარამეტრი |
+| [Docker განასახება](/ka/dist/deployment/#docker) | Docker და Docker Compose განასახება |
+| [Production განასახება](/ka/dist/deployment/#production) | Reverse proxy, TLS, backup-ები და მონიტორინგი |
+| [პრობლემების მოგვარება](/ka/dist/troubleshooting/) | გავრცელებული პრობლემები და გადაწყვეტები |
 
 ## პროექტის ინფო
 

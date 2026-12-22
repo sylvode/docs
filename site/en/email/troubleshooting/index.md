@@ -2,7 +2,6 @@
 title: Troubleshooting
 description: Solutions for common Email issues including OAuth errors, IMAP sync failures, SMTP send problems, SQLite errors, and WASM plugin issues.
 ---
-
 # Troubleshooting
 
 This page covers the most common issues encountered when running Email, along with their causes and solutions.
@@ -341,6 +340,6 @@ If none of the above solutions resolve your issue:
 
 ## Next Steps
 
-- [Configuration Reference](../configuration/) -- Review all settings
-- [OAuth Authentication](../accounts/oauth) -- Resolve OAuth-specific issues
-- [SQLite Storage](../storage/) -- Database maintenance and recovery
+- [Configuration Reference](/en/email/configuration/) -- Review all settings
+- [OAuth Authentication](/en/email/accounts/#oauth) -- Resolve OAuth-specific issues
+- [SQLite Storage](/en/email/storage/) -- Database maintenance and recovery

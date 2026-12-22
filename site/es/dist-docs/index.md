@@ -2,7 +2,6 @@
 title: Descripción General de Dist
 description: "Dist es una plataforma de distribución de aplicaciones multi-plataforma auto-alojada. Sube builds iOS, Android, macOS, Windows y Linux, genera páginas de instalación con códigos QR y gestiona versiones a través de un panel de administración limpio."
 ---
-
 # Dist
 
 **Dist** (分发, "distribuir" en chino) es una plataforma de distribución de aplicaciones auto-alojada para iOS, Android, macOS, Windows y Linux. Sube builds, obtén páginas de instalación con códigos QR y gestiona versiones a través de un panel de administración limpio -- todo desde un único binario Go con frontend embebido y almacenamiento SQLite.
@@ -94,28 +93,28 @@ docker run -d --name dist -p 8000:8000 dist/dist:latest
 
 Visita `http://localhost:8000/admin` e inicia sesión con el token `dev-admin-token`.
 
-Consulta la [Guía de Instalación](./getting-started/installation) para Docker Compose, compilaciones desde el código fuente y configuración de producción.
+Consulta la [Guía de Instalación](/es/dist/getting-started/installation) para Docker Compose, compilaciones desde el código fuente y configuración de producción.
 
 ## Secciones de Documentación
 
 | Sección | Descripción |
 |---------|-------------|
-| [Instalación](./getting-started/installation) | Instala Dist con Docker o compila desde el código fuente |
-| [Inicio Rápido](./getting-started/quickstart) | Pon Dist en marcha y sube tu primer build en 5 minutos |
-| [Gestión de Productos](./products/) | Crea y gestiona productos multi-plataforma |
-| [Variantes de Plataforma](./products/variants) | Configura variantes iOS, Android y de escritorio |
-| [Gestión de Versiones](./products/releases) | Sube, versiona y gestiona versiones |
-| [Descripción General de Distribución](./distribution/) | Cómo Dist distribuye apps a los usuarios finales |
-| [Distribución iOS](./distribution/ios) | Instalación OTA de iOS, generación de manifiestos, vinculación UDID |
-| [Distribución Android](./distribution/android) | Distribución de APK para Android |
-| [Distribución de Escritorio](./distribution/desktop) | Distribución de macOS, Windows y Linux |
-| [Descripción General de API](./api/) | Referencia de la API REST |
-| [API de Subida](./api/upload) | Sube builds vía API o CI/CD |
-| [API de Administración](./api/admin) | Referencia completa de la API de administración |
-| [Configuración](./configuration/) | Todas las opciones de configuración |
-| [Despliegue con Docker](./deployment/docker) | Despliegue con Docker y Docker Compose |
-| [Despliegue en Producción](./deployment/production) | Proxy inverso, TLS, copias de seguridad y monitoreo |
-| [Resolución de Problemas](./troubleshooting/) | Problemas comunes y soluciones |
+| [Instalación](/es/dist/getting-started/installation) | Instala Dist con Docker o compila desde el código fuente |
+| [Inicio Rápido](/es/dist/getting-started/installation#quickstart) | Pon Dist en marcha y sube tu primer build en 5 minutos |
+| [Gestión de Productos](/es/dist/products/) | Crea y gestiona productos multi-plataforma |
+| [Variantes de Plataforma](/es/dist/products/#variants) | Configura variantes iOS, Android y de escritorio |
+| [Gestión de Versiones](/es/dist/products/#releases) | Sube, versiona y gestiona versiones |
+| [Descripción General de Distribución](/es/dist/distribution/) | Cómo Dist distribuye apps a los usuarios finales |
+| [Distribución iOS](/es/dist/distribution/#ios) | Instalación OTA de iOS, generación de manifiestos, vinculación UDID |
+| [Distribución Android](/es/dist/distribution/#android) | Distribución de APK para Android |
+| [Distribución de Escritorio](/es/dist/distribution/#desktop) | Distribución de macOS, Windows y Linux |
+| [Descripción General de API](/es/dist/api/) | Referencia de la API REST |
+| [API de Subida](/es/dist/api/#upload) | Sube builds vía API o CI/CD |
+| [API de Administración](/es/dist/api/#admin) | Referencia completa de la API de administración |
+| [Configuración](/es/dist/deployment/#configuration) | Todas las opciones de configuración |
+| [Despliegue con Docker](/es/dist/deployment/#docker) | Despliegue con Docker y Docker Compose |
+| [Despliegue en Producción](/es/dist/deployment/#production) | Proxy inverso, TLS, copias de seguridad y monitoreo |
+| [Resolución de Problemas](/es/dist/troubleshooting/) | Problemas comunes y soluciones |
 
 ## Información del Proyecto
 

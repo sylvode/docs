@@ -2,7 +2,6 @@
 title: PRX 概述
 description: PRX 是一个用 Rust 编写的自进化 AI 助手框架，支持 19 个消息渠道、9 个 LLM 提供商、46+ 工具、WASM 插件和三层自进化系统。
 ---
-
 # PRX — 自进化 AI 助手框架
 
 PRX 是一个用 Rust 从零构建的 **自进化 AI 助手框架**（177K LOC），旨在成为你跨所有通讯平台的统一 AI 助手基座。它不只是一个聊天机器人 —— 它是一个完整的 Agent 运行时，能够自主学习、记忆、推理、行动，并随着使用不断进化。
@@ -123,24 +122,24 @@ prx --version
 prx onboard
 ```
 
-详细安装步骤请参阅 [安装指南](./getting-started/installation)。
+详细安装步骤请参阅 [安装指南](/zh/prx/getting-started/installation)。
 
 ## 文档导航
 
 | 章节 | 说明 |
 |------|------|
-| [安装](./getting-started/installation) | 多种安装方式、平台说明 |
-| [快速开始](./getting-started/quickstart) | 5 分钟从零到对话 |
-| [引导向导](./getting-started/onboarding) | `prx onboard` 详解 |
-| [消息渠道](./channels/) | 19 个渠道的配置与使用 |
-| [LLM 提供商](./providers/) | 9 个提供商的接入方式 |
-| [工具](./tools/) | 46+ 内置工具文档 |
-| [记忆系统](./memory/) | 4 种存储后端与向量搜索 |
-| [自进化](./self-evolution/) | L1/L2/L3 三层自进化系统 |
-| [插件 (WASM)](./plugins/) | WebAssembly 插件开发指南 |
-| [安全](./security/) | 策略引擎、沙箱、密钥管理 |
-| [配置参考](./config/) | 完整配置项说明 |
-| [CLI 参考](./cli/) | 所有命令行命令详解 |
+| [安装](/zh/prx/getting-started/installation) | 多种安装方式、平台说明 |
+| [快速开始](/zh/prx/getting-started/quickstart) | 5 分钟从零到对话 |
+| [引导向导](/zh/prx/getting-started/quickstart#onboarding) | `prx onboard` 详解 |
+| [消息渠道](/zh/prx/channels/) | 19 个渠道的配置与使用 |
+| [LLM 提供商](/zh/prx/providers/) | 9 个提供商的接入方式 |
+| [工具](/zh/prx/tools/) | 46+ 内置工具文档 |
+| [记忆系统](/zh/prx/memory/) | 4 种存储后端与向量搜索 |
+| [自进化](/zh/prx/self-evolution/) | L1/L2/L3 三层自进化系统 |
+| [插件 (WASM)](/zh/prx/plugins/) | WebAssembly 插件开发指南 |
+| [安全](/zh/prx/security/) | 策略引擎、沙箱、密钥管理 |
+| [配置参考](/zh/prx/config/) | 完整配置项说明 |
+| [CLI 参考](/zh/prx/cli/) | 所有命令行命令详解 |
 
 ## 项目信息
 

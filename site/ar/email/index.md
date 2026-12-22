@@ -2,7 +2,6 @@
 title: نظرة عامة على Email
 description: "Email هو مكوّن إضافي لعميل بريد إلكتروني مستضاف ذاتياً مكتوب بـ Rust. يدعم IMAP/SMTP والمصادقة OAuth (Gmail/Outlook) وتخزين SQLite وتكامل مكوّن WASM وصندوق صادر محكوم مع منطق إعادة المحاولة."
 ---
-
 # Email
 
 **Email** هو مكوّن إضافي لعميل بريد إلكتروني مستضاف ذاتياً مكتوب بـ Rust مع استمرارية SQLite وبدائيات محكومة للإنتاج. يوفر مزامنة صندوق الوارد عبر IMAP وإرسال SMTP مع خط أنابيب صندوق صادر ذري والمصادقة OAuth 2.0 لـ Gmail وOutlook وحوكمة المرفقات وواجهة مكوّن WASM للتكامل في النظام البيئي PRX.
@@ -98,22 +97,22 @@ cargo build --release
 prx_email = { git = "https://github.com/sylvode/email.git" }
 ```
 
-راجع [دليل التثبيت](./getting-started/installation) لتعليمات الإعداد الكاملة بما فيها تترجمة مكوّن WASM.
+راجع [دليل التثبيت](/ar/email/getting-started/installation) لتعليمات الإعداد الكاملة بما فيها تترجمة مكوّن WASM.
 
 ## أقسام التوثيق
 
 | القسم | الوصف |
 |-------|-------|
-| [التثبيت](./getting-started/installation) | تثبيت Email وإعداد الاعتماديات وبناء مكوّن WASM |
-| [البدء السريع](./getting-started/quickstart) | إعداد أول حساب وإرسال بريد إلكتروني في 5 دقائق |
-| [إدارة الحسابات](./accounts/) | إضافة وإعداد وإدارة حسابات البريد الإلكتروني |
-| [إعداد IMAP](./accounts/imap) | إعدادات خادم IMAP وTLS ومزامنة المجلدات |
-| [إعداد SMTP](./accounts/smtp) | إعدادات خادم SMTP وTLS وخط أنابيب الإرسال |
-| [مصادقة OAuth](./accounts/oauth) | إعداد OAuth 2.0 لـ Gmail وOutlook |
-| [تخزين SQLite](./storage/) | مخطط قاعدة البيانات ووضع WAL وضبط الأداء والصيانة |
-| [مكوّنات WASM](./plugins/) | بناء ونشر مكوّن WASM مع استدعاءات WIT للمضيف |
-| [مرجع الإعداد](./configuration/) | جميع متغيرات البيئة وإعدادات وقت التشغيل وخيارات السياسة |
-| [استكشاف الأخطاء](./troubleshooting/) | المشكلات الشائعة والحلول |
+| [التثبيت](/ar/email/getting-started/installation) | تثبيت Email وإعداد الاعتماديات وبناء مكوّن WASM |
+| [البدء السريع](/ar/email/getting-started/installation#quickstart) | إعداد أول حساب وإرسال بريد إلكتروني في 5 دقائق |
+| [إدارة الحسابات](/ar/email/accounts/) | إضافة وإعداد وإدارة حسابات البريد الإلكتروني |
+| [إعداد IMAP](/ar/email/accounts/#imap) | إعدادات خادم IMAP وTLS ومزامنة المجلدات |
+| [إعداد SMTP](/ar/email/accounts/#smtp) | إعدادات خادم SMTP وTLS وخط أنابيب الإرسال |
+| [مصادقة OAuth](/ar/email/accounts/#oauth) | إعداد OAuth 2.0 لـ Gmail وOutlook |
+| [تخزين SQLite](/ar/email/storage/) | مخطط قاعدة البيانات ووضع WAL وضبط الأداء والصيانة |
+| [مكوّنات WASM](/ar/email/storage/#plugins) | بناء ونشر مكوّن WASM مع استدعاءات WIT للمضيف |
+| [مرجع الإعداد](/ar/email/configuration/) | جميع متغيرات البيئة وإعدادات وقت التشغيل وخيارات السياسة |
+| [استكشاف الأخطاء](/ar/email/troubleshooting/) | المشكلات الشائعة والحلول |
 
 ## معلومات المشروع
 

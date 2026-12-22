@@ -2,7 +2,6 @@
 title: CLIリファレンス
 description: "sylvodeコマンドラインツール -- Flowコマンドとワークスペースコマンド、グローバルオプション、設定、出力フォーマット、終了コード -- と、従来のmcp-server CLI名について説明します。"
 ---
-
 # CLIリファレンス
 
 `sylvode`はSylvodeのコマンドラインツールです。2つのコマンド群を備えています：
@@ -10,7 +9,7 @@ description: "sylvodeコマンドラインツール -- Flowコマンドとワー
 - **Flowコマンド** -- `features`、`objects`、`collections`、`records`、`collab`、`deliveries` -- Flowオブジェクト、Collection、レコード、コラボレーション診断を扱います。
 - **ワークスペースコマンド** -- `projects`、`work-items`、`comments`、`labels`、`sprints`、`search`、`files`、`operation-logs`、`tools` -- プロジェクト、イシュー、その他のワークスペースの要素を扱います。
 
-すべてのコマンドは稼働中のSylvode APIに接続し、CLIはローカルに状態を保持しません。`sylvode`には`serve`コマンドはありません。MCPサーバーは`mcp-server serve`で起動します（[MCPサーバー](../mcp-server/)を参照）。
+すべてのコマンドは稼働中のSylvode APIに接続し、CLIはローカルに状態を保持しません。`sylvode`には`serve`コマンドはありません。MCPサーバーは`mcp-server serve`で起動します（[MCPサーバー](/ja/sylvode/mcp-server/)を参照）。
 
 ## インストール
 
@@ -36,7 +35,7 @@ workspace_id = "your-workspace-uuid"     # required
 
 `--config`で別のファイルを指定しない限り、作業ディレクトリからの相対パスで`config/sylvode.toml`が使われます。新しいファイルが存在しない場合は従来の`config/openpr.toml`が使われ、stderrに非推奨の警告が出力されます。両方が存在する場合は、`--config`でどちらかを選ぶまでコマンドは失敗します。
 
-CLIは`cli`トランスポートを通じてトークンを提示します。ボットトークンは作成時に指定したトランスポートサーフェスでのみ機能します。トークンは`POST /api/v1/workspaces/{workspace_id}/bots`に`"transport_surface": "cli"`を指定して作成してください。[ボットトークン](../workspace/members#bot-tokens)を参照してください。
+CLIは`cli`トランスポートを通じてトークンを提示します。ボットトークンは作成時に指定したトランスポートサーフェスでのみ機能します。トークンは`POST /api/v1/workspaces/{workspace_id}/bots`に`"transport_surface": "cli"`を指定して作成してください。[ボットトークン](/ja/sylvode/workspace/#bot-tokens)を参照してください。
 
 ## グローバルオプション
 
@@ -169,7 +168,7 @@ sylvode tools call --name forms.list --args-json '{"project_id":"<project-uuid>"
 warning: `mcp-server projects list` is deprecated; use `sylvode projects list` instead (the mcp-server CLI subcommands are not removed before Sylvode v2.0)
 ```
 
-`mcp-server serve`は警告を出しません。Flowコマンドは`sylvode`にのみ存在します。従来のCLI名はSylvode v2.0より前には削除されません。[OpenPRからの移行](../getting-started/migrating-from-openpr)を参照してください。
+`mcp-server serve`は警告を出しません。Flowコマンドは`sylvode`にのみ存在します。従来のCLI名はSylvode v2.0より前には削除されません。[OpenPRからの移行](/ja/sylvode/getting-started/installation#migrating-from-openpr)を参照してください。
 
 ## スクリプトの例
 
@@ -184,6 +183,6 @@ echo "exit code: $?"
 
 ## 関連項目
 
-- [MCPサーバー](../mcp-server/) -- ワークスペースコマンドが呼び出すMCPツール
-- [設定](../configuration/) -- `[mcp]`セクション
-- [APIリファレンス](../api/) -- REST API
+- [MCPサーバー](/ja/sylvode/mcp-server/) -- ワークスペースコマンドが呼び出すMCPツール
+- [設定](/ja/sylvode/configuration/) -- `[mcp]`セクション
+- [APIリファレンス](/ja/sylvode/api/) -- REST API

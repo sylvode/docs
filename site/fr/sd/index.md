@@ -2,7 +2,6 @@
 title: Présentation de SD
 description: "SD est un moteur antivirus open-source écrit en Rust. Pipeline de détection multicouche avec correspondance de hachages, plus de 38 800 règles YARA, analyse heuristique, protection en temps réel et support multiplateforme."
 ---
-
 # SD
 
 **SD** est un moteur antivirus open-source haute performance écrit en Rust. Il combine la correspondance de signatures par hachage, plus de 38 800 règles YARA, une analyse heuristique adaptée au type de fichier et une inférence ML optionnelle dans un pipeline de détection multicouche unique. SD se présente sous la forme d'un outil en ligne de commande (`sd`), d'un démon système pour la protection en temps réel et d'une interface graphique de bureau Tauri + Vue 3.
@@ -89,23 +88,23 @@ Puis mettre à jour la base de données de signatures :
 sd update
 ```
 
-Consultez le [Guide d'installation](./getting-started/installation) pour toutes les méthodes, y compris Docker et la compilation depuis les sources.
+Consultez le [Guide d'installation](/fr/sd/getting-started/installation) pour toutes les méthodes, y compris Docker et la compilation depuis les sources.
 
 ## Sections de documentation
 
 | Section | Description |
 |---------|-------------|
-| [Installation](./getting-started/installation) | Installer SD sur Linux, macOS ou Windows WSL2 |
-| [Démarrage rapide](./getting-started/quickstart) | Mettre SD en marche en 5 minutes |
-| [Analyse de fichiers et répertoires](./scanning/file-scan) | Référence complète de la commande `sd scan` |
-| [Analyse de la mémoire](./scanning/memory-scan) | Analyser la mémoire des processus en cours d'exécution |
-| [Détection de rootkits](./scanning/rootkit) | Détecter les rootkits kernel et espace utilisateur |
-| [Analyse USB](./scanning/usb-scan) | Analyser automatiquement les supports amovibles |
-| [Moteur de détection](./detection/) | Fonctionnement du pipeline multicouche |
-| [Correspondance de hachages](./detection/hash-matching) | Base de données de hachages LMDB et sources de données |
-| [Règles YARA](./detection/yara-rules) | 38 800+ règles provenant de 8 sources |
-| [Analyse heuristique](./detection/heuristics) | Analyse comportementale adaptée au type de fichier |
-| [Types de fichiers supportés](./detection/file-types) | Matrice des formats de fichiers et détection par nombre magique |
+| [Installation](/fr/sd/getting-started/installation) | Installer SD sur Linux, macOS ou Windows WSL2 |
+| [Démarrage rapide](/fr/sd/getting-started/installation#quickstart) | Mettre SD en marche en 5 minutes |
+| [Analyse de fichiers et répertoires](/fr/sd/scanning/#file-scan) | Référence complète de la commande `sd scan` |
+| [Analyse de la mémoire](/fr/sd/scanning/#memory-scan) | Analyser la mémoire des processus en cours d'exécution |
+| [Détection de rootkits](/fr/sd/scanning/#rootkit) | Détecter les rootkits kernel et espace utilisateur |
+| [Analyse USB](/fr/sd/scanning/#usb-scan) | Analyser automatiquement les supports amovibles |
+| [Moteur de détection](/fr/sd/detection/) | Fonctionnement du pipeline multicouche |
+| [Correspondance de hachages](/fr/sd/detection/#hash-matching) | Base de données de hachages LMDB et sources de données |
+| [Règles YARA](/fr/sd/detection/#yara-rules) | 38 800+ règles provenant de 8 sources |
+| [Analyse heuristique](/fr/sd/detection/#heuristics) | Analyse comportementale adaptée au type de fichier |
+| [Types de fichiers supportés](/fr/sd/detection/#file-types) | Matrice des formats de fichiers et détection par nombre magique |
 
 ## Informations sur le projet
 

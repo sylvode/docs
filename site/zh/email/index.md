@@ -2,7 +2,6 @@
 title: Email 概览
 description: Email 是一款使用 Rust 编写的自托管邮件客户端插件。支持 IMAP/SMTP、OAuth 认证（Gmail/Outlook）、SQLite 存储、WASM 插件集成，以及生产级发件箱重试逻辑。
 ---
-
 # Email
 
 **Email** 是一款使用 Rust 编写的自托管邮件客户端插件，采用 SQLite 持久化和生产级加固原语。它提供 IMAP 收件箱同步、带原子发件箱流水线的 SMTP 发送、Gmail 和 Outlook 的 OAuth 2.0 认证、附件治理，以及用于集成 PRX 生态的 WASM 插件接口。
@@ -98,22 +97,22 @@ cargo build --release
 prx_email = { git = "https://github.com/sylvode/email.git" }
 ```
 
-详见[安装指南](./getting-started/installation)获取完整的安装说明，包括 WASM 插件编译。
+详见[安装指南](/zh/email/getting-started/installation)获取完整的安装说明，包括 WASM 插件编译。
 
 ## 文档导航
 
 | 章节 | 说明 |
 |------|------|
-| [安装](./getting-started/installation) | 安装 Email、配置依赖、构建 WASM 插件 |
-| [快速上手](./getting-started/quickstart) | 5 分钟内设置第一个账户并发送邮件 |
-| [账户管理](./accounts/) | 添加、配置和管理邮件账户 |
-| [IMAP 配置](./accounts/imap) | IMAP 服务器设置、TLS 和文件夹同步 |
-| [SMTP 配置](./accounts/smtp) | SMTP 服务器设置、TLS 和发送流水线 |
-| [OAuth 认证](./accounts/oauth) | Gmail 和 Outlook 的 OAuth 2.0 设置 |
-| [SQLite 存储](./storage/) | 数据库 schema、WAL 模式、性能调优和维护 |
-| [WASM 插件](./plugins/) | 构建和部署带 WIT 主机调用的 WASM 插件 |
-| [配置参考](./configuration/) | 所有环境变量、运行时设置和策略选项 |
-| [故障排除](./troubleshooting/) | 常见问题和解决方案 |
+| [安装](/zh/email/getting-started/installation) | 安装 Email、配置依赖、构建 WASM 插件 |
+| [快速上手](/zh/email/getting-started/installation#quickstart) | 5 分钟内设置第一个账户并发送邮件 |
+| [账户管理](/zh/email/accounts/) | 添加、配置和管理邮件账户 |
+| [IMAP 配置](/zh/email/accounts/#imap) | IMAP 服务器设置、TLS 和文件夹同步 |
+| [SMTP 配置](/zh/email/accounts/#smtp) | SMTP 服务器设置、TLS 和发送流水线 |
+| [OAuth 认证](/zh/email/accounts/#oauth) | Gmail 和 Outlook 的 OAuth 2.0 设置 |
+| [SQLite 存储](/zh/email/storage/) | 数据库 schema、WAL 模式、性能调优和维护 |
+| [WASM 插件](/zh/email/storage/#plugins) | 构建和部署带 WIT 主机调用的 WASM 插件 |
+| [配置参考](/zh/email/configuration/) | 所有环境变量、运行时设置和策略选项 |
+| [故障排除](/zh/email/troubleshooting/) | 常见问题和解决方案 |
 
 ## 项目信息
 

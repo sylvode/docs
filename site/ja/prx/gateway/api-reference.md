@@ -2,7 +2,6 @@
 title: API リファレンス
 description: PRX ゲートウェイの完全な REST API リファレンス -- セッション、チャネル、フック、MCP、プラグイン、スキル、ステータス、設定、ログ
 ---
-
 # API リファレンス
 
 このページでは、PRX ゲートウェイが公開するすべての REST API エンドポイントを記述します。API は Axum で構築されており、リクエストとレスポンスのボディに JSON を使用します。すべてのエンドポイントは `/api/v1` のプレフィックスが付きます。
@@ -550,8 +549,8 @@ X-RateLimit-Reset: 1711015230
 
 ## 関連ページ
 
-- [ゲートウェイ概要](./)
-- [HTTP API](./http-api) -- HTTP API レイヤーの概要
-- [WebSocket](./websocket) -- リアルタイム WebSocket API
-- [Webhook](./webhooks) -- アウトバウンド Webhook 設定
-- [ミドルウェア](./middleware) -- リクエスト/レスポンスミドルウェアパイプライン
+- [ゲートウェイ概要](/ja/prx/gateway/)
+- [HTTP API](/ja/prx/gateway/#http-api) -- HTTP API レイヤーの概要
+- [WebSocket](/ja/prx/gateway/#websocket) -- リアルタイム WebSocket API
+- [Webhook](/ja/prx/gateway/#webhooks) -- アウトバウンド Webhook 設定
+- [ミドルウェア](/ja/prx/gateway/#middleware) -- リクエスト/レスポンスミドルウェアパイプライン

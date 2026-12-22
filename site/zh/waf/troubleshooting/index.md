@@ -2,7 +2,6 @@
 title: 故障排除
 description: WAF 常见问题的解决方案，包括数据库连接、规则加载、误报、集群同步、SSL 证书和性能调优。
 ---
-
 # 故障排除
 
 本页面涵盖运行 WAF 时最常遇到的问题及其原因和解决方案。
@@ -337,6 +336,6 @@ enabled = false
 
 ## 下一步
 
-- [配置参考](../configuration/reference) —— 精细调优所有设置
-- [规则引擎](../rules/) —— 了解规则如何被评估
-- [集群模式](../cluster/) —— 集群特定故障排除
+- [配置参考](/zh/waf/configuration/#reference) —— 精细调优所有设置
+- [规则引擎](/zh/waf/rules/) —— 了解规则如何被评估
+- [集群模式](/zh/waf/cluster/) —— 集群特定故障排除

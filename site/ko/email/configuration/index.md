@@ -2,7 +2,6 @@
 title: 설정 레퍼런스
 description: "전송 설정, 스토리지 옵션, 첨부 파일 정책, 환경 변수, 런타임 튜닝을 포함한 Email 설정의 완전한 레퍼런스."
 ---
-
 # 설정 레퍼런스
 
 이 페이지는 모든 Email 설정 옵션, 환경 변수, 런타임 설정의 완전한 레퍼런스입니다.
@@ -187,6 +186,6 @@ Email은 다음 형식으로 stderr에 구조화된 로그를 출력합니다:
 
 ## 다음 단계
 
-- [설치](../getting-started/installation) -- Email 설정
-- [계정 관리](../accounts/) -- 계정 및 기능 설정
-- [문제 해결](../troubleshooting/) -- 설정 문제 해결
+- [설치](/ko/email/getting-started/installation) -- Email 설정
+- [계정 관리](/ko/email/accounts/) -- 계정 및 기능 설정
+- [문제 해결](/ko/email/troubleshooting/) -- 설정 문제 해결

@@ -2,7 +2,6 @@
 title: MCP Server
 description: The Sylvode MCP server exposes 140 tools, 4 static resources and 22 resource templates over HTTP, stdio and SSE. Every HTTP and SSE request acts as the caller's own workspace bot.
 ---
-
 # MCP Server
 
 Sylvode includes a built-in **MCP (Model Context Protocol) server** that lets AI assistants work with projects, issues, sprints, labels, comments, proposals, forms, plugins, Flow objects and more. It exposes **140 tools**; the count and a hash of the sorted tool names are pinned in `apps/mcp-server/tool-registry-baseline.json` and checked against the live registry.
@@ -25,7 +24,7 @@ The transport and listen address come from `mcp.transport` (default `stdio`) and
 
 The stdio transport and the CLI have no per-request header, so they act as `mcp.bot_token` from the configuration file.
 
-A bot token belongs to one workspace, has the `opr_` prefix, and carries permissions: `read` (safe HTTP methods), `write` (adds the unsafe methods) and `admin` (also counts as a workspace administrator). It is also bound to one transport surface, and the API refuses it on any other: use `mcp_stdio` for a stdio client, `mcp_http` or `mcp_sse` for a client of a shared HTTP or SSE server. Tokens created in the web UI use the `rest` surface, so create MCP tokens with `POST /api/v1/workspaces/{workspace_id}/bots` and a `transport_surface`; see [Bot Tokens](../workspace/members#bot-tokens). The raw token is shown once, when it is created.
+A bot token belongs to one workspace, has the `opr_` prefix, and carries permissions: `read` (safe HTTP methods), `write` (adds the unsafe methods) and `admin` (also counts as a workspace administrator). It is also bound to one transport surface, and the API refuses it on any other: use `mcp_stdio` for a stdio client, `mcp_http` or `mcp_sse` for a client of a shared HTTP or SSE server. Tokens created in the web UI use the `rest` surface, so create MCP tokens with `POST /api/v1/workspaces/{workspace_id}/bots` and a `transport_surface`; see [Bot Tokens](/en/sylvode/workspace/#bot-tokens). The raw token is shown once, when it is created.
 
 ## Configuration
 
@@ -40,7 +39,7 @@ transport = "stdio"                   # stdio | http | sse
 bind_addr = "127.0.0.1:8090"          # http and sse only
 ```
 
-See the [Configuration Reference](../configuration/) for the whole file. `--api-url`, `--bot-token`, `--workspace-id`, `--transport` and `--bind-addr` override the file; keep the token in the file, because a value in `argv` is readable by other local processes.
+See the [Configuration Reference](/en/sylvode/configuration/) for the whole file. `--api-url`, `--bot-token`, `--workspace-id`, `--transport` and `--bind-addr` override the file; keep the token in the file, because a value in `argv` is readable by other local processes.
 
 ### Claude Desktop / Cursor / Codex (stdio)
 
@@ -219,7 +218,7 @@ Recommended workflow:
 
 ## Next Steps
 
-- [CLI](../cli/) -- `sylvode` workspace commands and `tools call`
-- [API Overview](../api/) -- REST API
-- [Members & Permissions](../workspace/members) -- Bot tokens
-- [Configuration](../configuration/) -- The `[mcp]` section
+- [CLI](/en/sylvode/cli/) -- `sylvode` workspace commands and `tools call`
+- [API Overview](/en/sylvode/api/) -- REST API
+- [Members & Permissions](/en/sylvode/workspace/#members) -- Bot tokens
+- [Configuration](/en/sylvode/configuration/) -- The `[mcp]` section

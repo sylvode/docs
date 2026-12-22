@@ -2,7 +2,6 @@
 title: 故障排除
 description: Sylvode 常见问题的解决方案，涵盖配置错误、数据库连接、认证、Bot Token、Docker 与 Podman、MCP 服务器和前端。
 ---
-
 # 故障排除
 
 本页涵盖运行 Sylvode 时的常见问题及其解决方案。
@@ -23,7 +22,7 @@ Error: configuration file not found at /path/./config/sylvode.toml. Sylvode is c
 
 新文件和旧版文件同时存在，Sylvode 不会悄悄地选择其中之一。
 
-**解决方案**：删除或归档其中一个，或显式传入 `--config`。参见[从 OpenPR 迁移](../getting-started/migrating-from-openpr)。
+**解决方案**：删除或归档其中一个，或显式传入 `--config`。参见[从 OpenPR 迁移](/zh/sylvode/getting-started/installation#migrating-from-openpr)。
 
 ### 启动失败，报 "unknown field" 或列出一组不可用的值
 
@@ -70,7 +69,7 @@ docker compose exec postgres psql -U openpr -d openpr \
 
 Bot Token 绑定到一个传输面。在 Web 界面中创建的 token 使用 `rest`，通过 MCP 服务器或 CLI 出示时会被拒绝。
 
-**解决方案**：创建带有正确 `transport_surface`（`mcp_stdio`、`mcp_http`、`mcp_sse` 或 `cli`）的 token；参见 [Bot Token](../workspace/members#bot-tokens)。
+**解决方案**：创建带有正确 `transport_surface`（`mcp_stdio`、`mcp_http`、`mcp_sse` 或 `cli`）的 token；参见 [Bot Token](/zh/sylvode/workspace/#bot-tokens)。
 
 ## Docker / Podman
 

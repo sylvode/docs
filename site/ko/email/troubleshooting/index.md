@@ -2,7 +2,6 @@
 title: 문제 해결
 description: "OAuth 오류, IMAP 동기화 실패, SMTP 전송 문제, SQLite 오류, WASM 플러그인 문제를 포함한 일반적인 Email 문제 해결."
 ---
-
 # 문제 해결
 
 이 페이지는 Email을 실행할 때 발생하는 가장 일반적인 문제와 원인 및 해결 방법을 다룹니다.
@@ -341,6 +340,6 @@ println!("Retry count: {}", metrics.retry_count);
 
 ## 다음 단계
 
-- [설정 레퍼런스](../configuration/) -- 모든 설정 검토
-- [OAuth 인증](../accounts/oauth) -- OAuth 특정 문제 해결
-- [SQLite 스토리지](../storage/) -- 데이터베이스 유지 관리 및 복구
+- [설정 레퍼런스](/ko/email/configuration/) -- 모든 설정 검토
+- [OAuth 인증](/ko/email/accounts/#oauth) -- OAuth 특정 문제 해결
+- [SQLite 스토리지](/ko/email/storage/) -- 데이터베이스 유지 관리 및 복구

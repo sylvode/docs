@@ -2,7 +2,6 @@
 title: Interface d'administration
 description: "Tableau de bord d'administration Vue 3 de WAF. Authentification JWT + TOTP, gestion des hôtes, gestion des règles, surveillance des événements de sécurité, tableau de bord WebSocket en temps réel et configuration des notifications."
 ---
-
 # Interface d'administration
 
 WAF inclut un tableau de bord d'administration Vue 3 + Tailwind CSS intégré dans le binaire. Il fournit une interface graphique pour gérer les hôtes, les règles, les certificats, les événements de sécurité et l'état du cluster.
@@ -191,6 +190,6 @@ Le code source de l'interface d'administration se trouve dans `web/admin-ui/` da
 
 ## Étapes suivantes
 
-- [Démarrage rapide](../getting-started/quickstart) -- Configurer votre premier hôte protégé
-- [Référence de configuration](../configuration/reference) -- Paramètres de sécurité de l'administration
-- [Référence CLI](../cli/) -- Gestion alternative en ligne de commande
+- [Démarrage rapide](/fr/waf/getting-started/installation#quickstart) -- Configurer votre premier hôte protégé
+- [Référence de configuration](/fr/waf/configuration/#reference) -- Paramètres de sécurité de l'administration
+- [Référence CLI](/fr/waf/cli/) -- Gestion alternative en ligne de commande

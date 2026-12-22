@@ -2,7 +2,6 @@
 title: チャネル概要
 description: PRX は 19 のメッセージングプラットフォームに接続します。全チャネルの概要、比較マトリクス、設定パターン、DM ポリシー。
 ---
-
 # チャネル
 
 チャネルは、PRX を外部世界に接続するメッセージングプラットフォーム統合です。各チャネルは、メッセージの送受信、メディアの処理、入力中インジケーターの管理、ヘルスチェックの実行のための統一インターフェースを実装します。PRX は単一のデーモンプロセスから複数のチャネルを同時に実行できます。
@@ -15,23 +14,23 @@ PRX は、コンシューマープラットフォーム、エンタープライ�
 
 | チャネル | DM | グループ | メディア | 音声 | E2EE | プラットフォーム | 状態 |
 |---------|:--:|:-----:|:-----:|:-----:|:----:|----------|:------:|
-| [Telegram](./telegram) | 可 | 可 | 可 | 不可 | 不可 | クロスプラットフォーム | 安定 |
-| [Discord](./discord) | 可 | 可 | 可 | 不可 | 不可 | クロスプラットフォーム | 安定 |
-| [Slack](./slack) | 可 | 可 | 可 | 不可 | 不可 | クロスプラットフォーム | 安定 |
-| [WhatsApp](./whatsapp) | 可 | 可 | 可 | 不可 | 可 | Cloud API | 安定 |
-| [WhatsApp Web](./whatsapp-web) | 可 | 可 | 可 | 不可 | 可 | マルチデバイス | ベータ |
-| [Signal](./signal) | 可 | 可 | 可 | 不可 | 可 | クロスプラットフォーム | 安定 |
-| [iMessage](./imessage) | 可 | 可 | 可 | 不可 | 可 | macOS のみ | ベータ |
-| [Matrix](./matrix) | 可 | 可 | 可 | 不可 | 可 | 連合型 | 安定 |
-| [Email](./email) | 可 | 不可 | 可 | 不可 | 不可 | IMAP/SMTP | 安定 |
-| [Lark / 飛書](./lark) | 可 | 可 | 可 | 不可 | 不可 | クロスプラットフォーム | 安定 |
-| [DingTalk](./dingtalk) | 可 | 可 | 可 | 不可 | 不可 | クロスプラットフォーム | 安定 |
-| [QQ](./qq) | 可 | 可 | 可 | 不可 | 不可 | クロスプラットフォーム | ベータ |
-| [Mattermost](./mattermost) | 可 | 可 | 可 | 不可 | 不可 | セルフホスト | 安定 |
-| [Nextcloud Talk](./nextcloud-talk) | 可 | 可 | 可 | 不可 | 不可 | セルフホスト | ベータ |
-| [IRC](./irc) | 可 | 可 | 不可 | 不可 | 不可 | 連合型 | 安定 |
-| [LINQ](./linq) | 可 | 可 | 可 | 不可 | 不可 | パートナー API | アルファ |
-| [CLI](./cli) | 可 | 不可 | 不可 | 不可 | N/A | ターミナル | 安定 |
+| [Telegram](/ja/prx/channels/messaging#telegram) | 可 | 可 | 可 | 不可 | 不可 | クロスプラットフォーム | 安定 |
+| [Discord](/ja/prx/channels/messaging#discord) | 可 | 可 | 可 | 不可 | 不可 | クロスプラットフォーム | 安定 |
+| [Slack](/ja/prx/channels/messaging#slack) | 可 | 可 | 可 | 不可 | 不可 | クロスプラットフォーム | 安定 |
+| [WhatsApp](/ja/prx/channels/messaging#whatsapp) | 可 | 可 | 可 | 不可 | 可 | Cloud API | 安定 |
+| [WhatsApp Web](/ja/prx/channels/messaging#whatsapp-web) | 可 | 可 | 可 | 不可 | 可 | マルチデバイス | ベータ |
+| [Signal](/ja/prx/channels/messaging#signal) | 可 | 可 | 可 | 不可 | 可 | クロスプラットフォーム | 安定 |
+| [iMessage](/ja/prx/channels/messaging#imessage) | 可 | 可 | 可 | 不可 | 可 | macOS のみ | ベータ |
+| [Matrix](/ja/prx/channels/enterprise#matrix) | 可 | 可 | 可 | 不可 | 可 | 連合型 | 安定 |
+| [Email](/ja/prx/channels/enterprise#email) | 可 | 不可 | 可 | 不可 | 不可 | IMAP/SMTP | 安定 |
+| [Lark / 飛書](/ja/prx/channels/enterprise#lark) | 可 | 可 | 可 | 不可 | 不可 | クロスプラットフォーム | 安定 |
+| [DingTalk](/ja/prx/channels/enterprise#dingtalk) | 可 | 可 | 可 | 不可 | 不可 | クロスプラットフォーム | 安定 |
+| [QQ](/ja/prx/channels/enterprise#qq) | 可 | 可 | 可 | 不可 | 不可 | クロスプラットフォーム | ベータ |
+| [Mattermost](/ja/prx/channels/enterprise#mattermost) | 可 | 可 | 可 | 不可 | 不可 | セルフホスト | 安定 |
+| [Nextcloud Talk](/ja/prx/channels/enterprise#nextcloud-talk) | 可 | 可 | 可 | 不可 | 不可 | セルフホスト | ベータ |
+| [IRC](/ja/prx/channels/enterprise#irc) | 可 | 可 | 不可 | 不可 | 不可 | 連合型 | 安定 |
+| [LINQ](/ja/prx/channels/enterprise#linq) | 可 | 可 | 可 | 不可 | 不可 | パートナー API | アルファ |
+| [CLI](#cli) | 可 | 不可 | 不可 | 不可 | N/A | ターミナル | 安定 |
 | Terminal | 可 | 不可 | 不可 | 不可 | N/A | ターミナル | 安定 |
 | Wacli | 可 | 可 | 可 | 不可 | 可 | JSON-RPC | ベータ |
 
@@ -252,11 +251,95 @@ prx channel doctor
 
 チャネルを選択して、固有のセットアップについて学びましょう：
 
-- [Telegram](./telegram) -- Bot API 統合
-- [Discord](./discord) -- スラッシュコマンド付きボット
-- [Slack](./slack) -- Socket Mode 対応 Slack アプリ
-- [WhatsApp](./whatsapp) -- Cloud API 統合
-- [Signal](./signal) -- Signal CLI ブリッジ
-- [Matrix](./matrix) -- E2EE 対応の連合型チャット
-- [Lark / 飛書](./lark) -- エンタープライズメッセージング
-- [Email](./email) -- IMAP/SMTP 統合
+- [Telegram](/ja/prx/channels/messaging#telegram) -- Bot API 統合
+- [Discord](/ja/prx/channels/messaging#discord) -- スラッシュコマンド付きボット
+- [Slack](/ja/prx/channels/messaging#slack) -- Socket Mode 対応 Slack アプリ
+- [WhatsApp](/ja/prx/channels/messaging#whatsapp) -- Cloud API 統合
+- [Signal](/ja/prx/channels/messaging#signal) -- Signal CLI ブリッジ
+- [Matrix](/ja/prx/channels/enterprise#matrix) -- E2EE 対応の連合型チャット
+- [Lark / 飛書](/ja/prx/channels/enterprise#lark) -- エンタープライズメッセージング
+- [Email](/ja/prx/channels/enterprise#email) -- IMAP/SMTP 統合
+
+---
+
+## CLI {#cli}
+
+> ターミナルから stdin/stdout を使用して PRX を直接操作し、外部サービスに依存することなく対話的な会話を行います。
+
+### 前提条件
+
+- PRX がインストール済みで、少なくとも 1 つの LLM プロバイダーが設定済み
+- stdin/stdout をサポートするターミナル
+
+### クイックセットアップ
+
+#### 1. 設定
+
+CLI チャネルはデフォルトで有効です。追加の設定は不要です。
+
+```toml
+[channels_config]
+cli = true  # default, can be omitted
+```
+
+#### 2. 起動
+
+```bash
+prx
+```
+
+PRX が対話モードで起動し、stdin から入力を読み取り、stdout にレスポンスを出力します。
+
+#### 3. 使い方
+
+メッセージを入力して Enter を押します。特殊コマンド:
+
+```
+> Hello, how are you?
+[PRX responds...]
+
+> /quit    # セッションを終了
+> /exit    # セッションを終了（別名）
+```
+
+### 設定リファレンス
+
+| フィールド | 型 | デフォルト | 説明 |
+|-------|------|---------|-------------|
+| `cli` | `bool` | `true` | CLI 対話チャネルの有効/無効を切り替え |
+
+### 機能
+
+- **ゼロ依存** -- LLM プロバイダー以外に外部アカウント、トークン、API は不要
+- **常時利用可能** -- デフォルトで有効。インストール後すぐに動作
+- **stdin/stdout インターフェース** -- 標準 Unix I/O でスクリプトやパイプに簡単に統合可能
+- **空行フィルタリング** -- 空行はサイレントに無視
+- **グレースフル終了** -- `/quit` または `/exit` でセッションをクリーンに終了
+- **全ツールアクセス** -- 設定済みのすべてのツール（シェル、ファイル、ブラウザ、メモリなど）が利用可能
+
+### 制限事項
+
+- シングルユーザー、シングルセッションのみ
+- セッション間で会話履歴は保持されない（グローバルでセッション永続化が有効な場合を除く）
+- メディアやファイル添付のサポートなし（テキストのみの入力）
+- ストリーミング/プログレッシブ出力なし（レスポンスは生成完了後に一括出力）
+- 明示的に設定しない限り、同一プロセス内で他のチャネルと同時実行不可
+
+### トラブルシューティング
+
+#### PRX が CLI モードで起動しない
+- `[channels_config]` で `cli = true` であることを確認（省略時はデフォルトで `true`）
+- 他のチャネルが設定されている場合、PRX がそちらを優先する可能性あり。起動ログを確認
+- 少なくとも 1 つの LLM プロバイダーが設定済みであることを確認
+
+#### 入力が処理されない
+- PRX が実行中のターミナルで入力していることを確認（バックグラウンドプロセスではないこと）
+- 空行は無視される。空でないメッセージを入力
+- stdin が接続されていることを確認（`/dev/null` からリダイレクトされていないこと）
+
+#### CLI でパイプを使用する方法
+- PRX は stdin から 1 行ずつ読み取るため、入力をパイプできる:
+  ```bash
+  echo "What is 2 + 2?" | prx
+  ```
+- スクリプトでマルチターン会話を行う場合は、FIFO または `expect` ベースのアプローチを使用

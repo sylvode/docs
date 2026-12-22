@@ -2,7 +2,6 @@
 title: Dépannage
 description: "Solutions pour les problèmes courants de WAF incluant la connexion à la base de données, le chargement des règles, les faux positifs, la synchronisation du cluster, les certificats SSL et l'optimisation des performances."
 ---
-
 # Dépannage
 
 Cette page couvre les problèmes les plus courants rencontrés lors de l'exécution de WAF, ainsi que leurs causes et solutions.
@@ -347,6 +346,6 @@ Si aucune des solutions ci-dessus ne résout votre problème :
 
 ## Étapes suivantes
 
-- [Référence de configuration](../configuration/reference) -- Affiner tous les paramètres
-- [Moteur de règles](../rules/) -- Comprendre comment les règles sont évaluées
-- [Mode cluster](../cluster/) -- Dépannage spécifique au cluster
+- [Référence de configuration](/fr/waf/configuration/#reference) -- Affiner tous les paramètres
+- [Moteur de règles](/fr/waf/rules/) -- Comprendre comment les règles sont évaluées
+- [Mode cluster](/fr/waf/cluster/) -- Dépannage spécifique au cluster

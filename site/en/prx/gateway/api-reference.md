@@ -2,7 +2,6 @@
 title: API Reference
 description: Complete REST API reference for the PRX gateway -- sessions, channels, hooks, MCP, plugins, skills, status, config, and logs.
 ---
-
 # API Reference
 
 This page documents all REST API endpoints exposed by the PRX gateway. The API is built on Axum and uses JSON for request and response bodies. All endpoints are prefixed with `/api/v1`.
@@ -550,8 +549,8 @@ X-RateLimit-Reset: 1711015230
 
 ## Related Pages
 
-- [Gateway Overview](./)
-- [HTTP API](./http-api) -- overview of the HTTP API layer
-- [WebSocket](./websocket) -- real-time WebSocket API
-- [Webhooks](./webhooks) -- outgoing webhook configuration
-- [Middleware](./middleware) -- request/response middleware pipeline
+- [Gateway Overview](/en/prx/gateway/)
+- [HTTP API](/en/prx/gateway/#http-api) -- overview of the HTTP API layer
+- [WebSocket](/en/prx/gateway/#websocket) -- real-time WebSocket API
+- [Webhooks](/en/prx/gateway/#webhooks) -- outgoing webhook configuration
+- [Middleware](/en/prx/gateway/#middleware) -- request/response middleware pipeline

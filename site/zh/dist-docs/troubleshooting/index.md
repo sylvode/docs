@@ -2,7 +2,6 @@
 title: 故障排除
 description: 运行 Dist 时的常见问题和解决方案，包括 iOS 安装失败、上传错误和 Docker 问题。
 ---
-
 # 故障排除
 
 本页面涵盖运行 Dist 时常见的问题及其解决方案。
@@ -16,7 +15,7 @@ description: 运行 Dist 时的常见问题和解决方案，包括 iOS 安装�
 **原因和解决方案：**
 
 1. **未配置 HTTPS。** iOS 要求 OTA 安装使用带有效 TLS 证书的 HTTPS。自签名证书无法使用。
-   - **修复：** 设置带有效 TLS 证书的反向代理。详见 [生产环境部署](../deployment/production)。
+   - **修复：** 设置带有效 TLS 证书的反向代理。详见 [生产环境部署](/zh/dist/deployment/#production)。
    - **测试时：** 使用 `ngrok` 创建 HTTPS 隧道：`ngrok http 8000`
 
 2. **primary_domain 错误。** Manifest plist 包含基于 `primary_domain` 的下载 URL。如果设置错误，iOS 无法获取 IPA。
@@ -146,7 +145,7 @@ docker start dist
 ```
 
 ::: tip 预防
-设置自动每日备份。详见 [生产环境部署](../deployment/production) 的备份脚本。
+设置自动每日备份。详见 [生产环境部署](/zh/dist/deployment/#production) 的备份脚本。
 :::
 
 ## 网络问题

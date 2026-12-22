@@ -2,7 +2,6 @@
 title: 設定リファレンス
 description: "トランスポート、ストレージ、埋め込み、リランキング、ガバナンス、オブザーバビリティをカバーするすべてのMemory環境変数の完全リファレンス。"
 ---
-
 # 設定リファレンス
 
 Memoryは環境変数のみで設定されます。このページではカテゴリ別にすべての変数を説明します。
@@ -138,6 +137,6 @@ PRX_ALERT_TOOL_ERROR_RATIO_CRIT=0.15
 
 ## 次のステップ
 
-- [インストール](../getting-started/installation) -- Memoryをビルドしてインストール
-- [MCP統合](../mcp/) -- MCPクライアントを設定
-- [トラブルシューティング](../troubleshooting/) -- 一般的な設定問題
+- [インストール](/ja/memory/getting-started/installation) -- Memoryをビルドしてインストール
+- [MCP統合](/ja/memory/mcp/) -- MCPクライアントを設定
+- [トラブルシューティング](/ja/memory/troubleshooting/) -- 一般的な設定問題

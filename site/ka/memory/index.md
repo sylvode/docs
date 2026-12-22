@@ -2,7 +2,6 @@
 title: Memory მიმოხილვა
 description: Memory კოდირების agent-ებისთვის ლოკალ-პირველი სემანტიკური მეხსიერების ძრავა. უზრუნველყოფს embedding-ს, reranking-ს, ვექტორულ ძიებას, მმართველობის კონტროლს, evolution-ის მხარდაჭერასა და MCP პროტოკოლის ინტეგრაციას.
 ---
-
 # Memory
 
 **Memory** კოდირების agent-ებისთვის შექმნილი ლოკალ-პირველი სემანტიკური მეხსიერების ძრავაა. ის embedding-ზე დაფუძნებულ მოძიებას, reranking-ს, მმართველობის კონტროლებს და გაზომვადი evolution-ს აერთიანებს ერთ MCP-თავსებად კომპონენტში. Memory ავტონომიური daemon-ის (`memoryd`) სახით გამოდის, რომელიც stdio ან HTTP-ზე ახდენს კომუნიკაციას, რაც მას Codex-თან, Claude Code-თან, OpenClaw-თან, Sylvode-თან და ნებისმიერ სხვა MCP კლიენტთან თავსებადს ხდის.
@@ -94,7 +93,7 @@ PRX_MEMORY_DB=./data/memory-db.json \
 cargo install memory-mcp
 ```
 
-იხილეთ [ინსტალაციის სახელმძღვანელო](./getting-started/installation) ყველა მეთოდისა და კონფიგურაციის პარამეტრებისთვის.
+იხილეთ [ინსტალაციის სახელმძღვანელო](/ka/memory/getting-started/installation) ყველა მეთოდისა და კონფიგურაციის პარამეტრებისთვის.
 
 ## სამუშაო სივრცის Crate-ები
 
@@ -112,16 +111,16 @@ cargo install memory-mcp
 
 | სექცია | აღწერა |
 |--------|--------|
-| [ინსტალაცია](./getting-started/installation) | Source-დან build ან Cargo-ს მეშვეობით ინსტალაცია |
-| [სწრაფი დაწყება](./getting-started/quickstart) | Memory 5 წუთში |
-| [Embedding ძრავა](./embedding/) | Embedding პროვაიდერები და batch დამუშავება |
-| [მხარდაჭერილი მოდელები](./embedding/models) | OpenAI-თავსებადი, Jina, Gemini მოდელები |
-| [Reranking ძრავა](./reranking/) | მეორე-საფეხურიანი reranking pipeline |
-| [შენახვის backend-ები](./storage/) | JSON, SQLite და ვექტორული ძიება |
-| [MCP ინტეგრაცია](./mcp/) | MCP პროტოკოლი, ინსტრუმენტები, resource-ები და template-ები |
-| [Rust API ცნობარი](./api/) | ბიბლიოთეკის API Memory-ის Rust პროექტებში ჩასასმელად |
-| [კონფიგურაცია](./configuration/) | ყველა გარემოს ცვლადი და პროფილი |
-| [პრობლემების მოგვარება](./troubleshooting/) | გავრცელებული პრობლემები და გადაწყვეტები |
+| [ინსტალაცია](/ka/memory/getting-started/installation) | Source-დან build ან Cargo-ს მეშვეობით ინსტალაცია |
+| [სწრაფი დაწყება](/ka/memory/getting-started/installation#quickstart) | Memory 5 წუთში |
+| [Embedding ძრავა](/ka/memory/embedding/) | Embedding პროვაიდერები და batch დამუშავება |
+| [მხარდაჭერილი მოდელები](/ka/memory/embedding/#embedding-models) | OpenAI-თავსებადი, Jina, Gemini მოდელები |
+| [Reranking ძრავა](/ka/memory/embedding/#reranking) | მეორე-საფეხურიანი reranking pipeline |
+| [შენახვის backend-ები](/ka/memory/storage/) | JSON, SQLite და ვექტორული ძიება |
+| [MCP ინტეგრაცია](/ka/memory/mcp/) | MCP პროტოკოლი, ინსტრუმენტები, resource-ები და template-ები |
+| [Rust API ცნობარი](/ka/memory/mcp/#api) | ბიბლიოთეკის API Memory-ის Rust პროექტებში ჩასასმელად |
+| [კონფიგურაცია](/ka/memory/configuration/) | ყველა გარემოს ცვლადი და პროფილი |
+| [პრობლემების მოგვარება](/ka/memory/troubleshooting/) | გავრცელებული პრობლემები და გადაწყვეტები |
 
 ## პროექტის ინფო
 

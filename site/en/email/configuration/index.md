@@ -2,7 +2,6 @@
 title: Configuration Reference
 description: Complete reference for Email configuration including transport settings, storage options, attachment policies, environment variables, and runtime tuning.
 ---
-
 # Configuration Reference
 
 This page is the complete reference for all Email configuration options, environment variables, and runtime settings.
@@ -187,6 +186,6 @@ Email outputs structured logs to stderr in the format:
 
 ## Next Steps
 
-- [Installation](../getting-started/installation) -- Set up Email
-- [Account Management](../accounts/) -- Configure accounts and features
-- [Troubleshooting](../troubleshooting/) -- Resolve configuration issues
+- [Installation](/en/email/getting-started/installation) -- Set up Email
+- [Account Management](/en/email/accounts/) -- Configure accounts and features
+- [Troubleshooting](/en/email/troubleshooting/) -- Resolve configuration issues

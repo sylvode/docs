@@ -2,7 +2,6 @@
 title: Dist
 description: "منصة توزيع التطبيقات ذاتية الاستضافة. تحميل ملفات IPA وAPK وسطح المكتب، صفحات تنزيل عامة، توزيع iOS عبر الهواء، وتتبع الأحداث."
 ---
-
 # Dist
 
 Dist منصة توزيع تطبيقات ذاتية الاستضافة مبنية بـ Go تُمكّنك من توزيع تطبيقات iOS وAndroid وسطح المكتب لفريقك أو مستخدميك. حمّل ملفات IPA وAPK ومثبتات سطح المكتب، واحصل على صفحات تنزيل عامة قابلة للمشاركة مع رموز QR وكشف المنصة التلقائي وقوائم السجل التفصيلية.
@@ -76,17 +75,17 @@ erDiagram
 
 | القسم | الوصف |
 |-------|-------|
-| [التثبيت](./getting-started/installation) | تشغيل Dist بـ Docker أو البناء من المصدر |
-| [البدء السريع](./getting-started/quickstart) | إنشاء أول منتج وتحميل بناء |
-| [المنتجات](./products/) | إنشاء المنتجات وإدارتها |
-| [المتغيرات](./products/variants) | إعداد متغيرات المنصة |
-| [الإصدارات](./products/releases) | رفع الإصدارات وإدارتها |
-| [التوزيع](./distribution/) | كيف يصل التطبيق إلى المستخدمين |
-| [توزيع iOS](./distribution/ios) | التثبيت عبر الهواء وربط UDID |
-| [توزيع Android](./distribution/android) | توزيع ملفات APK |
-| [توزيع سطح المكتب](./distribution/desktop) | macOS وWindows وLinux |
-| [واجهة برمجة التطبيقات](./api/) | مرجع REST API |
-| [الإعداد](./configuration/) | إعداد الخادم وبيانات الاعتماد |
-| [نشر Docker](./deployment/docker) | نشر الحاوية |
-| [النشر الإنتاجي](./deployment/production) | وكيل عكسي وTLS والأمان |
-| [استكشاف الأخطاء](./troubleshooting/) | حل المشكلات الشائعة |
+| [التثبيت](/ar/dist/getting-started/installation) | تشغيل Dist بـ Docker أو البناء من المصدر |
+| [البدء السريع](/ar/dist/getting-started/installation#quickstart) | إنشاء أول منتج وتحميل بناء |
+| [المنتجات](/ar/dist/products/) | إنشاء المنتجات وإدارتها |
+| [المتغيرات](/ar/dist/products/#variants) | إعداد متغيرات المنصة |
+| [الإصدارات](/ar/dist/products/#releases) | رفع الإصدارات وإدارتها |
+| [التوزيع](/ar/dist/distribution/) | كيف يصل التطبيق إلى المستخدمين |
+| [توزيع iOS](/ar/dist/distribution/#ios) | التثبيت عبر الهواء وربط UDID |
+| [توزيع Android](/ar/dist/distribution/#android) | توزيع ملفات APK |
+| [توزيع سطح المكتب](/ar/dist/distribution/#desktop) | macOS وWindows وLinux |
+| [واجهة برمجة التطبيقات](/ar/dist/api/) | مرجع REST API |
+| [الإعداد](/ar/dist/deployment/#configuration) | إعداد الخادم وبيانات الاعتماد |
+| [نشر Docker](/ar/dist/deployment/#docker) | نشر الحاوية |
+| [النشر الإنتاجي](/ar/dist/deployment/#production) | وكيل عكسي وTLS والأمان |
+| [استكشاف الأخطاء](/ar/dist/troubleshooting/) | حل المشكلات الشائعة |

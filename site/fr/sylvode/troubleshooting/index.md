@@ -2,7 +2,6 @@
 title: Dépannage
 description: "Solutions aux problèmes courants de Sylvode : erreurs de configuration, connexions à la base de données, authentification, jetons bot, Docker et Podman, serveur MCP et frontend."
 ---
-
 # Dépannage
 
 Cette page présente les problèmes courants rencontrés lors de l'exécution de Sylvode et leurs solutions.
@@ -23,7 +22,7 @@ Les binaires ne lisent que leur fichier TOML, relatif au répertoire de travail 
 
 Le nouveau fichier et le fichier hérité sont tous deux présents, et Sylvode n'en choisit pas un en silence.
 
-**Solution** : Supprimez ou archivez l'un des deux, ou passez `--config` explicitement. Voir [Migrer depuis OpenPR](../getting-started/migrating-from-openpr).
+**Solution** : Supprimez ou archivez l'un des deux, ou passez `--config` explicitement. Voir [Migrer depuis OpenPR](/fr/sylvode/getting-started/installation#migrating-from-openpr).
 
 ### Le démarrage échoue avec "unknown field" ou une liste de valeurs inutilisables
 
@@ -70,7 +69,7 @@ docker compose exec postgres psql -U openpr -d openpr \
 
 Les jetons bot sont liés à une seule surface de transport. Un jeton créé dans l'interface web utilise `rest` et est refusé lorsqu'il est présenté via le serveur MCP ou la CLI.
 
-**Solution** : Créez un jeton avec le bon `transport_surface` (`mcp_stdio`, `mcp_http`, `mcp_sse` ou `cli`) ; voir [Jetons bot](../workspace/members#bot-tokens).
+**Solution** : Créez un jeton avec le bon `transport_surface` (`mcp_stdio`, `mcp_http`, `mcp_sse` ou `cli`) ; voir [Jetons bot](/fr/sylvode/workspace/#bot-tokens).
 
 ## Docker / Podman
 

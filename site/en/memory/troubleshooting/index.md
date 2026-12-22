@@ -2,7 +2,6 @@
 title: Troubleshooting
 description: Common Memory issues and solutions for configuration, embedding, reranking, storage, and MCP integration.
 ---
-
 # Troubleshooting
 
 This page covers common issues encountered when running Memory, along with their causes and solutions.

@@ -2,7 +2,6 @@
 title: WAF 概览
 description: WAF 是基于 Pingora 构建的高性能 Web 应用防火墙。多阶段检测流水线，支持 YAML 规则、OWASP CRS、ModSecurity 导入、CrowdSec 集成、WASM 插件、集群模式及 Vue 3 管理界面。
 ---
-
 # WAF
 
 **WAF** 是一款基于 [Pingora](https://github.com/cloudflare/pingora)（Cloudflare 的 Rust HTTP 代理库）构建的生产级 Web 应用防火墙代理。它将 16 阶段攻击检测流水线、Rhai 脚本引擎、OWASP CRS 支持、ModSecurity 规则导入、CrowdSec 集成、WASM 插件和 Vue 3 管理界面整合到一个可部署的二进制文件中。
@@ -109,28 +108,28 @@ docker compose up -d
 
 管理界面：`http://localhost:9527`（默认账号：`admin` / `admin`）
 
-完整安装方法（包括 Cargo 安装和源码编译）请参阅[安装指南](./getting-started/installation)。
+完整安装方法（包括 Cargo 安装和源码编译）请参阅[安装指南](/zh/waf/getting-started/installation)。
 
 ## 文档目录
 
 | 章节 | 说明 |
 |------|------|
-| [安装](./getting-started/installation) | 通过 Docker、Cargo 或源码编译安装 WAF |
-| [快速开始](./getting-started/quickstart) | 5 分钟内让 WAF 保护你的应用 |
-| [规则引擎](./rules/) | YAML 规则引擎工作原理 |
-| [YAML 语法](./rules/yaml-syntax) | 完整的 YAML 规则模式参考 |
-| [内置规则](./rules/builtin-rules) | OWASP CRS、ModSecurity、CVE 补丁 |
-| [自定义规则](./rules/custom-rules) | 编写自定义检测规则 |
-| [网关](./gateway/) | Pingora 反向代理概述 |
-| [反向代理](./gateway/reverse-proxy) | 后端路由与负载均衡 |
-| [SSL/TLS](./gateway/ssl-tls) | HTTPS、Let's Encrypt、HTTP/3 |
-| [集群模式](./cluster/) | 多节点部署概述 |
-| [集群部署](./cluster/deployment) | 分步集群搭建指南 |
-| [管理界面](./admin-ui/) | Vue 3 管理仪表板 |
-| [配置](./configuration/) | 配置概述 |
-| [配置参考](./configuration/reference) | 所有 TOML 配置项详细文档 |
-| [CLI 参考](./cli/) | 所有 CLI 命令和子命令 |
-| [故障排除](./troubleshooting/) | 常见问题与解决方案 |
+| [安装](/zh/waf/getting-started/installation) | 通过 Docker、Cargo 或源码编译安装 WAF |
+| [快速开始](/zh/waf/getting-started/installation#quickstart) | 5 分钟内让 WAF 保护你的应用 |
+| [规则引擎](/zh/waf/rules/) | YAML 规则引擎工作原理 |
+| [YAML 语法](/zh/waf/rules/#yaml-syntax) | 完整的 YAML 规则模式参考 |
+| [内置规则](/zh/waf/rules/#builtin-rules) | OWASP CRS、ModSecurity、CVE 补丁 |
+| [自定义规则](/zh/waf/rules/#custom-rules) | 编写自定义检测规则 |
+| [网关](/zh/waf/gateway/) | Pingora 反向代理概述 |
+| [反向代理](/zh/waf/gateway/#reverse-proxy) | 后端路由与负载均衡 |
+| [SSL/TLS](/zh/waf/gateway/#ssl-tls) | HTTPS、Let's Encrypt、HTTP/3 |
+| [集群模式](/zh/waf/cluster/) | 多节点部署概述 |
+| [集群部署](/zh/waf/cluster/#deployment) | 分步集群搭建指南 |
+| [管理界面](/zh/waf/admin-ui/) | Vue 3 管理仪表板 |
+| [配置](/zh/waf/configuration/) | 配置概述 |
+| [配置参考](/zh/waf/configuration/#reference) | 所有 TOML 配置项详细文档 |
+| [CLI 参考](/zh/waf/cli/) | 所有 CLI 命令和子命令 |
+| [故障排除](/zh/waf/troubleshooting/) | 常见问题与解决方案 |
 
 ## 项目信息
 

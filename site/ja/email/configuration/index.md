@@ -2,7 +2,6 @@
 title: 設定リファレンス
 description: "トランスポート設定、ストレージオプション、添付ファイルポリシー、環境変数、ランタイムチューニングを含むEmail設定の完全リファレンス。"
 ---
-
 # 設定リファレンス
 
 このページはすべてのEmail設定オプション、環境変数、ランタイム設定の完全リファレンスです。
@@ -187,6 +186,6 @@ Emailは以下の形式で構造化ログをstderrに出力します：
 
 ## 次のステップ
 
-- [インストール](../getting-started/installation) -- Emailをセットアップ
-- [アカウント管理](../accounts/) -- アカウントとフィーチャーを設定
-- [トラブルシューティング](../troubleshooting/) -- 設定問題を解決
+- [インストール](/ja/email/getting-started/installation) -- Emailをセットアップ
+- [アカウント管理](/ja/email/accounts/) -- アカウントとフィーチャーを設定
+- [トラブルシューティング](/ja/email/troubleshooting/) -- 設定問題を解決

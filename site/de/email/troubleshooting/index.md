@@ -2,7 +2,6 @@
 title: Fehlerbehebung
 description: "Lösungen für häufige Email-Probleme einschließlich OAuth-Fehler, IMAP-Synchronisationsfehler, SMTP-Sendeprobleme, SQLite-Fehler und WASM-Plugin-Probleme."
 ---
-
 # Fehlerbehebung
 
 Diese Seite behandelt die häufigsten Probleme beim Betrieb von Email, zusammen mit ihren Ursachen und Lösungen.
@@ -341,6 +340,6 @@ Wenn keine der obigen Lösungen das Problem behebt:
 
 ## Nächste Schritte
 
-- [Konfigurationsreferenz](../configuration/) -- Alle Einstellungen überprüfen
-- [OAuth-Authentifizierung](../accounts/oauth) -- OAuth-spezifische Probleme lösen
-- [SQLite-Speicher](../storage/) -- Datenbankwartung und -wiederherstellung
+- [Konfigurationsreferenz](/de/email/configuration/) -- Alle Einstellungen überprüfen
+- [OAuth-Authentifizierung](/de/email/accounts/#oauth) -- OAuth-spezifische Probleme lösen
+- [SQLite-Speicher](/de/email/storage/) -- Datenbankwartung und -wiederherstellung

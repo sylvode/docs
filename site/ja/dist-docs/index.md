@@ -2,7 +2,6 @@
 title: Dist 概要
 description: "Distはセルフホスト型マルチプラットフォームアプリ配布プラットフォームです。iOS、Android、macOS、Windows、Linuxのビルドをアップロードし、QRコード付きインストールページを生成し、クリーンな管理パネルでリリースを管理します。"
 ---
-
 # Dist
 
 **Dist**（分发、中国語で「配布」の意味）は、iOS、Android、macOS、Windows、Linux向けのセルフホスト型アプリ配布プラットフォームです。ビルドをアップロードし、QRコード付きのインストールページを取得し、クリーンな管理パネルでリリースを管理できます。これらすべてが、組み込みフロントエンドとSQLiteストレージを持つ単一のGoバイナリから実現されます。
@@ -98,28 +97,28 @@ docker run -d --name dist -p 8000:8000 dist/dist:latest
 
 `http://localhost:8000/admin`にアクセスし、トークン`dev-admin-token`でログインします。
 
-Docker Compose、ソースビルド、プロダクション設定については[インストールガイド](./getting-started/installation)を参照してください。
+Docker Compose、ソースビルド、プロダクション設定については[インストールガイド](/ja/dist/getting-started/installation)を参照してください。
 
 ## ドキュメントセクション
 
 | セクション | 説明 |
 |---------|-------------|
-| [インストール](./getting-started/installation) | DockerまたはソースからDistをインストール |
-| [クイックスタート](./getting-started/quickstart) | Distを起動して5分で最初のビルドをアップロード |
-| [製品管理](./products/) | マルチプラットフォーム製品の作成と管理 |
-| [プラットフォームバリアント](./products/variants) | iOS、Android、デスクトップバリアントの設定 |
-| [リリース管理](./products/releases) | リリースのアップロード、バージョン管理、管理 |
-| [配布概要](./distribution/) | Distがアプリをエンドユーザーにどのようにdeliverするか |
-| [iOS配布](./distribution/ios) | iOS OTAインストール、マニフェスト生成、UDIDバインディング |
-| [Android配布](./distribution/android) | Android APK配布 |
-| [デスクトップ配布](./distribution/desktop) | macOS、Windows、Linux配布 |
-| [API概要](./api/) | REST APIリファレンス |
-| [アップロードAPI](./api/upload) | APIまたはCI/CDを通じたビルドのアップロード |
-| [管理API](./api/admin) | 完全な管理APIリファレンス |
-| [設定](./configuration/) | すべての設定オプション |
-| [Dockerデプロイ](./deployment/docker) | DockerとDocker Composeのデプロイ |
-| [プロダクションデプロイ](./deployment/production) | リバースプロキシ、TLS、バックアップ、監視 |
-| [トラブルシューティング](./troubleshooting/) | よくある問題と解決策 |
+| [インストール](/ja/dist/getting-started/installation) | DockerまたはソースからDistをインストール |
+| [クイックスタート](/ja/dist/getting-started/installation#quickstart) | Distを起動して5分で最初のビルドをアップロード |
+| [製品管理](/ja/dist/products/) | マルチプラットフォーム製品の作成と管理 |
+| [プラットフォームバリアント](/ja/dist/products/#variants) | iOS、Android、デスクトップバリアントの設定 |
+| [リリース管理](/ja/dist/products/#releases) | リリースのアップロード、バージョン管理、管理 |
+| [配布概要](/ja/dist/distribution/) | Distがアプリをエンドユーザーにどのようにdeliverするか |
+| [iOS配布](/ja/dist/distribution/#ios) | iOS OTAインストール、マニフェスト生成、UDIDバインディング |
+| [Android配布](/ja/dist/distribution/#android) | Android APK配布 |
+| [デスクトップ配布](/ja/dist/distribution/#desktop) | macOS、Windows、Linux配布 |
+| [API概要](/ja/dist/api/) | REST APIリファレンス |
+| [アップロードAPI](/ja/dist/api/#upload) | APIまたはCI/CDを通じたビルドのアップロード |
+| [管理API](/ja/dist/api/#admin) | 完全な管理APIリファレンス |
+| [設定](/ja/dist/deployment/#configuration) | すべての設定オプション |
+| [Dockerデプロイ](/ja/dist/deployment/#docker) | DockerとDocker Composeのデプロイ |
+| [プロダクションデプロイ](/ja/dist/deployment/#production) | リバースプロキシ、TLS、バックアップ、監視 |
+| [トラブルシューティング](/ja/dist/troubleshooting/) | よくある問題と解決策 |
 
 ## プロジェクト情報
 

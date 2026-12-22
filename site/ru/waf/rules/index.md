@@ -2,7 +2,6 @@
 title: Обзор движка правил
 description: "Как работает движок правил WAF. Декларативные правила на базе YAML, несколько источников правил, уровни паранойи, горячая перезагрузка и 16-фазный конвейер обнаружения."
 ---
-
 # Движок правил
 
 WAF использует декларативный движок правил на базе YAML для обнаружения и блокировки веб-атак. Правила описывают, что проверять, как сопоставлять и какое действие предпринять. Движок оценивает каждый входящий запрос по всем включённым правилам в 16 последовательных фазах обнаружения.
@@ -61,7 +60,7 @@ WAF поддерживает три формата файлов правил:
 | ModSecurity | `.conf` | Директивы SecRule (базовое подмножество: ARGS, REQUEST_HEADERS, REQUEST_URI, REQUEST_BODY) |
 | JSON | `.json` | Массив JSON-объектов правил |
 
-Полный справочник схемы см. в [Синтаксисе YAML](./yaml-syntax).
+Полный справочник схемы см. в [Синтаксисе YAML](#yaml-syntax).
 
 ## Уровни паранойи
 
@@ -111,6 +110,559 @@ rules/
 
 ## Следующие шаги
 
-- [Синтаксис YAML](./yaml-syntax) — полный справочник схемы правил
-- [Встроенные правила](./builtin-rules) — подробное описание OWASP CRS и патчей CVE
-- [Пользовательские правила](./custom-rules) — создание собственных правил обнаружения
+- [Синтаксис YAML](#yaml-syntax) — полный справочник схемы правил
+- [Встроенные правила](#builtin-rules) — подробное описание OWASP CRS и патчей CVE
+- [Пользовательские правила](#custom-rules) — создание собственных правил обнаружения
+
+---
+
+## Синтаксис правил YAML {#yaml-syntax}
+
+На этой странице документируется полная схема правил YAML, используемая в WAF. Каждый файл правил следует этой структуре.
+
+### Структура файла
+
+Каждый YAML-файл правил имеет раздел метаданных верхнего уровня, за которым следует список правил:
+
+```yaml
+version: "1.0"                     # Версия схемы (обязательно)
+description: "Short description"   # Читаемая пользователем метка (обязательно)
+source: "OWASP CRS v4.25.0"       # Происхождение правил (необязательно)
+license: "Apache-2.0"             # Идентификатор лицензии SPDX (необязательно)
+
+rules:
+  - <rule>
+  - <rule>
+```
+
+### Схема правила
+
+Каждое правило в списке `rules` имеет следующие поля:
+
+```yaml
+- id: "CRS-942100"              # Уникальный строковый ID (ОБЯЗАТЕЛЬНО)
+  name: "SQL injection attack"  # Краткое описание (ОБЯЗАТЕЛЬНО)
+  category: "sqli"              # Тег категории (ОБЯЗАТЕЛЬНО)
+  severity: "critical"          # Уровень серьёзности (ОБЯЗАТЕЛЬНО)
+  paranoia: 1                   # Уровень паранойи 1-4 (необязательно, по умолчанию: 1)
+  field: "all"                  # Поле запроса для проверки (ОБЯЗАТЕЛЬНО)
+  operator: "regex"             # Оператор сопоставления (ОБЯЗАТЕЛЬНО)
+  value: "(?i)select.+from"     # Паттерн или порог (ОБЯЗАТЕЛЬНО)
+  action: "block"               # Действие при совпадении (ОБЯЗАТЕЛЬНО)
+  tags:                         # Строковые теги (необязательно)
+    - "owasp-crs"
+    - "sqli"
+  crs_id: 942100                # Оригинальный числовой ID CRS (необязательно)
+  reference: "https://..."      # Ссылка на CVE или документацию (необязательно)
+```
+
+#### Обязательные поля
+
+| Поле | Тип | Описание |
+|------|-----|----------|
+| `id` | `string` | Уникальный идентификатор среди всех файлов правил. Формат: `<PREFIX>-<CATEGORY>-<NNN>` |
+| `name` | `string` | Краткое читаемое пользователем описание (макс. ~120 символов) |
+| `category` | `string` | Тег категории для фильтрации и отчётности |
+| `severity` | `string` | Одно из: `critical`, `high`, `medium`, `low`, `info`, `notice`, `warning`, `error`, `unknown` |
+| `field` | `string` | Какую часть запроса проверять (см. Справочник полей) |
+| `operator` | `string` | Как сопоставлять значение (см. Справочник операторов) |
+| `value` | `string` | Паттерн, порог или имя файла словаря |
+| `action` | `string` | Что делать при совпадении правила (см. Справочник действий) |
+
+#### Необязательные поля
+
+| Поле | Тип | По умолчанию | Описание |
+|------|-----|-------------|----------|
+| `paranoia` | `integer` | `1` | Уровень паранойи 1-4 |
+| `tags` | `string[]` | `[]` | Теги для фильтрации и отображения в дашборде |
+| `crs_id` | `integer` | — | Оригинальный числовой ID OWASP CRS |
+| `reference` | `string` | — | URL на CVE, статью OWASP или обоснование |
+
+### Справочник полей
+
+Значение `field` определяет, какая часть HTTP-запроса проверяется:
+
+| Поле | Проверяет |
+|------|----------|
+| `path` | Путь URI запроса (без строки запроса) |
+| `query` | Строка запроса (все параметры, декодированные) |
+| `body` | Тело запроса (декодированное) |
+| `headers` | Все заголовки запроса (пары имя: значение) |
+| `user_agent` | Только заголовок User-Agent |
+| `cookies` | Куки запроса |
+| `method` | HTTP-метод (GET, POST, PUT и т.д.) |
+| `content_type` | Заголовок Content-Type |
+| `content_length` | Значение Content-Length (для числового сравнения) |
+| `path_length` | Длина пути URI (для числового сравнения) |
+| `query_arg_count` | Количество параметров запроса (для числового сравнения) |
+| `all` | Все перечисленные выше поля вместе |
+
+### Справочник операторов
+
+Значение `operator` определяет, как `value` сопоставляется с проверяемым полем:
+
+| Оператор | Описание | Формат значения |
+|---------|----------|----------------|
+| `regex` | PCRE-совместимое регулярное выражение | Паттерн regex |
+| `contains` | Поле содержит буквальную строку | Буквальная строка |
+| `equals` | Поле точно равно значению (с учётом регистра) | Буквальная строка |
+| `not_in` | Значение поля НЕ в списке | Список, разделённый запятыми |
+| `gt` | Значение поля (числовое) больше | Числовая строка |
+| `lt` | Значение поля (числовое) меньше | Числовая строка |
+| `ge` | Значение поля (числовое) больше или равно | Числовая строка |
+| `le` | Значение поля (числовое) меньше или равно | Числовая строка |
+| `detect_sqli` | Обнаружение SQL-инъекций через libinjection | `"true"` или `""` |
+| `detect_xss` | Обнаружение XSS через libinjection | `"true"` или `""` |
+| `pm_from_file` | Phrase-match против файла словаря | Имя файла в `owasp-crs/data/` |
+| `pm` | Phrase-match против встроенного списка | Фразы, разделённые запятыми |
+
+### Справочник действий
+
+Значение `action` определяет, что происходит при совпадении правила:
+
+| Действие | Описание |
+|---------|----------|
+| `block` | Отклонить запрос с ответом 403 Forbidden |
+| `log` | Разрешить запрос, но зарегистрировать совпадение (режим мониторинга) |
+| `allow` | Явно разрешить запрос (переопределяет другие правила) |
+| `deny` | Псевдоним для `block` |
+| `redirect` | Перенаправить запрос (конфигурация движка) |
+| `drop` | Тихо разорвать соединение |
+
+::: tip
+Начинайте новые правила с `action: log`, чтобы отслеживать ложные срабатывания перед переключением на `action: block`.
+:::
+
+### Соглашение о пространстве имён ID
+
+ID правил должны следовать установленному соглашению о префиксах:
+
+| Каталог | Префикс ID | Пример |
+|---------|-----------|--------|
+| `owasp-crs/` | `CRS-<number>` | `CRS-942100` |
+| `modsecurity/` | `MODSEC-<CATEGORY>-<NNN>` | `MODSEC-IP-001` |
+| `cve-patches/` | `CVE-<YEAR>-<SHORT>-<NNN>` | `CVE-2021-LOG4J-001` |
+| `custom/` | `CUSTOM-<CATEGORY>-<NNN>` | `CUSTOM-API-001` |
+
+### Полный пример
+
+```yaml
+version: "1.0"
+description: "Application-specific access control rules"
+source: "custom"
+license: "Apache-2.0"
+
+rules:
+  - id: "CUSTOM-API-001"
+    name: "Block access to internal admin API"
+    category: "access-control"
+    severity: "high"
+    paranoia: 1
+    field: "path"
+    operator: "regex"
+    value: "(?i)^/internal/"
+    action: "block"
+    tags: ["custom", "access-control"]
+
+  - id: "CUSTOM-BOT-001"
+    name: "Log suspicious automated tool user-agents"
+    category: "scanner"
+    severity: "medium"
+    paranoia: 2
+    field: "user_agent"
+    operator: "regex"
+    value: "(?i)(masscan|zgrab|python-requests/|go-http-client)"
+    action: "log"
+    tags: ["custom", "bot", "scanner"]
+
+  - id: "CUSTOM-RATE-001"
+    name: "Block requests with excessive query parameters"
+    category: "dos"
+    severity: "medium"
+    paranoia: 1
+    field: "query_arg_count"
+    operator: "gt"
+    value: "50"
+    action: "block"
+    tags: ["custom", "dos"]
+```
+
+### Валидация правил
+
+Проверяйте файлы правил перед развёртыванием:
+
+```bash
+# Проверить все правила
+python rules/tools/validate.py rules/
+
+# Проверить конкретный файл
+python rules/tools/validate.py rules/custom/myapp.yaml
+```
+
+Валидатор проверяет:
+- Обязательные поля присутствуют
+- Нет дублирующихся ID правил в всех файлах
+- Значения severity и action допустимы
+- Уровни паранойи в диапазоне 1-4
+- Regex компилируются корректно
+- Числовые операторы не используются со строковыми значениями
+
+### Следующие шаги
+
+- [Встроенные правила](#builtin-rules) — изучите правила OWASP CRS и CVE-патчи
+- [Пользовательские правила](#custom-rules) — создавайте собственные правила шаг за шагом
+- [Обзор движка правил](/ru/waf/rules/) — как конвейер обнаружения обрабатывает правила
+
+---
+
+## Встроенные правила {#builtin-rules}
+
+WAF поставляется с 398 заранее подготовленными правилами в трёх категориях, плюс 10+ детекторов, скомпилированных в бинарный файл. Вместе они обеспечивают всестороннее покрытие OWASP Top 10 и известных CVE-эксплоитов.
+
+### OWASP Core Rule Set (310 правил)
+
+Правила OWASP CRS конвертированы из [OWASP ModSecurity Core Rule Set v4](https://github.com/coreruleset/coreruleset) в нативный YAML-формат WAF. Они охватывают наиболее распространённые векторы веб-атак:
+
+| Файл | CRS ID | Правила | Категория |
+|------|--------|---------|----------|
+| `sqli.yaml` | 942xxx | ~87 | SQL-инъекции |
+| `xss.yaml` | 941xxx | ~41 | Межсайтовый скриптинг |
+| `rce.yaml` | 932xxx | ~30 | Удалённое выполнение кода |
+| `lfi.yaml` | 930xxx | ~20 | Включение локальных файлов |
+| `rfi.yaml` | 931xxx | ~12 | Включение удалённых файлов |
+| `php-injection.yaml` | 933xxx | ~18 | PHP-инъекции |
+| `java-injection.yaml` | 944xxx | ~15 | Java / Expression Language инъекции |
+| `generic-attack.yaml` | 934xxx | ~12 | Node.js, SSI, разделение HTTP |
+| `scanner-detection.yaml` | 913xxx | ~10 | Обнаружение UA сканеров безопасности |
+| `protocol-enforcement.yaml` | 920xxx | ~15 | Соответствие протоколу HTTP |
+| `protocol-attack.yaml` | 921xxx | ~10 | Контрабанда запросов, CRLF-инъекции |
+| `multipart-attack.yaml` | 922xxx | ~8 | Обход multipart |
+| `method-enforcement.yaml` | 911xxx | ~5 | Белый список HTTP-методов |
+| `session-fixation.yaml` | 943xxx | ~6 | Фиксация сессии |
+| `web-shells.yaml` | 955xxx | ~8 | Обнаружение веб-шеллов |
+| `response-*.yaml` | 950-956xxx | ~13 | Инспекция ответов |
+
+#### Файлы данных словарей
+
+Правила OWASP CRS используют phrase-match (`pm_from_file`) против 20+ файлов словарей, хранящихся в `rules/owasp-crs/data/`:
+
+- `scanners-user-agents.data` — известные строки user-agent сканеров
+- `lfi-os-files.data` — пути к конфиденциальным файлам ОС
+- `sql-errors.data` — паттерны сообщений об ошибках базы данных
+- и другие
+
+### Правила сообщества ModSecurity (46 правил)
+
+Вручную составленные правила для категорий угроз, не полностью охваченных OWASP CRS:
+
+| Файл | Правила | Категория |
+|------|---------|----------|
+| `ip-reputation.yaml` | ~15 | Обнаружение IP ботов/сканеров/прокси |
+| `dos-protection.yaml` | ~12 | DoS и аномальные паттерны запросов |
+| `data-leakage.yaml` | ~10 | Обнаружение утечки PII и учётных данных |
+| `response-checks.yaml` | ~9 | Инспекция тела ответа |
+
+### Виртуальные патчи CVE (39 правил)
+
+Целевые правила обнаружения для высокопрофильных CVE. Они действуют как виртуальные патчи, блокируя попытки эксплуатации до того, как они достигнут уязвимых приложений:
+
+| Файл | CVE | Описание |
+|------|-----|---------|
+| `2021-log4shell.yaml` | CVE-2021-44228, CVE-2021-45046 | Apache Log4j RCE через JNDI lookup |
+| `2022-spring4shell.yaml` | CVE-2022-22965, CVE-2022-22963 | Spring Framework RCE |
+| `2022-text4shell.yaml` | CVE-2022-42889 | Apache Commons Text RCE |
+| `2023-moveit.yaml` | CVE-2023-34362, CVE-2023-36934 | MOVEit Transfer SQL-инъекция |
+| `2024-xz-backdoor.yaml` | CVE-2024-3094 | Обнаружение бэкдора XZ Utils |
+| `2024-recent.yaml` | Различные | Высокопрофильные CVE 2024 |
+| `2025-recent.yaml` | Различные | Высокопрофильные CVE 2025 |
+
+::: tip
+Правила патчей CVE установлены на уровень паранойи 1 по умолчанию, что означает активность во всех конфигурациях. Они имеют очень низкий уровень ложных срабатываний, поскольку нацелены на специфические полезные нагрузки эксплоитов.
+:::
+
+### Встроенные детекторы
+
+В дополнение к правилам YAML, WAF включает детекторы, скомпилированные в бинарный файл. Они выполняются в выделенных фазах конвейера обнаружения:
+
+| Фаза | Детектор | Описание |
+|------|---------|----------|
+| 1-4 | Белый/чёрный список IP | Фильтрация IP на основе CIDR |
+| 5 | CC/DDoS Rate Limiter | Скользящее окно ограничения скорости по IP |
+| 6 | Обнаружение сканеров | Отпечатки сканеров уязвимостей (Nmap, Nikto и т.д.) |
+| 7 | Обнаружение ботов | Вредоносные боты, AI-краулеры, headless-браузеры |
+| 8 | SQL-инъекции | libinjection + паттерны regex |
+| 9 | XSS | libinjection + паттерны regex |
+| 10 | RCE / Внедрение команд | Паттерны внедрения команд ОС |
+| 11 | Обход каталогов | Обнаружение обхода пути (`../`) |
+| 14 | Конфиденциальные данные | Многопаттерное обнаружение PII/учётных данных Aho-Corasick |
+| 15 | Защита от хотлинкинга | Валидация на основе Referer для каждого хоста |
+| 16 | CrowdSec | Решения Bouncer + инспекция AppSec |
+
+### Обновление правил
+
+Правила можно синхронизировать из апстрим-источников с помощью включённых инструментов:
+
+```bash
+# Проверить наличие обновлений
+python rules/tools/sync.py --check
+
+# Синхронизировать OWASP CRS с конкретным релизом
+python rules/tools/sync.py --source owasp-crs --output rules/owasp-crs/ --tag v4.10.0
+
+# Синхронизировать до последней версии
+python rules/tools/sync.py --source owasp-crs --output rules/owasp-crs/
+
+# Горячая перезагрузка после обновления
+waf rules reload
+```
+
+### Статистика правил
+
+Просматривайте текущую статистику правил через CLI:
+
+```bash
+waf rules stats
+```
+
+Пример вывода:
+
+```
+Rule Statistics
+===============
+  OWASP CRS:    310 rules (21 files)
+  ModSecurity:   46 rules (4 files)
+  CVE Patches:   39 rules (7 files)
+  Custom:         3 rules (1 file)
+  ─────────────────────────
+  Total:        398 rules (33 files)
+
+  Enabled:      395
+  Disabled:       3
+  Paranoia 1:   280
+  Paranoia 2:    78
+  Paranoia 3:    30
+  Paranoia 4:    10
+```
+
+### Следующие шаги
+
+- [Пользовательские правила](#custom-rules) — создание собственных правил
+- [Синтаксис YAML](#yaml-syntax) — полный справочник схемы правил
+- [Обзор движка правил](/ru/waf/rules/) — как конвейер оценивает правила
+
+---
+
+## Пользовательские правила {#custom-rules}
+
+WAF упрощает написание пользовательских правил обнаружения, адаптированных к конкретному приложению. Правила пишутся на YAML и размещаются в каталоге `rules/custom/`.
+
+### Начало работы
+
+1. Создайте новый YAML-файл в `rules/custom/`:
+
+```bash
+cp rules/custom/example.yaml rules/custom/myapp.yaml
+```
+
+2. Отредактируйте файл в соответствии со [схемой правил YAML](#yaml-syntax).
+
+3. Проверьте перед развёртыванием:
+
+```bash
+python rules/tools/validate.py rules/custom/myapp.yaml
+```
+
+4. Правила перезагружаются автоматически, или запустите перезагрузку вручную:
+
+```bash
+waf rules reload
+```
+
+### Пример: Блокировка доступа к внутренним путям
+
+Запретить внешний доступ к внутренним API-эндпоинтам:
+
+```yaml
+version: "1.0"
+description: "Block access to internal paths"
+
+rules:
+  - id: "CUSTOM-ACCESS-001"
+    name: "Block internal API endpoints"
+    category: "access-control"
+    severity: "high"
+    paranoia: 1
+    field: "path"
+    operator: "regex"
+    value: "(?i)^/(internal|_debug|_profiler|actuator)/"
+    action: "block"
+    tags: ["custom", "access-control"]
+```
+
+### Пример: Обнаружение подозрительных User-Agent
+
+Журналировать запросы от автоматизированных инструментов для мониторинга:
+
+```yaml
+  - id: "CUSTOM-BOT-001"
+    name: "Log suspicious automated tool user-agents"
+    category: "scanner"
+    severity: "medium"
+    paranoia: 2
+    field: "user_agent"
+    operator: "regex"
+    value: "(?i)(masscan|zgrab|python-requests/|go-http-client|curl/)"
+    action: "log"
+    tags: ["custom", "bot", "scanner"]
+```
+
+### Пример: Ограничение скорости по параметрам запроса
+
+Блокировать запросы с чрезмерным количеством параметров запроса (распространено в DoS-атаках):
+
+```yaml
+  - id: "CUSTOM-DOS-001"
+    name: "Block excessive query parameters"
+    category: "dos"
+    severity: "medium"
+    paranoia: 1
+    field: "query_arg_count"
+    operator: "gt"
+    value: "50"
+    action: "block"
+    tags: ["custom", "dos"]
+```
+
+### Пример: Блокировка определённых расширений файлов
+
+Запретить доступ к резервным или конфигурационным файлам:
+
+```yaml
+  - id: "CUSTOM-FILE-001"
+    name: "Block access to backup and config files"
+    category: "access-control"
+    severity: "high"
+    paranoia: 1
+    field: "path"
+    operator: "regex"
+    value: "(?i)\\.(bak|backup|old|orig|sql|tar|gz|zip|7z|rar|conf|env|ini|log)$"
+    action: "block"
+    tags: ["custom", "access-control", "file-extension"]
+```
+
+### Пример: Обнаружение credential stuffing
+
+Обнаруживать быстрые попытки входа (полезно вместе со встроенным ограничителем скорости):
+
+```yaml
+  - id: "CUSTOM-AUTH-001"
+    name: "Log login endpoint access for monitoring"
+    category: "access-control"
+    severity: "low"
+    paranoia: 1
+    field: "path"
+    operator: "regex"
+    value: "(?i)^/(api/)?(login|signin|authenticate|auth/token)"
+    action: "log"
+    tags: ["custom", "authentication", "monitoring"]
+```
+
+### Пример: Виртуальный патч CVE
+
+Быстрое создание виртуального патча для конкретной уязвимости:
+
+```yaml
+  - id: "CUSTOM-CVE-001"
+    name: "Virtual patch for MyApp RCE (CVE-2026-XXXXX)"
+    category: "rce"
+    severity: "critical"
+    paranoia: 1
+    field: "body"
+    operator: "regex"
+    value: "(?i)\\$\\{jndi:(ldap|rmi|dns)://[^}]+\\}"
+    action: "block"
+    tags: ["custom", "cve", "rce"]
+    reference: "https://nvd.nist.gov/vuln/detail/CVE-2026-XXXXX"
+```
+
+### Использование скриптов Rhai для сложной логики
+
+Для правил, требующих большего, чем сопоставление паттернов, WAF поддерживает скриптинг Rhai в Фазе 12:
+
+```rhai
+// rules/custom/scripts/geo-block.rhai
+// Block requests from specific countries during maintenance
+fn check(ctx) {
+    let path = ctx.path;
+    let country = ctx.geo_country;
+
+    if path.starts_with("/maintenance") && country != "US" {
+        return block("Maintenance mode: US-only access");
+    }
+
+    allow()
+}
+```
+
+::: info
+Скрипты Rhai выполняются в песочнице. Они не могут обращаться к файловой системе, сети или любым системным ресурсам за пределами контекста запроса.
+:::
+
+### Лучшие практики
+
+1. **Начинайте с `action: log`** — мониторьте перед блокировкой для раннего обнаружения ложных срабатываний.
+
+2. **Используйте специфичные якоря regex** — используйте `^` и `$` для предотвращения частичных совпадений, вызывающих ложные срабатывания.
+
+3. **Устанавливайте подходящие уровни паранойи** — если правило может совпадать с легитимным трафиком, установите паранойю 2 или 3 вместо блокировки на уровне 1.
+
+4. **Используйте не захватывающие группы** — используйте `(?:...)` вместо `(...)` для ясности и производительности.
+
+5. **Добавляйте описательные теги** — теги отображаются в Admin UI и помогают с фильтрацией событий безопасности.
+
+6. **Включайте ссылки** — добавляйте URL `reference`, ссылающийся на соответствующий CVE, статью OWASP или внутреннюю документацию.
+
+7. **Тестируйте regex** — проверяйте паттерны regex перед развёртыванием:
+
+```bash
+python3 -c "import re; re.compile('your_pattern')"
+```
+
+8. **Проверяйте перед развёртыванием** — всегда запускайте валидатор:
+
+```bash
+python rules/tools/validate.py rules/custom/
+```
+
+### Импорт через CLI
+
+Вы также можете импортировать правила из файлов или URL с помощью CLI:
+
+```bash
+# Импортировать из локального файла
+waf rules import /path/to/rules.yaml
+
+# Импортировать из URL
+waf rules import https://example.com/rules/custom.yaml
+
+# Проверить файл правил
+waf rules validate /path/to/rules.yaml
+```
+
+### Импорт правил ModSecurity
+
+Конвертируйте существующие правила ModSecurity `.conf` в формат YAML WAF:
+
+```bash
+python rules/tools/modsec2yaml.py input.conf output.yaml
+```
+
+::: warning
+Конвертер ModSecurity поддерживает базовое подмножество директив SecRule (ARGS, REQUEST_HEADERS, REQUEST_URI, REQUEST_BODY). Сложные правила ModSecurity с цепочками или Lua-скриптами не поддерживаются и требуют ручной переработки.
+:::
+
+### Следующие шаги
+
+- [Синтаксис YAML](#yaml-syntax) — полный справочник схемы правил
+- [Встроенные правила](#builtin-rules) — изучите существующие правила перед написанием новых
+- [Обзор движка правил](/ru/waf/rules/) — понимание того, как правила оцениваются в конвейере

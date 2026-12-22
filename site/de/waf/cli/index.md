@@ -2,7 +2,6 @@
 title: CLI-Befehlsreferenz
 description: "Vollständige Referenz für alle WAF CLI-Befehle und Unterbefehle. Server-Verwaltung, Regeloperationen, CrowdSec-Integration und Bot-Erkennung."
 ---
-
 # CLI-Befehlsreferenz
 
 Die `waf`-Kommandozeilenschnittstelle bietet Befehle für Server-Verwaltung, Regeloperationen, CrowdSec-Integration und Bot-Erkennung.
@@ -222,6 +221,6 @@ waf crowdsec decisions
 
 ## Nächste Schritte
 
-- [Schnellstart](../getting-started/quickstart) -- Mit WAF beginnen
-- [Regel-Engine](../rules/) -- Erkennungspipeline verstehen
-- [Konfigurationsreferenz](../configuration/reference) -- Alle Konfigurationsschlüssel
+- [Schnellstart](/de/waf/getting-started/installation#quickstart) -- Mit WAF beginnen
+- [Regel-Engine](/de/waf/rules/) -- Erkennungspipeline verstehen
+- [Konfigurationsreferenz](/de/waf/configuration/#reference) -- Alle Konfigurationsschlüssel

@@ -2,7 +2,6 @@
 title: CLI-Referenz
 description: "Das Kommandozeilenwerkzeug sylvode -- Flow-Befehle und Arbeitsbereichsbefehle, globale Optionen, Konfiguration, Ausgabeformate und Exit-Codes -- sowie die alten CLI-Namen von mcp-server."
 ---
-
 # CLI-Referenz
 
 `sylvode` ist das Kommandozeilenwerkzeug von Sylvode. Es umfasst zwei Befehlsfamilien:
@@ -10,7 +9,7 @@ description: "Das Kommandozeilenwerkzeug sylvode -- Flow-Befehle und Arbeitsbere
 - **Flow-Befehle** -- `features`, `objects`, `collections`, `records`, `collab`, `deliveries` -- für Flow-Objekte, Collections, Datensätze und Diagnosen der Zusammenarbeit.
 - **Arbeitsbereichsbefehle** -- `projects`, `work-items`, `comments`, `labels`, `sprints`, `search`, `files`, `operation-logs`, `tools` -- für Projekte, Issues und den übrigen Arbeitsbereich.
 
-Jeder Befehl verbindet sich mit einer laufenden Sylvode-API; die CLI hält keinen lokalen Zustand. `sylvode` hat keinen Befehl `serve`: Der MCP-Server wird mit `mcp-server serve` gestartet (siehe [MCP-Server](../mcp-server/)).
+Jeder Befehl verbindet sich mit einer laufenden Sylvode-API; die CLI hält keinen lokalen Zustand. `sylvode` hat keinen Befehl `serve`: Der MCP-Server wird mit `mcp-server serve` gestartet (siehe [MCP-Server](/de/sylvode/mcp-server/)).
 
 ## Installation
 
@@ -36,7 +35,7 @@ workspace_id = "your-workspace-uuid"     # required
 
 Die Datei ist `config/sylvode.toml` relativ zum Arbeitsverzeichnis, sofern `--config` keine andere nennt. Fehlt die neue Datei, wird eine alte `config/openpr.toml` mit Veraltungswarnung auf stderr verwendet; existieren beide, schlägt der Befehl fehl, bis `--config` eine davon auswählt.
 
-Die CLI legt ihr Token über den Transport `cli` vor, und ein Bot-Token funktioniert nur auf der Transportschnittstelle, für die es angelegt wurde. Legen Sie das Token mit `POST /api/v1/workspaces/{workspace_id}/bots` und `"transport_surface": "cli"` an; siehe [Bot-Tokens](../workspace/members#bot-tokens).
+Die CLI legt ihr Token über den Transport `cli` vor, und ein Bot-Token funktioniert nur auf der Transportschnittstelle, für die es angelegt wurde. Legen Sie das Token mit `POST /api/v1/workspaces/{workspace_id}/bots` und `"transport_surface": "cli"` an; siehe [Bot-Tokens](/de/sylvode/workspace/#bot-tokens).
 
 ## Globale Optionen
 
@@ -169,7 +168,7 @@ Die ausführbare Datei `mcp-server` akzeptiert weiterhin die neun Arbeitsbereich
 warning: `mcp-server projects list` is deprecated; use `sylvode projects list` instead (the mcp-server CLI subcommands are not removed before Sylvode v2.0)
 ```
 
-`mcp-server serve` warnt nicht. Die Flow-Befehle gibt es nur unter `sylvode`. Die alten CLI-Namen werden nicht vor Sylvode v2.0 entfernt; siehe [Migration von OpenPR](../getting-started/migrating-from-openpr).
+`mcp-server serve` warnt nicht. Die Flow-Befehle gibt es nur unter `sylvode`. Die alten CLI-Namen werden nicht vor Sylvode v2.0 entfernt; siehe [Migration von OpenPR](/de/sylvode/getting-started/installation#migrating-from-openpr).
 
 ## Skriptbeispiel
 
@@ -184,6 +183,6 @@ echo "exit code: $?"
 
 ## Siehe auch
 
-- [MCP-Server](../mcp-server/) -- Die MCP-Tools, die die Arbeitsbereichsbefehle aufrufen
-- [Konfiguration](../configuration/) -- Der Abschnitt `[mcp]`
-- [API-Referenz](../api/) -- REST-API
+- [MCP-Server](/de/sylvode/mcp-server/) -- Die MCP-Tools, die die Arbeitsbereichsbefehle aufrufen
+- [Konfiguration](/de/sylvode/configuration/) -- Der Abschnitt `[mcp]`
+- [API-Referenz](/de/sylvode/api/) -- REST-API

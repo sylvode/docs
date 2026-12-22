@@ -2,7 +2,6 @@
 title: CLI 레퍼런스
 description: "sylvode 명령줄 도구 -- Flow 명령어와 워크스페이스 명령어, 전역 옵션, 설정, 출력 형식과 종료 코드 -- 그리고 레거시 mcp-server CLI 이름."
 ---
-
 # CLI 레퍼런스
 
 `sylvode`는 Sylvode의 명령줄 도구입니다. 두 계열의 명령어를 제공합니다.
@@ -10,7 +9,7 @@ description: "sylvode 명령줄 도구 -- Flow 명령어와 워크스페이스 �
 - **Flow 명령어** -- `features`, `objects`, `collections`, `records`, `collab`, `deliveries` -- Flow 객체, Collection, 레코드, 협업 진단을 다룹니다.
 - **워크스페이스 명령어** -- `projects`, `work-items`, `comments`, `labels`, `sprints`, `search`, `files`, `operation-logs`, `tools` -- 프로젝트, 이슈 및 워크스페이스의 나머지 요소를 다룹니다.
 
-모든 명령어는 실행 중인 Sylvode API에 연결하며, CLI는 로컬 상태를 전혀 보관하지 않습니다. `sylvode`에는 `serve` 명령어가 없습니다. MCP 서버는 `mcp-server serve`로 시작합니다([MCP 서버](../mcp-server/) 참조).
+모든 명령어는 실행 중인 Sylvode API에 연결하며, CLI는 로컬 상태를 전혀 보관하지 않습니다. `sylvode`에는 `serve` 명령어가 없습니다. MCP 서버는 `mcp-server serve`로 시작합니다([MCP 서버](/ko/sylvode/mcp-server/) 참조).
 
 ## 설치
 
@@ -36,7 +35,7 @@ workspace_id = "your-workspace-uuid"     # required
 
 `--config`로 다른 파일을 지정하지 않으면 작업 디렉터리 기준 `config/sylvode.toml` 파일을 사용합니다. 새 파일이 없으면 레거시 `config/openpr.toml`을 사용하고 stderr에 지원 중단 경고를 출력합니다. 두 파일이 모두 있으면 `--config`로 하나를 선택할 때까지 명령어가 실패합니다.
 
-CLI는 `cli` 전송 방식으로 토큰을 제시하며, 봇 토큰은 생성 시 지정한 전송 표면에서만 동작합니다. `POST /api/v1/workspaces/{workspace_id}/bots`에 `"transport_surface": "cli"`를 지정해 토큰을 생성하세요. [봇 토큰](../workspace/members#bot-tokens)을 참조하세요.
+CLI는 `cli` 전송 방식으로 토큰을 제시하며, 봇 토큰은 생성 시 지정한 전송 표면에서만 동작합니다. `POST /api/v1/workspaces/{workspace_id}/bots`에 `"transport_surface": "cli"`를 지정해 토큰을 생성하세요. [봇 토큰](/ko/sylvode/workspace/#bot-tokens)을 참조하세요.
 
 ## 전역 옵션
 
@@ -169,7 +168,7 @@ sylvode tools call --name forms.list --args-json '{"project_id":"<project-uuid>"
 warning: `mcp-server projects list` is deprecated; use `sylvode projects list` instead (the mcp-server CLI subcommands are not removed before Sylvode v2.0)
 ```
 
-`mcp-server serve`는 경고를 출력하지 않습니다. Flow 명령어는 `sylvode`에만 있습니다. 레거시 CLI 이름은 Sylvode v2.0 이전에는 제거되지 않습니다. [OpenPR에서 마이그레이션](../getting-started/migrating-from-openpr)을 참조하세요.
+`mcp-server serve`는 경고를 출력하지 않습니다. Flow 명령어는 `sylvode`에만 있습니다. 레거시 CLI 이름은 Sylvode v2.0 이전에는 제거되지 않습니다. [OpenPR에서 마이그레이션](/ko/sylvode/getting-started/installation#migrating-from-openpr)을 참조하세요.
 
 ## 스크립팅 예제
 
@@ -184,6 +183,6 @@ echo "exit code: $?"
 
 ## 함께 보기
 
-- [MCP 서버](../mcp-server/) -- 워크스페이스 명령어가 호출하는 MCP 도구
-- [설정](../configuration/) -- `[mcp]` 섹션
-- [API 레퍼런스](../api/) -- REST API
+- [MCP 서버](/ko/sylvode/mcp-server/) -- 워크스페이스 명령어가 호출하는 MCP 도구
+- [설정](/ko/sylvode/configuration/) -- `[mcp]` 섹션
+- [API 레퍼런스](/ko/sylvode/api/) -- REST API

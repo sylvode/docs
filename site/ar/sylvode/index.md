@@ -2,10 +2,9 @@
 title: نظرة عامة على Sylvode
 description: Sylvode منصة مفتوحة المصدر لإدارة المشاريع، تتضمن حوكمة مدمجة ونماذج أعمال شاملة وإضافات WASM وصفحات Flow تعاونية وخادم MCP لوكلاء الذكاء الاصطناعي. مبنية بـ Rust (Axum + SeaORM) وSvelteKit وPostgreSQL.
 ---
-
 # Sylvode
 
-> كان اسم Sylvode سابقًا OpenPR. راجع [الترحيل من OpenPR](./getting-started/migrating-from-openpr) لمعرفة الأسماء التي تغيّرت وفترة التوافق.
+> كان اسم Sylvode سابقًا OpenPR. راجع [الترحيل من OpenPR](/ar/sylvode/getting-started/installation#migrating-from-openpr) لمعرفة الأسماء التي تغيّرت وفترة التوافق.
 
 **Sylvode** منصة مفتوحة المصدر ومستضافة ذاتيًا لإدارة المشاريع، موجّهة للفرق التي تريد حوكمة شفافة وسير عمل مدعومًا بالذكاء الاصطناعي وتحكمًا كاملًا في بيانات مشاريعها. تجمع بين تتبع المهام والسبرينت ولوحة الكانبان ومركز حوكمة -- مقترحات وتصويت ودرجات ثقة وحق نقض وتصعيد -- مع محرك نماذج أعمال شامل وإضافات WASM وFlow، وهو مساحة تعاونية من الصفحات والمتصفحات (navigators) والمجموعات (Collections).
 
@@ -93,33 +92,33 @@ bash scripts/start.sh
 - الـ API: `http://localhost:8081`
 - خادم MCP: `http://localhost:8090`
 
-لا تحتوي واجهة الويب على صفحة تسجيل. أنشئ الحساب الأول، الذي يصبح مدير النظام، عبر الـ API كما هو موضح في [البدء السريع](./getting-started/quickstart).
+لا تحتوي واجهة الويب على صفحة تسجيل. أنشئ الحساب الأول، الذي يصبح مدير النظام، عبر الـ API كما هو موضح في [البدء السريع](/ar/sylvode/getting-started/installation#quickstart).
 
-راجع [دليل التثبيت](./getting-started/installation) لجميع طرق النشر.
+راجع [دليل التثبيت](/ar/sylvode/getting-started/installation) لجميع طرق النشر.
 
 ## أقسام التوثيق
 
 | القسم | الوصف |
 |---------|-------------|
-| [التثبيت](./getting-started/installation) | Docker Compose وPodman والبناء من المصدر |
-| [البدء السريع](./getting-started/quickstart) | أول مدير ومساحة عمل ومشروع ومهام |
-| [الترحيل من OpenPR](./getting-started/migrating-from-openpr) | الأسماء التي تغيّرت وفترة التوافق وخطوات الترقية |
-| [إدارة مساحة العمل](./workspace/) | مساحات العمل والمشاريع والأعضاء ورموز البوت |
-| [المهام والتتبع](./issues/) | المهام وحالات سير العمل والسبرينت والوسوم |
-| [مركز الحوكمة](./governance/) | المقترحات والتصويت والقرارات ودرجات الثقة |
-| [REST API](./api/) | المصادقة ونقاط النهاية وصيغة الاستجابة |
-| [خادم MCP](./mcp-server/) | بروتوكولات النقل والمصادقة والأدوات والموارد |
-| [CLI](./cli/) | أداة سطر الأوامر `sylvode` |
-| [الإعدادات](./configuration/) | ملف إعدادات TOML |
-| [النشر](./deployment/docker) | النشر عبر Docker والنشر في بيئة الإنتاج |
-| [استكشاف الأخطاء وإصلاحها](./troubleshooting/) | المشكلات الشائعة وحلولها |
+| [التثبيت](/ar/sylvode/getting-started/installation) | Docker Compose وPodman والبناء من المصدر |
+| [البدء السريع](/ar/sylvode/getting-started/installation#quickstart) | أول مدير ومساحة عمل ومشروع ومهام |
+| [الترحيل من OpenPR](/ar/sylvode/getting-started/installation#migrating-from-openpr) | الأسماء التي تغيّرت وفترة التوافق وخطوات الترقية |
+| [إدارة مساحة العمل](/ar/sylvode/workspace/) | مساحات العمل والمشاريع والأعضاء ورموز البوت |
+| [المهام والتتبع](/ar/sylvode/issues/) | المهام وحالات سير العمل والسبرينت والوسوم |
+| [مركز الحوكمة](/ar/sylvode/governance/) | المقترحات والتصويت والقرارات ودرجات الثقة |
+| [REST API](/ar/sylvode/api/) | المصادقة ونقاط النهاية وصيغة الاستجابة |
+| [خادم MCP](/ar/sylvode/mcp-server/) | بروتوكولات النقل والمصادقة والأدوات والموارد |
+| [CLI](/ar/sylvode/cli/) | أداة سطر الأوامر `sylvode` |
+| [الإعدادات](/ar/sylvode/configuration/) | ملف إعدادات TOML |
+| [النشر](/ar/sylvode/deployment/#docker) | النشر عبر Docker والنشر في بيئة الإنتاج |
+| [استكشاف الأخطاء وإصلاحها](/ar/sylvode/troubleshooting/) | المشكلات الشائعة وحلولها |
 
 ## مشاريع ذات صلة
 
 | المستودع | الوصف |
 |------------|-------------|
 | [sylvode](https://github.com/sylvode/sylvode) | المنصة الأساسية لـ Sylvode (هذا المشروع) |
-| [openpr-webhook](https://github.com/sylvode/sylvode) | [Sylvode Webhook](/ar/sylvode-webhook/)، مستقبِل يوزّع تسليمات webhook من Sylvode على الوكلاء |
+| [openpr-webhook](https://github.com/sylvode/sylvode) | Sylvode Webhook، مستقبِل يوزّع تسليمات webhook من Sylvode على الوكلاء |
 | [prx](https://github.com/sylvode/prx) | إطار عمل لمساعدي الذكاء الاصطناعي |
 | [memory](https://github.com/sylvode/memory) | ذاكرة MCP محلية أولًا لوكلاء البرمجة |
 

@@ -2,7 +2,6 @@
 title: مرجع CLI
 description: أداة سطر الأوامر sylvode -- أوامر Flow وأوامر مساحة العمل، والخيارات العامة، والإعدادات، وصيغ المخرجات، ورموز الخروج -- وأسماء CLI القديمة الخاصة بـ mcp-server.
 ---
-
 # مرجع CLI
 
 `sylvode` هي أداة سطر الأوامر الخاصة بـ Sylvode. تضم عائلتين من الأوامر:
@@ -10,7 +9,7 @@ description: أداة سطر الأوامر sylvode -- أوامر Flow وأوا�
 - **أوامر Flow** -- `features` و`objects` و`collections` و`records` و`collab` و`deliveries` -- لكائنات Flow والمجموعات (Collections) والسجلات وتشخيصات التعاون.
 - **أوامر مساحة العمل** -- `projects` و`work-items` و`comments` و`labels` و`sprints` و`search` و`files` و`operation-logs` و`tools` -- للمشاريع والمهام وبقية مساحة العمل.
 
-يتصل كل أمر بـ API قيد التشغيل لـ Sylvode؛ ولا تحتفظ أداة CLI بأي حالة محلية. لا يحتوي `sylvode` على أمر `serve`: يُشغَّل خادم MCP باستخدام `mcp-server serve` (راجع [خادم MCP](../mcp-server/)).
+يتصل كل أمر بـ API قيد التشغيل لـ Sylvode؛ ولا تحتفظ أداة CLI بأي حالة محلية. لا يحتوي `sylvode` على أمر `serve`: يُشغَّل خادم MCP باستخدام `mcp-server serve` (راجع [خادم MCP](/ar/sylvode/mcp-server/)).
 
 ## التثبيت
 
@@ -36,7 +35,7 @@ workspace_id = "your-workspace-uuid"     # required
 
 الملف هو `config/sylvode.toml` نسبةً إلى دليل العمل، ما لم يحدد `--config` ملفًا آخر. يُستخدم الملف القديم `config/openpr.toml` عند غياب الملف الجديد، مع تحذير إهمال على stderr؛ وإذا وُجد الاثنان، يفشل الأمر حتى يختار `--config` أحدهما.
 
-تقدّم أداة CLI رمزها عبر بروتوكول النقل `cli`، ولا يعمل رمز البوت إلا على سطح النقل الذي أُنشئ له. أنشئ الرمز عبر `POST /api/v1/workspaces/{workspace_id}/bots` مع `"transport_surface": "cli"`؛ راجع [رموز البوت](../workspace/members#bot-tokens).
+تقدّم أداة CLI رمزها عبر بروتوكول النقل `cli`، ولا يعمل رمز البوت إلا على سطح النقل الذي أُنشئ له. أنشئ الرمز عبر `POST /api/v1/workspaces/{workspace_id}/bots` مع `"transport_surface": "cli"`؛ راجع [رموز البوت](/ar/sylvode/workspace/#bot-tokens).
 
 ## الخيارات العامة
 
@@ -169,7 +168,7 @@ sylvode tools call --name forms.list --args-json '{"project_id":"<project-uuid>"
 warning: `mcp-server projects list` is deprecated; use `sylvode projects list` instead (the mcp-server CLI subcommands are not removed before Sylvode v2.0)
 ```
 
-لا يُصدر `mcp-server serve` أي تحذير. أوامر Flow موجودة فقط تحت `sylvode`. لن تُزال أسماء CLI القديمة قبل Sylvode v2.0؛ راجع [الترحيل من OpenPR](../getting-started/migrating-from-openpr).
+لا يُصدر `mcp-server serve` أي تحذير. أوامر Flow موجودة فقط تحت `sylvode`. لن تُزال أسماء CLI القديمة قبل Sylvode v2.0؛ راجع [الترحيل من OpenPR](/ar/sylvode/getting-started/installation#migrating-from-openpr).
 
 ## مثال على كتابة السكربتات
 
@@ -184,6 +183,6 @@ echo "exit code: $?"
 
 ## انظر أيضًا
 
-- [خادم MCP](../mcp-server/) -- أدوات MCP التي تستدعيها أوامر مساحة العمل
-- [الإعدادات](../configuration/) -- القسم `[mcp]`
-- [مرجع الـ API](../api/) -- REST API
+- [خادم MCP](/ar/sylvode/mcp-server/) -- أدوات MCP التي تستدعيها أوامر مساحة العمل
+- [الإعدادات](/ar/sylvode/configuration/) -- القسم `[mcp]`
+- [مرجع الـ API](/ar/sylvode/api/) -- REST API

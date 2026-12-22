@@ -2,7 +2,6 @@
 title: SD 개요
 description: SD는 Rust로 작성된 오픈소스 안티바이러스 엔진입니다. 해시 매칭, 38,800개 이상의 YARA 규칙, 휴리스틱 분석, 실시간 보호, 크로스플랫폼 지원을 갖춘 다층 탐지 파이프라인을 제공합니다.
 ---
-
 # SD
 
 **SD**는 Rust로 작성된 고성능 오픈소스 안티바이러스 엔진입니다. 해시 기반 시그니처 매칭, 38,800개 이상의 YARA 규칙, 파일 유형별 휴리스틱 분석, 선택적 ML 추론을 하나의 다층 탐지 파이프라인으로 결합합니다. SD는 커맨드라인 도구(`sd`), 실시간 보호를 위한 시스템 데몬, Tauri + Vue 3 데스크톱 GUI로 제공됩니다.
@@ -89,23 +88,23 @@ cargo install sd
 sd update
 ```
 
-Docker 및 소스 빌드를 포함한 모든 방법은 [설치 가이드](./getting-started/installation)를 참조하세요.
+Docker 및 소스 빌드를 포함한 모든 방법은 [설치 가이드](/ko/sd/getting-started/installation)를 참조하세요.
 
 ## 문서 섹션
 
 | 섹션 | 설명 |
 |---------|-------------|
-| [설치](./getting-started/installation) | Linux, macOS 또는 Windows WSL2에 SD 설치 |
-| [빠른 시작](./getting-started/quickstart) | 5분 안에 SD 스캔 시작 |
-| [파일 및 디렉토리 스캔](./scanning/file-scan) | `sd scan` 명령어 전체 레퍼런스 |
-| [메모리 스캔](./scanning/memory-scan) | 위협에 대한 실행 중인 프로세스 메모리 스캔 |
-| [루트킷 탐지](./scanning/rootkit) | 커널 및 사용자 공간 루트킷 탐지 |
-| [USB 스캔](./scanning/usb-scan) | 이동식 미디어 자동 스캔 |
-| [탐지 엔진](./detection/) | 다층 파이프라인 작동 방식 |
-| [해시 매칭](./detection/hash-matching) | LMDB 해시 데이터베이스 및 데이터 소스 |
-| [YARA 규칙](./detection/yara-rules) | 8개 소스의 38,800개 이상의 규칙 |
-| [휴리스틱 분석](./detection/heuristics) | 파일 유형별 행동 분석 |
-| [지원 파일 유형](./detection/file-types) | 파일 형식 매트릭스 및 매직 탐지 |
+| [설치](/ko/sd/getting-started/installation) | Linux, macOS 또는 Windows WSL2에 SD 설치 |
+| [빠른 시작](/ko/sd/getting-started/installation#quickstart) | 5분 안에 SD 스캔 시작 |
+| [파일 및 디렉토리 스캔](/ko/sd/scanning/#file-scan) | `sd scan` 명령어 전체 레퍼런스 |
+| [메모리 스캔](/ko/sd/scanning/#memory-scan) | 위협에 대한 실행 중인 프로세스 메모리 스캔 |
+| [루트킷 탐지](/ko/sd/scanning/#rootkit) | 커널 및 사용자 공간 루트킷 탐지 |
+| [USB 스캔](/ko/sd/scanning/#usb-scan) | 이동식 미디어 자동 스캔 |
+| [탐지 엔진](/ko/sd/detection/) | 다층 파이프라인 작동 방식 |
+| [해시 매칭](/ko/sd/detection/#hash-matching) | LMDB 해시 데이터베이스 및 데이터 소스 |
+| [YARA 규칙](/ko/sd/detection/#yara-rules) | 8개 소스의 38,800개 이상의 규칙 |
+| [휴리스틱 분석](/ko/sd/detection/#heuristics) | 파일 유형별 행동 분석 |
+| [지원 파일 유형](/ko/sd/detection/#file-types) | 파일 형식 매트릭스 및 매직 탐지 |
 
 ## 프로젝트 정보
 

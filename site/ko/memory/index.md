@@ -2,7 +2,6 @@
 title: Memory 개요
 description: "Memory는 코딩 에이전트를 위한 로컬 우선 시맨틱 메모리 엔진입니다. 임베딩, 리랭킹, 벡터 검색, 거버넌스 제어, 진화 지원, MCP 프로토콜 통합을 제공합니다."
 ---
-
 # Memory
 
 **Memory**는 코딩 에이전트를 위한 로컬 우선 시맨틱 메모리 엔진입니다. 임베딩 기반 검색, 리랭킹, 거버넌스 제어, 측정 가능한 진화를 단일 MCP 호환 컴포넌트로 결합합니다. Memory는 stdio 또는 HTTP를 통해 통신하는 독립 실행형 데몬(`memoryd`)으로 제공되어 Codex, Claude Code, OpenClaw, Sylvode 및 기타 MCP 클라이언트와 호환됩니다.
@@ -94,7 +93,7 @@ PRX_MEMORY_DB=./data/memory-db.json \
 cargo install memory-mcp
 ```
 
-모든 방법 및 설정 옵션은 [설치 가이드](./getting-started/installation)를 참조하세요.
+모든 방법 및 설정 옵션은 [설치 가이드](/ko/memory/getting-started/installation)를 참조하세요.
 
 ## 워크스페이스 크레이트
 
@@ -112,16 +111,16 @@ cargo install memory-mcp
 
 | 섹션 | 설명 |
 |------|------|
-| [설치](./getting-started/installation) | 소스에서 빌드 또는 Cargo로 설치 |
-| [빠른 시작](./getting-started/quickstart) | 5분 만에 Memory 실행 |
-| [임베딩 엔진](./embedding/) | 임베딩 프로바이더 및 배치 처리 |
-| [지원 모델](./embedding/models) | OpenAI 호환, Jina, Gemini 모델 |
-| [리랭킹 엔진](./reranking/) | 2단계 리랭킹 파이프라인 |
-| [스토리지 백엔드](./storage/) | JSON, SQLite, 벡터 검색 |
-| [MCP 통합](./mcp/) | MCP 프로토콜, 도구, 리소스, 템플릿 |
-| [Rust API 레퍼런스](./api/) | Memory를 Rust 프로젝트에 임베딩하기 위한 라이브러리 API |
-| [설정](./configuration/) | 모든 환경 변수 및 프로파일 |
-| [문제 해결](./troubleshooting/) | 일반적인 문제 및 해결책 |
+| [설치](/ko/memory/getting-started/installation) | 소스에서 빌드 또는 Cargo로 설치 |
+| [빠른 시작](/ko/memory/getting-started/installation#quickstart) | 5분 만에 Memory 실행 |
+| [임베딩 엔진](/ko/memory/embedding/) | 임베딩 프로바이더 및 배치 처리 |
+| [지원 모델](/ko/memory/embedding/#embedding-models) | OpenAI 호환, Jina, Gemini 모델 |
+| [리랭킹 엔진](/ko/memory/embedding/#reranking) | 2단계 리랭킹 파이프라인 |
+| [스토리지 백엔드](/ko/memory/storage/) | JSON, SQLite, 벡터 검색 |
+| [MCP 통합](/ko/memory/mcp/) | MCP 프로토콜, 도구, 리소스, 템플릿 |
+| [Rust API 레퍼런스](/ko/memory/mcp/#api) | Memory를 Rust 프로젝트에 임베딩하기 위한 라이브러리 API |
+| [설정](/ko/memory/configuration/) | 모든 환경 변수 및 프로파일 |
+| [문제 해결](/ko/memory/troubleshooting/) | 일반적인 문제 및 해결책 |
 
 ## 프로젝트 정보
 

@@ -2,7 +2,6 @@
 title: CLI Reference
 description: The sylvode command-line tool -- Flow commands and workspace commands, global options, configuration, output formats and exit codes -- and the legacy mcp-server CLI names.
 ---
-
 # CLI Reference
 
 `sylvode` is the Sylvode command-line tool. It carries two families of commands:
@@ -10,7 +9,7 @@ description: The sylvode command-line tool -- Flow commands and workspace comman
 - **Flow commands** -- `features`, `objects`, `collections`, `records`, `collab`, `deliveries` -- for Flow objects, Collections, records and collaboration diagnostics.
 - **Workspace commands** -- `projects`, `work-items`, `comments`, `labels`, `sprints`, `search`, `files`, `operation-logs`, `tools` -- for projects, issues and the rest of the workspace.
 
-Every command connects to a running Sylvode API; the CLI keeps no local state. `sylvode` has no `serve` command: the MCP server is started with `mcp-server serve` (see [MCP Server](../mcp-server/)).
+Every command connects to a running Sylvode API; the CLI keeps no local state. `sylvode` has no `serve` command: the MCP server is started with `mcp-server serve` (see [MCP Server](/en/sylvode/mcp-server/)).
 
 ## Installation
 
@@ -36,7 +35,7 @@ workspace_id = "your-workspace-uuid"     # required
 
 The file is `config/sylvode.toml` relative to the working directory unless `--config` names another one. A legacy `config/openpr.toml` is used when the new file is absent, with a deprecation warning on stderr; if both exist, the command fails until `--config` selects one.
 
-The CLI presents its token through the `cli` transport, and a bot token only works on the transport surface it was created for. Create the token with `POST /api/v1/workspaces/{workspace_id}/bots` and `"transport_surface": "cli"`; see [Bot Tokens](../workspace/members#bot-tokens).
+The CLI presents its token through the `cli` transport, and a bot token only works on the transport surface it was created for. Create the token with `POST /api/v1/workspaces/{workspace_id}/bots` and `"transport_surface": "cli"`; see [Bot Tokens](/en/sylvode/workspace/#bot-tokens).
 
 ## Global Options
 
@@ -169,7 +168,7 @@ The `mcp-server` executable still accepts the nine workspace commands -- the sam
 warning: `mcp-server projects list` is deprecated; use `sylvode projects list` instead (the mcp-server CLI subcommands are not removed before Sylvode v2.0)
 ```
 
-`mcp-server serve` does not warn. The Flow commands exist only under `sylvode`. The legacy CLI names are not removed before Sylvode v2.0; see [Migrating from OpenPR](../getting-started/migrating-from-openpr).
+`mcp-server serve` does not warn. The Flow commands exist only under `sylvode`. The legacy CLI names are not removed before Sylvode v2.0; see [Migrating from OpenPR](/en/sylvode/getting-started/installation#migrating-from-openpr).
 
 ## Scripting Example
 
@@ -184,6 +183,6 @@ echo "exit code: $?"
 
 ## See Also
 
-- [MCP Server](../mcp-server/) -- The MCP tools the workspace commands call
-- [Configuration](../configuration/) -- The `[mcp]` section
-- [API Reference](../api/) -- REST API
+- [MCP Server](/en/sylvode/mcp-server/) -- The MCP tools the workspace commands call
+- [Configuration](/en/sylvode/configuration/) -- The `[mcp]` section
+- [API Reference](/en/sylvode/api/) -- REST API

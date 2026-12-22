@@ -2,7 +2,6 @@
 title: 配置参考
 description: Memory 所有环境变量的完整参考，涵盖传输、存储、嵌入、重排序、治理和可观测性。
 ---
-
 # 配置参考
 
 Memory 完全通过环境变量配置。本页按类别记录每个变量。
@@ -138,6 +137,6 @@ PRX_ALERT_TOOL_ERROR_RATIO_CRIT=0.15
 
 ## 下一步
 
-- [安装](../getting-started/installation) -- 构建和安装 Memory
-- [MCP 集成](../mcp/) -- 配置你的 MCP 客户端
-- [故障排除](../troubleshooting/) -- 常见配置问题
+- [安装](/zh/memory/getting-started/installation) -- 构建和安装 Memory
+- [MCP 集成](/zh/memory/mcp/) -- 配置你的 MCP 客户端
+- [故障排除](/zh/memory/troubleshooting/) -- 常见配置问题

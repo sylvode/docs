@@ -2,7 +2,6 @@
 title: Référence des commandes CLI
 description: "Référence complète de toutes les commandes et sous-commandes CLI de WAF. Gestion du serveur, opérations sur les règles, intégration CrowdSec et détection de bots."
 ---
-
 # Référence des commandes CLI
 
 L'interface en ligne de commande `waf` fournit des commandes pour la gestion du serveur, les opérations sur les règles, l'intégration CrowdSec et la détection de bots.
@@ -222,6 +221,6 @@ waf crowdsec decisions
 
 ## Étapes suivantes
 
-- [Démarrage rapide](../getting-started/quickstart) -- Démarrer avec WAF
-- [Moteur de règles](../rules/) -- Comprendre le pipeline de détection
-- [Référence de configuration](../configuration/reference) -- Toutes les clés de configuration
+- [Démarrage rapide](/fr/waf/getting-started/installation#quickstart) -- Démarrer avec WAF
+- [Moteur de règles](/fr/waf/rules/) -- Comprendre le pipeline de détection
+- [Référence de configuration](/fr/waf/configuration/#reference) -- Toutes les clés de configuration

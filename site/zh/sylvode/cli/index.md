@@ -2,7 +2,6 @@
 title: CLI 命令参考
 description: sylvode 命令行工具：Flow 命令与工作区命令、全局参数、配置、输出格式和退出码，以及遗留的 mcp-server CLI 名称。
 ---
-
 # CLI 命令参考
 
 `sylvode` 是 Sylvode 的命令行工具，包含两类命令：
@@ -10,7 +9,7 @@ description: sylvode 命令行工具：Flow 命令与工作区命令、全局参
 - **Flow 命令** -- `features`、`objects`、`collections`、`records`、`collab`、`deliveries` -- 用于 Flow 对象、Collection、记录和协作诊断。
 - **工作区命令** -- `projects`、`work-items`、`comments`、`labels`、`sprints`、`search`、`files`、`operation-logs`、`tools` -- 用于项目、Issue 及工作区中的其他内容。
 
-每条命令都连接到一个正在运行的 Sylvode API；CLI 不保存任何本地状态。`sylvode` 没有 `serve` 命令：MCP 服务器通过 `mcp-server serve` 启动（参见 [MCP 服务器](../mcp-server/)）。
+每条命令都连接到一个正在运行的 Sylvode API；CLI 不保存任何本地状态。`sylvode` 没有 `serve` 命令：MCP 服务器通过 `mcp-server serve` 启动（参见 [MCP 服务器](/zh/sylvode/mcp-server/)）。
 
 ## 安装
 
@@ -36,7 +35,7 @@ workspace_id = "your-workspace-uuid"     # required
 
 除非用 `--config` 指定其他文件，否则使用相对于当前工作目录的 `config/sylvode.toml`。新文件不存在时会改用遗留的 `config/openpr.toml`，并在 stderr 上输出弃用警告；如果两者同时存在，命令会失败，直到用 `--config` 选定其中一个。
 
-CLI 通过 `cli` 传输方式出示令牌，而 Bot Token 只能在创建时指定的传输面上使用。请使用 `POST /api/v1/workspaces/{workspace_id}/bots` 并带上 `"transport_surface": "cli"` 创建令牌；参见 [Bot Token](../workspace/members#bot-tokens)。
+CLI 通过 `cli` 传输方式出示令牌，而 Bot Token 只能在创建时指定的传输面上使用。请使用 `POST /api/v1/workspaces/{workspace_id}/bots` 并带上 `"transport_surface": "cli"` 创建令牌；参见 [Bot Token](/zh/sylvode/workspace/#bot-tokens)。
 
 ## 全局参数
 
@@ -169,7 +168,7 @@ sylvode tools call --name forms.list --args-json '{"project_id":"<project-uuid>"
 warning: `mcp-server projects list` is deprecated; use `sylvode projects list` instead (the mcp-server CLI subcommands are not removed before Sylvode v2.0)
 ```
 
-`mcp-server serve` 不会发出警告。Flow 命令只存在于 `sylvode` 下。遗留的 CLI 名称在 Sylvode v2.0 之前不会移除；参见[从 OpenPR 迁移](../getting-started/migrating-from-openpr)。
+`mcp-server serve` 不会发出警告。Flow 命令只存在于 `sylvode` 下。遗留的 CLI 名称在 Sylvode v2.0 之前不会移除；参见[从 OpenPR 迁移](/zh/sylvode/getting-started/installation#migrating-from-openpr)。
 
 ## 脚本示例
 
@@ -184,6 +183,6 @@ echo "exit code: $?"
 
 ## 参见
 
-- [MCP 服务器](../mcp-server/) -- 工作区命令所调用的 MCP 工具
-- [配置](../configuration/) -- `[mcp]` 段
-- [API 参考](../api/) -- REST API
+- [MCP 服务器](/zh/sylvode/mcp-server/) -- 工作区命令所调用的 MCP 工具
+- [配置](/zh/sylvode/configuration/) -- `[mcp]` 段
+- [API 参考](/zh/sylvode/api/) -- REST API

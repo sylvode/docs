@@ -2,7 +2,6 @@
 title: პრობლემების მოგვარება
 description: Sylvode-ს გავრცელებული პრობლემების გადაწყვეტები -- კონფიგურაციის შეცდომები, მონაცემთა ბაზასთან კავშირი, ავთენტიფიკაცია, ბოტ-ტოკენები, Docker და Podman, MCP სერვერი და frontend.
 ---
-
 # პრობლემების მოგვარება
 
 ამ გვერდზე აღწერილია Sylvode-ს გაშვებისას წარმოქმნილი გავრცელებული პრობლემები და მათი გადაწყვეტები.
@@ -23,7 +22,7 @@ Error: configuration file not found at /path/./config/sylvode.toml. Sylvode is c
 
 არსებობს როგორც ახალი, ისე ძველი ფაილი, და Sylvode ჩუმად არცერთს არ ირჩევს.
 
-**გადაწყვეტა**: წაშალეთ ან დაარქივეთ ერთ-ერთი მათგანი, ან ცხადად გადაეცით `--config`. იხილეთ [OpenPR-დან მიგრაცია](../getting-started/migrating-from-openpr).
+**გადაწყვეტა**: წაშალეთ ან დაარქივეთ ერთ-ერთი მათგანი, ან ცხადად გადაეცით `--config`. იხილეთ [OpenPR-დან მიგრაცია](/ka/sylvode/getting-started/installation#migrating-from-openpr).
 
 ### გაშვება ჩავარდება "unknown field"-ით ან გამოუსადეგარი მნიშვნელობების სიით
 
@@ -70,7 +69,7 @@ docker compose exec postgres psql -U openpr -d openpr \
 
 ბოტ-ტოკენები ერთ სატრანსპორტო ზედაპირზეა მიბმული. ვებ-ინტერფეისში შექმნილი ტოკენი იყენებს `rest`-ს და უარყოფილია, როცა მას MCP სერვერის ან CLI-ის მეშვეობით წარადგენენ.
 
-**გადაწყვეტა**: შექმენით ტოკენი სწორი `transport_surface`-ით (`mcp_stdio`, `mcp_http`, `mcp_sse` ან `cli`); იხილეთ [ბოტ-ტოკენები](../workspace/members#bot-tokens).
+**გადაწყვეტა**: შექმენით ტოკენი სწორი `transport_surface`-ით (`mcp_stdio`, `mcp_http`, `mcp_sse` ან `cli`); იხილეთ [ბოტ-ტოკენები](/ka/sylvode/workspace/#bot-tokens).
 
 ## Docker / Podman
 

@@ -2,7 +2,6 @@
 title: WAF Übersicht
 description: "WAF ist eine hochleistungsfähige Web Application Firewall, die auf Pingora aufgebaut ist. Multi-Phasen-Erkennungspipeline mit YAML-Regeln, OWASP CRS, ModSecurity-Import, CrowdSec-Integration, WASM-Plugins, Cluster-Modus und einer Vue 3 Admin-UI."
 ---
-
 # WAF
 
 **WAF** ist eine produktionsbereite Web Application Firewall-Proxy, die auf [Pingora](https://github.com/cloudflare/pingora) (Cloudflares Rust-HTTP-Proxy-Bibliothek) aufgebaut ist. Sie kombiniert eine 16-Phasen-Angriffserkennung, eine Rhai-Scripting-Engine, OWASP CRS-Unterstützung, ModSecurity-Regelimport, CrowdSec-Integration, WASM-Plugins und eine Vue 3 Admin-UI in einer einzigen bereitstellbaren Binärdatei.
@@ -109,28 +108,28 @@ docker compose up -d
 
 Admin-UI: `http://localhost:9527` (Standard-Anmeldedaten: `admin` / `admin`)
 
-Weitere Methoden, einschließlich Cargo-Installation und Erstellen aus dem Quellcode, finden Sie im [Installationsleitfaden](./getting-started/installation).
+Weitere Methoden, einschließlich Cargo-Installation und Erstellen aus dem Quellcode, finden Sie im [Installationsleitfaden](/de/waf/getting-started/installation).
 
 ## Dokumentations-Abschnitte
 
 | Abschnitt | Beschreibung |
 |-----------|-------------|
-| [Installation](./getting-started/installation) | WAF via Docker, Cargo oder Quellcode installieren |
-| [Schnellstart](./getting-started/quickstart) | WAF in 5 Minuten zum Schutz Ihrer App bringen |
-| [Regel-Engine](./rules/) | Funktionsweise der YAML-Regel-Engine |
-| [YAML-Syntax](./rules/yaml-syntax) | Vollständige YAML-Regelschema-Referenz |
-| [Eingebaute Regeln](./rules/builtin-rules) | OWASP CRS, ModSecurity, CVE-Patches |
-| [Benutzerdefinierte Regeln](./rules/custom-rules) | Eigene Erkennungsregeln schreiben |
-| [Gateway](./gateway/) | Pingora Reverse-Proxy-Übersicht |
-| [Reverse-Proxy](./gateway/reverse-proxy) | Backend-Routing und Load-Balancing |
-| [SSL/TLS](./gateway/ssl-tls) | HTTPS, Let's Encrypt, HTTP/3 |
-| [Cluster-Modus](./cluster/) | Multi-Knoten-Bereitstellungsübersicht |
-| [Cluster-Bereitstellung](./cluster/deployment) | Schritt-für-Schritt-Cluster-Einrichtung |
-| [Admin-UI](./admin-ui/) | Vue 3 Management-Dashboard |
-| [Konfiguration](./configuration/) | Konfigurationsübersicht |
-| [Konfigurationsreferenz](./configuration/reference) | Jeder TOML-Schlüssel dokumentiert |
-| [CLI-Referenz](./cli/) | Alle CLI-Befehle und Unterbefehle |
-| [Fehlerbehebung](./troubleshooting/) | Häufige Probleme und Lösungen |
+| [Installation](/de/waf/getting-started/installation) | WAF via Docker, Cargo oder Quellcode installieren |
+| [Schnellstart](/de/waf/getting-started/installation#quickstart) | WAF in 5 Minuten zum Schutz Ihrer App bringen |
+| [Regel-Engine](/de/waf/rules/) | Funktionsweise der YAML-Regel-Engine |
+| [YAML-Syntax](/de/waf/rules/#yaml-syntax) | Vollständige YAML-Regelschema-Referenz |
+| [Eingebaute Regeln](/de/waf/rules/#builtin-rules) | OWASP CRS, ModSecurity, CVE-Patches |
+| [Benutzerdefinierte Regeln](/de/waf/rules/#custom-rules) | Eigene Erkennungsregeln schreiben |
+| [Gateway](/de/waf/gateway/) | Pingora Reverse-Proxy-Übersicht |
+| [Reverse-Proxy](/de/waf/gateway/#reverse-proxy) | Backend-Routing und Load-Balancing |
+| [SSL/TLS](/de/waf/gateway/#ssl-tls) | HTTPS, Let's Encrypt, HTTP/3 |
+| [Cluster-Modus](/de/waf/cluster/) | Multi-Knoten-Bereitstellungsübersicht |
+| [Cluster-Bereitstellung](/de/waf/cluster/#deployment) | Schritt-für-Schritt-Cluster-Einrichtung |
+| [Admin-UI](/de/waf/admin-ui/) | Vue 3 Management-Dashboard |
+| [Konfiguration](/de/waf/configuration/) | Konfigurationsübersicht |
+| [Konfigurationsreferenz](/de/waf/configuration/#reference) | Jeder TOML-Schlüssel dokumentiert |
+| [CLI-Referenz](/de/waf/cli/) | Alle CLI-Befehle und Unterbefehle |
+| [Fehlerbehebung](/de/waf/troubleshooting/) | Häufige Probleme und Lösungen |
 
 ## Projektinformationen
 

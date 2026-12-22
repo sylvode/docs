@@ -2,7 +2,6 @@
 title: مرجع الإعدادات
 description: يقرأ Sylvode كل إعداد من ملف TOML واحد (config/sylvode.toml) ولا يقرأ أي متغيرات بيئة. مرجع لكل قسم، ولملفات compose، ولمتغيرات compose، وللتسجيل.
 ---
-
 # مرجع الإعدادات
 
 **ملف TOML واحد، دون متغيرات بيئة.** تقرأ الملفات التنفيذية `api` و`worker` و`mcp-server` و`sylvode` كل إعداد من ملف إعدادات واحد، ولا تقرأ أي متغير بيئة على الإطلاق.
@@ -46,7 +45,7 @@ openssl rand -hex 32
 يؤدي تدوير `auth.jwt_secret` إلى إبطال كل رمز وصول وتحديث صادر.
 
 ::: warning مفتاح متقاعد
-أُزيل `mcp.auth_token`، وهو السر الوارد المشترك القديم لخادم MCP. يُرفض عند بدء التشغيل أي ملف لا يزال يحتوي عليه: احذف السطر. يصادق مستدعو HTTP وSSE الآن برمز البوت الخاص بكل منهم (راجع [خادم MCP](../mcp-server/#authentication)).
+أُزيل `mcp.auth_token`، وهو السر الوارد المشترك القديم لخادم MCP. يُرفض عند بدء التشغيل أي ملف لا يزال يحتوي عليه: احذف السطر. يصادق مستدعو HTTP وSSE الآن برمز البوت الخاص بكل منهم (راجع [خادم MCP](/ar/sylvode/mcp-server/#authentication)).
 :::
 
 ### مثال: الـ API والـ worker
@@ -133,10 +132,10 @@ allow_private = false
 | `SYLVODE_RUNTIME_BASE` | `debian:bookworm-slim`؛ ويطابقه `scripts/start.sh` مع مضيف Debian | صورة التشغيل الأساسية لـ `Dockerfile.prebuilt`؛ يجب أن تتضمن glibc لا يقل حداثة عن الموجود على المضيف |
 | `SYLVODE_FRONTEND_DOCKERFILE` | `Dockerfile` | يقدّم `Dockerfile.prebuilt` مجلد `frontend/build` موجودًا مسبقًا بدلًا من البناء |
 | `SYLVODE_APP_CONFIG_PATH`، `SYLVODE_MCP_CONFIG_PATH` | `./config/sylvode.compose.toml`، `./config/sylvode.compose.mcp.toml` | ملفات الإعدادات المراد تركيبها؛ يعيّنها `scripts/start.sh` |
-| `SYLVODE_WEBHOOK_PORT`، `SYLVODE_WEBHOOK_IMAGE`، `SYLVODE_WEBHOOK_CONFIG` | `9090`، `ghcr.io/sylvode/sylvode-webhook:latest`، `./config/sylvode-webhook.example.toml` | الخدمة الاختيارية `webhook` ضمن الملف الشخصي `connectors`؛ لا يوجد اسم الصورة هذا إلا بدءًا من أول إصدار من Sylvode Webhook بعد 0.3.3، راجع [النشر باستخدام Docker](../deployment/docker#webhook) |
+| `SYLVODE_WEBHOOK_PORT`، `SYLVODE_WEBHOOK_IMAGE`، `SYLVODE_WEBHOOK_CONFIG` | `9090`، `ghcr.io/sylvode/sylvode-webhook:latest`، `./config/sylvode-webhook.example.toml` | الخدمة الاختيارية `webhook` ضمن الملف الشخصي `connectors`؛ لا يوجد اسم الصورة هذا إلا بدءًا من أول إصدار من Sylvode Webhook بعد 0.3.3، راجع [النشر باستخدام Docker](/ar/sylvode/deployment/#webhook) |
 | `SYLVODE_COMPOSE_STAGED` | `0` | القيمة `1` تجعل `scripts/start.sh` يشغّل الخدمات واحدة تلو الأخرى (لـ podman-compose) |
 
-لا يزال `scripts/start.sh` يقرأ الأسماء القديمة `OPENPR_*` و`MCP_SERVER_PORT`، مع تحذير إهمال؛ راجع [الترحيل من OpenPR](../getting-started/migrating-from-openpr).
+لا يزال `scripts/start.sh` يقرأ الأسماء القديمة `OPENPR_*` و`MCP_SERVER_PORT`، مع تحذير إهمال؛ راجع [الترحيل من OpenPR](/ar/sylvode/getting-started/installation#migrating-from-openpr).
 
 ## التسجيل
 
@@ -153,6 +152,6 @@ output = "stderr"
 
 ## الخطوات التالية
 
-- [النشر عبر Docker](../deployment/docker) -- مكدس compose
-- [النشر في بيئة الإنتاج](../deployment/production) -- الوكيل العكسي والأسرار والنسخ الاحتياطية
-- [التثبيت](../getting-started/installation) -- البدء
+- [النشر عبر Docker](/ar/sylvode/deployment/#docker) -- مكدس compose
+- [النشر في بيئة الإنتاج](/ar/sylvode/deployment/#production) -- الوكيل العكسي والأسرار والنسخ الاحتياطية
+- [التثبيت](/ar/sylvode/getting-started/installation) -- البدء

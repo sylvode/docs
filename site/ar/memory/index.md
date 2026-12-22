@@ -2,7 +2,6 @@
 title: نظرة عامة على Memory
 description: "Memory هو محرك ذاكرة دلالية محلي أولاً لوكلاء الترميز. يوفر التضمين وإعادة الترتيب والبحث المتجهي وضوابط الحوكمة ودعم التطور وتكامل بروتوكول MCP."
 ---
-
 # Memory
 
 **Memory** هو محرك ذاكرة دلالية محلي أولاً، مصمم لوكلاء الترميز. يجمع بين الاسترجاع القائم على التضمين وإعادة الترتيب وضوابط الحوكمة والتطور القابل للقياس في مكوّن واحد متوافق مع MCP. يأتي Memory كخادم مستقل (`memoryd`) يتواصل عبر stdio أو HTTP، مما يجعله متوافقاً مع Codex وClaude Code وOpenClaw وSylvode وأي عميل MCP آخر.
@@ -98,7 +97,7 @@ PRX_MEMORY_DB=./data/memory-db.json \
 cargo install memory-mcp
 ```
 
-راجع [دليل التثبيت](./getting-started/installation) لجميع الطرق وخيارات الإعداد.
+راجع [دليل التثبيت](/ar/memory/getting-started/installation) لجميع الطرق وخيارات الإعداد.
 
 ## حزم مساحة العمل
 
@@ -116,16 +115,16 @@ cargo install memory-mcp
 
 | القسم | الوصف |
 |-------|-------|
-| [التثبيت](./getting-started/installation) | البناء من المصدر أو التثبيت عبر Cargo |
-| [البدء السريع](./getting-started/quickstart) | تشغيل Memory في 5 دقائق |
-| [محرك التضمين](./embedding/) | مزودو التضمين ومعالجة الدفعات |
-| [النماذج المدعومة](./embedding/models) | نماذج متوافقة مع OpenAI وJina وGemini |
-| [محرك إعادة الترتيب](./reranking/) | خط أنابيب إعادة الترتيب في المرحلة الثانية |
-| [واجهات التخزين](./storage/) | JSON وSQLite والبحث المتجهي |
-| [تكامل MCP](./mcp/) | بروتوكول MCP والأدوات والموارد والقوالب |
-| [مرجع Rust API](./api/) | واجهة برمجة المكتبة لتضمين Memory في مشاريع Rust |
-| [الإعداد](./configuration/) | جميع متغيرات البيئة والملفات الشخصية |
-| [استكشاف الأخطاء](./troubleshooting/) | المشكلات الشائعة والحلول |
+| [التثبيت](/ar/memory/getting-started/installation) | البناء من المصدر أو التثبيت عبر Cargo |
+| [البدء السريع](/ar/memory/getting-started/installation#quickstart) | تشغيل Memory في 5 دقائق |
+| [محرك التضمين](/ar/memory/embedding/) | مزودو التضمين ومعالجة الدفعات |
+| [النماذج المدعومة](/ar/memory/embedding/#embedding-models) | نماذج متوافقة مع OpenAI وJina وGemini |
+| [محرك إعادة الترتيب](/ar/memory/embedding/#reranking) | خط أنابيب إعادة الترتيب في المرحلة الثانية |
+| [واجهات التخزين](/ar/memory/storage/) | JSON وSQLite والبحث المتجهي |
+| [تكامل MCP](/ar/memory/mcp/) | بروتوكول MCP والأدوات والموارد والقوالب |
+| [مرجع Rust API](/ar/memory/mcp/#api) | واجهة برمجة المكتبة لتضمين Memory في مشاريع Rust |
+| [الإعداد](/ar/memory/configuration/) | جميع متغيرات البيئة والملفات الشخصية |
+| [استكشاف الأخطاء](/ar/memory/troubleshooting/) | المشكلات الشائعة والحلول |
 
 ## معلومات المشروع
 

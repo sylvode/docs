@@ -2,7 +2,6 @@
 title: Referencia de Configuración
 description: "Referencia completa de la configuración de Email incluyendo ajustes de transporte, opciones de almacenamiento, políticas de adjuntos, variables de entorno y ajuste de runtime."
 ---
-
 # Referencia de Configuración
 
 Esta página es la referencia completa de todas las opciones de configuración, variables de entorno y ajustes de runtime de Email.
@@ -187,6 +186,6 @@ Email genera logs estructurados a stderr en el formato:
 
 ## Siguientes Pasos
 
-- [Instalación](../getting-started/installation) -- Configura Email
-- [Gestión de Cuentas](../accounts/) -- Configura cuentas y características
-- [Resolución de Problemas](../troubleshooting/) -- Resuelve problemas de configuración
+- [Instalación](/es/email/getting-started/installation) -- Configura Email
+- [Gestión de Cuentas](/es/email/accounts/) -- Configura cuentas y características
+- [Resolución de Problemas](/es/email/troubleshooting/) -- Resuelve problemas de configuración

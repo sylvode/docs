@@ -2,7 +2,6 @@
 title: Memory 概要
 description: "Memoryはコーディングエージェント向けのローカルファースト型セマンティックメモリエンジンです。埋め込み、リランキング、ベクトル検索、ガバナンス制御、進化サポート、MCPプロトコル統合を提供します。"
 ---
-
 # Memory
 
 **Memory** はコーディングエージェント向けに設計されたローカルファースト型セマンティックメモリエンジンです。埋め込みベースの検索、リランキング、ガバナンス制御、測定可能な進化機能を単一のMCP互換コンポーネントに統合しています。Memoryはスタンドアロンデーモンとしてシップされており（`memoryd`）、stdioまたはHTTPで通信します。Codex、Claude Code、OpenClaw、Sylvode、その他のMCPクライアントと互換性があります。
@@ -98,7 +97,7 @@ PRX_MEMORY_DB=./data/memory-db.json \
 cargo install memory-mcp
 ```
 
-詳細なメソッドと設定オプションについては[インストールガイド](./getting-started/installation)を参照してください。
+詳細なメソッドと設定オプションについては[インストールガイド](/ja/memory/getting-started/installation)を参照してください。
 
 ## ワークスペースクレート
 
@@ -116,16 +115,16 @@ cargo install memory-mcp
 
 | セクション | 説明 |
 |-----------|------|
-| [インストール](./getting-started/installation) | ソースからビルドするかCargoでインストール |
-| [クイックスタート](./getting-started/quickstart) | 5分でMemoryを起動 |
-| [埋め込みエンジン](./embedding/) | 埋め込みプロバイダとバッチ処理 |
-| [サポートモデル](./embedding/models) | OpenAI互換、Jina、Geminiモデル |
-| [リランキングエンジン](./reranking/) | 第2段階リランキングパイプライン |
-| [ストレージバックエンド](./storage/) | JSON、SQLite、ベクトル検索 |
-| [MCP統合](./mcp/) | MCPプロトコル、ツール、リソース、テンプレート |
-| [Rust APIリファレンス](./api/) | RustプロジェクトにMemoryを埋め込むためのライブラリAPI |
-| [設定](./configuration/) | すべての環境変数とプロファイル |
-| [トラブルシューティング](./troubleshooting/) | 一般的な問題と解決策 |
+| [インストール](/ja/memory/getting-started/installation) | ソースからビルドするかCargoでインストール |
+| [クイックスタート](/ja/memory/getting-started/installation#quickstart) | 5分でMemoryを起動 |
+| [埋め込みエンジン](/ja/memory/embedding/) | 埋め込みプロバイダとバッチ処理 |
+| [サポートモデル](/ja/memory/embedding/#embedding-models) | OpenAI互換、Jina、Geminiモデル |
+| [リランキングエンジン](/ja/memory/embedding/#reranking) | 第2段階リランキングパイプライン |
+| [ストレージバックエンド](/ja/memory/storage/) | JSON、SQLite、ベクトル検索 |
+| [MCP統合](/ja/memory/mcp/) | MCPプロトコル、ツール、リソース、テンプレート |
+| [Rust APIリファレンス](/ja/memory/mcp/#api) | RustプロジェクトにMemoryを埋め込むためのライブラリAPI |
+| [設定](/ja/memory/configuration/) | すべての環境変数とプロファイル |
+| [トラブルシューティング](/ja/memory/troubleshooting/) | 一般的な問題と解決策 |
 
 ## プロジェクト情報
 

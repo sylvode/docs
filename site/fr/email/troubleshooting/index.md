@@ -2,7 +2,6 @@
 title: Dépannage
 description: "Solutions aux problèmes courants de Email : erreurs OAuth, échecs de synchronisation IMAP, problèmes d'envoi SMTP, erreurs SQLite et problèmes de plugins WASM."
 ---
-
 # Dépannage
 
 Cette page couvre les problèmes les plus courants rencontrés lors de l'exécution de Email, ainsi que leurs causes et solutions.
@@ -341,6 +340,6 @@ Si aucune des solutions ci-dessus ne résout votre problème :
 
 ## Étapes suivantes
 
-- [Référence de configuration](../configuration/) -- Vérifier tous les paramètres
-- [Authentification OAuth](../accounts/oauth) -- Résoudre les problèmes spécifiques à OAuth
-- [Stockage SQLite](../storage/) -- Maintenance et récupération de la base de données
+- [Référence de configuration](/fr/email/configuration/) -- Vérifier tous les paramètres
+- [Authentification OAuth](/fr/email/accounts/#oauth) -- Résoudre les problèmes spécifiques à OAuth
+- [Stockage SQLite](/fr/email/storage/) -- Maintenance et récupération de la base de données

@@ -2,7 +2,6 @@
 title: 故障排除
 description: SD 常见问题的解决方案，包括签名更新、扫描性能、权限、误报、守护进程问题和内存使用。
 ---
-
 # 故障排除
 
 本页涵盖运行 SD 时最常遇到的问题，以及其原因和解决方案。
@@ -393,6 +392,6 @@ sd config set scan.timeout_per_file_ms 60000
 
 ## 后续步骤
 
-- 查阅[配置参考](../configuration/reference)以微调引擎行为
-- 了解[检测引擎](../detection/)以理解威胁识别方式
+- 查阅[配置参考](/zh/sd/configuration/#reference)以微调引擎行为
+- 了解[检测引擎](/zh/sd/detection/)以理解威胁识别方式
 - 设置[告警](../alerts/)以主动获取问题通知

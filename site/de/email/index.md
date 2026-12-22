@@ -2,7 +2,6 @@
 title: Email Übersicht
 description: "Email ist ein selbst gehostetes E-Mail-Client-Plugin in Rust. Unterstützt IMAP/SMTP, OAuth-Authentifizierung (Gmail/Outlook), SQLite-Speicher, WASM-Plugin-Integration und produktionsgehärteten Postausgang mit Wiederholungslogik."
 ---
-
 # Email
 
 **Email** ist ein selbst gehostetes E-Mail-Client-Plugin in Rust mit SQLite-Persistenz und produktionsgehärteten Primitiven. Es bietet IMAP-Posteingangs-Synchronisation, SMTP-Versand mit einer atomaren Postausgangs-Pipeline, OAuth 2.0-Authentifizierung für Gmail und Outlook, Anhang-Governance und eine WASM-Plugin-Schnittstelle für die Integration in das PRX-Ökosystem.
@@ -98,22 +97,22 @@ Oder als Abhängigkeit in der `Cargo.toml` hinzufügen:
 prx_email = { git = "https://github.com/sylvode/email.git" }
 ```
 
-Vollständige Setup-Anweisungen einschließlich WASM-Plugin-Kompilierung finden sich im [Installationshandbuch](./getting-started/installation).
+Vollständige Setup-Anweisungen einschließlich WASM-Plugin-Kompilierung finden sich im [Installationshandbuch](/de/email/getting-started/installation).
 
 ## Dokumentationsabschnitte
 
 | Abschnitt | Beschreibung |
 |-----------|-------------|
-| [Installation](./getting-started/installation) | Email installieren, Abhängigkeiten konfigurieren und WASM-Plugin bauen |
-| [Schnellstart](./getting-started/quickstart) | Erstes Konto einrichten und E-Mail in 5 Minuten senden |
-| [Kontoverwaltung](./accounts/) | E-Mail-Konten hinzufügen, konfigurieren und verwalten |
-| [IMAP-Konfiguration](./accounts/imap) | IMAP-Server-Einstellungen, TLS und Ordner-Synchronisation |
-| [SMTP-Konfiguration](./accounts/smtp) | SMTP-Server-Einstellungen, TLS und Sende-Pipeline |
-| [OAuth-Authentifizierung](./accounts/oauth) | OAuth 2.0-Setup für Gmail und Outlook |
-| [SQLite-Speicher](./storage/) | Datenbankschema, WAL-Modus, Leistungsoptimierung und Wartung |
-| [WASM-Plugins](./plugins/) | WASM-Plugin mit WIT-Host-Calls bauen und bereitstellen |
-| [Konfigurationsreferenz](./configuration/) | Alle Umgebungsvariablen, Laufzeiteinstellungen und Richtlinienoptionen |
-| [Fehlerbehebung](./troubleshooting/) | Häufige Probleme und Lösungen |
+| [Installation](/de/email/getting-started/installation) | Email installieren, Abhängigkeiten konfigurieren und WASM-Plugin bauen |
+| [Schnellstart](/de/email/getting-started/installation#quickstart) | Erstes Konto einrichten und E-Mail in 5 Minuten senden |
+| [Kontoverwaltung](/de/email/accounts/) | E-Mail-Konten hinzufügen, konfigurieren und verwalten |
+| [IMAP-Konfiguration](/de/email/accounts/#imap) | IMAP-Server-Einstellungen, TLS und Ordner-Synchronisation |
+| [SMTP-Konfiguration](/de/email/accounts/#smtp) | SMTP-Server-Einstellungen, TLS und Sende-Pipeline |
+| [OAuth-Authentifizierung](/de/email/accounts/#oauth) | OAuth 2.0-Setup für Gmail und Outlook |
+| [SQLite-Speicher](/de/email/storage/) | Datenbankschema, WAL-Modus, Leistungsoptimierung und Wartung |
+| [WASM-Plugins](/de/email/storage/#plugins) | WASM-Plugin mit WIT-Host-Calls bauen und bereitstellen |
+| [Konfigurationsreferenz](/de/email/configuration/) | Alle Umgebungsvariablen, Laufzeiteinstellungen und Richtlinienoptionen |
+| [Fehlerbehebung](/de/email/troubleshooting/) | Häufige Probleme und Lösungen |
 
 ## Projektinfo
 

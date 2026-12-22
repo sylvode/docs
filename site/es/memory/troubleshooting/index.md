@@ -2,7 +2,6 @@
 title: Resolución de Problemas
 description: "Problemas comunes de Memory y soluciones para configuración, embedding, reranking, almacenamiento e integración MCP."
 ---
-
 # Resolución de Problemas
 
 Esta página cubre los problemas comunes encontrados al ejecutar Memory, junto con sus causas y soluciones.

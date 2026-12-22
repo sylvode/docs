@@ -2,7 +2,6 @@
 title: Resolución de Problemas
 description: "Soluciones para los problemas más comunes de WAF, incluyendo conexión a la base de datos, carga de reglas, falsos positivos, sincronización del clúster, certificados SSL y ajuste de rendimiento."
 ---
-
 # Resolución de Problemas
 
 Esta página cubre los problemas más comunes al ejecutar WAF, junto con sus causas y soluciones.
@@ -343,6 +342,6 @@ Si ninguna de las soluciones anteriores resuelve tu problema:
 
 ## Próximos Pasos
 
-- [Referencia de Configuración](../configuration/reference) -- Ajustar todos los ajustes
-- [Motor de Reglas](../rules/) -- Comprender cómo se evalúan las reglas
-- [Modo Clúster](../cluster/) -- Resolución de problemas específicos del clúster
+- [Referencia de Configuración](/es/waf/configuration/#reference) -- Ajustar todos los ajustes
+- [Motor de Reglas](/es/waf/rules/) -- Comprender cómo se evalúan las reglas
+- [Modo Clúster](/es/waf/cluster/) -- Resolución de problemas específicos del clúster

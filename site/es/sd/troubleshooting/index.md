@@ -2,7 +2,6 @@
 title: Resolución de Problemas
 description: "Soluciones para los problemas más comunes de SD, incluyendo actualizaciones de firmas, rendimiento de escaneo, permisos, falsos positivos, problemas del demonio y uso de memoria."
 ---
-
 # Resolución de Problemas
 
 Esta página cubre los problemas más comunes al ejecutar SD, junto con sus causas y soluciones.
@@ -393,6 +392,6 @@ Si ninguna de las soluciones anteriores resuelve tu problema:
 
 ## Próximos Pasos
 
-- Revisa la [Referencia de Configuración](../configuration/reference) para ajustar el comportamiento del motor
-- Aprende sobre el [Motor de Detección](../detection/) para entender cómo se identifican las amenazas
+- Revisa la [Referencia de Configuración](/es/sd/configuration/#reference) para ajustar el comportamiento del motor
+- Aprende sobre el [Motor de Detección](/es/sd/detection/) para entender cómo se identifican las amenazas
 - Configura las [Alertas](../alerts/) para recibir notificaciones proactivas de problemas

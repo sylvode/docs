@@ -2,7 +2,6 @@
 title: Dist 개요
 description: "Dist는 셀프호스팅 멀티 플랫폼 앱 배포 플랫폼입니다. iOS, Android, macOS, Windows, Linux 빌드를 업로드하고, QR 코드가 있는 설치 페이지를 생성하고, 깔끔한 관리 패널을 통해 릴리스를 관리합니다."
 ---
-
 # Dist
 
 **Dist** (分发, 중국어로 "배포"를 의미)는 iOS, Android, macOS, Windows, Linux를 위한 셀프호스팅 앱 배포 플랫폼입니다. 빌드를 업로드하고, QR 코드가 있는 설치 페이지를 제공하고, 깔끔한 관리 패널을 통해 릴리스를 관리합니다 -- 내장된 프론트엔드와 SQLite 스토리지가 있는 단일 Go 바이너리에서 모두 가능합니다.
@@ -98,28 +97,28 @@ docker run -d --name dist -p 8000:8000 dist/dist:latest
 
 `http://localhost:8000/admin`을 방문하고 토큰 `dev-admin-token`으로 로그인합니다.
 
-Docker Compose, 소스 빌드, 프로덕션 설정은 [설치 가이드](./getting-started/installation)를 참조하세요.
+Docker Compose, 소스 빌드, 프로덕션 설정은 [설치 가이드](/ko/dist/getting-started/installation)를 참조하세요.
 
 ## 문서 섹션
 
 | 섹션 | 설명 |
 |------|------|
-| [설치](./getting-started/installation) | Docker로 Dist 설치 또는 소스에서 빌드 |
-| [빠른 시작](./getting-started/quickstart) | 5분 안에 Dist 실행 및 첫 번째 빌드 업로드 |
-| [제품 관리](./products/) | 멀티 플랫폼 제품 생성 및 관리 |
-| [플랫폼 변형](./products/variants) | iOS, Android, 데스크탑 변형 설정 |
-| [릴리스 관리](./products/releases) | 릴리스 업로드, 버전 관리, 관리 |
-| [배포 개요](./distribution/) | Dist가 최종 사용자에게 앱을 배포하는 방법 |
-| [iOS 배포](./distribution/ios) | iOS OTA 설치, 매니페스트 생성, UDID 바인딩 |
-| [Android 배포](./distribution/android) | Android APK 배포 |
-| [데스크탑 배포](./distribution/desktop) | macOS, Windows, Linux 배포 |
-| [API 개요](./api/) | REST API 레퍼런스 |
-| [업로드 API](./api/upload) | API 또는 CI/CD를 통해 빌드 업로드 |
-| [관리 API](./api/admin) | 전체 관리 API 레퍼런스 |
-| [설정](./configuration/) | 모든 설정 옵션 |
-| [Docker 배포](./deployment/docker) | Docker 및 Docker Compose 배포 |
-| [프로덕션 배포](./deployment/production) | 리버스 프록시, TLS, 백업, 모니터링 |
-| [문제 해결](./troubleshooting/) | 일반적인 문제와 해결책 |
+| [설치](/ko/dist/getting-started/installation) | Docker로 Dist 설치 또는 소스에서 빌드 |
+| [빠른 시작](/ko/dist/getting-started/installation#quickstart) | 5분 안에 Dist 실행 및 첫 번째 빌드 업로드 |
+| [제품 관리](/ko/dist/products/) | 멀티 플랫폼 제품 생성 및 관리 |
+| [플랫폼 변형](/ko/dist/products/#variants) | iOS, Android, 데스크탑 변형 설정 |
+| [릴리스 관리](/ko/dist/products/#releases) | 릴리스 업로드, 버전 관리, 관리 |
+| [배포 개요](/ko/dist/distribution/) | Dist가 최종 사용자에게 앱을 배포하는 방법 |
+| [iOS 배포](/ko/dist/distribution/#ios) | iOS OTA 설치, 매니페스트 생성, UDID 바인딩 |
+| [Android 배포](/ko/dist/distribution/#android) | Android APK 배포 |
+| [데스크탑 배포](/ko/dist/distribution/#desktop) | macOS, Windows, Linux 배포 |
+| [API 개요](/ko/dist/api/) | REST API 레퍼런스 |
+| [업로드 API](/ko/dist/api/#upload) | API 또는 CI/CD를 통해 빌드 업로드 |
+| [관리 API](/ko/dist/api/#admin) | 전체 관리 API 레퍼런스 |
+| [설정](/ko/dist/deployment/#configuration) | 모든 설정 옵션 |
+| [Docker 배포](/ko/dist/deployment/#docker) | Docker 및 Docker Compose 배포 |
+| [프로덕션 배포](/ko/dist/deployment/#production) | 리버스 프록시, TLS, 백업, 모니터링 |
+| [문제 해결](/ko/dist/troubleshooting/) | 일반적인 문제와 해결책 |
 
 ## 프로젝트 정보
 

@@ -2,7 +2,6 @@
 title: Memory Übersicht
 description: "Memory ist eine lokale semantische Speicher-Engine für Coding-Agenten. Bietet Embedding, Reranking, Vektorssuche, Governance-Kontrollen, Evolution und MCP-Protokoll-Integration."
 ---
-
 # Memory
 
 **Memory** ist eine lokale semantische Speicher-Engine für Coding-Agenten. Sie kombiniert Embedding-basiertes Retrieval, Reranking, Governance-Kontrollen und messbare Evolution in einer einzelnen MCP-kompatiblen Komponente. Memory wird als eigenständiger Daemon (`memoryd`) geliefert, der über stdio oder HTTP kommuniziert und mit Codex, Claude Code, OpenClaw, Sylvode und jedem anderen MCP-Client kompatibel ist.
@@ -94,7 +93,7 @@ Oder über Cargo installieren:
 cargo install memory-mcp
 ```
 
-Siehe den [Installationsleitfaden](./getting-started/installation) für alle Methoden und Konfigurationsoptionen.
+Siehe den [Installationsleitfaden](/de/memory/getting-started/installation) für alle Methoden und Konfigurationsoptionen.
 
 ## Workspace-Crates
 
@@ -112,16 +111,16 @@ Siehe den [Installationsleitfaden](./getting-started/installation) für alle Met
 
 | Abschnitt | Beschreibung |
 |-----------|-------------|
-| [Installation](./getting-started/installation) | Aus dem Quellcode erstellen oder über Cargo installieren |
-| [Schnellstart](./getting-started/quickstart) | Memory in 5 Minuten zum Laufen bringen |
-| [Embedding-Engine](./embedding/) | Embedding-Provider und Stapelverarbeitung |
-| [Unterstützte Modelle](./embedding/models) | OpenAI-kompatibel, Jina, Gemini-Modelle |
-| [Reranking-Engine](./reranking/) | Zweistufige Reranking-Pipeline |
-| [Speicher-Backends](./storage/) | JSON, SQLite und Vektorsuche |
-| [MCP-Integration](./mcp/) | MCP-Protokoll, Tools, Ressourcen und Vorlagen |
-| [Rust-API-Referenz](./api/) | Bibliotheks-API zum Einbetten von Memory in Rust-Projekte |
-| [Konfiguration](./configuration/) | Alle Umgebungsvariablen und Profile |
-| [Fehlerbehebung](./troubleshooting/) | Häufige Probleme und Lösungen |
+| [Installation](/de/memory/getting-started/installation) | Aus dem Quellcode erstellen oder über Cargo installieren |
+| [Schnellstart](/de/memory/getting-started/installation#quickstart) | Memory in 5 Minuten zum Laufen bringen |
+| [Embedding-Engine](/de/memory/embedding/) | Embedding-Provider und Stapelverarbeitung |
+| [Unterstützte Modelle](/de/memory/embedding/#embedding-models) | OpenAI-kompatibel, Jina, Gemini-Modelle |
+| [Reranking-Engine](/de/memory/embedding/#reranking) | Zweistufige Reranking-Pipeline |
+| [Speicher-Backends](/de/memory/storage/) | JSON, SQLite und Vektorsuche |
+| [MCP-Integration](/de/memory/mcp/) | MCP-Protokoll, Tools, Ressourcen und Vorlagen |
+| [Rust-API-Referenz](/de/memory/mcp/#api) | Bibliotheks-API zum Einbetten von Memory in Rust-Projekte |
+| [Konfiguration](/de/memory/configuration/) | Alle Umgebungsvariablen und Profile |
+| [Fehlerbehebung](/de/memory/troubleshooting/) | Häufige Probleme und Lösungen |
 
 ## Projektinfo
 

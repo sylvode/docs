@@ -2,7 +2,6 @@
 title: Konfigurationsreferenz
 description: "Vollständige Referenz für alle Memory-Umgebungsvariablen für Transport, Speicher, Embedding, Reranking, Governance und Beobachtbarkeit."
 ---
-
 # Konfigurationsreferenz
 
 Memory wird vollständig über Umgebungsvariablen konfiguriert. Diese Seite dokumentiert jede Variable nach Kategorie gruppiert.
@@ -138,6 +137,6 @@ PRX_ALERT_TOOL_ERROR_RATIO_CRIT=0.15
 
 ## Nächste Schritte
 
-- [Installation](../getting-started/installation) -- Memory erstellen und installieren
-- [MCP-Integration](../mcp/) -- MCP-Client konfigurieren
-- [Fehlerbehebung](../troubleshooting/) -- Häufige Konfigurationsprobleme
+- [Installation](/de/memory/getting-started/installation) -- Memory erstellen und installieren
+- [MCP-Integration](/de/memory/mcp/) -- MCP-Client konfigurieren
+- [Fehlerbehebung](/de/memory/troubleshooting/) -- Häufige Konfigurationsprobleme

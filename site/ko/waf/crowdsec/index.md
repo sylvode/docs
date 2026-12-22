@@ -2,7 +2,6 @@
 title: CrowdSec 통합
 description: "Bouncer 모드, AppSec 모드, 로그 푸셔를 포함한 WAF CrowdSec 위협 인텔리전스 통합 가이드."
 ---
-
 # CrowdSec 통합
 
 WAF는 [CrowdSec](https://www.crowdsec.net/)과 통합하여 커뮤니티 기반 위협 인텔리전스를 활용합니다. 세 가지 통합 모드를 지원합니다.
@@ -166,6 +165,6 @@ fallback_action = "log"    # log (권장) | block | allow
 
 ## 다음 단계
 
-- [관리자 UI](../admin-ui/) — 대시보드에서 CrowdSec 상태 모니터링
-- [문제 해결](../troubleshooting/) — CrowdSec 연결 문제 해결
-- [설정 레퍼런스](../configuration/reference) — CrowdSec 설정 옵션
+- [관리자 UI](/ko/waf/admin-ui/) — 대시보드에서 CrowdSec 상태 모니터링
+- [문제 해결](/ko/waf/troubleshooting/) — CrowdSec 연결 문제 해결
+- [설정 레퍼런스](/ko/waf/configuration/#reference) — CrowdSec 설정 옵션

@@ -2,7 +2,6 @@
 title: PRX 概要
 description: PRX は Rust で書かれた自己進化型 AI エージェントフレームワークです。19 チャネル、9 LLM プロバイダー、46 以上のツール、WASM プラグイン、3 層自己進化システムを搭載しています。
 ---
-
 # PRX
 
 **PRX** は、Rust で書かれた高性能な自己進化型 AI エージェントランタイムです。大規模言語モデルを 19 のメッセージングプラットフォームに接続し、46 以上の組み込みツールを提供し、WASM プラグイン拡張をサポートし、3 層の自己進化システムを通じて自律的に動作を改善します。
@@ -143,23 +142,23 @@ cargo install prx
 prx onboard
 ```
 
-Docker やソースからのビルドを含むすべての方法については、[インストールガイド](./getting-started/installation)を参照してください。
+Docker やソースからのビルドを含むすべての方法については、[インストールガイド](/ja/prx/getting-started/installation)を参照してください。
 
 ## ドキュメントセクション
 
 | セクション | 説明 |
 |---------|-------------|
-| [インストール](./getting-started/installation) | Linux、macOS、Windows WSL2 への PRX のインストール |
-| [クイックスタート](./getting-started/quickstart) | 5 分で PRX を起動する |
-| [オンボーディングウィザード](./getting-started/onboarding) | LLM プロバイダーと初期設定の構成 |
-| [チャネル](./channels/) | Telegram、Discord、Slack、その他 16 のプラットフォームへの接続 |
-| [プロバイダー](./providers/) | Anthropic、OpenAI、Gemini、Ollama などの設定 |
-| [ツール](./tools/) | シェル、ブラウザ、Git、メモリなど 46 以上の組み込みツール |
-| [自己進化](./self-evolution/) | L1/L2/L3 自律的改善システム |
-| [プラグイン (WASM)](./plugins/) | WebAssembly コンポーネントによる PRX の拡張 |
-| [設定](./config/) | 完全な設定リファレンスとホットリロード |
-| [セキュリティ](./security/) | ポリシーエンジン、サンドボックス、シークレット、脅威モデル |
-| [CLI リファレンス](./cli/) | `prx` バイナリの完全なコマンドリファレンス |
+| [インストール](/ja/prx/getting-started/installation) | Linux、macOS、Windows WSL2 への PRX のインストール |
+| [クイックスタート](/ja/prx/getting-started/quickstart) | 5 分で PRX を起動する |
+| [オンボーディングウィザード](/ja/prx/getting-started/quickstart#onboarding) | LLM プロバイダーと初期設定の構成 |
+| [チャネル](/ja/prx/channels/) | Telegram、Discord、Slack、その他 16 のプラットフォームへの接続 |
+| [プロバイダー](/ja/prx/providers/) | Anthropic、OpenAI、Gemini、Ollama などの設定 |
+| [ツール](/ja/prx/tools/) | シェル、ブラウザ、Git、メモリなど 46 以上の組み込みツール |
+| [自己進化](/ja/prx/self-evolution/) | L1/L2/L3 自律的改善システム |
+| [プラグイン (WASM)](/ja/prx/plugins/) | WebAssembly コンポーネントによる PRX の拡張 |
+| [設定](/ja/prx/config/) | 完全な設定リファレンスとホットリロード |
+| [セキュリティ](/ja/prx/security/) | ポリシーエンジン、サンドボックス、シークレット、脅威モデル |
+| [CLI リファレンス](/ja/prx/cli/) | `prx` バイナリの完全なコマンドリファレンス |
 
 ## プロジェクト情報
 

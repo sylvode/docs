@@ -2,7 +2,6 @@
 title: CrowdSec 集成
 description: WAF CrowdSec 集成，实现协作式威胁情报共享。Bouncer 模式内存决策缓存、AppSec 模式实时 HTTP 分析、日志推送器回馈社区情报。
 ---
-
 # CrowdSec 集成
 
 WAF 与 [CrowdSec](https://www.crowdsec.net/) 深度集成，将协作式社区威胁情报直接引入 WAF 检测流水线。不再仅仅依赖本地规则和启发式分析，WAF 能够借助 CrowdSec 网络 -- 数千台机器实时共享攻击信号 -- 拦截已知恶意 IP、检测应用层攻击，并将自身发现的安全事件回馈社区。
@@ -730,7 +729,7 @@ sudo cscli machines add waf-pusher --password "new-password" --force
 
 ## 下一步
 
-- [配置参考](../configuration/reference) -- 完整的 TOML 配置参考
-- [CLI 参考](../cli/) -- 所有 CLI 命令，包括 CrowdSec 子命令
-- [规则引擎](../rules/) -- CrowdSec 在检测流水线中的位置
-- [管理界面](../admin-ui/) -- 通过管理后台管理 CrowdSec
+- [配置参考](/zh/waf/configuration/#reference) -- 完整的 TOML 配置参考
+- [CLI 参考](/zh/waf/cli/) -- 所有 CLI 命令，包括 CrowdSec 子命令
+- [规则引擎](/zh/waf/rules/) -- CrowdSec 在检测流水线中的位置
+- [管理界面](/zh/waf/admin-ui/) -- 通过管理后台管理 CrowdSec

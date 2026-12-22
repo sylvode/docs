@@ -2,7 +2,6 @@
 title: 管理界面
 description: WAF Vue 3 管理仪表板。JWT + TOTP 认证、主机管理、规则管理、安全事件监控、实时 WebSocket 仪表板和通知配置。
 ---
-
 # 管理界面
 
 WAF 包含一个嵌入在二进制中的 Vue 3 + Tailwind CSS 管理仪表板，提供图形化界面用于管理主机、规则、证书、安全事件和集群状态。
@@ -191,6 +190,6 @@ cors_origins = ["https://admin.example.com"]
 
 ## 下一步
 
-- [快速开始](../getting-started/quickstart) —— 设置第一个受保护的主机
-- [配置参考](../configuration/reference) —— 管理安全设置
-- [CLI 参考](../cli/) —— 命令行替代管理方式
+- [快速开始](/zh/waf/getting-started/installation#quickstart) —— 设置第一个受保护的主机
+- [配置参考](/zh/waf/configuration/#reference) —— 管理安全设置
+- [CLI 参考](/zh/waf/cli/) —— 命令行替代管理方式

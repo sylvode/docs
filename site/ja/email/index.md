@@ -2,7 +2,6 @@
 title: Email 概要
 description: "EmailはRustで書かれたセルフホスト型メールクライアントプラグインです。IMAP/SMTP、OAuth認証（Gmail/Outlook）、SQLiteストレージ、WASM統合、プロダクション対応のアウトボックスとリトライロジックをサポートします。"
 ---
-
 # Email
 
 **Email** はSQLite永続化とプロダクション対応プリミティブを持つRustで書かれたセルフホスト型メールクライアントプラグインです。IMAPの受信トレイ同期、アトミックなアウトボックスパイプラインを持つSMTP送信、GmailとOutlookのためのOAuth 2.0認証、添付ファイルガバナンス、PRXエコシステムへの統合のためのWASMプラグインインターフェースを提供します。
@@ -98,22 +97,22 @@ cargo build --release
 prx_email = { git = "https://github.com/sylvode/email.git" }
 ```
 
-WASMプラグインのコンパイルを含む完全なセットアップ手順については[インストールガイド](./getting-started/installation)を参照してください。
+WASMプラグインのコンパイルを含む完全なセットアップ手順については[インストールガイド](/ja/email/getting-started/installation)を参照してください。
 
 ## ドキュメントセクション
 
 | セクション | 説明 |
 |-----------|------|
-| [インストール](./getting-started/installation) | Emailのインストール、依存関係の設定、WASMプラグインのビルド |
-| [クイックスタート](./getting-started/quickstart) | 最初のアカウントを設定して5分でメールを送信 |
-| [アカウント管理](./accounts/) | メールアカウントの追加、設定、管理 |
-| [IMAP設定](./accounts/imap) | IMAPサーバー設定、TLS、フォルダ同期 |
-| [SMTP設定](./accounts/smtp) | SMTPサーバー設定、TLS、送信パイプライン |
-| [OAuth認証](./accounts/oauth) | GmailとOutlookのOAuth 2.0セットアップ |
-| [SQLiteストレージ](./storage/) | データベーススキーマ、WALモード、パフォーマンスチューニング、メンテナンス |
-| [WASMプラグイン](./plugins/) | WITホスト呼び出しを持つWASMプラグインのビルドとデプロイ |
-| [設定リファレンス](./configuration/) | すべての環境変数、ランタイム設定、ポリシーオプション |
-| [トラブルシューティング](./troubleshooting/) | 一般的な問題と解決策 |
+| [インストール](/ja/email/getting-started/installation) | Emailのインストール、依存関係の設定、WASMプラグインのビルド |
+| [クイックスタート](/ja/email/getting-started/installation#quickstart) | 最初のアカウントを設定して5分でメールを送信 |
+| [アカウント管理](/ja/email/accounts/) | メールアカウントの追加、設定、管理 |
+| [IMAP設定](/ja/email/accounts/#imap) | IMAPサーバー設定、TLS、フォルダ同期 |
+| [SMTP設定](/ja/email/accounts/#smtp) | SMTPサーバー設定、TLS、送信パイプライン |
+| [OAuth認証](/ja/email/accounts/#oauth) | GmailとOutlookのOAuth 2.0セットアップ |
+| [SQLiteストレージ](/ja/email/storage/) | データベーススキーマ、WALモード、パフォーマンスチューニング、メンテナンス |
+| [WASMプラグイン](/ja/email/storage/#plugins) | WITホスト呼び出しを持つWASMプラグインのビルドとデプロイ |
+| [設定リファレンス](/ja/email/configuration/) | すべての環境変数、ランタイム設定、ポリシーオプション |
+| [トラブルシューティング](/ja/email/troubleshooting/) | 一般的な問題と解決策 |
 
 ## プロジェクト情報
 

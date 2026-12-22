@@ -2,7 +2,6 @@
 title: გვირაბის მიმოხილვა
 description: PRX-ის გვირაბის სისტემის მიმოხილვა ლოკალური აგენტის ინსტანციების გარე webhook-ებისთვის, არხებისა და სერვისებისთვის გამოქვეყნებისთვის.
 ---
-
 # გვირაბი და NAT-ის გავლა
 
 PRX აგენტებს ხშირად სჭირდებათ შემომავალი კავშირების მიღება -- GitHub-ის webhook callback-ები, Telegram-ის განახლებები, Slack-ის მოვლენები ან კვანძებს შორის კომუნიკაცია. NAT-ის ან firewall-ის უკან გაშვებისას, გვირაბის ქვესისტემა უზრუნველყოფს ავტომატურ შესვლას გვირაბის პროვაიდერთან გამავალი კავშირის დამყარებითა და საჯარო URL-ის თქვენს ლოკალურ PRX ინსტანციაზე მიბმით.
@@ -22,9 +21,9 @@ PRX-ს გააჩნია ოთხი გვირაბის ბექე
 
 | ბექენდი | პროვაიდერი | უფასო დონე | მორგებული დომენი | ავთენტიფიკაცია საჭირო | ნულოვანი ნდობა |
 |---------|-----------|------------|-----------------|----------------------|---------------|
-| [Cloudflare გვირაბი](./cloudflare) | Cloudflare | დიახ | დიახ (ზონით) | დიახ (`cloudflared`) | დიახ |
-| [Tailscale Funnel](./tailscale) | Tailscale | დიახ (პირადი) | MagicDNS-ით | დიახ (Tailscale ანგარიში) | დიახ |
-| [ngrok](./ngrok) | ngrok | დიახ (შეზღუდული) | დიახ (ფასიანი) | დიახ (auth ტოკენი) | არა |
+| [Cloudflare გვირაბი](#cloudflare) | Cloudflare | დიახ | დიახ (ზონით) | დიახ (`cloudflared`) | დიახ |
+| [Tailscale Funnel](#tailscale) | Tailscale | დიახ (პირადი) | MagicDNS-ით | დიახ (Tailscale ანგარიში) | დიახ |
+| [ngrok](#ngrok) | ngrok | დიახ (შეზღუდული) | დიახ (ფასიანი) | დიახ (auth ტოკენი) | არა |
 | მორგებული ბრძანება | ნებისმიერი | დამოკიდებულია | დამოკიდებულია | დამოკიდებულია | დამოკიდებულია |
 | None | -- | -- | -- | -- | -- |
 
@@ -95,9 +94,9 @@ max_failures = 3
 
 თითოეულ ბექენდს აქვს საკუთარი კონფიგურაციის სექცია. იხილეთ ინდივიდუალური ბექენდის გვერდები დეტალებისთვის:
 
-- [Cloudflare გვირაბი](./cloudflare) -- `[tunnel.cloudflare]`
-- [Tailscale Funnel](./tailscale) -- `[tunnel.tailscale]`
-- [ngrok](./ngrok) -- `[tunnel.ngrok]`
+- [Cloudflare გვირაბი](#cloudflare) -- `[tunnel.cloudflare]`
+- [Tailscale Funnel](#tailscale) -- `[tunnel.tailscale]`
+- [ngrok](#ngrok) -- `[tunnel.ngrok]`
 
 ### მორგებული ბრძანების ბექენდი
 
@@ -173,8 +172,586 @@ url_pattern = "listening at (https?://[\\S]+)"
 
 ## დაკავშირებული გვერდები
 
-- [Cloudflare გვირაბი](./cloudflare)
-- [Tailscale Funnel](./tailscale)
-- [ngrok](./ngrok)
-- [გეითვეის კონფიგურაცია](/ka/prx/gateway)
+- [Cloudflare გვირაბი](#cloudflare)
+- [Tailscale Funnel](#tailscale)
+- [ngrok](#ngrok)
+- [გეითვეის კონფიგურაცია](/ka/prx/gateway/)
+- [უსაფრთხოების მიმოხილვა](/ka/prx/security/)
+
+---
+
+## Cloudflare გვირაბი {#cloudflare}
+
+Cloudflare Tunnel (ყოფილი Argo Tunnel) ქმნის დაშიფრულ, მხოლოდ გამავალ კავშირს თქვენი PRX ინსტანციიდან Cloudflare-ის ზღვრულ ქსელამდე. საჯარო IP, ღია firewall პორტები ან პორტის გადამისამართება არ არის საჭირო. Cloudflare წყვეტს TLS-ს და ტრაფიკს ლოკალურ აგენტზე მარშრუტირებს გვირაბის მეშვეობით.
+
+### მიმოხილვა
+
+Cloudflare Tunnel არის რეკომენდებული ბექენდი PRX-ის პროდაქშენ განთავსებისთვის, რადგან უზრუნველყოფს:
+
+- **ნულოვანი ნდობის წვდომა** -- ინტეგრაცია Cloudflare Access-თან, რათა მოითხოვოს იდენტობის ვერიფიკაცია აგენტთან მიღწევამდე
+- **მორგებული დომენები** -- საკუთარი დომენის გამოყენება ავტომატური HTTPS სერტიფიკატებით
+- **DDoS დაცვა** -- ტრაფიკი Cloudflare-ის ქსელზე გადის, რაც წყაროს იცავს
+- **მაღალი საიმედოობა** -- Cloudflare ინარჩუნებს მრავალ ზღვრულ კავშირს სარეზერვოსთვის
+- **უფასო დონე** -- Cloudflare Tunnels ხელმისაწვდომია უფასო გეგმაზე
+
+### წინაპირობები
+
+1. Cloudflare ანგარიში (უფასო დონე საკმარისია)
+2. `cloudflared` CLI დაყენებული PRX-ის გამშვებ მანქანაზე
+3. თქვენს Cloudflare ანგარიშზე დამატებული დომენი (სახელდებული გვირაბებისთვის)
+
+#### cloudflared-ის დაყენება
+
+```bash
+# Debian / Ubuntu
+curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg \
+  | sudo tee /usr/share/keyrings/cloudflare-main.gpg > /dev/null
+echo "deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] \
+  https://pkg.cloudflare.com/cloudflared $(lsb_release -cs) main" \
+  | sudo tee /etc/apt/sources.list.d/cloudflared.list
+sudo apt update && sudo apt install -y cloudflared
+
+# macOS
+brew install cloudflared
+
+# ბინარის ჩამოტვირთვა (ყველა პლატფორმა)
+# https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/
+```
+
+### კონფიგურაცია
+
+#### სწრაფი გვირაბი (დომენი არ არის საჭირო)
+
+ყველაზე მარტივი დაყენება იყენებს Cloudflare-ის სწრაფ გვირაბს, რომელიც შემთხვევით `*.trycloudflare.com` ქვედომენს ანიჭებს. `cloudflared`-ის დაყენების გარდა Cloudflare ანგარიშის კონფიგურაცია არ არის საჭირო:
+
+```toml
+[tunnel]
+backend = "cloudflare"
+local_addr = "127.0.0.1:8080"
+
+[tunnel.cloudflare]
+# სწრაფი გვირაბის რეჟიმი: ტოკენის გარეშე, სახელდებული გვირაბის გარეშე.
+# შემთხვევითი trycloudflare.com URL ენიჭება ყოველ გაშვებაზე.
+mode = "quick"
+```
+
+სწრაფი გვირაბები იდეალურია დეველოპმენტისა და ტესტირებისთვის. URL ყოველ გადატვირთვაზე იცვლება, ამიტომ webhook რეგისტრაციების შესაბამისად განახლება დაგჭირდებათ.
+
+#### სახელდებული გვირაბი (მუდმივი დომენი)
+
+პროდაქშენისთვის, გამოიყენეთ სახელდებული გვირაბი სტაბილური ჰოსტნეიმით:
+
+```toml
+[tunnel]
+backend = "cloudflare"
+local_addr = "127.0.0.1:8080"
+
+[tunnel.cloudflare]
+mode = "named"
+
+# გვირაბის ტოკენი, მიღებული `cloudflared tunnel create`-დან.
+# ასევე შეიძლება მითითდეს CLOUDFLARE_TUNNEL_TOKEN გარემოს ცვლადით.
+token = "eyJhIjoiNjY..."
+
+# საჯარო ჰოსტნეიმი, რომელიც ამ გვირაბზე მარშრუტირდება.
+# უნდა იყოს კონფიგურირებული Cloudflare-ის დაშბორდში ან cloudflared CLI-ით.
+hostname = "agent.example.com"
+```
+
+#### სახელდებული გვირაბის შექმნა
+
+```bash
+# 1. cloudflared-ის ავთენტიფიკაცია Cloudflare ანგარიშით
+cloudflared tunnel login
+
+# 2. სახელდებული გვირაბის შექმნა
+cloudflared tunnel create prx-agent
+# გამოტანა: Created tunnel prx-agent with id <TUNNEL_ID>
+
+# 3. DNS ჩანაწერის შექმნა გვირაბზე მიმართული
+cloudflared tunnel route dns prx-agent agent.example.com
+
+# 4. გვირაბის ტოკენის მიღება (config.toml-ისთვის)
+cloudflared tunnel token prx-agent
+# გამოტანა: eyJhIjoiNjY...
+```
+
+### კონფიგურაციის მითითება
+
+| პარამეტრი | ტიპი | ნაგულისხმევი | აღწერა |
+|-----------|------|-------------|--------|
+| `mode` | string | `"quick"` | `"quick"` შემთხვევითი URL-ებისთვის, `"named"` მუდმივი ჰოსტნეიმებისთვის |
+| `token` | string | -- | სახელდებული გვირაბის ტოკენი (სავალდებულო `mode = "named"`-ისთვის) |
+| `hostname` | string | -- | საჯარო ჰოსტნეიმი სახელდებული გვირაბისთვის |
+| `cloudflared_path` | string | `"cloudflared"` | `cloudflared` ბინარის ბილიკი |
+| `protocol` | string | `"auto"` | ტრანსპორტის პროტოკოლი: `"auto"`, `"quic"`, `"http2"` |
+| `edge_ip_version` | string | `"auto"` | IP ვერსია ზღვრული კავშირებისთვის: `"auto"`, `"4"`, `"6"` |
+| `retries` | integer | `5` | კავშირის ხელახალი მცდელობების რაოდენობა უარის თქმამდე |
+| `grace_period_secs` | integer | `30` | წამები აქტიური კავშირების დახურვამდე ლოდინის |
+| `metrics_port` | integer | -- | დაყენებისას, `cloudflared` მეტრიკების გამოქვეყნება ამ პორტზე |
+| `log_level` | string | `"info"` | `cloudflared` ლოგის დონე: `"debug"`, `"info"`, `"warn"`, `"error"` |
+
+### ნულოვანი ნდობის წვდომა
+
+Cloudflare Access ამატებს იდენტობის ფენას თქვენი გვირაბის წინ. მომხმარებლებმა უნდა გაიარონ ავთენტიფიკაცია (SSO-ით, ელ-ფოსტის OTP-ით ან სერვისის ტოკენებით) PRX ინსტანციამდე მიღწევამდე.
+
+#### წვდომის პოლიტიკების დაყენება
+
+1. გადასვლა Cloudflare Zero Trust დაშბორდზე
+2. Access Application-ის შექმნა თქვენი გვირაბის ჰოსტნეიმისთვის
+3. Access Policy-ის დამატება სასურველი იდენტობის მოთხოვნებით
+
+```
+Cloudflare Access Policy მაგალითი:
+  Application: agent.example.com
+  Rule: Allow
+  Include:
+    - Email ends with: @yourcompany.com
+    - Service Token: prx-webhook-token
+```
+
+სერვისის ტოკენები სასარგებლოა ავტომატიზებული webhook გამგზავნებისთვის (GitHub, Slack), რომლებიც ინტერაქტიულ ავთენტიფიკაციას ვერ ახორციელებენ. ტოკენი კონფიგურირეთ თქვენი webhook პროვაიდერის ჰედერებში:
+
+```
+CF-Access-Client-Id: <client-id>
+CF-Access-Client-Secret: <client-secret>
+```
+
+### ჯანმრთელობის შემოწმებები
+
+PRX აკვირდება Cloudflare გვირაბის ჯანმრთელობას:
+
+1. `cloudflared` შვილი პროცესის მუშაობის შემოწმება
+2. HTTP GET-ის გაგზავნა საჯარო URL-ზე და 2xx პასუხის ვერიფიკაცია
+3. `cloudflared` მეტრიკების პარსინგი (`metrics_port`-ის კონფიგურაციისას) კავშირის სტატუსისთვის
+
+გვირაბის არაჯანსაღობისას, PRX ლოგავს გაფრთხილებას და ცდილობს `cloudflared`-ის გადატვირთვას. გადატვირთვა ექსპონენციური შეყოვნების სტრატეგიას მიჰყვება: 5წ, 10წ, 20წ, 40წ, მაქსიმუმ 5 წუთის ინტერვალამდე მცდელობებს შორის.
+
+### ლოგები და გამართვა
+
+`cloudflared`-ის stdout და stderr `TunnelProcess`-ის მიერ ფიქსირდება და PRX ლოგში `DEBUG` დონეზე იწერება. სიტყვიერების გასაზრდელად:
+
+```toml
+[tunnel.cloudflare]
+log_level = "debug"
+```
+
+გავრცელებული ლოგ შეტყობინებები და მათი მნიშვნელობა:
+
+| ლოგ შეტყობინება | მნიშვნელობა |
+|---------------|-----------|
+| `Connection registered` | გვირაბი დამყარდა Cloudflare-ის ზღვარზე |
+| `Retrying connection` | ზღვრული კავშირი გაწყდა, ხელახლა დაკავშირების მცდელობა |
+| `Serve tunnel error` | ფატალური შეცდომა, გვირაბი გადაიტვირთება |
+| `Registered DNS record` | DNS მარშრუტი წარმატებით შეიქმნა |
+
+### მაგალითი: სრული პროდაქშენ დაყენება
+
+```toml
+[tunnel]
+backend = "cloudflare"
+local_addr = "127.0.0.1:8080"
+health_check_interval_secs = 30
+max_failures = 3
+
+[tunnel.cloudflare]
+mode = "named"
+token = "${CLOUDFLARE_TUNNEL_TOKEN}"
+hostname = "agent.mycompany.com"
+protocol = "quic"
+retries = 5
+grace_period_secs = 30
+log_level = "info"
+```
+
+```bash
+# ტოკენის მითითება გარემოს ცვლადით
+export CLOUDFLARE_TUNNEL_TOKEN="eyJhIjoiNjY..."
+
+# PRX-ის გაშვება -- გვირაბი ავტომატურად იწყება
+prx start
+```
+
+### უსაფრთხოების შენიშვნები
+
+- გვირაბის ტოკენი ანიჭებს სრულ წვდომას სახელდებულ გვირაბზე. შეინახეთ PRX-ის საიდუმლოებების მენეჯერში ან გადაეცით გარემოს ცვლადით. არასოდეს ჩაატანოთ ვერსიის კონტროლში.
+- სწრაფი გვირაბები არ უჭერს მხარს Access პოლიტიკებს. გამოიყენეთ სახელდებული გვირაბები პროდაქშენისთვის.
+- `cloudflared` შვილ პროცესად ეშვება PRX-ის იგივე მომხმარებლის ნებართვებით. განიხილეთ PRX-ის გაშვება მინიმალური პრივილეგიების მქონე გამოყოფილი სერვისის ანგარიშით.
+- ყველა ტრაფიკი `cloudflared`-სა და Cloudflare-ის ზღვარს შორის დაშიფრულია TLS 1.3 ან QUIC-ით.
+
+### დაკავშირებული გვერდები
+
+- [გვირაბის მიმოხილვა](/ka/prx/tunnel/)
+- [Tailscale Funnel](#tailscale)
+- [ngrok](#ngrok)
+- [უსაფრთხოების მიმოხილვა](/ka/prx/security/)
+- [საიდუმლოებების მართვა](/ka/prx/security/#secrets)
+
+---
+
+## Tailscale Funnel {#tailscale}
+
+Tailscale Funnel საშუალებას გაძლევთ თქვენი ლოკალური PRX ინსტანცია საჯარო ინტერნეტში გამოაქვეყნოთ Tailscale-ის გადაცემის ინფრასტრუქტურის მეშვეობით. ტრადიციული გვირაბისგან განსხვავებით, რომელიც მესამე მხარის ზღვრულ ქსელს მოითხოვს, Funnel თქვენს არსებულ Tailscale mesh-ს იყენებს -- რაც შესანიშნავ არჩევანს წარმოადგენს, როდესაც თქვენი PRX კვანძები უკვე Tailscale-ით კომუნიცირებენ.
+
+### მიმოხილვა
+
+Tailscale ორ ურთიერთშემავსებელ ფუნქციას უზრუნველყოფს PRX კავშირისთვის:
+
+| ფუნქცია | სფერო | გამოყენება |
+|---------|-------|----------|
+| **Tailscale Serve** | კერძო (მხოლოდ tailnet) | PRX-ის გამოქვეყნება თქვენი Tailscale ქსელის სხვა მოწყობილობებისთვის |
+| **Tailscale Funnel** | საჯარო (ინტერნეტი) | PRX-ის გამოქვეყნება გარე webhook-ებისა და სერვისებისთვის |
+
+PRX იყენებს Funnel-ს webhook შესვლისთვის და Serve-ს კვანძიდან კვანძზე კომუნიკაციისთვის tailnet-ის ფარგლებში.
+
+#### როგორ მუშაობს Funnel
+
+```
+გარე სერვისი (GitHub, Telegram და ა.შ.)
+         │
+         ▼ HTTPS
+┌─────────────────────┐
+│  Tailscale DERP Relay│
+│  (Tailscale ინფრა)   │
+└────────┬────────────┘
+         │ WireGuard
+┌────────▼────────────┐
+│  tailscaled          │
+│  (თქვენი მანქანა)    │
+└────────┬────────────┘
+         │ localhost
+┌────────▼────────────┐
+│  PRX გეითვეი         │
+│  (127.0.0.1:8080)   │
+└─────────────────────┘
+```
+
+ტრაფიკი მოდის თქვენი Tailscale MagicDNS ჰოსტნეიმზე (მაგ., `prx-host.tailnet-name.ts.net`), მარშრუტირდება Tailscale-ის DERP გადაცემის ქსელით WireGuard-ით და გადამისამართდება ლოკალურ PRX გეითვეიზე.
+
+### წინაპირობები
+
+1. Tailscale დაყენებული და ავთენტიფიცირებული PRX-ის გამშვებ მანქანაზე
+2. Tailscale Funnel ჩართული თქვენი tailnet-ისთვის (მოითხოვს ადმინის დამტკიცებას)
+3. მანქანის Tailscale კვანძს უნდა ჰქონდეს Funnel შესაძლებლობა ACL პოლიტიკაში
+
+#### Tailscale-ის დაყენება
+
+```bash
+# Debian / Ubuntu
+curl -fsSL https://tailscale.com/install.sh | sh
+
+# macOS
+brew install tailscale
+
+# ავთენტიფიკაცია
+sudo tailscale up
+```
+
+#### Funnel-ის ჩართვა ACL პოლიტიკაში
+
+Funnel ცალსახად უნდა იყოს ნებადართული თქვენი tailnet-ის ACL პოლიტიკაში. დაამატეთ შემდეგი თქვენს Tailscale ACL ფაილში (ადმინის კონსოლით):
+
+```json
+{
+  "nodeAttrs": [
+    {
+      "target": ["autogroup:member"],
+      "attr": ["funnel"]
+    }
+  ]
+}
+```
+
+### კონფიგურაცია
+
+#### ბაზისური Funnel დაყენება
+
+```toml
+[tunnel]
+backend = "tailscale"
+local_addr = "127.0.0.1:8080"
+
+[tunnel.tailscale]
+# Funnel სერვისს საჯარო ინტერნეტში გამოაქვეყნებს.
+# false-ზე დაყენებისას Serve (მხოლოდ tailnet წვდომა) გამოიყენება.
+funnel = true
+
+# Funnel-ით გამოსაქვეყნებელი პორტი. Tailscale Funnel მხარს უჭერს
+# პორტებს 443, 8443 და 10000.
+port = 443
+```
+
+#### მხოლოდ Tailnet (Serve) დაყენება
+
+კერძო კვანძიდან კვანძზე კომუნიკაციისთვის საჯარო გამოქვეყნების გარეშე:
+
+```toml
+[tunnel]
+backend = "tailscale"
+local_addr = "127.0.0.1:8080"
+
+[tunnel.tailscale]
+funnel = false
+port = 443
+```
+
+### კონფიგურაციის მითითება
+
+| პარამეტრი | ტიპი | ნაგულისხმევი | აღწერა |
+|-----------|------|-------------|--------|
+| `funnel` | boolean | `true` | `true` საჯარო Funnel-ისთვის, `false` მხოლოდ tailnet Serve-ისთვის |
+| `port` | integer | `443` | საჯარო პორტი (Funnel მხარს უჭერს 443, 8443, 10000) |
+| `tailscale_path` | string | `"tailscale"` | `tailscale` CLI ბინარის ბილიკი |
+| `hostname` | string | ავტო-ამოცნობა | MagicDNS ჰოსტნეიმის გადაფარვა |
+| `reset_on_stop` | boolean | `true` | Funnel/Serve კონფიგურაციის წაშლა PRX-ის შეჩერებისას |
+| `background` | boolean | `true` | `tailscale serve`-ის ფონურ რეჟიმში გაშვება |
+
+### როგორ მართავს PRX Tailscale-ს
+
+გვირაბის დაწყებისას, PRX ასრულებს:
+
+```bash
+# Funnel-ისთვის (საჯარო)
+tailscale funnel --bg --https=443 http://127.0.0.1:8080
+
+# Serve-ისთვის (კერძო)
+tailscale serve --bg --https=443 http://127.0.0.1:8080
+```
+
+`--bg` ფლაგი serve/funnel-ს ფონურ რეჟიმში უშვებს `tailscaled` დემონის ფარგლებში. PRX-ს შვილი პროცესის ცოცხლად შენარჩუნება არ სჭირდება -- `tailscaled` გადამისამართებას ამუშავებს.
+
+PRX-ის შეჩერებისას, იგი ასუფთავებს:
+
+```bash
+tailscale funnel --https=443 off
+# ან
+tailscale serve --https=443 off
+```
+
+ეს ქცევა `reset_on_stop` პარამეტრით კონტროლირდება.
+
+### საჯარო URL
+
+Funnel-ის საჯარო URL MagicDNS შაბლონს მიჰყვება:
+
+```
+https://<machine-name>.<tailnet-name>.ts.net
+```
+
+### ჯანმრთელობის შემოწმებები
+
+PRX Tailscale გვირაბს ორი შემოწმებით აკვირდება:
+
+1. **Tailscale დემონის სტატუსი** -- `tailscale status --json` უნდა ანგარიშობდეს კვანძის დაკავშირებულობას
+2. **Funnel-ის მისაწვდომობა** -- HTTP GET საჯარო URL-ზე უნდა დააბრუნოს 2xx პასუხი
+
+ჯანმრთელობის შემოწმების წარუმატებლობისას, PRX ცდილობს Funnel-ის ხელახლა დამყარებას `tailscale funnel` ბრძანების ხელახლა გაშვებით.
+
+### ACL გათვალისწინებები
+
+Tailscale ACL-ები აკონტროლებს, რომელ მოწყობილობებს შეუძლიათ კომუნიკაცია და რომელებს -- Funnel-ის გამოყენება.
+
+#### Funnel-ის შეზღუდვა PRX კვანძებზე
+
+მონიშნეთ თქვენი PRX მანქანები და შეზღუდეთ Funnel წვდომა:
+
+```json
+{
+  "tagOwners": {
+    "tag:prx-agent": ["autogroup:admin"]
+  },
+  "nodeAttrs": [
+    {
+      "target": ["tag:prx-agent"],
+      "attr": ["funnel"]
+    }
+  ]
+}
+```
+
+#### კვანძიდან კვანძზე ტრაფიკის ნებართვა
+
+განაწილებული PRX განთავსებისთვის, ნება დართეთ ტრაფიკს PRX კვანძებს შორის:
+
+```json
+{
+  "acls": [
+    {
+      "action": "accept",
+      "src": ["tag:prx-agent"],
+      "dst": ["tag:prx-agent:443"]
+    }
+  ]
+}
+```
+
+### პრობლემების მოგვარება
+
+| სიმპტომი | მიზეზი | გადაწყვეტა |
+|----------|--------|-----------|
+| "Funnel not available" | ACL პოლიტიკას funnel ატრიბუტი აკლია | დაამატეთ `funnel` ატრიბუტი კვანძზე ან მომხმარებელზე ACL-ში |
+| "not connected" სტატუსი | `tailscaled` არ მუშაობს | Tailscale დემონის გაშვება: `sudo tailscale up` |
+| სერტიფიკატის შეცდომა | DNS არ გავრცელებულა | დაელოდეთ MagicDNS-ის გავრცელებას (ჩვეულებრივ < 1 წუთი) |
+| პორტი უკვე გამოიყენება | სხვა Serve/Funnel იმავე პორტზე | არსებულის წაშლა: `tailscale funnel --https=443 off` |
+| 502 Bad Gateway | PRX გეითვეი არ ისმენს | შეამოწმეთ `local_addr`-ის შესაბამისობა გეითვეის მოსმენის მისამართთან |
+
+### დაკავშირებული გვერდები
+
+- [გვირაბის მიმოხილვა](/ka/prx/tunnel/)
+- [Cloudflare გვირაბი](#cloudflare)
+- [ngrok](#ngrok)
+- [კვანძის დაწყვილება](/ka/prx/nodes/#pairing)
+- [უსაფრთხოების მიმოხილვა](/ka/prx/security/)
+
+---
+
+## ngrok ინტეგრაცია {#ngrok}
+
+ngrok არის პოპულარული გვირაბის სერვისი, რომელიც უსაფრთხო შესვლას ქმნის თქვენს ლოკალურ PRX ინსტანციაზე. ეს არის ყველაზე სწრაფი გზა webhook-ებისა და გარე ინტეგრაციების დასაწყებად -- ერთი ბრძანება გაძლევთ საჯარო HTTPS URL-ს, რომელიც თქვენს ლოკალურ აგენტზე მიუთითებს.
+
+### მიმოხილვა
+
+ngrok საუკეთესოდ შეეფერება:
+
+- **დეველოპმენტს და ტესტირებას** -- საჯარო URL-ის მიღება წამებში ანგარიშის გარეშე
+- **Webhook პროტოტიპირებას** -- Telegram, Discord, GitHub ან Slack ინტეგრაციების სწრაფი ტესტირება
+- **დემოებს და პრეზენტაციებს** -- დროებითი საჯარო URL-ის გაზიარება აგენტის საჩვენებლად
+- **გარემოებს, სადაც Cloudflare ან Tailscale ხელმისაწვდომი არ არის**
+
+პროდაქშენ განთავსებისთვის, განიხილეთ [Cloudflare გვირაბი](#cloudflare) ან [Tailscale Funnel](#tailscale), რომლებიც უკეთეს საიმედოობას, მორგებულ დომენებსა და ნულოვანი ნდობის წვდომის კონტროლებს გვთავაზობს.
+
+### წინაპირობები
+
+1. ngrok CLI დაყენებული PRX-ის გამშვებ მანქანაზე
+2. ngrok ანგარიში auth ტოკენით (უფასო დონე საკმარისია)
+
+#### ngrok-ის დაყენება
+
+```bash
+# Debian / Ubuntu (snap-ით)
+sudo snap install ngrok
+
+# macOS
+brew install ngrok
+
+# ბინარის ჩამოტვირთვა (ყველა პლატფორმა)
+# https://ngrok.com/download
+
+# ავთენტიფიკაცია (ერთჯერადი დაყენება)
+ngrok config add-authtoken <YOUR_AUTH_TOKEN>
+```
+
+თქვენი auth ტოკენი მიიღეთ [ngrok-ის დაშბორდიდან](https://dashboard.ngrok.com/get-started/your-authtoken).
+
+### კონფიგურაცია
+
+#### ბაზისური დაყენება
+
+```toml
+[tunnel]
+backend = "ngrok"
+local_addr = "127.0.0.1:8080"
+
+[tunnel.ngrok]
+# Auth ტოკენი. ასევე შეიძლება მითითდეს NGROK_AUTHTOKEN გარემოს ცვლადით.
+# გამოტოვებისას, ngrok ტოკენს თავისი ლოკალური კონფიგურაციიდან იყენებს.
+authtoken = ""
+
+# რეგიონი გვირაბის ენდფოინთისთვის.
+# ვარიანტები: "us", "eu", "ap", "au", "sa", "jp", "in"
+region = "us"
+```
+
+#### მორგებული დომენი (ფასიანი გეგმები)
+
+ngrok-ის ფასიანი გეგმები მხარს უჭერს მუდმივ მორგებულ დომენებს:
+
+```toml
+[tunnel]
+backend = "ngrok"
+local_addr = "127.0.0.1:8080"
+
+[tunnel.ngrok]
+authtoken = "${NGROK_AUTHTOKEN}"
+
+# მორგებული დომენი (მოითხოვს ngrok-ის ფასიან გეგმას)
+domain = "agent.example.com"
+```
+
+#### რეზერვირებული დომენი
+
+უფასო დონეზე სტაბილური URL-ებისთვის, ngrok გვთავაზობს რეზერვირებულ დომენებს:
+
+```toml
+[tunnel.ngrok]
+authtoken = "${NGROK_AUTHTOKEN}"
+
+# ngrok-ის მიერ მინიჭებული რეზერვირებული დომენი (მაგ., "example-agent.ngrok-free.app")
+domain = "example-agent.ngrok-free.app"
+```
+
+### კონფიგურაციის მითითება
+
+| პარამეტრი | ტიპი | ნაგულისხმევი | აღწერა |
+|-----------|------|-------------|--------|
+| `authtoken` | string | -- | ngrok ავთენტიფიკაციის ტოკენი |
+| `region` | string | `"us"` | გვირაბის რეგიონი: `"us"`, `"eu"`, `"ap"`, `"au"`, `"sa"`, `"jp"`, `"in"` |
+| `domain` | string | -- | მორგებული ან რეზერვირებული დომენი (ფასიანი ფუნქცია) |
+| `subdomain` | string | -- | ფიქსირებული ქვედომენი `ngrok-free.app`-ზე |
+| `ngrok_path` | string | `"ngrok"` | `ngrok` ბინარის ბილიკი |
+| `inspect` | boolean | `true` | ngrok-ის შემოწმების დაშბორდის ჩართვა (localhost:4040) |
+| `log_level` | string | `"info"` | ngrok ლოგის დონე: `"debug"`, `"info"`, `"warn"`, `"error"` |
+| `metadata` | string | -- | თვითნებური მეტამონაცემების სტრიქონი, მიმაგრებული გვირაბის სესიაზე |
+| `basic_auth` | string | -- | HTTP Basic Auth `user:password` ფორმატში |
+| `ip_restrictions` | list | `[]` | ნებადართული CIDR დიაპაზონების სია (მაგ., `["203.0.113.0/24"]`) |
+| `circuit_breaker` | float | -- | შეცდომების სიჩქარის ზღურბლი (0.0-1.0) circuit breaker-ის გასააქტიურებლად |
+| `compression` | boolean | `false` | პასუხის კომპრესიის ჩართვა |
+
+### როგორ მართავს PRX ngrok-ს
+
+გვირაბის დაწყებისას, PRX ngrok-ს შვილ პროცესად უშვებს:
+
+```bash
+ngrok http 127.0.0.1:8080 \
+  --authtoken=<token> \
+  --region=us \
+  --log=stdout \
+  --log-format=json
+```
+
+შემდეგ PRX ngrok-ის ლოკალურ API-ს (`http://127.0.0.1:4040/api/tunnels`) იკითხავს მინიჭებული საჯარო URL-ის მისაღებად. ეს URL ინახება და გამოიყენება webhook რეგისტრაციისა და არხის კონფიგურაციისთვის.
+
+### უფასო დონის შეზღუდვები
+
+ngrok-ის უფასო დონეს რამდენიმე შეზღუდვა აქვს:
+
+| შეზღუდვა | უფასო დონე | გავლენა PRX-ზე |
+|----------|-----------|---------------|
+| ერთდროული გვირაბები | 1 | მხოლოდ ერთი PRX ინსტანცია ngrok ანგარიშზე |
+| კავშირები წუთში | 40 | შეიძლება შეზღუდოს მაღალი ტრაფიკის webhook-ებს |
+| მორგებული დომენები | ხელმიუწვდომელი | URL ყოველ გადატვირთვაზე იცვლება |
+| IP შეზღუდვები | ხელმიუწვდომელი | წყარო IP-ების შეზღუდვა შეუძლებელია |
+| გამტარუნარიანობა | შეზღუდული | დიდი ფაილების გადაცემა შეიძლება შეზღუდულ იქნას |
+| შუამავალი გვერდი | ჩანს პირველ ვიზიტზე | შეიძლება ხელი შეუშალოს ზოგიერთ webhook პროვაიდერს |
+
+### უსაფრთხოების გათვალისწინებები
+
+- **Auth ტოკენის დაცვა** -- ngrok auth ტოკენი ანიჭებს გვირაბის შექმნის წვდომას თქვენს ანგარიშზე. შეინახეთ PRX-ის საიდუმლოებების მენეჯერში ან გადაეცით `NGROK_AUTHTOKEN` გარემოს ცვლადით.
+- **უფასო დონის URL-ები საჯაროა** -- ნებისმიერს URL-ით შეუძლია თქვენს აგენტთან მიღწევა. გამოიყენეთ `basic_auth` ან `ip_restrictions` (ფასიანი) წვდომის შესაზღუდად.
+- **TLS-ის შეწყვეტა** -- ngrok წყვეტს TLS-ს მის ზღვარზე. ტრაფიკი ngrok-სა და ლოკალურ PRX-ს შორის ngrok-ის ინფრასტრუქტურაზე გადის.
+
+### პრობლემების მოგვარება
+
+| სიმპტომი | მიზეზი | გადაწყვეტა |
+|----------|--------|-----------|
+| "authentication failed" | არასწორი ან აკლია auth ტოკენი | გაუშვით `ngrok config add-authtoken <token>` |
+| URL ვერ ამოიცნო | ngrok API არ პასუხობს :4040-ზე | შეამოწმეთ, რომ 4040 პორტს სხვა პროცესი არ იყენებს |
+| "tunnel session limit" | უფასო დონე 1 გვირაბს იძლევა | შეაჩერეთ სხვა ngrok სესიები ან განაახლეთ |
+| Webhook-ები 502 აბრუნებს | PRX გეითვეი არ ისმენს | შეამოწმეთ `local_addr`-ის შესაბამისობა გეითვეისთან |
+
+### დაკავშირებული გვერდები
+
+- [გვირაბის მიმოხილვა](/ka/prx/tunnel/)
+- [Cloudflare გვირაბი](#cloudflare)
+- [Tailscale Funnel](#tailscale)
 - [უსაფრთხოების მიმოხილვა](/ka/prx/security/)

@@ -8,12 +8,14 @@ Official documentation for the [Sylvode](https://github.com/sylvode) ecosystem.
 
 | Product | Path | Status |
 |---------|------|--------|
-| PRX | `/prx/` | In progress |
 | Sylvode | `/sylvode/` | Available (10 languages) |
-| Sylvode Webhook | `/sylvode-webhook/` | Available (10 languages) |
-| SD | `/sd/` | Planned |
-| WAF | `/waf/` | Planned |
-| Dist | `/dist/` | Planned |
+| PRX | `/prx/` | Available (10 languages) |
+| WAF | `/waf/` | Available (10 languages) |
+| SD | `/sd/` | Available (10 languages) |
+| Tensvode | `/tensvode/` | Available (10 languages) |
+| Dist | `/dist/` | Available (10 languages) |
+| Memory | `/memory/` | Available (10 languages) |
+| Email | `/email/` | Available (10 languages) |
 
 ## Development
 

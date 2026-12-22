@@ -2,7 +2,6 @@
 title: Référence de configuration
 description: "Référence complète de toutes les variables d'environnement Memory couvrant le transport, le stockage, l'embedding, le reranking, la gouvernance et l'observabilité."
 ---
-
 # Référence de configuration
 
 Memory est configuré entièrement via des variables d'environnement. Cette page documente chaque variable regroupée par catégorie.
@@ -138,6 +137,6 @@ PRX_ALERT_TOOL_ERROR_RATIO_CRIT=0.15
 
 ## Étapes suivantes
 
-- [Installation](../getting-started/installation) -- Compiler et installer Memory
-- [Intégration MCP](../mcp/) -- Configurer votre client MCP
-- [Dépannage](../troubleshooting/) -- Problèmes de configuration courants
+- [Installation](/fr/memory/getting-started/installation) -- Compiler et installer Memory
+- [Intégration MCP](/fr/memory/mcp/) -- Configurer votre client MCP
+- [Dépannage](/fr/memory/troubleshooting/) -- Problèmes de configuration courants

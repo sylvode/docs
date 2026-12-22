@@ -2,7 +2,6 @@
 title: Email Overview
 description: Email is a self-hosted email client plugin written in Rust. Supports IMAP/SMTP, OAuth authentication (Gmail/Outlook), SQLite storage, WASM plugin integration, and production-hardened outbox with retry logic.
 ---
-
 # Email
 
 **Email** is a self-hosted email client plugin written in Rust with SQLite persistence and production-hardened primitives. It provides IMAP inbox sync, SMTP sending with an atomic outbox pipeline, OAuth 2.0 authentication for Gmail and Outlook, attachment governance, and a WASM plugin interface for integration into the PRX ecosystem.
@@ -98,22 +97,22 @@ Or add as a dependency in your `Cargo.toml`:
 prx_email = { git = "https://github.com/sylvode/email.git" }
 ```
 
-See the [Installation Guide](./getting-started/installation) for full setup instructions including WASM plugin compilation.
+See the [Installation Guide](/en/email/getting-started/installation) for full setup instructions including WASM plugin compilation.
 
 ## Documentation Sections
 
 | Section | Description |
 |---------|-------------|
-| [Installation](./getting-started/installation) | Install Email, configure dependencies, and build the WASM plugin |
-| [Quick Start](./getting-started/quickstart) | Set up your first account and send an email in 5 minutes |
-| [Account Management](./accounts/) | Add, configure, and manage email accounts |
-| [IMAP Configuration](./accounts/imap) | IMAP server settings, TLS, and folder sync |
-| [SMTP Configuration](./accounts/smtp) | SMTP server settings, TLS, and send pipeline |
-| [OAuth Authentication](./accounts/oauth) | OAuth 2.0 setup for Gmail and Outlook |
-| [SQLite Storage](./storage/) | Database schema, WAL mode, performance tuning, and maintenance |
-| [WASM Plugins](./plugins/) | Build and deploy the WASM plugin with WIT host-calls |
-| [Configuration Reference](./configuration/) | All environment variables, runtime settings, and policy options |
-| [Troubleshooting](./troubleshooting/) | Common issues and solutions |
+| [Installation](/en/email/getting-started/installation) | Install Email, configure dependencies, and build the WASM plugin |
+| [Quick Start](/en/email/getting-started/installation#quickstart) | Set up your first account and send an email in 5 minutes |
+| [Account Management](/en/email/accounts/) | Add, configure, and manage email accounts |
+| [IMAP Configuration](/en/email/accounts/#imap) | IMAP server settings, TLS, and folder sync |
+| [SMTP Configuration](/en/email/accounts/#smtp) | SMTP server settings, TLS, and send pipeline |
+| [OAuth Authentication](/en/email/accounts/#oauth) | OAuth 2.0 setup for Gmail and Outlook |
+| [SQLite Storage](/en/email/storage/) | Database schema, WAL mode, performance tuning, and maintenance |
+| [WASM Plugins](/en/email/storage/#plugins) | Build and deploy the WASM plugin with WIT host-calls |
+| [Configuration Reference](/en/email/configuration/) | All environment variables, runtime settings, and policy options |
+| [Troubleshooting](/en/email/troubleshooting/) | Common issues and solutions |
 
 ## Project Info
 

@@ -2,7 +2,6 @@
 title: Vision general de canales
 description: PRX se conecta a 19 plataformas de mensajeria. Vision general de todos los canales, matriz de comparacion, patrones de configuracion y politicas de DM.
 ---
-
 # Canales
 
 Los canales son integraciones de plataformas de mensajeria que conectan PRX con el mundo exterior. Cada canal implementa una interfaz unificada para enviar y recibir mensajes, manejar medios, gestionar indicadores de escritura y realizar comprobaciones de salud. PRX puede ejecutar multiples canales simultaneamente desde un unico proceso demonio.
@@ -15,23 +14,23 @@ PRX soporta 19 canales de mensajeria que abarcan plataformas de consumo, herrami
 
 | Canal | DM | Grupo | Medios | Voz | E2EE | Plataforma | Estado |
 |-------|:--:|:-----:|:------:|:---:|:----:|------------|:------:|
-| [Telegram](./telegram) | Si | Si | Si | No | No | Multiplataforma | Estable |
-| [Discord](./discord) | Si | Si | Si | No | No | Multiplataforma | Estable |
-| [Slack](./slack) | Si | Si | Si | No | No | Multiplataforma | Estable |
-| [WhatsApp](./whatsapp) | Si | Si | Si | No | Si | Cloud API | Estable |
-| [WhatsApp Web](./whatsapp-web) | Si | Si | Si | No | Si | Multi-dispositivo | Beta |
-| [Signal](./signal) | Si | Si | Si | No | Si | Multiplataforma | Estable |
-| [iMessage](./imessage) | Si | Si | Si | No | Si | Solo macOS | Beta |
-| [Matrix](./matrix) | Si | Si | Si | No | Si | Federado | Estable |
-| [Email](./email) | Si | No | Si | No | No | IMAP/SMTP | Estable |
-| [Lark / Feishu](./lark) | Si | Si | Si | No | No | Multiplataforma | Estable |
-| [DingTalk](./dingtalk) | Si | Si | Si | No | No | Multiplataforma | Estable |
-| [QQ](./qq) | Si | Si | Si | No | No | Multiplataforma | Beta |
-| [Mattermost](./mattermost) | Si | Si | Si | No | No | Auto-alojado | Estable |
-| [Nextcloud Talk](./nextcloud-talk) | Si | Si | Si | No | No | Auto-alojado | Beta |
-| [IRC](./irc) | Si | Si | No | No | No | Federado | Estable |
-| [LINQ](./linq) | Si | Si | Si | No | No | API de socio | Alpha |
-| [CLI](./cli) | Si | No | No | No | N/A | Terminal | Estable |
+| [Telegram](/es/prx/channels/messaging#telegram) | Si | Si | Si | No | No | Multiplataforma | Estable |
+| [Discord](/es/prx/channels/messaging#discord) | Si | Si | Si | No | No | Multiplataforma | Estable |
+| [Slack](/es/prx/channels/messaging#slack) | Si | Si | Si | No | No | Multiplataforma | Estable |
+| [WhatsApp](/es/prx/channels/messaging#whatsapp) | Si | Si | Si | No | Si | Cloud API | Estable |
+| [WhatsApp Web](/es/prx/channels/messaging#whatsapp-web) | Si | Si | Si | No | Si | Multi-dispositivo | Beta |
+| [Signal](/es/prx/channels/messaging#signal) | Si | Si | Si | No | Si | Multiplataforma | Estable |
+| [iMessage](/es/prx/channels/messaging#imessage) | Si | Si | Si | No | Si | Solo macOS | Beta |
+| [Matrix](/es/prx/channels/enterprise#matrix) | Si | Si | Si | No | Si | Federado | Estable |
+| [Email](/es/prx/channels/enterprise#email) | Si | No | Si | No | No | IMAP/SMTP | Estable |
+| [Lark / Feishu](/es/prx/channels/enterprise#lark) | Si | Si | Si | No | No | Multiplataforma | Estable |
+| [DingTalk](/es/prx/channels/enterprise#dingtalk) | Si | Si | Si | No | No | Multiplataforma | Estable |
+| [QQ](/es/prx/channels/enterprise#qq) | Si | Si | Si | No | No | Multiplataforma | Beta |
+| [Mattermost](/es/prx/channels/enterprise#mattermost) | Si | Si | Si | No | No | Auto-alojado | Estable |
+| [Nextcloud Talk](/es/prx/channels/enterprise#nextcloud-talk) | Si | Si | Si | No | No | Auto-alojado | Beta |
+| [IRC](/es/prx/channels/enterprise#irc) | Si | Si | No | No | No | Federado | Estable |
+| [LINQ](/es/prx/channels/enterprise#linq) | Si | Si | Si | No | No | API de socio | Alpha |
+| [CLI](#cli) | Si | No | No | No | N/A | Terminal | Estable |
 | Terminal | Si | No | No | No | N/A | Terminal | Estable |
 | Wacli | Si | Si | Si | No | Si | JSON-RPC | Beta |
 
@@ -252,11 +251,95 @@ Todos los canales se ejecutan concurrentemente dentro del proceso demonio, compa
 
 Elige un canal para conocer su configuracion especifica:
 
-- [Telegram](./telegram) -- Integracion del Bot API
-- [Discord](./discord) -- Bot con comandos slash
-- [Slack](./slack) -- Aplicacion Slack con Socket Mode
-- [WhatsApp](./whatsapp) -- Integracion de Cloud API
-- [Signal](./signal) -- Puente Signal CLI
-- [Matrix](./matrix) -- Chat federado con E2EE
-- [Lark / Feishu](./lark) -- Mensajeria empresarial
-- [Email](./email) -- Integracion IMAP/SMTP
+- [Telegram](/es/prx/channels/messaging#telegram) -- Integracion del Bot API
+- [Discord](/es/prx/channels/messaging#discord) -- Bot con comandos slash
+- [Slack](/es/prx/channels/messaging#slack) -- Aplicacion Slack con Socket Mode
+- [WhatsApp](/es/prx/channels/messaging#whatsapp) -- Integracion de Cloud API
+- [Signal](/es/prx/channels/messaging#signal) -- Puente Signal CLI
+- [Matrix](/es/prx/channels/enterprise#matrix) -- Chat federado con E2EE
+- [Lark / Feishu](/es/prx/channels/enterprise#lark) -- Mensajeria empresarial
+- [Email](/es/prx/channels/enterprise#email) -- Integracion IMAP/SMTP
+
+---
+
+## CLI {#cli}
+
+> Usa PRX directamente desde la terminal con stdin/stdout para conversaciones interactivas sin dependencias de servicios externos.
+
+### Requisitos previos
+
+- PRX instalado y configurado con al menos un proveedor de LLM
+- Una terminal con soporte stdin/stdout
+
+### Configuracion rapida
+
+#### 1. Configurar
+
+El canal CLI esta habilitado por defecto. No se necesita configuracion adicional.
+
+```toml
+[channels_config]
+cli = true  # por defecto, se puede omitir
+```
+
+#### 2. Iniciar
+
+```bash
+prx
+```
+
+PRX iniciara en modo interactivo, leyendo de stdin y escribiendo respuestas en stdout.
+
+#### 3. Uso
+
+Escribe tu mensaje y presiona Enter. Comandos especiales:
+
+```
+> Hello, how are you?
+[PRX responds...]
+
+> /quit    # Salir de la sesion
+> /exit    # Salir de la sesion (alternativa)
+```
+
+### Referencia de configuracion
+
+| Campo | Tipo | Por defecto | Descripcion |
+|-------|------|-------------|-------------|
+| `cli` | `bool` | `true` | Habilitar o deshabilitar el canal CLI interactivo |
+
+### Caracteristicas
+
+- **Cero dependencias** -- no se necesitan cuentas externas, tokens ni APIs mas alla del proveedor de LLM
+- **Siempre disponible** -- habilitado por defecto; funciona desde el momento de la instalacion
+- **Interfaz stdin/stdout** -- E/S Unix estandar para facil scripting y piping
+- **Filtrado de lineas vacias** -- las lineas en blanco se ignoran silenciosamente
+- **Salida ordenada** -- escribe `/quit` o `/exit` para terminar la sesion de forma limpia
+- **Acceso completo a herramientas** -- todas las herramientas configuradas (shell, archivo, navegador, memoria, etc.) estan disponibles
+
+### Limitaciones
+
+- Solo un usuario, una sesion
+- Sin historial de conversacion persistente entre sesiones (a menos que la persistencia de sesion este habilitada globalmente)
+- Sin soporte de medios o adjuntos de archivos (solo entrada de texto)
+- Sin salida progresiva/streaming (las respuestas se imprimen completas despues de la generacion)
+- No puede ejecutarse concurrentemente con otros canales en el mismo proceso a menos que se configure explicitamente
+
+### Solucion de problemas
+
+#### PRX no inicia en modo CLI
+- Asegurate de que `cli = true` (u omitelo, ya que por defecto es `true`) en `[channels_config]`
+- Si otros canales estan configurados, PRX puede priorizarlos; revisa los logs de inicio
+- Verifica que al menos un proveedor de LLM esta configurado
+
+#### La entrada no se procesa
+- Asegurate de que estas escribiendo en la terminal donde PRX se esta ejecutando (no en un proceso en segundo plano)
+- Las lineas vacias se ignoran; escribe un mensaje no vacio
+- Verifica que stdin esta conectado (no redirigido desde `/dev/null`)
+
+#### Como usar CLI con pipes
+- PRX lee de stdin linea por linea, asi que puedes redirigir entrada:
+  ```bash
+  echo "What is 2 + 2?" | prx
+  ```
+- Para conversaciones multi-turno via scripts, usa un FIFO o un enfoque basado en `expect`

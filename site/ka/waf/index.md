@@ -2,7 +2,6 @@
 title: WAF მიმოხილვა
 description: "WAF არის Pingora-ზე შემუშავებული მაღალ-შესრულებიანი Web Application Firewall. მრავალ-ფაზიანი გამოვლენის პაიფლაინი YAML წესებით, OWASP CRS, ModSecurity-ის იმპორტით, CrowdSec ინტეგრაციით, WASM plugin-ებით, cluster-ის რეჟიმითა და Vue 3 ადმინ UI-ით."
 ---
-
 # WAF
 
 **WAF** არის წარმოება-მზად Web Application Firewall proxy, შემუშავებული [Pingora](https://github.com/cloudflare/pingora)-ზე (Cloudflare-ის Rust HTTP proxy ბიბლიოთეკა). იგი ერთ განასახებად ბინარაში გამოუდის 16-ფაზიან შეტევა-გამოვლენის პაიფლაინს, Rhai სკრიპტინგის ძრავას, OWASP CRS მხარდაჭერას, ModSecurity წესების იმპორტს, CrowdSec ინტეგრაციას, WASM plugin-ებს და Vue 3 ადმინ UI-ს.
@@ -109,28 +108,28 @@ docker compose up -d
 
 ადმინ UI: `http://localhost:9527` (ნაგულისხმევი სერთიფიკატები: `admin` / `admin`)
 
-ყველა მეთოდის, Cargo-ის ინსტალაციისა და წყაროდან აშენების ჩათვლით, სანახავად [ინსტალაციის სახელმძღვანელოს](./getting-started/installation) შეხედე.
+ყველა მეთოდის, Cargo-ის ინსტალაციისა და წყაროდან აშენების ჩათვლით, სანახავად [ინსტალაციის სახელმძღვანელოს](/ka/waf/getting-started/installation) შეხედე.
 
 ## დოკუმენტაციის სექციები
 
 | სექცია | აღწერა |
 |---------|-------------|
-| [ინსტალაცია](./getting-started/installation) | WAF-ის ინსტალაცია Docker-ის, Cargo-ის ან წყაროს აშენების გავლით |
-| [სწრაფი დაწყება](./getting-started/quickstart) | WAF-ის თქვენი პროგრამის დასაცავად 5 წუთში გაშვება |
-| [წეს-ძრავა](./rules/) | YAML წეს-ძრავის მუშაობა |
-| [YAML სინტაქსი](./rules/yaml-syntax) | YAML წეს-სქემის სრული ცნობარი |
-| [ჩაშენებული წესები](./rules/builtin-rules) | OWASP CRS, ModSecurity, CVE პაჩები |
-| [მომხმარებლის წესები](./rules/custom-rules) | საკუთარი გამოვლენის წესების დაწერა |
-| [Gateway](./gateway/) | Pingora reverse proxy მიმოხილვა |
-| [Reverse Proxy](./gateway/reverse-proxy) | Backend-ის მარშრუტიზება და დატვირთვის განაწილება |
-| [SSL/TLS](./gateway/ssl-tls) | HTTPS, Let's Encrypt, HTTP/3 |
-| [Cluster-ის რეჟიმი](./cluster/) | მრავალ-კვანძი განასახება მიმოხილვა |
-| [Cluster-ის განასახება](./cluster/deployment) | Cluster-ის ნაბიჯ-ნაბიჯ გაყვანა |
-| [ადმინ UI](./admin-ui/) | Vue 3 მართვის dashboard |
-| [კონფიგურაცია](./configuration/) | კონფიგურაციის მიმოხილვა |
-| [კონფიგურაციის ცნობარი](./configuration/reference) | ყოველი TOML გასაღები დოკუმენტირებული |
-| [CLI ცნობარი](./cli/) | ყველა CLI ბრძანება და ქვე-ბრძანება |
-| [პრობლემების მოგვარება](./troubleshooting/) | გავრცელებული პრობლემები და გადაჭრები |
+| [ინსტალაცია](/ka/waf/getting-started/installation) | WAF-ის ინსტალაცია Docker-ის, Cargo-ის ან წყაროს აშენების გავლით |
+| [სწრაფი დაწყება](/ka/waf/getting-started/installation#quickstart) | WAF-ის თქვენი პროგრამის დასაცავად 5 წუთში გაშვება |
+| [წეს-ძრავა](/ka/waf/rules/) | YAML წეს-ძრავის მუშაობა |
+| [YAML სინტაქსი](/ka/waf/rules/#yaml-syntax) | YAML წეს-სქემის სრული ცნობარი |
+| [ჩაშენებული წესები](/ka/waf/rules/#builtin-rules) | OWASP CRS, ModSecurity, CVE პაჩები |
+| [მომხმარებლის წესები](/ka/waf/rules/#custom-rules) | საკუთარი გამოვლენის წესების დაწერა |
+| [Gateway](/ka/waf/gateway/) | Pingora reverse proxy მიმოხილვა |
+| [Reverse Proxy](/ka/waf/gateway/#reverse-proxy) | Backend-ის მარშრუტიზება და დატვირთვის განაწილება |
+| [SSL/TLS](/ka/waf/gateway/#ssl-tls) | HTTPS, Let's Encrypt, HTTP/3 |
+| [Cluster-ის რეჟიმი](/ka/waf/cluster/) | მრავალ-კვანძი განასახება მიმოხილვა |
+| [Cluster-ის განასახება](/ka/waf/cluster/#deployment) | Cluster-ის ნაბიჯ-ნაბიჯ გაყვანა |
+| [ადმინ UI](/ka/waf/admin-ui/) | Vue 3 მართვის dashboard |
+| [კონფიგურაცია](/ka/waf/configuration/) | კონფიგურაციის მიმოხილვა |
+| [კონფიგურაციის ცნობარი](/ka/waf/configuration/#reference) | ყოველი TOML გასაღები დოკუმენტირებული |
+| [CLI ცნობარი](/ka/waf/cli/) | ყველა CLI ბრძანება და ქვე-ბრძანება |
+| [პრობლემების მოგვარება](/ka/waf/troubleshooting/) | გავრცელებული პრობლემები და გადაჭრები |
 
 ## პროექტის ინფო
 

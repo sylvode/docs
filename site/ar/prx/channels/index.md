@@ -2,7 +2,6 @@
 title: نظرة عامة على القنوات
 description: يتصل PRX بـ 19 منصة مراسلة. نظرة عامة على جميع القنوات ومصفوفة المقارنة وأنماط الإعدادات وسياسات الرسائل المباشرة.
 ---
-
 # القنوات
 
 القنوات هي تكاملات منصات المراسلة التي تربط PRX بالعالم الخارجي. كل قناة تطبّق واجهة موحدة لإرسال واستقبال الرسائل ومعالجة الوسائط وإدارة مؤشرات الكتابة وإجراء فحوصات السلامة. يمكن لـ PRX تشغيل قنوات متعددة في آن واحد من عملية خادم واحدة.
@@ -15,23 +14,23 @@ description: يتصل PRX بـ 19 منصة مراسلة. نظرة عامة عل�
 
 | القناة | رسالة مباشرة | مجموعة | وسائط | صوت | E2EE | المنصة | الحالة |
 |--------|:--:|:-----:|:-----:|:-----:|:----:|--------|:------:|
-| [Telegram](./telegram) | نعم | نعم | نعم | لا | لا | متعددة المنصات | مستقر |
-| [Discord](./discord) | نعم | نعم | نعم | لا | لا | متعددة المنصات | مستقر |
-| [Slack](./slack) | نعم | نعم | نعم | لا | لا | متعددة المنصات | مستقر |
-| [WhatsApp](./whatsapp) | نعم | نعم | نعم | لا | نعم | Cloud API | مستقر |
-| [WhatsApp Web](./whatsapp-web) | نعم | نعم | نعم | لا | نعم | متعدد الأجهزة | تجريبي |
-| [Signal](./signal) | نعم | نعم | نعم | لا | نعم | متعددة المنصات | مستقر |
-| [iMessage](./imessage) | نعم | نعم | نعم | لا | نعم | macOS فقط | تجريبي |
-| [Matrix](./matrix) | نعم | نعم | نعم | لا | نعم | موزّع | مستقر |
-| [Email](./email) | نعم | لا | نعم | لا | لا | IMAP/SMTP | مستقر |
-| [Lark / Feishu](./lark) | نعم | نعم | نعم | لا | لا | متعددة المنصات | مستقر |
-| [DingTalk](./dingtalk) | نعم | نعم | نعم | لا | لا | متعددة المنصات | مستقر |
-| [QQ](./qq) | نعم | نعم | نعم | لا | لا | متعددة المنصات | تجريبي |
-| [Mattermost](./mattermost) | نعم | نعم | نعم | لا | لا | مستضاف ذاتيًا | مستقر |
-| [Nextcloud Talk](./nextcloud-talk) | نعم | نعم | نعم | لا | لا | مستضاف ذاتيًا | تجريبي |
-| [IRC](./irc) | نعم | نعم | لا | لا | لا | موزّع | مستقر |
-| [LINQ](./linq) | نعم | نعم | نعم | لا | لا | Partner API | ألفا |
-| [CLI](./cli) | نعم | لا | لا | لا | غ/م | الطرفية | مستقر |
+| [Telegram](/ar/prx/channels/messaging#telegram) | نعم | نعم | نعم | لا | لا | متعددة المنصات | مستقر |
+| [Discord](/ar/prx/channels/messaging#discord) | نعم | نعم | نعم | لا | لا | متعددة المنصات | مستقر |
+| [Slack](/ar/prx/channels/messaging#slack) | نعم | نعم | نعم | لا | لا | متعددة المنصات | مستقر |
+| [WhatsApp](/ar/prx/channels/messaging#whatsapp) | نعم | نعم | نعم | لا | نعم | Cloud API | مستقر |
+| [WhatsApp Web](/ar/prx/channels/messaging#whatsapp-web) | نعم | نعم | نعم | لا | نعم | متعدد الأجهزة | تجريبي |
+| [Signal](/ar/prx/channels/messaging#signal) | نعم | نعم | نعم | لا | نعم | متعددة المنصات | مستقر |
+| [iMessage](/ar/prx/channels/messaging#imessage) | نعم | نعم | نعم | لا | نعم | macOS فقط | تجريبي |
+| [Matrix](/ar/prx/channels/enterprise#matrix) | نعم | نعم | نعم | لا | نعم | موزّع | مستقر |
+| [Email](/ar/prx/channels/enterprise#email) | نعم | لا | نعم | لا | لا | IMAP/SMTP | مستقر |
+| [Lark / Feishu](/ar/prx/channels/enterprise#lark) | نعم | نعم | نعم | لا | لا | متعددة المنصات | مستقر |
+| [DingTalk](/ar/prx/channels/enterprise#dingtalk) | نعم | نعم | نعم | لا | لا | متعددة المنصات | مستقر |
+| [QQ](/ar/prx/channels/enterprise#qq) | نعم | نعم | نعم | لا | لا | متعددة المنصات | تجريبي |
+| [Mattermost](/ar/prx/channels/enterprise#mattermost) | نعم | نعم | نعم | لا | لا | مستضاف ذاتيًا | مستقر |
+| [Nextcloud Talk](/ar/prx/channels/enterprise#nextcloud-talk) | نعم | نعم | نعم | لا | لا | مستضاف ذاتيًا | تجريبي |
+| [IRC](/ar/prx/channels/enterprise#irc) | نعم | نعم | لا | لا | لا | موزّع | مستقر |
+| [LINQ](/ar/prx/channels/enterprise#linq) | نعم | نعم | نعم | لا | لا | Partner API | ألفا |
+| [CLI](#cli) | نعم | لا | لا | لا | غ/م | الطرفية | مستقر |
 | Terminal | نعم | لا | لا | لا | غ/م | الطرفية | مستقر |
 | Wacli | نعم | نعم | نعم | لا | نعم | JSON-RPC | تجريبي |
 
@@ -252,11 +251,95 @@ prx channel doctor
 
 اختر قناة للتعرف على إعدادها الخاص:
 
-- [Telegram](./telegram) -- تكامل Bot API
-- [Discord](./discord) -- بوت مع أوامر الشرطة المائلة
-- [Slack](./slack) -- تطبيق Slack مع Socket Mode
-- [WhatsApp](./whatsapp) -- تكامل Cloud API
-- [Signal](./signal) -- جسر Signal CLI
-- [Matrix](./matrix) -- دردشة موزّعة مع تشفير من طرف لطرف
-- [Lark / Feishu](./lark) -- مراسلة المؤسسات
-- [Email](./email) -- تكامل IMAP/SMTP
+- [Telegram](/ar/prx/channels/messaging#telegram) -- تكامل Bot API
+- [Discord](/ar/prx/channels/messaging#discord) -- بوت مع أوامر الشرطة المائلة
+- [Slack](/ar/prx/channels/messaging#slack) -- تطبيق Slack مع Socket Mode
+- [WhatsApp](/ar/prx/channels/messaging#whatsapp) -- تكامل Cloud API
+- [Signal](/ar/prx/channels/messaging#signal) -- جسر Signal CLI
+- [Matrix](/ar/prx/channels/enterprise#matrix) -- دردشة موزّعة مع تشفير من طرف لطرف
+- [Lark / Feishu](/ar/prx/channels/enterprise#lark) -- مراسلة المؤسسات
+- [Email](/ar/prx/channels/enterprise#email) -- تكامل IMAP/SMTP
+
+---
+
+## سطر الأوامر (CLI) {#cli}
+
+> استخدم PRX مباشرة من الطرفية عبر stdin/stdout لإجراء محادثات تفاعلية بدون أي اعتماد على خدمات خارجية.
+
+### المتطلبات المسبقة
+
+- تثبيت PRX وتهيئته مع مزود LLM واحد على الأقل
+- طرفية تدعم stdin/stdout
+
+### الإعداد السريع
+
+#### 1. التهيئة
+
+قناة CLI مفعّلة افتراضيًا. لا تحتاج إلى إعداد إضافي.
+
+```toml
+[channels_config]
+cli = true  # default, can be omitted
+```
+
+#### 2. التشغيل
+
+```bash
+prx
+```
+
+سيبدأ PRX في الوضع التفاعلي، ويقرأ من stdin ويكتب الردود إلى stdout.
+
+#### 3. الاستخدام
+
+اكتب رسالتك واضغط Enter. الأوامر الخاصة:
+
+```
+> Hello, how are you?
+[PRX responds...]
+
+> /quit    # Exit the session
+> /exit    # Exit the session (alternative)
+```
+
+### مرجع الإعدادات
+
+| الحقل | النوع | الافتراضي | الوصف |
+|-------|------|---------|-------------|
+| `cli` | `bool` | `true` | تفعيل أو تعطيل قناة CLI التفاعلية |
+
+### الميزات
+
+- **بدون اعتماديات إضافية** -- لا حاجة لحسابات خارجية أو tokens أو APIs خارج مزود LLM
+- **متاحة دائمًا** -- مفعّلة افتراضيًا وتعمل مباشرة بعد التثبيت
+- **واجهة stdin/stdout** -- إدخال/إخراج Unix قياسي لسهولة السكربتات وعمليات pipe
+- **تجاهل الأسطر الفارغة** -- يتم تجاهل الأسطر الفارغة بصمت
+- **خروج سلس** -- اكتب `/quit` أو `/exit` لإنهاء الجلسة بشكل نظيف
+- **وصول كامل للأدوات** -- كل الأدوات المهيأة (shell وfile وbrowser وmemory وغيرها) متاحة
+
+### القيود
+
+- مستخدم واحد وجلسة واحدة فقط
+- لا يوجد سجل محادثة دائم بين الجلسات (إلا إذا فُعّلت استمرارية الجلسة عالميًا)
+- لا يوجد دعم للوسائط أو مرفقات الملفات (إدخال نصي فقط)
+- لا يوجد خرج تدريجي/متدفق (تُطبع الردود كاملة بعد التوليد)
+- لا يمكن التشغيل بالتوازي مع قنوات أخرى في نفس العملية إلا إذا تم ضبط ذلك صراحة
+
+### استكشاف الأخطاء وإصلاحها
+
+#### PRX لا يبدأ في وضع CLI
+- تأكد أن `cli = true` (أو احذف السطر لأنه افتراضيًا `true`) ضمن `[channels_config]`
+- إذا كانت قنوات أخرى مهيأة، قد يعطيها PRX أولوية؛ افحص سجلات الإقلاع
+- تأكد من تهيئة مزود LLM واحد على الأقل
+
+#### الإدخال لا يُعالج
+- تأكد أنك تكتب في الطرفية التي يعمل فيها PRX (وليس عملية بالخلفية)
+- يتم تجاهل الأسطر الفارغة؛ اكتب رسالة غير فارغة
+- تأكد أن stdin متصل (وليس معاد توجيهه من `/dev/null`)
+
+#### كيفية استخدام CLI مع pipes
+- يقرأ PRX من stdin سطرًا بسطر، لذا يمكنك تمرير الإدخال عبر pipe:
+  ```bash
+  echo "What is 2 + 2?" | prx
+  ```
+- للمحادثات متعددة الأدوار عبر السكربتات، استخدم FIFO أو نهجًا مبنيًا على `expect`

@@ -2,7 +2,6 @@
 title: SD 概要
 description: SDはRustで書かれたオープンソースのアンチウイルスエンジンです。ハッシュマッチング、38,800以上のYARAルール、ヒューリスティック分析、リアルタイム保護、クロスプラットフォームサポートを備えた多層検出パイプラインを提供します。
 ---
-
 # SD
 
 **SD** はRustで書かれた高性能オープンソースのアンチウイルスエンジンです。ハッシュベースのシグネチャマッチング、38,800以上のYARAルール、ファイルタイプ対応のヒューリスティック分析、オプションのML推論を単一の多層検出パイプラインに統合しています。SDはコマンドラインツール（`sd`）、リアルタイム保護のためのシステムデーモン、Tauri + Vue 3デスクトップGUIとして提供されます。
@@ -89,23 +88,23 @@ cargo install sd
 sd update
 ```
 
-すべてのインストール方法（Dockerやソースからのビルドを含む）については[インストールガイド](./getting-started/installation)を参照してください。
+すべてのインストール方法（Dockerやソースからのビルドを含む）については[インストールガイド](/ja/sd/getting-started/installation)を参照してください。
 
 ## ドキュメントセクション
 
 | セクション | 説明 |
 |---------|-------------|
-| [インストール](./getting-started/installation) | Linux、macOS、Windows WSL2へのSDインストール |
-| [クイックスタート](./getting-started/quickstart) | 5分でSDスキャンを開始 |
-| [ファイル＆ディレクトリスキャン](./scanning/file-scan) | `sd scan`コマンドの完全リファレンス |
-| [メモリスキャン](./scanning/memory-scan) | 実行中のプロセスメモリの脅威スキャン |
-| [ルートキット検出](./scanning/rootkit) | カーネルおよびユーザースペースのルートキット検出 |
-| [USBスキャン](./scanning/usb-scan) | リムーバブルメディアの自動スキャン |
-| [検出エンジン](./detection/) | 多層パイプラインの仕組み |
-| [ハッシュマッチング](./detection/hash-matching) | LMDBハッシュデータベースとデータソース |
-| [YARAルール](./detection/yara-rules) | 8ソースからの38,800以上のルール |
-| [ヒューリスティック分析](./detection/heuristics) | ファイルタイプ対応の動作分析 |
-| [対応ファイルタイプ](./detection/file-types) | ファイル形式マトリックスとマジック検出 |
+| [インストール](/ja/sd/getting-started/installation) | Linux、macOS、Windows WSL2へのSDインストール |
+| [クイックスタート](/ja/sd/getting-started/installation#quickstart) | 5分でSDスキャンを開始 |
+| [ファイル＆ディレクトリスキャン](/ja/sd/scanning/#file-scan) | `sd scan`コマンドの完全リファレンス |
+| [メモリスキャン](/ja/sd/scanning/#memory-scan) | 実行中のプロセスメモリの脅威スキャン |
+| [ルートキット検出](/ja/sd/scanning/#rootkit) | カーネルおよびユーザースペースのルートキット検出 |
+| [USBスキャン](/ja/sd/scanning/#usb-scan) | リムーバブルメディアの自動スキャン |
+| [検出エンジン](/ja/sd/detection/) | 多層パイプラインの仕組み |
+| [ハッシュマッチング](/ja/sd/detection/#hash-matching) | LMDBハッシュデータベースとデータソース |
+| [YARAルール](/ja/sd/detection/#yara-rules) | 8ソースからの38,800以上のルール |
+| [ヒューリスティック分析](/ja/sd/detection/#heuristics) | ファイルタイプ対応の動作分析 |
+| [対応ファイルタイプ](/ja/sd/detection/#file-types) | ファイル形式マトリックスとマジック検出 |
 
 ## プロジェクト情報
 

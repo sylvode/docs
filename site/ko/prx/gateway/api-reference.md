@@ -2,7 +2,6 @@
 title: API 레퍼런스
 description: PRX 게이트웨이의 완전한 REST API 레퍼런스 -- 세션, 채널, 훅, MCP, 플러그인, 스킬, 상태, 설정, 로그.
 ---
-
 # API 레퍼런스
 
 이 페이지는 PRX 게이트웨이가 노출하는 모든 REST API 엔드포인트를 문서화합니다. API는 Axum 기반으로 구축되며 요청과 응답 본문에 JSON을 사용합니다. 모든 엔드포인트는 `/api/v1` 접두사가 붙습니다.
@@ -550,8 +549,8 @@ X-RateLimit-Reset: 1711015230
 
 ## 관련 페이지
 
-- [게이트웨이 개요](./)
-- [HTTP API](./http-api) -- HTTP API 계층 개요
-- [WebSocket](./websocket) -- 실시간 WebSocket API
-- [웹훅](./webhooks) -- 아웃바운드 웹훅 설정
-- [미들웨어](./middleware) -- 요청/응답 미들웨어 파이프라인
+- [게이트웨이 개요](/ko/prx/gateway/)
+- [HTTP API](/ko/prx/gateway/#http-api) -- HTTP API 계층 개요
+- [WebSocket](/ko/prx/gateway/#websocket) -- 실시간 WebSocket API
+- [웹훅](/ko/prx/gateway/#webhooks) -- 아웃바운드 웹훅 설정
+- [미들웨어](/ko/prx/gateway/#middleware) -- 요청/응답 미들웨어 파이프라인

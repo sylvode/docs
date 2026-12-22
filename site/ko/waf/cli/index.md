@@ -2,7 +2,6 @@
 title: CLI 명령어 레퍼런스
 description: "서버 관리, 규칙 작업, CrowdSec 통합, 봇 탐지를 포함한 모든 WAF CLI 명령어와 서브 명령어의 완전한 레퍼런스."
 ---
-
 # CLI 명령어 레퍼런스
 
 `waf` 명령줄 인터페이스는 서버 관리, 규칙 작업, CrowdSec 통합, 봇 탐지를 위한 명령어를 제공합니다.
@@ -222,6 +221,6 @@ waf crowdsec decisions
 
 ## 다음 단계
 
-- [빠른 시작](../getting-started/quickstart) — WAF 시작하기
-- [규칙 엔진](../rules/) — 탐지 파이프라인 이해
-- [설정 레퍼런스](../configuration/reference) — 모든 설정 키
+- [빠른 시작](/ko/waf/getting-started/installation#quickstart) — WAF 시작하기
+- [규칙 엔진](/ko/waf/rules/) — 탐지 파이프라인 이해
+- [설정 레퍼런스](/ko/waf/configuration/#reference) — 모든 설정 키

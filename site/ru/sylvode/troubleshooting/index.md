@@ -2,7 +2,6 @@
 title: Устранение неполадок
 description: Решения типичных проблем Sylvode -- ошибки конфигурации, подключение к базе данных, аутентификация, токены ботов, Docker и Podman, MCP-сервер и фронтенд.
 ---
-
 # Устранение неполадок
 
 На этой странице описаны типичные проблемы при работе с Sylvode и способы их решения.
@@ -23,7 +22,7 @@ Error: configuration file not found at /path/./config/sylvode.toml. Sylvode is c
 
 Присутствуют и новый, и устаревший файл, а Sylvode не выбирает один из них молча.
 
-**Решение**: Удалите или заархивируйте один из них либо явно передайте `--config`. См. [Миграция с OpenPR](../getting-started/migrating-from-openpr).
+**Решение**: Удалите или заархивируйте один из них либо явно передайте `--config`. См. [Миграция с OpenPR](/ru/sylvode/getting-started/installation#migrating-from-openpr).
 
 ### Запуск завершается ошибкой "unknown field" или списком непригодных значений
 
@@ -70,7 +69,7 @@ docker compose exec postgres psql -U openpr -d openpr \
 
 Токены ботов привязаны к одной транспортной поверхности. Токен, созданный в веб-интерфейсе, использует `rest` и отклоняется, если предъявлен через MCP-сервер или CLI.
 
-**Решение**: Создайте токен с правильным `transport_surface` (`mcp_stdio`, `mcp_http`, `mcp_sse` или `cli`); см. [Токены ботов](../workspace/members#bot-tokens).
+**Решение**: Создайте токен с правильным `transport_surface` (`mcp_stdio`, `mcp_http`, `mcp_sse` или `cli`); см. [Токены ботов](/ru/sylvode/workspace/#bot-tokens).
 
 ## Docker / Podman
 

@@ -2,7 +2,6 @@
 title: LLM-провайдеры
 description: Обзор 9+ LLM-провайдеров, поддерживаемых PRX, включая матрицу возможностей, конфигурацию, цепочки отката и маршрутизацию.
 ---
-
 # LLM-провайдеры
 
 PRX подключается к большим языковым моделям через **провайдеров** — подключаемые бэкенды, реализующие трейт `Provider`. Каждый провайдер обрабатывает аутентификацию, форматирование запросов, потоковую передачу и классификацию ошибок для конкретного LLM API.
@@ -13,16 +12,16 @@ PRX поставляется с 9 встроенными провайдерам�
 
 | Провайдер | Ключевые модели | Стриминг | Зрение | Вызов инструментов | OAuth | Самохостинг |
 |-----------|----------------|----------|--------|-------------------|-------|-------------|
-| [Anthropic](/ru/prx/providers/anthropic) | Claude Opus 4, Claude Sonnet 4 | Да | Да | Да | Да (Claude Code) | Нет |
-| [OpenAI](/ru/prx/providers/openai) | GPT-4o, o1, o3 | Да | Да | Да | Нет | Нет |
-| [Google Gemini](/ru/prx/providers/google-gemini) | Gemini 2.0 Flash, Gemini 1.5 Pro | Да | Да | Да | Да (Gemini CLI) | Нет |
-| [OpenAI Codex](/ru/prx/providers/openai-codex) | Модели Codex | Да | Нет | Да | Да | Нет |
-| [GitHub Copilot](/ru/prx/providers/github-copilot) | Модели Copilot Chat | Да | Нет | Да | Да (Device Flow) | Нет |
-| [Ollama](/ru/prx/providers/ollama) | Llama 3, Mistral, Qwen, любой GGUF | Да | Зависит от модели | Да | Нет | Да |
-| [AWS Bedrock](/ru/prx/providers/aws-bedrock) | Claude, Titan, Llama | Да | Зависит от модели | Зависит от модели | AWS IAM | Нет |
-| [GLM](/ru/prx/providers/glm) | GLM-4, Zhipu, Minimax, Moonshot, Qwen, Z.AI | Да | Зависит от модели | Зависит от модели | Да (Minimax/Qwen) | Нет |
-| [OpenRouter](/ru/prx/providers/openrouter) | 200+ моделей от разных вендоров | Да | Зависит от модели | Зависит от модели | Нет | Нет |
-| [Custom Compatible](/ru/prx/providers/custom-compatible) | Любой OpenAI-совместимый API | Да | Зависит от эндпоинта | Зависит от эндпоинта | Нет | Да |
+| [Anthropic](#anthropic) | Claude Opus 4, Claude Sonnet 4 | Да | Да | Да | Да (Claude Code) | Нет |
+| [OpenAI](#openai) | GPT-4o, o1, o3 | Да | Да | Да | Нет | Нет |
+| [Google Gemini](#google-gemini) | Gemini 2.0 Flash, Gemini 1.5 Pro | Да | Да | Да | Да (Gemini CLI) | Нет |
+| [OpenAI Codex](/ru/prx/providers/local-and-coding#openai-codex) | Модели Codex | Да | Нет | Да | Да | Нет |
+| [GitHub Copilot](/ru/prx/providers/local-and-coding#github-copilot) | Модели Copilot Chat | Да | Нет | Да | Да (Device Flow) | Нет |
+| [Ollama](/ru/prx/providers/local-and-coding#ollama) | Llama 3, Mistral, Qwen, любой GGUF | Да | Зависит от модели | Да | Нет | Да |
+| [AWS Bedrock](#aws-bedrock) | Claude, Titan, Llama | Да | Зависит от модели | Зависит от модели | AWS IAM | Нет |
+| [GLM](#glm) | GLM-4, Zhipu, Minimax, Moonshot, Qwen, Z.AI | Да | Зависит от модели | Зависит от модели | Да (Minimax/Qwen) | Нет |
+| [OpenRouter](#openrouter) | 200+ моделей от разных вендоров | Да | Зависит от модели | Зависит от модели | Нет | Нет |
+| [Custom Compatible](/ru/prx/providers/local-and-coding#custom-compatible) | Любой OpenAI-совместимый API | Да | Зависит от эндпоинта | Зависит от эндпоинта | Нет | Да |
 
 ## Быстрая конфигурация
 
@@ -52,7 +51,7 @@ api_url = "http://localhost:11434"
 2. Переменная окружения конкретного провайдера (например, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`)
 3. Общая переменная окружения `API_KEY`
 
-См. [Переменные окружения](/ru/prx/config/environment) для полного списка поддерживаемых переменных.
+См. [Переменные окружения](/ru/prx/config/#environment) для полного списка поддерживаемых переменных.
 
 ## Цепочки отката с ReliableProvider
 
@@ -107,13 +106,875 @@ premium_model_id = "anthropic/claude-sonnet-4-6"
 
 ## Страницы провайдеров
 
-- [Anthropic (Claude)](/ru/prx/providers/anthropic)
-- [OpenAI](/ru/prx/providers/openai)
-- [Google Gemini](/ru/prx/providers/google-gemini)
-- [OpenAI Codex](/ru/prx/providers/openai-codex)
-- [GitHub Copilot](/ru/prx/providers/github-copilot)
-- [Ollama](/ru/prx/providers/ollama)
-- [AWS Bedrock](/ru/prx/providers/aws-bedrock)
-- [GLM (Zhipu / Minimax / Moonshot / Qwen / Z.AI)](/ru/prx/providers/glm)
-- [OpenRouter](/ru/prx/providers/openrouter)
-- [Custom Compatible Endpoint](/ru/prx/providers/custom-compatible)
+- [Anthropic (Claude)](#anthropic)
+- [OpenAI](#openai)
+- [Google Gemini](#google-gemini)
+- [OpenAI Codex](/ru/prx/providers/local-and-coding#openai-codex)
+- [GitHub Copilot](/ru/prx/providers/local-and-coding#github-copilot)
+- [Ollama](/ru/prx/providers/local-and-coding#ollama)
+- [AWS Bedrock](#aws-bedrock)
+- [GLM (Zhipu / Minimax / Moonshot / Qwen / Z.AI)](#glm)
+- [OpenRouter](#openrouter)
+- [Custom Compatible Endpoint](/ru/prx/providers/local-and-coding#custom-compatible)
+
+---
+
+## Anthropic {#anthropic}
+
+> Доступ к моделям Claude (Opus, Sonnet, Haiku) через Anthropic Messages API с нативным вызовом инструментов, зрением, кэшированием промптов и автообновлением OAuth-токенов.
+
+### Предварительные требования
+
+- API-ключ Anthropic с [console.anthropic.com](https://console.anthropic.com/), **или**
+- OAuth-токен Claude Code (автоопределяется из `~/.claude/.credentials.json`)
+
+### Быстрая настройка
+
+#### 1. Получение API-ключа
+
+1. Зарегистрируйтесь на [console.anthropic.com](https://console.anthropic.com/)
+2. Перейдите в раздел **API Keys** в панели управления
+3. Нажмите **Create Key** и скопируйте ключ (начинается с `sk-ant-`)
+
+#### 2. Конфигурация
+
+```toml
+[default]
+provider = "anthropic"
+model = "claude-sonnet-4-20250514"
+
+[providers.anthropic]
+api_key = "${ANTHROPIC_API_KEY}"
+```
+
+Или задайте переменную окружения:
+
+```bash
+export ANTHROPIC_API_KEY="sk-ant-..."
+```
+
+#### 3. Проверка
+
+```bash
+prx doctor models
+```
+
+### Доступные модели
+
+| Модель | Контекст | Зрение | Вызов инструментов | Примечания |
+|--------|----------|--------|-------------------|------------|
+| `claude-opus-4-20250514` | 200K | Да | Да | Наиболее мощная, лучшая для сложных рассуждений |
+| `claude-sonnet-4-20250514` | 200K | Да | Да | Лучший баланс скорости и возможностей |
+| `claude-haiku-3-5-20241022` | 200K | Да | Да | Самая быстрая, наиболее экономичная |
+| `claude-sonnet-4-6` | 200K | Да | Да | Последний релиз Sonnet |
+| `claude-opus-4-6` | 200K | Да | Да | Последний релиз Opus |
+
+### Справочник конфигурации
+
+| Поле | Тип | По умолчанию | Описание |
+|------|-----|--------------|----------|
+| `api_key` | string | обязательный | API-ключ Anthropic (`sk-ant-...`) или OAuth-токен |
+| `api_url` | string | `https://api.anthropic.com` | Пользовательский базовый URL API (для прокси) |
+| `model` | string | `claude-sonnet-4-20250514` | Модель по умолчанию |
+
+### Возможности
+
+#### Нативный вызов инструментов
+
+PRX отправляет определения инструментов в нативном формате Anthropic с `input_schema`, избегая потерь при конвертации из формата OpenAI в Anthropic. Результаты инструментов корректно оборачиваются как блоки содержимого `tool_result`.
+
+#### Зрение (анализ изображений)
+
+Изображения, встроенные в сообщения как маркеры `[IMAGE:data:image/png;base64,...]`, автоматически конвертируются в нативные блоки содержимого `image` Anthropic с корректными полями `media_type` и `source_type`. Поддерживаются изображения до 20 МБ (при превышении выводится предупреждение в логах).
+
+#### Кэширование промптов
+
+PRX автоматически применяет эфемерное кэширование промптов Anthropic для снижения стоимости и задержки:
+
+- **Системные промпты** размером более ~1024 токенов (3 КБ) получают блок `cache_control`
+- **Разговоры** с более чем 4 несистемными сообщениями имеют кэшированное последнее сообщение
+- **Определения инструментов** имеют последний инструмент с пометкой `cache_control: ephemeral`
+
+Никакой настройки не требуется; кэширование применяется прозрачно.
+
+#### Автообновление OAuth-токенов
+
+При использовании учётных данных Claude Code PRX автоматически:
+
+1. Обнаруживает кэшированные OAuth-токены из `~/.claude/.credentials.json`
+2. Проактивно обновляет токены за 90 секунд до истечения
+3. Повторяет попытки при ответах 401 со свежим токеном
+4. Сохраняет обновлённые учётные данные обратно на диск
+
+Это означает, что `prx` может использовать существующую авторизацию Claude Code без дополнительной настройки.
+
+#### Интеграция с Claude Code
+
+PRX распознаёт следующие источники аутентификации Anthropic:
+
+| Источник | Обнаружение |
+|----------|-------------|
+| Прямой API-ключ | Префикс `sk-ant-api-...`, отправляется через заголовок `x-api-key` |
+| OAuth setup token | Префикс `sk-ant-oat01-...`, отправляется через `Authorization: Bearer` с заголовком `anthropic-beta` |
+| Кэшированные учётные данные Claude Code | `~/.claude/.credentials.json` с `access_token` + `refresh_token` |
+| Переменная окружения | `ANTHROPIC_API_KEY` |
+
+#### Пользовательский базовый URL
+
+Для маршрутизации через прокси или альтернативный эндпоинт:
+
+```toml
+[providers.anthropic]
+api_key = "${ANTHROPIC_API_KEY}"
+api_url = "https://my-proxy.example.com"
+```
+
+### Псевдонимы провайдера
+
+Следующие имена разрешаются в провайдер Anthropic:
+
+- `anthropic`
+- `claude-code`
+- `claude-cli`
+
+### Устранение неполадок
+
+#### «Anthropic credentials not set»
+
+PRX не смог найти никакой аутентификации. Убедитесь, что настроено одно из:
+
+1. Переменная окружения `ANTHROPIC_API_KEY`
+2. `api_key` в `config.toml` в секции `[providers.anthropic]`
+3. Действительный `~/.claude/.credentials.json` от Claude Code
+
+#### 401 Unauthorized
+
+- **API-ключ**: Проверьте, что он начинается с `sk-ant-api-` и не просрочен
+- **OAuth-токен**: Выполните `prx auth login --provider anthropic` для повторной аутентификации или перезапустите Claude Code для обновления токена
+- **Проблема с прокси**: При использовании пользовательского `api_url` убедитесь, что прокси корректно передаёт заголовок `x-api-key` или `Authorization`
+
+#### Слишком большое изображение
+
+Anthropic рекомендует изображения до 20 МБ в base64-кодированном виде. Уменьшите или сожмите большие изображения перед отправкой.
+
+#### Кэширование промптов не работает
+
+Кэширование автоматическое, но требует:
+- Системный промпт > 3 КБ для активации кэширования на уровне системы
+- Более 4 несистемных сообщений для активации кэширования разговора
+- Версия API `2023-06-01` (устанавливается автоматически PRX)
+
+---
+
+## OpenAI {#openai}
+
+> Доступ к моделям GPT через OpenAI Chat Completions API с нативным вызовом функций, зрением и поддержкой моделей рассуждения.
+
+### Предварительные требования
+
+- API-ключ OpenAI с [platform.openai.com](https://platform.openai.com/)
+
+### Быстрая настройка
+
+#### 1. Получение API-ключа
+
+1. Зарегистрируйтесь на [platform.openai.com](https://platform.openai.com/)
+2. Перейдите в **API Keys** в левой боковой панели
+3. Нажмите **Create new secret key** и скопируйте его (начинается с `sk-`)
+
+#### 2. Конфигурация
+
+```toml
+[default]
+provider = "openai"
+model = "gpt-4o"
+
+[providers.openai]
+api_key = "${OPENAI_API_KEY}"
+```
+
+Или задайте переменную окружения:
+
+```bash
+export OPENAI_API_KEY="sk-..."
+```
+
+#### 3. Проверка
+
+```bash
+prx doctor models
+```
+
+### Доступные модели
+
+| Модель | Контекст | Зрение | Вызов инструментов | Примечания |
+|--------|----------|--------|-------------------|------------|
+| `gpt-4o` | 128K | Да | Да | Лучшая модель общего назначения |
+| `gpt-4o-mini` | 128K | Да | Да | Меньше, быстрее, дешевле |
+| `gpt-4-turbo` | 128K | Да | Да | Предыдущее поколение флагмана |
+| `o3` | 128K | Да | Да | Модель рассуждения |
+| `o4-mini` | 128K | Да | Да | Малая модель рассуждения |
+| `gpt-4` | 8K | Нет | Да | Оригинальный GPT-4 |
+
+### Справочник конфигурации
+
+| Поле | Тип | По умолчанию | Описание |
+|------|-----|--------------|----------|
+| `api_key` | string | обязательный | API-ключ OpenAI (`sk-...`) |
+| `api_url` | string | `https://api.openai.com/v1` | Пользовательский базовый URL API |
+| `model` | string | `gpt-4o` | Модель по умолчанию |
+
+### Возможности
+
+#### Нативный вызов функций
+
+PRX отправляет инструменты в нативном формате `function` OpenAI. Определения инструментов включают `name`, `description` и `parameters` (JSON Schema). Провайдер поддерживает `tool_choice: "auto"` для автоматического выбора инструмента.
+
+#### Зрение
+
+Модели с поддержкой зрения (GPT-4o, GPT-4o-mini) могут анализировать изображения, включённые в разговор. Изображения отправляются встроенными через стандартный формат сообщений.
+
+#### Поддержка моделей рассуждения
+
+Для моделей рассуждения (o1, o3, o4-mini) PRX автоматически обрабатывает резервный `reasoning_content`. Когда модель возвращает вывод в `reasoning_content` вместо `content`, PRX прозрачно извлекает текст рассуждения.
+
+#### Многоходовые разговоры
+
+Полная история разговора сохраняется и отправляется в API, включая системные промпты, сообщения пользователя, ответы ассистента и пары вызов инструмента/результат в нативном структурированном формате OpenAI.
+
+#### Пользовательский базовый URL
+
+Для использования прокси, Azure OpenAI или любого OpenAI-совместимого эндпоинта:
+
+```toml
+[providers.openai]
+api_key = "${OPENAI_API_KEY}"
+api_url = "https://my-proxy.example.com/v1"
+```
+
+#### Прогрев соединения
+
+При запуске PRX отправляет лёгкий запрос `GET /models` для установки TLS и пула HTTP/2-соединений, снижая задержку при первом реальном запросе.
+
+### Устранение неполадок
+
+#### «OpenAI API key not set»
+
+Задайте переменную окружения `OPENAI_API_KEY` или добавьте `api_key` в секцию `[providers.openai]` вашего `config.toml`.
+
+#### 429 Rate Limit
+
+OpenAI ограничивает количество токенов и запросов в минуту. Решения:
+- Подождать и повторить (PRX обрабатывает это автоматически через обёртку reliable provider)
+- Повысить план OpenAI для увеличения лимитов
+- Использовать `fallback_providers` для отката к другому провайдеру при ограничении частоты
+
+#### Пустой ответ от моделей рассуждения
+
+При использовании o1/o3/o4-mini и получении пустых ответов — это ожидаемое поведение, когда вывод модели полностью находится в `reasoning_content`. PRX автоматически использует `reasoning_content`, когда `content` пуст.
+
+---
+
+## Google Gemini {#google-gemini}
+
+> Доступ к моделям Gemini через Google Generative Language API с поддержкой API-ключей, OAuth-токенов Gemini CLI и длинных контекстных окон до 2М токенов.
+
+### Предварительные требования
+
+- API-ключ Google AI Studio с [aistudio.google.com](https://aistudio.google.com/app/apikey), **или**
+- Установленный и аутентифицированный Gemini CLI (команда `gemini`), **или**
+- Переменная окружения `GEMINI_API_KEY` или `GOOGLE_API_KEY`
+
+### Быстрая настройка
+
+#### 1. Получение API-ключа
+
+**Вариант A: API-ключ (рекомендуется для большинства пользователей)**
+
+1. Посетите [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
+2. Нажмите **Create API key**
+3. Скопируйте ключ
+
+**Вариант B: Gemini CLI (нулевая конфигурация для существующих пользователей)**
+
+Если вы уже используете Gemini CLI, PRX автоматически обнаруживает ваш OAuth-токен из `~/.gemini/oauth_creds.json`. Дополнительная настройка не требуется.
+
+#### 2. Конфигурация
+
+```toml
+[default]
+provider = "gemini"
+model = "gemini-2.5-flash"
+
+[providers.gemini]
+api_key = "${GEMINI_API_KEY}"
+```
+
+Или задайте переменную окружения:
+
+```bash
+export GEMINI_API_KEY="AIza..."
+```
+
+#### 3. Проверка
+
+```bash
+prx doctor models
+```
+
+### Доступные модели
+
+| Модель | Контекст | Зрение | Вызов инструментов | Примечания |
+|--------|----------|--------|-------------------|------------|
+| `gemini-2.5-pro` | 1M | Да | Да | Наиболее мощная модель Gemini |
+| `gemini-2.5-flash` | 1M | Да | Да | Быстрая и экономичная |
+| `gemini-2.0-flash` | 1M | Да | Да | Предыдущее поколение flash |
+| `gemini-1.5-pro` | 2M | Да | Да | Самое длинное контекстное окно |
+| `gemini-1.5-flash` | 1M | Да | Да | Предыдущее поколение |
+
+### Справочник конфигурации
+
+| Поле | Тип | По умолчанию | Описание |
+|------|-----|--------------|----------|
+| `api_key` | string | опционально | API-ключ Google AI (`AIza...`) |
+| `model` | string | `gemini-2.5-flash` | Модель по умолчанию |
+
+### Возможности
+
+#### Несколько методов аутентификации
+
+PRX определяет учётные данные Gemini в следующем порядке приоритета:
+
+| Приоритет | Источник | Как это работает |
+|-----------|----------|-----------------|
+| 1 | Явный API-ключ в конфигурации | Отправляется как параметр `?key=` в публичный API |
+| 2 | Переменная окружения `GEMINI_API_KEY` | Аналогично |
+| 3 | Переменная окружения `GOOGLE_API_KEY` | Аналогично |
+| 4 | OAuth-токен Gemini CLI | Отправляется как `Authorization: Bearer` во внутренний Code Assist API |
+
+#### Интеграция с Gemini CLI OAuth
+
+Если вы аутентифицировались через Gemini CLI (команда `gemini`), PRX автоматически:
+
+1. Читает `~/.gemini/oauth_creds.json`
+2. Проверяет срок действия токена (пропускает просроченные токены с предупреждением)
+3. Направляет запросы во внутренний Code Assist API Google (`cloudcode-pa.googleapis.com`) с использованием правильного формата конверта
+
+Это означает, что существующие пользователи Gemini CLI могут использовать PRX без дополнительной настройки.
+
+#### Длинные контекстные окна
+
+Модели Gemini поддерживают чрезвычайно длинные контекстные окна (до 2М токенов для Gemini 1.5 Pro). PRX устанавливает `maxOutputTokens` в 8192 по умолчанию. Полная история разговора отправляется как `contents` с корректным маппингом ролей (`user`/`model`).
+
+#### Системные инструкции
+
+Системные промпты отправляются с использованием нативного поля `systemInstruction` Gemini (а не как обычное сообщение), обеспечивая их корректную обработку моделью.
+
+#### Автоматическое форматирование имён моделей
+
+PRX автоматически добавляет `models/` к именам моделей при необходимости. И `gemini-2.5-flash`, и `models/gemini-2.5-flash` работают корректно.
+
+### Псевдонимы провайдера
+
+Следующие имена разрешаются в провайдер Gemini:
+
+- `gemini`
+- `google`
+- `google-gemini`
+
+### Устранение неполадок
+
+#### «Gemini API key not found»
+
+PRX не смог найти никакой аутентификации. Варианты:
+
+1. Задайте переменную окружения `GEMINI_API_KEY`
+2. Запустите CLI `gemini` для аутентификации (токены будут автоматически переиспользованы)
+3. Получите API-ключ на [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
+4. Выполните `prx onboard` для интерактивной настройки
+
+#### «400 Bad Request: API key not valid» с Gemini CLI
+
+Это происходит, когда OAuth-токены от Gemini CLI отправляются на публичный эндпоинт API. PRX обрабатывает это, автоматически направляя OAuth-токены на внутренний эндпоинт `cloudcode-pa.googleapis.com`. Если вы видите эту ошибку, убедитесь, что используете последнюю версию PRX.
+
+#### «Gemini CLI OAuth token expired»
+
+Повторно запустите CLI `gemini` для обновления токена. PRX не обновляет токены Gemini CLI автоматически (в отличие от OAuth-токенов Anthropic).
+
+#### 403 Forbidden
+
+Ваш API-ключ может не иметь включённого Generative Language API. Перейдите в [Google Cloud Console](https://console.cloud.google.com/) и включите **Generative Language API** для вашего проекта.
+
+---
+
+## AWS Bedrock {#aws-bedrock}
+
+> Доступ к базовым моделям (Claude, Titan, Llama, Mistral и другие) через Converse API AWS Bedrock с SigV4-аутентификацией, нативным вызовом инструментов и кэшированием промптов.
+
+### Предварительные требования
+
+- Аккаунт AWS с включённым доступом к моделям Bedrock
+- Учётные данные AWS (Access Key ID + Secret Access Key) с разрешениями `bedrock:InvokeModel`
+
+### Быстрая настройка
+
+#### 1. Включение доступа к моделям
+
+1. Откройте [консоль AWS Bedrock](https://console.aws.amazon.com/bedrock/)
+2. Перейдите в **Model access** в левой боковой панели
+3. Запросите доступ к нужным моделям (например, Anthropic Claude, Meta Llama)
+
+#### 2. Настройка учётных данных AWS
+
+```bash
+export AWS_ACCESS_KEY_ID="AKIA..."
+export AWS_SECRET_ACCESS_KEY="..."
+export AWS_REGION="us-east-1"  # опционально, по умолчанию us-east-1
+```
+
+#### 3. Конфигурация PRX
+
+```toml
+[default]
+provider = "bedrock"
+model = "anthropic.claude-sonnet-4-20250514-v1:0"
+```
+
+#### 4. Проверка
+
+```bash
+prx doctor models
+```
+
+### Доступные модели
+
+ID моделей следуют формату Bedrock `<provider>.<model>-<version>`:
+
+| ID модели | Провайдер | Контекст | Зрение | Вызов инструментов | Примечания |
+|-----------|-----------|----------|--------|-------------------|------------|
+| `anthropic.claude-sonnet-4-20250514-v1:0` | Anthropic | 200K | Да | Да | Claude Sonnet 4 |
+| `anthropic.claude-sonnet-4-6-v1:0` | Anthropic | 200K | Да | Да | Последний Claude Sonnet |
+| `anthropic.claude-opus-4-6-v1:0` | Anthropic | 200K | Да | Да | Claude Opus |
+| `anthropic.claude-3-5-haiku-20241022-v1:0` | Anthropic | 200K | Да | Да | Быстрая модель Claude |
+| `meta.llama3-1-70b-instruct-v1:0` | Meta | 128K | Нет | Да | Llama 3.1 70B |
+| `mistral.mistral-large-2407-v1:0` | Mistral | 128K | Нет | Да | Mistral Large |
+| `amazon.titan-text-premier-v1:0` | Amazon | 32K | Нет | Нет | Amazon Titan |
+
+Ознакомьтесь с [документацией AWS Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html) для полного списка доступных моделей в вашем регионе.
+
+### Справочник конфигурации
+
+| Поле | Тип | По умолчанию | Описание |
+|------|-----|--------------|----------|
+| `model` | string | обязательный | ID модели Bedrock (например, `anthropic.claude-sonnet-4-6`) |
+
+Аутентификация полностью обрабатывается через переменные окружения AWS:
+
+| Переменная окружения | Обязательная | Описание |
+|---------------------|-------------|----------|
+| `AWS_ACCESS_KEY_ID` | Да | ID ключа доступа AWS |
+| `AWS_SECRET_ACCESS_KEY` | Да | Секретный ключ доступа AWS |
+| `AWS_SESSION_TOKEN` | Нет | Временный токен сессии (для предполагаемых ролей) |
+| `AWS_REGION` | Нет | Регион AWS (по умолчанию: `us-east-1`) |
+| `AWS_DEFAULT_REGION` | Нет | Резервный регион, если `AWS_REGION` не задан |
+
+### Возможности
+
+#### SigV4-подпись без зависимостей
+
+PRX реализует подпись запросов AWS SigV4 с использованием только крейтов `hmac` и `sha2`, без зависимости от AWS SDK. Это сохраняет бинарник маленьким и избегает конфликтов версий SDK. Подпись включает:
+
+- Цепочку деривации ключей HMAC-SHA256
+- Построение канонического запроса с отсортированными заголовками
+- Поддержку `x-amz-security-token` для временных учётных данных
+
+#### Converse API
+
+PRX использует Converse API Bedrock (а не устаревший InvokeModel API), который обеспечивает:
+- Единый формат сообщений для всех провайдеров моделей
+- Структурированный вызов инструментов с блоками `toolUse` и `toolResult`
+- Поддержку системных промптов
+- Единообразный формат ответов
+
+#### Нативный вызов инструментов
+
+Инструменты отправляются в нативном формате Bedrock `toolConfig` с определениями `toolSpec`, включающими `name`, `description` и `inputSchema`. Результаты инструментов оборачиваются как блоки содержимого `toolResult` внутри сообщений `user`.
+
+#### Кэширование промптов
+
+PRX применяет эвристики кэширования промптов Bedrock (с теми же порогами, что и провайдер Anthropic):
+- Системные промпты > 3 КБ получают блок `cachePoint`
+- Разговоры с > 4 несистемными сообщениями имеют последнее сообщение с аннотацией `cachePoint`
+
+#### URL-кодирование ID моделей
+
+ID моделей Bedrock, содержащие двоеточия (например, `v1:0`), требуют специальной обработки. PRX:
+- Отправляет сырые двоеточия в HTTP URL (как это делает reqwest)
+- Кодирует двоеточия как `%3A` в каноническом URI для SigV4-подписи
+- Этот двойной подход обеспечивает успех как HTTP-маршрутизации, так и верификации подписи
+
+### Псевдонимы провайдера
+
+Следующие имена разрешаются в провайдер Bedrock:
+
+- `bedrock`
+- `aws-bedrock`
+
+### Устранение неполадок
+
+#### «AWS Bedrock credentials not set»
+
+Убедитесь, что обе переменные `AWS_ACCESS_KEY_ID` и `AWS_SECRET_ACCESS_KEY` заданы как переменные окружения. PRX не читает из `~/.aws/credentials` или `~/.aws/config`.
+
+#### 403 AccessDeniedException
+
+Распространённые причины:
+- IAM пользователь/роль не имеет разрешения `bedrock:InvokeModel`
+- Вы не запросили доступ к модели в консоли Bedrock
+- Модель недоступна в вашем настроенном регионе
+
+#### SignatureDoesNotMatch
+
+Обычно указывает на расхождение часов. Убедитесь, что системные часы синхронизированы:
+```bash
+# Linux
+sudo ntpdate pool.ntp.org
+# macOS
+sudo sntp -sS pool.ntp.org
+```
+
+#### Модель недоступна в регионе
+
+Не все модели доступны во всех регионах. Проверьте [матрицу доступности моделей Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html) и скорректируйте `AWS_REGION` соответственно.
+
+#### Использование временных учётных данных (STS)
+
+При использовании AWS STS (предполагаемые роли, SSO) задайте все три переменные:
+```bash
+export AWS_ACCESS_KEY_ID="ASIA..."
+export AWS_SECRET_ACCESS_KEY="..."
+export AWS_SESSION_TOKEN="..."
+```
+
+Токен сессии автоматически включается в SigV4-подпись как заголовок `x-amz-security-token`.
+
+---
+
+## GLM (Zhipu AI) {#glm}
+
+> Доступ к моделям Zhipu GLM и семейству китайских AI-провайдеров через единую конфигурацию. Включает псевдонимы для Minimax, Moonshot (Kimi), Qwen (DashScope) и Z.AI.
+
+### Предварительные требования
+
+- API-ключ Zhipu AI с [open.bigmodel.cn](https://open.bigmodel.cn/) (для моделей GLM), **или**
+- API-ключи для конкретного провайдера, который вы хотите использовать (Minimax, Moonshot, Qwen и т.д.)
+
+### Быстрая настройка
+
+#### 1. Получение API-ключа
+
+1. Зарегистрируйтесь на [open.bigmodel.cn](https://open.bigmodel.cn/)
+2. Перейдите в раздел API Keys
+3. Создайте новый ключ (формат: `id.secret`)
+
+#### 2. Конфигурация
+
+```toml
+[default]
+provider = "glm"
+model = "glm-4-plus"
+
+[providers.glm]
+api_key = "${GLM_API_KEY}"
+```
+
+Или задайте переменную окружения:
+
+```bash
+export GLM_API_KEY="abc123.secretXYZ"
+```
+
+#### 3. Проверка
+
+```bash
+prx doctor models
+```
+
+### Доступные модели
+
+#### Модели GLM
+
+| Модель | Контекст | Зрение | Вызов инструментов | Примечания |
+|--------|----------|--------|-------------------|------------|
+| `glm-4-plus` | 128K | Да | Да | Наиболее мощная модель GLM |
+| `glm-4` | 128K | Да | Да | Стандартный GLM-4 |
+| `glm-4-flash` | 128K | Да | Да | Быстрая и экономичная |
+| `glm-4v` | 128K | Да | Да | Оптимизирована для зрения |
+
+#### Провайдеры-псевдонимы
+
+PRX также поддерживает эти провайдеры как псевдонимы, маршрутизируемые через OpenAI-совместимый интерфейс:
+
+| Провайдер | Имена псевдонимов | Базовый URL | Ключевые модели |
+|-----------|-------------------|-------------|-----------------|
+| **Minimax** | `minimax`, `minimax-intl`, `minimax-cn` | `api.minimax.io/v1` (междунар.), `api.minimaxi.com/v1` (КНР) | `MiniMax-Text-01`, `abab6.5s` |
+| **Moonshot** | `moonshot`, `kimi`, `moonshot-intl`, `kimi-cn` | `api.moonshot.ai/v1` (междунар.), `api.moonshot.cn/v1` (КНР) | `moonshot-v1-128k`, `moonshot-v1-32k` |
+| **Qwen** | `qwen`, `dashscope`, `qwen-intl`, `qwen-us` | `dashscope.aliyuncs.com` (КНР), `dashscope-intl.aliyuncs.com` (междунар.) | `qwen-max`, `qwen-plus`, `qwen-turbo` |
+| **Z.AI** | `zai`, `z.ai`, `zai-cn` | `api.z.ai/api/coding/paas/v4` (глобальн.), `open.bigmodel.cn/api/coding/paas/v4` (КНР) | Модели Z.AI для кода |
+
+### Справочник конфигурации
+
+#### GLM (нативный провайдер)
+
+| Поле | Тип | По умолчанию | Описание |
+|------|-----|--------------|----------|
+| `api_key` | string | обязательный | API-ключ GLM в формате `id.secret` |
+| `model` | string | обязательный | Имя модели GLM |
+
+#### Провайдеры-псевдонимы (OpenAI-совместимые)
+
+| Поле | Тип | По умолчанию | Описание |
+|------|-----|--------------|----------|
+| `api_key` | string | обязательный | API-ключ конкретного провайдера |
+| `api_url` | string | автоопределяется | Переопределение базового URL по умолчанию |
+| `model` | string | обязательный | Имя модели |
+
+### Возможности
+
+#### JWT-аутентификация
+
+GLM использует JWT-аутентификацию вместо обычных API-ключей. PRX автоматически:
+
+1. Разделяет API-ключ на компоненты `id` и `secret`
+2. Генерирует JWT-токен с:
+   - Заголовок: `{"alg":"HS256","typ":"JWT","sign_type":"SIGN"}`
+   - Полезная нагрузка: `{"api_key":"<id>","exp":<expiry_ms>,"timestamp":<now_ms>}`
+   - Подпись: HMAC-SHA256 с секретным ключом
+3. Кэширует JWT на 3 минуты (токен истекает через 3,5 минуты)
+4. Отправляет как `Authorization: Bearer <jwt>`
+
+#### Региональные эндпоинты
+
+Большинство провайдеров-псевдонимов предлагают как международные, так и эндпоинты материкового Китая:
+
+```toml
+# Международный (по умолчанию для большинства)
+provider = "moonshot-intl"
+
+# Материковый Китай
+provider = "moonshot-cn"
+
+# Явные региональные варианты
+provider = "qwen-us"      # Регион US
+provider = "qwen-intl"    # Международный
+provider = "qwen-cn"      # Материковый Китай
+```
+
+#### Поддержка OAuth Minimax
+
+Minimax поддерживает OAuth-аутентификацию по токенам:
+
+```bash
+export MINIMAX_OAUTH_TOKEN="..."
+export MINIMAX_OAUTH_REFRESH_TOKEN="..."
+```
+
+Установите `provider = "minimax-oauth"` или `provider = "minimax-oauth-cn"` для использования OAuth вместо аутентификации по API-ключу.
+
+#### Режимы OAuth и кодинга Qwen
+
+Qwen предлагает дополнительные режимы доступа:
+
+- **Qwen OAuth**: `provider = "qwen-oauth"` или `provider = "qwen-code"` для доступа через OAuth
+- **Qwen Coding**: `provider = "qwen-coding"` или `provider = "dashscope-coding"` для специализированного API-эндпоинта кодирования
+
+### Справочник псевдонимов провайдеров
+
+| Псевдоним | Разрешается в | Эндпоинт |
+|-----------|---------------|----------|
+| `glm`, `zhipu`, `glm-global`, `zhipu-global` | GLM (глобальн.) | `api.z.ai/api/paas/v4` |
+| `glm-cn`, `zhipu-cn`, `bigmodel` | GLM (КНР) | `open.bigmodel.cn/api/paas/v4` |
+| `minimax`, `minimax-intl`, `minimax-global` | MiniMax (междунар.) | `api.minimax.io/v1` |
+| `minimax-cn`, `minimaxi` | MiniMax (КНР) | `api.minimaxi.com/v1` |
+| `moonshot`, `kimi`, `moonshot-cn`, `kimi-cn` | Moonshot (КНР) | `api.moonshot.cn/v1` |
+| `moonshot-intl`, `kimi-intl`, `kimi-global` | Moonshot (междунар.) | `api.moonshot.ai/v1` |
+| `qwen`, `dashscope`, `qwen-cn` | Qwen (КНР) | `dashscope.aliyuncs.com` |
+| `qwen-intl`, `dashscope-intl` | Qwen (междунар.) | `dashscope-intl.aliyuncs.com` |
+| `qwen-us`, `dashscope-us` | Qwen (US) | `dashscope-us.aliyuncs.com` |
+| `zai`, `z.ai` | Z.AI (глобальн.) | `api.z.ai/api/coding/paas/v4` |
+| `zai-cn`, `z.ai-cn` | Z.AI (КНР) | `open.bigmodel.cn/api/coding/paas/v4` |
+
+### Устранение неполадок
+
+#### «GLM API key not set or invalid format»
+
+API-ключ GLM должен быть в формате `id.secret` (содержит ровно одну точку). Проверьте формат ключа:
+```
+abc123.secretXYZ  # корректно
+abc123secretXYZ   # неверно - отсутствует точка
+```
+
+#### Ошибка генерации JWT
+
+Убедитесь, что системные часы точны. JWT-токены включают временную метку и истекают через 3,5 минуты.
+
+#### MiniMax «role: system» отклонён
+
+MiniMax не принимает сообщения `role: system`. PRX автоматически объединяет содержимое системного сообщения с первым сообщением пользователя при использовании провайдеров MiniMax.
+
+#### Таймаут Qwen/DashScope
+
+API DashScope Qwen требует HTTP/1.1 (не HTTP/2). PRX автоматически принудительно использует HTTP/1.1 для эндпоинтов DashScope. Если вы испытываете таймауты, убедитесь, что ваша сеть разрешает HTTP/1.1-соединения.
+
+#### Ошибки региональных эндпоинтов
+
+При ошибках подключения попробуйте переключиться между региональными эндпоинтами:
+- Пользователи из Китая: используйте варианты `*-cn`
+- Международные пользователи: используйте `*-intl` или базовые варианты
+- Пользователи из США: попробуйте `qwen-us` для Qwen
+
+---
+
+## OpenRouter {#openrouter}
+
+> Доступ к 200+ моделям от нескольких провайдеров (OpenAI, Anthropic, Google, Meta, Mistral и другие) через единый API-ключ и унифицированный интерфейс.
+
+### Предварительные требования
+
+- API-ключ OpenRouter с [openrouter.ai](https://openrouter.ai/)
+
+### Быстрая настройка
+
+#### 1. Получение API-ключа
+
+1. Зарегистрируйтесь на [openrouter.ai](https://openrouter.ai/)
+2. Перейдите в **Keys** в панели управления
+3. Нажмите **Create Key** и скопируйте его (начинается с `sk-or-`)
+
+#### 2. Конфигурация
+
+```toml
+[default]
+provider = "openrouter"
+model = "anthropic/claude-sonnet-4"
+
+[providers.openrouter]
+api_key = "${OPENROUTER_API_KEY}"
+```
+
+Или задайте переменную окружения:
+
+```bash
+export OPENROUTER_API_KEY="sk-or-..."
+```
+
+#### 3. Проверка
+
+```bash
+prx doctor models
+```
+
+### Доступные модели
+
+OpenRouter предоставляет доступ к сотням моделей. Некоторые популярные варианты:
+
+| Модель | Провайдер | Контекст | Зрение | Вызов инструментов | Примечания |
+|--------|-----------|----------|--------|-------------------|------------|
+| `anthropic/claude-sonnet-4` | Anthropic | 200K | Да | Да | Claude Sonnet 4 |
+| `anthropic/claude-opus-4` | Anthropic | 200K | Да | Да | Claude Opus 4 |
+| `openai/gpt-4o` | OpenAI | 128K | Да | Да | GPT-4o |
+| `openai/o3` | OpenAI | 128K | Да | Да | Модель рассуждения |
+| `google/gemini-2.5-pro` | Google | 1M | Да | Да | Gemini Pro |
+| `google/gemini-2.5-flash` | Google | 1M | Да | Да | Gemini Flash |
+| `meta-llama/llama-3.1-405b-instruct` | Meta | 128K | Нет | Да | Крупнейшая открытая модель |
+| `deepseek/deepseek-chat` | DeepSeek | 128K | Нет | Да | DeepSeek V3 |
+| `mistralai/mistral-large` | Mistral | 128K | Нет | Да | Mistral Large |
+| `x-ai/grok-2` | xAI | 128K | Нет | Да | Grok 2 |
+
+Полный список моделей доступен на [openrouter.ai/models](https://openrouter.ai/models).
+
+### Справочник конфигурации
+
+| Поле | Тип | По умолчанию | Описание |
+|------|-----|--------------|----------|
+| `api_key` | string | обязательный | API-ключ OpenRouter (`sk-or-...`) |
+| `model` | string | обязательный | ID модели в формате `provider/model` |
+
+### Возможности
+
+#### Единый мультипровайдерный доступ
+
+С одним API-ключом OpenRouter вы можете получить доступ к моделям от OpenAI, Anthropic, Google, Meta, Mistral, Cohere и многих других. Это избавляет от необходимости управлять несколькими API-ключами.
+
+#### OpenAI-совместимый API
+
+OpenRouter предоставляет OpenAI-совместимый Chat Completions API по адресу `https://openrouter.ai/api/v1/chat/completions`. PRX отправляет запросы с:
+
+- `Authorization: Bearer <key>` для аутентификации
+- `HTTP-Referer: https://github.com/theonlyhennygod/prx` для идентификации приложения
+- `X-Title: PRX` для атрибуции имени приложения
+
+#### Нативный вызов инструментов
+
+Инструменты отправляются в нативном формате вызова функций OpenAI. Провайдер поддерживает `tool_choice: "auto"` и корректно обрабатывает структурированные ответы с вызовами инструментов, включая маппинг `tool_call_id` для многоходовых взаимодействий с инструментами.
+
+#### Многоходовая история разговора
+
+Полная история разговора сохраняется с корректным структурированным форматированием:
+- Сообщения ассистента с вызовами инструментов сериализуются с массивами `tool_calls`
+- Сообщения с результатами инструментов включают ссылки `tool_call_id`
+- Системные, пользовательские и сообщения ассистента передаются напрямую
+
+#### Прогрев соединения
+
+При запуске PRX отправляет лёгкий запрос на `https://openrouter.ai/api/v1/auth/key` для проверки API-ключа и установки TLS/HTTP2-пула соединений.
+
+#### Маршрутизация моделей
+
+OpenRouter поддерживает маршрутизацию моделей и откат на уровне API. Вы также можете использовать встроенный `fallback_providers` PRX для клиентского отката:
+
+```toml
+[default]
+provider = "openrouter"
+model = "anthropic/claude-sonnet-4"
+
+[reliability]
+fallback_providers = ["openai"]
+```
+
+### Провайдер по умолчанию
+
+OpenRouter является провайдером PRX по умолчанию. Если в конфигурации не указан `provider`, PRX по умолчанию использует OpenRouter.
+
+### Устранение неполадок
+
+#### «OpenRouter API key not set»
+
+Задайте переменную окружения `OPENROUTER_API_KEY` или добавьте `api_key` в секцию `[providers.openrouter]` вашего `config.toml`. Вы также можете выполнить `prx onboard` для интерактивной настройки.
+
+#### 402 Payment Required
+
+На вашем аккаунте OpenRouter недостаточно средств. Пополните баланс на [openrouter.ai/credits](https://openrouter.ai/credits).
+
+#### Ошибки, специфичные для моделей
+
+Разные модели на OpenRouter имеют разные возможности и лимиты частоты. Если конкретная модель возвращает ошибки:
+- Проверьте, поддерживает ли модель вызов инструментов (не все поддерживают)
+- Убедитесь, что модель не устарела на OpenRouter
+- Попробуйте другой вариант модели
+
+#### Медленные ответы
+
+OpenRouter маршрутизирует к базовому провайдеру. Время ответа зависит от:
+- Текущей нагрузки на провайдера модели
+- Вашего географического расстояния от провайдера
+- Размера модели и длины контекста
+
+Рассмотрите использование `fallback_providers` для переключения на прямое подключение к провайдеру при медленных ответах OpenRouter.
+
+#### Ограничение частоты запросов
+
+OpenRouter имеет собственные лимиты частоты в дополнение к лимитам базовых провайдеров. При ограничении:
+- Проверьте использование на [openrouter.ai/usage](https://openrouter.ai/usage)
+- Обновите план для повышения лимитов
+- Используйте обёртку reliable provider PRX для автоматических повторов с задержкой

@@ -2,7 +2,6 @@
 title: Servidor MCP
 description: El servidor MCP de Sylvode expone 140 herramientas, 4 recursos estáticos y 22 plantillas de recursos sobre HTTP, stdio y SSE. Cada petición HTTP y SSE actúa como el propio bot del espacio de trabajo de quien llama.
 ---
-
 # Servidor MCP
 
 Sylvode incluye un **servidor MCP (Model Context Protocol)** integrado que permite a los asistentes de IA trabajar con proyectos, incidencias, sprints, etiquetas, comentarios, propuestas, formularios, plugins, objetos de Flow y más. Expone **140 herramientas**; el recuento y un hash de los nombres de herramientas ordenados están fijados en `apps/mcp-server/tool-registry-baseline.json` y se comprueban contra el registro en vivo.
@@ -25,7 +24,7 @@ El transporte y la dirección de escucha proceden de `mcp.transport` (por defect
 
 El transporte stdio y la CLI no tienen cabecera por petición, así que actúan como `mcp.bot_token` del archivo de configuración.
 
-Un token de bot pertenece a un espacio de trabajo, tiene el prefijo `opr_` y lleva permisos: `read` (métodos HTTP seguros), `write` (añade los métodos no seguros) y `admin` (además cuenta como administrador del espacio de trabajo). También está vinculado a una superficie de transporte, y la API lo rechaza en cualquier otra: usa `mcp_stdio` para un cliente stdio, y `mcp_http` o `mcp_sse` para un cliente de un servidor HTTP o SSE compartido. Los tokens creados en la interfaz web usan la superficie `rest`, así que crea los tokens MCP con `POST /api/v1/workspaces/{workspace_id}/bots` y un `transport_surface`; consulta [Tokens de Bot](../workspace/members#bot-tokens). El token sin procesar se muestra una sola vez, al crearlo.
+Un token de bot pertenece a un espacio de trabajo, tiene el prefijo `opr_` y lleva permisos: `read` (métodos HTTP seguros), `write` (añade los métodos no seguros) y `admin` (además cuenta como administrador del espacio de trabajo). También está vinculado a una superficie de transporte, y la API lo rechaza en cualquier otra: usa `mcp_stdio` para un cliente stdio, y `mcp_http` o `mcp_sse` para un cliente de un servidor HTTP o SSE compartido. Los tokens creados en la interfaz web usan la superficie `rest`, así que crea los tokens MCP con `POST /api/v1/workspaces/{workspace_id}/bots` y un `transport_surface`; consulta [Tokens de Bot](/es/sylvode/workspace/#bot-tokens). El token sin procesar se muestra una sola vez, al crearlo.
 
 ## Configuración
 
@@ -40,7 +39,7 @@ transport = "stdio"                   # stdio | http | sse
 bind_addr = "127.0.0.1:8090"          # http and sse only
 ```
 
-Consulta la [Referencia de Configuración](../configuration/) para el archivo completo. `--api-url`, `--bot-token`, `--workspace-id`, `--transport` y `--bind-addr` sobrescriben el archivo; guarda el token en el archivo, porque otros procesos locales pueden leer un valor pasado en `argv`.
+Consulta la [Referencia de Configuración](/es/sylvode/configuration/) para el archivo completo. `--api-url`, `--bot-token`, `--workspace-id`, `--transport` y `--bind-addr` sobrescriben el archivo; guarda el token en el archivo, porque otros procesos locales pueden leer un valor pasado en `argv`.
 
 ### Claude Desktop / Cursor / Codex (stdio)
 
@@ -219,7 +218,7 @@ Flujo de trabajo recomendado:
 
 ## Próximos Pasos
 
-- [CLI](../cli/) -- Comandos del espacio de trabajo de `sylvode` y `tools call`
-- [Descripción General de la API](../api/) -- API REST
-- [Miembros y Permisos](../workspace/members) -- Tokens de bot
-- [Configuración](../configuration/) -- La sección `[mcp]`
+- [CLI](/es/sylvode/cli/) -- Comandos del espacio de trabajo de `sylvode` y `tools call`
+- [Descripción General de la API](/es/sylvode/api/) -- API REST
+- [Miembros y Permisos](/es/sylvode/workspace/#members) -- Tokens de bot
+- [Configuración](/es/sylvode/configuration/) -- La sección `[mcp]`

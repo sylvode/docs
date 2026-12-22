@@ -2,7 +2,6 @@
 title: Email 개요
 description: "Email은 Rust로 작성된 셀프호스팅 이메일 클라이언트 플러그인입니다. IMAP/SMTP, OAuth 인증 (Gmail/Outlook), SQLite 스토리지, WASM 플러그인 통합, 재시도 로직이 있는 프로덕션 강화 아웃박스를 지원합니다."
 ---
-
 # Email
 
 **Email**은 SQLite 퍼시스턴스와 프로덕션 강화 프리미티브가 있는 Rust로 작성된 셀프호스팅 이메일 클라이언트 플러그인입니다. IMAP 받은 편지함 동기화, 원자적 아웃박스 파이프라인을 사용한 SMTP 전송, Gmail 및 Outlook을 위한 OAuth 2.0 인증, 첨부 파일 거버넌스, PRX 에코시스템 통합을 위한 WASM 플러그인 인터페이스를 제공합니다.
@@ -98,22 +97,22 @@ cargo build --release
 prx_email = { git = "https://github.com/sylvode/email.git" }
 ```
 
-WASM 플러그인 컴파일을 포함한 전체 설정 지침은 [설치 가이드](./getting-started/installation)를 참조하세요.
+WASM 플러그인 컴파일을 포함한 전체 설정 지침은 [설치 가이드](/ko/email/getting-started/installation)를 참조하세요.
 
 ## 문서 섹션
 
 | 섹션 | 설명 |
 |------|------|
-| [설치](./getting-started/installation) | Email 설치, 의존성 설정, WASM 플러그인 빌드 |
-| [빠른 시작](./getting-started/quickstart) | 5분 안에 첫 번째 계정 설정 및 이메일 전송 |
-| [계정 관리](./accounts/) | 이메일 계정 추가, 설정, 관리 |
-| [IMAP 설정](./accounts/imap) | IMAP 서버 설정, TLS, 폴더 동기화 |
-| [SMTP 설정](./accounts/smtp) | SMTP 서버 설정, TLS, 전송 파이프라인 |
-| [OAuth 인증](./accounts/oauth) | Gmail 및 Outlook을 위한 OAuth 2.0 설정 |
-| [SQLite 스토리지](./storage/) | 데이터베이스 스키마, WAL 모드, 성능 튜닝, 유지 관리 |
-| [WASM 플러그인](./plugins/) | WIT 호스트 콜로 WASM 플러그인 빌드 및 배포 |
-| [설정 레퍼런스](./configuration/) | 모든 환경 변수, 런타임 설정, 정책 옵션 |
-| [문제 해결](./troubleshooting/) | 일반적인 문제와 해결책 |
+| [설치](/ko/email/getting-started/installation) | Email 설치, 의존성 설정, WASM 플러그인 빌드 |
+| [빠른 시작](/ko/email/getting-started/installation#quickstart) | 5분 안에 첫 번째 계정 설정 및 이메일 전송 |
+| [계정 관리](/ko/email/accounts/) | 이메일 계정 추가, 설정, 관리 |
+| [IMAP 설정](/ko/email/accounts/#imap) | IMAP 서버 설정, TLS, 폴더 동기화 |
+| [SMTP 설정](/ko/email/accounts/#smtp) | SMTP 서버 설정, TLS, 전송 파이프라인 |
+| [OAuth 인증](/ko/email/accounts/#oauth) | Gmail 및 Outlook을 위한 OAuth 2.0 설정 |
+| [SQLite 스토리지](/ko/email/storage/) | 데이터베이스 스키마, WAL 모드, 성능 튜닝, 유지 관리 |
+| [WASM 플러그인](/ko/email/storage/#plugins) | WIT 호스트 콜로 WASM 플러그인 빌드 및 배포 |
+| [설정 레퍼런스](/ko/email/configuration/) | 모든 환경 변수, 런타임 설정, 정책 옵션 |
+| [문제 해결](/ko/email/troubleshooting/) | 일반적인 문제와 해결책 |
 
 ## 프로젝트 정보
 

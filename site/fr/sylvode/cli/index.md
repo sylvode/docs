@@ -2,7 +2,6 @@
 title: Référence CLI
 description: "L'outil en ligne de commande sylvode -- commandes Flow et commandes d'espace de travail, options globales, configuration, formats de sortie et codes de sortie -- ainsi que les anciens noms de commandes de la CLI mcp-server."
 ---
-
 # Référence CLI
 
 `sylvode` est l'outil en ligne de commande de Sylvode. Il regroupe deux familles de commandes :
@@ -10,7 +9,7 @@ description: "L'outil en ligne de commande sylvode -- commandes Flow et commande
 - **Commandes Flow** -- `features`, `objects`, `collections`, `records`, `collab`, `deliveries` -- pour les objets Flow, les Collections, les enregistrements et les diagnostics de collaboration.
 - **Commandes d'espace de travail** -- `projects`, `work-items`, `comments`, `labels`, `sprints`, `search`, `files`, `operation-logs`, `tools` -- pour les projets, les problèmes et le reste de l'espace de travail.
 
-Chaque commande se connecte à une API Sylvode en cours d'exécution ; la CLI ne conserve aucun état local. `sylvode` n'a pas de commande `serve` : le serveur MCP se lance avec `mcp-server serve` (voir [Serveur MCP](../mcp-server/)).
+Chaque commande se connecte à une API Sylvode en cours d'exécution ; la CLI ne conserve aucun état local. `sylvode` n'a pas de commande `serve` : le serveur MCP se lance avec `mcp-server serve` (voir [Serveur MCP](/fr/sylvode/mcp-server/)).
 
 ## Installation
 
@@ -36,7 +35,7 @@ workspace_id = "your-workspace-uuid"     # required
 
 Le fichier est `config/sylvode.toml`, relatif au répertoire de travail, sauf si `--config` en désigne un autre. Un ancien `config/openpr.toml` est utilisé lorsque le nouveau fichier est absent, avec un avertissement de dépréciation sur stderr ; si les deux existent, la commande échoue tant que `--config` n'en sélectionne pas un.
 
-La CLI présente son jeton via le transport `cli`, et un jeton bot ne fonctionne que sur la surface de transport pour laquelle il a été créé. Créez le jeton avec `POST /api/v1/workspaces/{workspace_id}/bots` et `"transport_surface": "cli"` ; voir [Jetons bot](../workspace/members#bot-tokens).
+La CLI présente son jeton via le transport `cli`, et un jeton bot ne fonctionne que sur la surface de transport pour laquelle il a été créé. Créez le jeton avec `POST /api/v1/workspaces/{workspace_id}/bots` et `"transport_surface": "cli"` ; voir [Jetons bot](/fr/sylvode/workspace/#bot-tokens).
 
 ## Options globales
 
@@ -169,7 +168,7 @@ L'exécutable `mcp-server` accepte toujours les neuf commandes d'espace de trava
 warning: `mcp-server projects list` is deprecated; use `sylvode projects list` instead (the mcp-server CLI subcommands are not removed before Sylvode v2.0)
 ```
 
-`mcp-server serve` n'émet pas d'avertissement. Les commandes Flow n'existent que sous `sylvode`. Les anciens noms de la CLI ne seront pas supprimés avant Sylvode v2.0 ; voir [Migrer depuis OpenPR](../getting-started/migrating-from-openpr).
+`mcp-server serve` n'émet pas d'avertissement. Les commandes Flow n'existent que sous `sylvode`. Les anciens noms de la CLI ne seront pas supprimés avant Sylvode v2.0 ; voir [Migrer depuis OpenPR](/fr/sylvode/getting-started/installation#migrating-from-openpr).
 
 ## Exemple de script
 
@@ -184,6 +183,6 @@ echo "exit code: $?"
 
 ## Voir aussi
 
-- [Serveur MCP](../mcp-server/) -- Les outils MCP appelés par les commandes d'espace de travail
-- [Configuration](../configuration/) -- La section `[mcp]`
-- [Référence API](../api/) -- API REST
+- [Serveur MCP](/fr/sylvode/mcp-server/) -- Les outils MCP appelés par les commandes d'espace de travail
+- [Configuration](/fr/sylvode/configuration/) -- La section `[mcp]`
+- [Référence API](/fr/sylvode/api/) -- API REST

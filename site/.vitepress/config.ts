@@ -26,7 +26,8 @@ export default defineConfig({
 
   cleanUrls: true,
   lastUpdated: true,
-  ignoreDeadLinks: true,
+  metaChunk: true,
+  ignoreDeadLinks: false,
 
   // VitePress ignores directories named "dist" when scanning source markdown.
   // Keep Dist documentation under `<locale>/dist-docs/` on disk and publish at `/<locale>/dist/`.

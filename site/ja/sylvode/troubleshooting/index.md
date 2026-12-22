@@ -2,7 +2,6 @@
 title: トラブルシューティング
 description: Sylvode の一般的な問題（設定エラー、データベース接続、認証、ボットトークン、Docker と Podman、MCP サーバー、フロントエンド）の解決策。
 ---
-
 # トラブルシューティング
 
 このページでは、Sylvode の実行時によく発生する問題とその解決策を説明します。
@@ -23,7 +22,7 @@ Error: configuration file not found at /path/./config/sylvode.toml. Sylvode is c
 
 新しいファイルとレガシーファイルの両方が存在しており、Sylvode はどちらかを黙って選ぶことはしません。
 
-**解決策**: どちらか一方を削除またはアーカイブするか、`--config` を明示的に指定してください。[OpenPR からの移行](../getting-started/migrating-from-openpr)を参照してください。
+**解決策**: どちらか一方を削除またはアーカイブするか、`--config` を明示的に指定してください。[OpenPR からの移行](/ja/sylvode/getting-started/installation#migrating-from-openpr)を参照してください。
 
 ### 「unknown field」や使用できない値の一覧が表示されて起動に失敗する
 
@@ -70,7 +69,7 @@ docker compose exec postgres psql -U openpr -d openpr \
 
 ボットトークンは 1 つのトランスポートサーフェスに紐付けられています。Web UI で作成したトークンは `rest` を使うため、MCP サーバーや CLI 経由で提示すると拒否されます。
 
-**解決策**: 適切な `transport_surface`（`mcp_stdio`、`mcp_http`、`mcp_sse`、`cli`）でトークンを作成してください。[ボットトークン](../workspace/members#bot-tokens)を参照してください。
+**解決策**: 適切な `transport_surface`（`mcp_stdio`、`mcp_http`、`mcp_sse`、`cli`）でトークンを作成してください。[ボットトークン](/ja/sylvode/workspace/#bot-tokens)を参照してください。
 
 ## Docker / Podman
 

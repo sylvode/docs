@@ -2,7 +2,6 @@
 title: 完整配置参考
 description: PRX 所有配置项的完整参考文档，含字段类型、默认值和说明。
 ---
-
 # 完整配置参考
 
 本页列出 `config.toml` 中所有可用配置项。配置文件路径默认为 `~/.prx/config.toml`。

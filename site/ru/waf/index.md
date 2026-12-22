@@ -2,7 +2,6 @@
 title: Обзор WAF
 description: "WAF — высокопроизводительный межсетевой экран веб-приложений на базе Pingora. Многофазный конвейер обнаружения с правилами YAML, OWASP CRS, импортом ModSecurity, интеграцией CrowdSec, WASM-плагинами, кластерным режимом и Vue 3 Admin UI."
 ---
-
 # WAF
 
 **WAF** — готовый к производству межсетевой экран веб-приложений (прокси), созданный на базе [Pingora](https://github.com/cloudflare/pingora) (библиотека Rust HTTP-прокси от Cloudflare). Он объединяет 16-фазный конвейер обнаружения атак, движок сценариев Rhai, поддержку OWASP CRS, импорт правил ModSecurity, интеграцию CrowdSec, WASM-плагины и Vue 3 Admin UI в единый развёртываемый бинарный файл.
@@ -109,28 +108,28 @@ docker compose up -d
 
 Admin UI: `http://localhost:9527` (учётные данные по умолчанию: `admin` / `admin`)
 
-Подробнее в [Руководстве по установке](./getting-started/installation), включая установку через Cargo и сборку из исходного кода.
+Подробнее в [Руководстве по установке](/ru/waf/getting-started/installation), включая установку через Cargo и сборку из исходного кода.
 
 ## Разделы документации
 
 | Раздел | Описание |
 |--------|----------|
-| [Установка](./getting-started/installation) | Установка WAF через Docker, Cargo или сборку из исходного кода |
-| [Быстрый старт](./getting-started/quickstart) | Защита вашего приложения за 5 минут |
-| [Движок правил](./rules/) | Как работает движок правил YAML |
-| [Синтаксис YAML](./rules/yaml-syntax) | Полный справочник схемы правил YAML |
-| [Встроенные правила](./rules/builtin-rules) | OWASP CRS, ModSecurity, патчи CVE |
-| [Пользовательские правила](./rules/custom-rules) | Написание собственных правил обнаружения |
-| [Gateway](./gateway/) | Обзор Pingora reverse proxy |
-| [Reverse Proxy](./gateway/reverse-proxy) | Маршрутизация бэкендов и балансировка нагрузки |
-| [SSL/TLS](./gateway/ssl-tls) | HTTPS, Let's Encrypt, HTTP/3 |
-| [Кластерный режим](./cluster/) | Обзор многоузлового развёртывания |
-| [Развёртывание кластера](./cluster/deployment) | Пошаговое руководство по настройке кластера |
-| [Admin UI](./admin-ui/) | Дашборд управления Vue 3 |
-| [Конфигурация](./configuration/) | Обзор конфигурации |
-| [Справочник конфигурации](./configuration/reference) | Каждый ключ TOML с документацией |
-| [Справочник CLI](./cli/) | Все команды и подкоманды CLI |
-| [Устранение неполадок](./troubleshooting/) | Распространённые проблемы и решения |
+| [Установка](/ru/waf/getting-started/installation) | Установка WAF через Docker, Cargo или сборку из исходного кода |
+| [Быстрый старт](/ru/waf/getting-started/installation#quickstart) | Защита вашего приложения за 5 минут |
+| [Движок правил](/ru/waf/rules/) | Как работает движок правил YAML |
+| [Синтаксис YAML](/ru/waf/rules/#yaml-syntax) | Полный справочник схемы правил YAML |
+| [Встроенные правила](/ru/waf/rules/#builtin-rules) | OWASP CRS, ModSecurity, патчи CVE |
+| [Пользовательские правила](/ru/waf/rules/#custom-rules) | Написание собственных правил обнаружения |
+| [Gateway](/ru/waf/gateway/) | Обзор Pingora reverse proxy |
+| [Reverse Proxy](/ru/waf/gateway/#reverse-proxy) | Маршрутизация бэкендов и балансировка нагрузки |
+| [SSL/TLS](/ru/waf/gateway/#ssl-tls) | HTTPS, Let's Encrypt, HTTP/3 |
+| [Кластерный режим](/ru/waf/cluster/) | Обзор многоузлового развёртывания |
+| [Развёртывание кластера](/ru/waf/cluster/#deployment) | Пошаговое руководство по настройке кластера |
+| [Admin UI](/ru/waf/admin-ui/) | Дашборд управления Vue 3 |
+| [Конфигурация](/ru/waf/configuration/) | Обзор конфигурации |
+| [Справочник конфигурации](/ru/waf/configuration/#reference) | Каждый ключ TOML с документацией |
+| [Справочник CLI](/ru/waf/cli/) | Все команды и подкоманды CLI |
+| [Устранение неполадок](/ru/waf/troubleshooting/) | Распространённые проблемы и решения |
 
 ## Информация о проекте
 

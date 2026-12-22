@@ -2,7 +2,6 @@
 title: Dist — Дистрибуция приложений
 description: "Dist: самохостируемая платформа дистрибуции мобильных и десктопных приложений. iOS OTA, Android APK, macOS/Windows/Linux — всё в одном месте."
 ---
-
 # Dist — Дистрибуция приложений
 
 Dist — это самохостируемая платформа дистрибуции приложений, созданная для команд, которым нужно распространять мобильные и десктопные приложения без зависимости от публичных магазинов. Поддерживаются iOS OTA (Over-The-Air), Android APK, macOS DMG, Windows EXE/MSI и Linux-пакеты.
@@ -57,14 +56,14 @@ erDiagram
 
 | Раздел | Описание |
 |--------|----------|
-| [Установка](./getting-started/installation) | Docker и сборка из исходников |
-| [Быстрый старт](./getting-started/quickstart) | Первая загрузка за 5 минут |
-| [Продукты](./products/) | Управление продуктами и вариантами |
-| [Дистрибуция](./distribution/) | iOS OTA, Android, Desktop |
-| [API](./api/) | REST API и аутентификация |
-| [Конфигурация](./configuration/) | Все настройки |
+| [Установка](/ru/dist/getting-started/installation) | Docker и сборка из исходников |
+| [Быстрый старт](/ru/dist/getting-started/installation#quickstart) | Первая загрузка за 5 минут |
+| [Продукты](/ru/dist/products/) | Управление продуктами и вариантами |
+| [Дистрибуция](/ru/dist/distribution/) | iOS OTA, Android, Desktop |
+| [API](/ru/dist/api/) | REST API и аутентификация |
+| [Конфигурация](/ru/dist/deployment/#configuration) | Все настройки |
 | [Деплой](./deployment/) | Docker и продакшн-окружение |
-| [Устранение неполадок](./troubleshooting/) | Часто встречающиеся проблемы |
+| [Устранение неполадок](/ru/dist/troubleshooting/) | Часто встречающиеся проблемы |
 
 ## Технологический стек
 
@@ -78,6 +77,6 @@ erDiagram
 
 ## Следующие шаги
 
-- [Установка](./getting-started/installation) — запуск Dist
-- [Быстрый старт](./getting-started/quickstart) — первая загрузка приложения
-- [REST API](./api/) — интеграция с CI/CD
+- [Установка](/ru/dist/getting-started/installation) — запуск Dist
+- [Быстрый старт](/ru/dist/getting-started/installation#quickstart) — первая загрузка приложения
+- [REST API](/ru/dist/api/) — интеграция с CI/CD

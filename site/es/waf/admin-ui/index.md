@@ -2,7 +2,6 @@
 title: Interfaz de Administración
 description: "Panel de administración Vue 3 de WAF. Autenticación JWT + TOTP, gestión de hosts, gestión de reglas, monitoreo de eventos de seguridad, panel WebSocket en tiempo real y configuración de notificaciones."
 ---
-
 # Interfaz de Administración
 
 WAF incluye un panel de administración Vue 3 + Tailwind CSS incrustado en el binario. Proporciona una interfaz gráfica para gestionar hosts, reglas, certificados, eventos de seguridad y estado del clúster.
@@ -191,6 +190,6 @@ El código fuente de la interfaz de administración se encuentra en `web/admin-u
 
 ## Próximos Pasos
 
-- [Inicio Rápido](../getting-started/quickstart) -- Configura tu primer host protegido
-- [Referencia de Configuración](../configuration/reference) -- Ajustes de seguridad de la administración
-- [Referencia de CLI](../cli/) -- Gestión alternativa por línea de comandos
+- [Inicio Rápido](/es/waf/getting-started/installation#quickstart) -- Configura tu primer host protegido
+- [Referencia de Configuración](/es/waf/configuration/#reference) -- Ajustes de seguridad de la administración
+- [Referencia de CLI](/es/waf/cli/) -- Gestión alternativa por línea de comandos

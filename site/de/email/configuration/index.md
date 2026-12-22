@@ -2,7 +2,6 @@
 title: Konfigurationsreferenz
 description: "Vollständige Referenz für die Email-Konfiguration einschließlich Transport-Einstellungen, Speicheroptionen, Anhang-Richtlinien, Umgebungsvariablen und Laufzeitoptimierung."
 ---
-
 # Konfigurationsreferenz
 
 Diese Seite ist die vollständige Referenz für alle Email-Konfigurationsoptionen, Umgebungsvariablen und Laufzeiteinstellungen.
@@ -187,6 +186,6 @@ Email gibt strukturierte Logs nach stderr aus im Format:
 
 ## Nächste Schritte
 
-- [Installation](../getting-started/installation) -- Email einrichten
-- [Kontoverwaltung](../accounts/) -- Konten und Features konfigurieren
-- [Fehlerbehebung](../troubleshooting/) -- Konfigurationsprobleme lösen
+- [Installation](/de/email/getting-started/installation) -- Email einrichten
+- [Kontoverwaltung](/de/email/accounts/) -- Konten und Features konfigurieren
+- [Fehlerbehebung](/de/email/troubleshooting/) -- Konfigurationsprobleme lösen

@@ -2,7 +2,6 @@
 title: CLIコマンドリファレンス
 description: "すべてのWAF CLIコマンドとサブコマンドの完全リファレンス。サーバー管理、ルール操作、CrowdSec統合、ボット検出。"
 ---
-
 # CLIコマンドリファレンス
 
 `waf`コマンドラインインターフェースはサーバー管理、ルール操作、CrowdSec統合、ボット検出のためのコマンドを提供します。
@@ -222,6 +221,6 @@ waf crowdsec decisions
 
 ## 次のステップ
 
-- [クイックスタート](../getting-started/quickstart) -- WAFを始める
-- [ルールエンジン](../rules/) -- 検出パイプラインを理解する
-- [設定リファレンス](../configuration/reference) -- すべての設定キー
+- [クイックスタート](/ja/waf/getting-started/installation#quickstart) -- WAFを始める
+- [ルールエンジン](/ja/waf/rules/) -- 検出パイプラインを理解する
+- [設定リファレンス](/ja/waf/configuration/#reference) -- すべての設定キー

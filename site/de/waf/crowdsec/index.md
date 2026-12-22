@@ -2,7 +2,6 @@
 title: CrowdSec-Integration
 description: "WAF CrowdSec-Integration für kollaborativen Bedrohungsgeheimdienst. Bouncer-Modus mit In-Memory-Entscheidungscache, AppSec-Modus für Echtzeit-HTTP-Analyse und Log-Pusher für Community-Sharing."
 ---
-
 # CrowdSec-Integration
 
 WAF integriert sich mit [CrowdSec](https://www.crowdsec.net/), um kollaborativen, community-gesteuerten Bedrohungsgeheimdienst direkt in die WAF-Erkennungspipeline zu bringen. Anstatt sich ausschließlich auf lokale Regeln und Heuristiken zu verlassen, kann WAF das CrowdSec-Netzwerk nutzen -- wo Tausende von Maschinen Angriffssignale in Echtzeit teilen -- um bekannte bösartige IPs zu blockieren, Anwendungsschichtangriffe zu erkennen und WAF-Ereignisse zurück an die Community beizutragen.
@@ -487,7 +486,7 @@ Wenn `waf crowdsec decisions` keine Einträge zeigt:
 
 ## Nächste Schritte
 
-- [Konfigurationsreferenz](../configuration/reference) -- Vollständige TOML-Konfigurationsreferenz
-- [CLI-Referenz](../cli/) -- Alle CLI-Befehle einschließlich CrowdSec-Unterbefehle
-- [Regel-Engine](../rules/) -- Wie CrowdSec in die Erkennungspipeline passt
-- [Admin-UI](../admin-ui/) -- CrowdSec vom Dashboard aus verwalten
+- [Konfigurationsreferenz](/de/waf/configuration/#reference) -- Vollständige TOML-Konfigurationsreferenz
+- [CLI-Referenz](/de/waf/cli/) -- Alle CLI-Befehle einschließlich CrowdSec-Unterbefehle
+- [Regel-Engine](/de/waf/rules/) -- Wie CrowdSec in die Erkennungspipeline passt
+- [Admin-UI](/de/waf/admin-ui/) -- CrowdSec vom Dashboard aus verwalten

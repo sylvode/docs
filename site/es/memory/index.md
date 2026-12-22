@@ -2,7 +2,6 @@
 title: Memory
 description: "Motor de memoria semántica local-first para agentes de codificación: embeddings multi-proveedor, reranking de segunda etapa, controles de gobernanza y transporte MCP dual."
 ---
-
 # Memory
 
 Memory es un motor de memoria semántica local-first diseñado para agentes de codificación. Permite que los agentes almacenen, recuperen y evolucionen conocimiento persistente a través de sesiones usando coincidencia léxica, búsqueda vectorial y una pipeline de reranking de segunda etapa.
@@ -90,10 +89,10 @@ PRX_MEMORY_DB=./data/memory-db.json \
 
 ## Siguientes Pasos
 
-- [Instalación](./getting-started/installation) -- Compilar e instalar Memory
-- [Inicio Rápido](./getting-started/quickstart) -- Primeras operaciones de almacenamiento y recuperación
-- [Motor de Embedding](./embedding/) -- Configurar embeddings semánticos
-- [Motor de Reranking](./reranking/) -- Configurar reranking de segunda etapa
-- [Backends de Almacenamiento](./storage/) -- Elegir el backend correcto
-- [Integración MCP](./mcp/) -- Configurar tu cliente MCP
-- [Referencia de Configuración](./configuration/) -- Todas las variables de entorno
+- [Instalación](/es/memory/getting-started/installation) -- Compilar e instalar Memory
+- [Inicio Rápido](/es/memory/getting-started/installation#quickstart) -- Primeras operaciones de almacenamiento y recuperación
+- [Motor de Embedding](/es/memory/embedding/) -- Configurar embeddings semánticos
+- [Motor de Reranking](/es/memory/embedding/#reranking) -- Configurar reranking de segunda etapa
+- [Backends de Almacenamiento](/es/memory/storage/) -- Elegir el backend correcto
+- [Integración MCP](/es/memory/mcp/) -- Configurar tu cliente MCP
+- [Referencia de Configuración](/es/memory/configuration/) -- Todas las variables de entorno

@@ -2,7 +2,6 @@
 title: 문제 해결
 description: "iOS 설치 실패, 업로드 오류, Docker 문제 등 Dist 실행 시 발생하는 일반적인 문제와 해결 방법."
 ---
-
 # 문제 해결
 
 이 페이지는 Dist 실행 시 발생하는 일반적인 문제와 해결 방법을 다룹니다.
@@ -16,7 +15,7 @@ description: "iOS 설치 실패, 업로드 오류, Docker 문제 등 Dist 실행
 **원인 및 해결 방법:**
 
 1. **HTTPS가 설정되지 않음.** iOS는 OTA 설치를 위해 유효한 TLS 인증서가 있는 HTTPS가 필요합니다. 자체 서명 인증서는 작동하지 않습니다.
-   - **해결:** 유효한 TLS 인증서로 리버스 프록시를 설정하세요. [프로덕션 배포](../deployment/production)를 참조하세요.
+   - **해결:** 유효한 TLS 인증서로 리버스 프록시를 설정하세요. [프로덕션 배포](/ko/dist/deployment/#production)를 참조하세요.
    - **테스트용:** `ngrok`을 사용하여 HTTPS 터널을 생성하세요: `ngrok http 8000`
 
 2. **잘못된 primary_domain.** 매니페스트 plist에는 `primary_domain`을 기반으로 한 다운로드 URL이 포함되어 있습니다. 이것이 잘못되면 iOS가 IPA를 가져올 수 없습니다.
@@ -146,7 +145,7 @@ docker start dist
 ```
 
 ::: tip 예방
-자동화된 일일 백업을 설정하세요. 백업 스크립트는 [프로덕션 배포](../deployment/production)를 참조하세요.
+자동화된 일일 백업을 설정하세요. 백업 스크립트는 [프로덕션 배포](/ko/dist/deployment/#production)를 참조하세요.
 :::
 
 ## 네트워크 문제

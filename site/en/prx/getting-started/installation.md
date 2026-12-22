@@ -2,7 +2,6 @@
 title: Installation
 description: Install PRX on Linux, macOS, or Windows WSL2 using the install script, Cargo, source build, or Docker.
 ---
-
 # Installation
 
 PRX ships as a single static binary called `prx`. Choose the installation method that fits your workflow.
@@ -152,7 +151,7 @@ services:
 ```
 
 ::: tip
-When running in Docker, set your LLM API keys via environment variables or mount a config file. See [Configuration](../config/) for details.
+When running in Docker, set your LLM API keys via environment variables or mount a config file. See [Configuration](/en/prx/config/) for details.
 :::
 
 ## Verify Installation
@@ -243,6 +242,6 @@ rm -rf ~/.local/share/prx
 
 ## Next Steps
 
-- [Quick Start](./quickstart) -- Get PRX running in 5 minutes
-- [Onboarding Wizard](./onboarding) -- Configure your LLM provider
-- [Configuration](../config/) -- Full configuration reference
+- [Quick Start](/en/prx/getting-started/quickstart) -- Get PRX running in 5 minutes
+- [Onboarding Wizard](/en/prx/getting-started/quickstart#onboarding) -- Configure your LLM provider
+- [Configuration](/en/prx/config/) -- Full configuration reference

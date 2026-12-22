@@ -2,7 +2,6 @@
 title: Fehlerbehebung
 description: "Lösungen für häufige SD-Probleme, einschließlich Signatur-Updates, Scan-Leistung, Berechtigungen, Falsch-Positive, Daemon-Probleme und Speichernutzung."
 ---
-
 # Fehlerbehebung
 
 Diese Seite behandelt die häufigsten Probleme beim Ausführen von SD sowie deren Ursachen und Lösungen.
@@ -393,6 +392,6 @@ Wenn keine der oben genannten Lösungen Ihr Problem löst:
 
 ## Nächste Schritte
 
-- Die [Konfigurationsreferenz](../configuration/reference) prüfen, um das Engine-Verhalten anzupassen
-- Die [Erkennungsengine](../detection/) erlernen, um zu verstehen, wie Bedrohungen identifiziert werden
+- Die [Konfigurationsreferenz](/de/sd/configuration/#reference) prüfen, um das Engine-Verhalten anzupassen
+- Die [Erkennungsengine](/de/sd/detection/) erlernen, um zu verstehen, wie Bedrohungen identifiziert werden
 - [Alarme](../alerts/) einrichten, um proaktiv über Probleme informiert zu werden

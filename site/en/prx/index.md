@@ -2,7 +2,6 @@
 title: PRX Overview
 description: PRX is a self-evolving AI agent framework written in Rust. 19 channels, 9 LLM providers, 46+ tools, WASM plugins, and a 3-layer self-evolution system.
 ---
-
 # PRX
 
 **PRX** is a high-performance, self-evolving AI agent runtime written in Rust. It connects large language models to 19 messaging platforms, provides 46+ built-in tools, supports WASM plugin extensions, and autonomously improves its own behavior through a 3-layer self-evolution system.
@@ -143,23 +142,23 @@ Then run the onboarding wizard:
 prx onboard
 ```
 
-See the [Installation Guide](./getting-started/installation) for all methods including Docker and building from source.
+See the [Installation Guide](/en/prx/getting-started/installation) for all methods including Docker and building from source.
 
 ## Documentation Sections
 
 | Section | Description |
 |---------|-------------|
-| [Installation](./getting-started/installation) | Install PRX on Linux, macOS, or Windows WSL2 |
-| [Quick Start](./getting-started/quickstart) | Get PRX running in 5 minutes |
-| [Onboarding Wizard](./getting-started/onboarding) | Configure your LLM provider and initial settings |
-| [Channels](./channels/) | Connect to Telegram, Discord, Slack, and 16 more platforms |
-| [Providers](./providers/) | Configure Anthropic, OpenAI, Gemini, Ollama, and more |
-| [Tools](./tools/) | 46+ built-in tools for shell, browser, git, memory, and more |
-| [Self-Evolution](./self-evolution/) | L1/L2/L3 autonomous improvement system |
-| [Plugins (WASM)](./plugins/) | Extend PRX with WebAssembly components |
-| [Configuration](./config/) | Full config reference and hot-reload |
-| [Security](./security/) | Policy engine, sandbox, secrets, threat model |
-| [CLI Reference](./cli/) | Complete command reference for the `prx` binary |
+| [Installation](/en/prx/getting-started/installation) | Install PRX on Linux, macOS, or Windows WSL2 |
+| [Quick Start](/en/prx/getting-started/quickstart) | Get PRX running in 5 minutes |
+| [Onboarding Wizard](/en/prx/getting-started/quickstart#onboarding) | Configure your LLM provider and initial settings |
+| [Channels](/en/prx/channels/) | Connect to Telegram, Discord, Slack, and 16 more platforms |
+| [Providers](/en/prx/providers/) | Configure Anthropic, OpenAI, Gemini, Ollama, and more |
+| [Tools](/en/prx/tools/) | 46+ built-in tools for shell, browser, git, memory, and more |
+| [Self-Evolution](/en/prx/self-evolution/) | L1/L2/L3 autonomous improvement system |
+| [Plugins (WASM)](/en/prx/plugins/) | Extend PRX with WebAssembly components |
+| [Configuration](/en/prx/config/) | Full config reference and hot-reload |
+| [Security](/en/prx/security/) | Policy engine, sandbox, secrets, threat model |
+| [CLI Reference](/en/prx/cli/) | Complete command reference for the `prx` binary |
 
 ## Project Info
 

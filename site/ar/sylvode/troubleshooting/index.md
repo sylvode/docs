@@ -2,7 +2,6 @@
 title: استكشاف الأخطاء وإصلاحها
 description: حلول للمشكلات الشائعة في Sylvode -- أخطاء الإعدادات، واتصالات قاعدة البيانات، والمصادقة، ورموز البوت، وDocker وPodman، وخادم MCP، والواجهة الأمامية.
 ---
-
 # استكشاف الأخطاء وإصلاحها
 
 تغطي هذه الصفحة المشكلات الشائعة وحلولها عند تشغيل Sylvode.
@@ -23,7 +22,7 @@ Error: configuration file not found at /path/./config/sylvode.toml. Sylvode is c
 
 الملف الجديد والملف القديم موجودان كلاهما، ولا يختار Sylvode أحدهما بصمت.
 
-**الحل**: احذف أحدهما أو أرشفه، أو مرّر `--config` صراحةً. راجع [الترحيل من OpenPR](../getting-started/migrating-from-openpr).
+**الحل**: احذف أحدهما أو أرشفه، أو مرّر `--config` صراحةً. راجع [الترحيل من OpenPR](/ar/sylvode/getting-started/installation#migrating-from-openpr).
 
 ### يفشل بدء التشغيل مع "unknown field" أو قائمة بقيم غير صالحة للاستخدام
 
@@ -70,7 +69,7 @@ docker compose exec postgres psql -U openpr -d openpr \
 
 ترتبط رموز البوت بسطح نقل واحد. الرمز المُنشأ في واجهة الويب يستخدم `rest` ويُرفض عند تقديمه عبر خادم MCP أو أداة CLI.
 
-**الحل**: أنشئ رمزًا بقيمة `transport_surface` الصحيحة (`mcp_stdio` أو `mcp_http` أو `mcp_sse` أو `cli`)؛ راجع [رموز البوت](../workspace/members#bot-tokens).
+**الحل**: أنشئ رمزًا بقيمة `transport_surface` الصحيحة (`mcp_stdio` أو `mcp_http` أو `mcp_sse` أو `cli`)؛ راجع [رموز البوت](/ar/sylvode/workspace/#bot-tokens).
 
 ## Docker / Podman
 

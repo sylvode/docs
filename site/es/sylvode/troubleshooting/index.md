@@ -2,7 +2,6 @@
 title: Resolución de Problemas
 description: "Soluciones para problemas comunes de Sylvode: errores de configuración, conexiones a la base de datos, autenticación, tokens de bot, Docker y Podman, el servidor MCP y el frontend."
 ---
-
 # Resolución de Problemas
 
 Esta página cubre los problemas comunes y sus soluciones al ejecutar Sylvode.
@@ -23,7 +22,7 @@ Los binarios solo leen su archivo TOML, relativo al directorio de trabajo salvo 
 
 Están presentes tanto el archivo nuevo como el heredado, y Sylvode no elige uno en silencio.
 
-**Solución**: Elimina o archiva uno de los dos, o pasa `--config` explícitamente. Consulta [Migrar desde OpenPR](../getting-started/migrating-from-openpr).
+**Solución**: Elimina o archiva uno de los dos, o pasa `--config` explícitamente. Consulta [Migrar desde OpenPR](/es/sylvode/getting-started/installation#migrating-from-openpr).
 
 ### El Arranque Falla con "unknown field" o una Lista de Valores Inutilizables
 
@@ -70,7 +69,7 @@ docker compose exec postgres psql -U openpr -d openpr \
 
 Los tokens de bot están vinculados a una única superficie de transporte. Un token creado en la interfaz web usa `rest` y se rechaza cuando se presenta a través del servidor MCP o de la CLI.
 
-**Solución**: Crea un token con el `transport_surface` adecuado (`mcp_stdio`, `mcp_http`, `mcp_sse` o `cli`); consulta [Tokens de Bot](../workspace/members#bot-tokens).
+**Solución**: Crea un token con el `transport_surface` adecuado (`mcp_stdio`, `mcp_http`, `mcp_sse` o `cli`); consulta [Tokens de Bot](/es/sylvode/workspace/#bot-tokens).
 
 ## Docker / Podman
 

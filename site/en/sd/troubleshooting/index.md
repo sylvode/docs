@@ -2,7 +2,6 @@
 title: Troubleshooting
 description: Solutions for common SD issues including signature updates, scan performance, permissions, false positives, daemon problems, and memory usage.
 ---
-
 # Troubleshooting
 
 This page covers the most common issues encountered when running SD, along with their causes and solutions.
@@ -393,6 +392,6 @@ If none of the above solutions resolve your issue:
 
 ## Next Steps
 
-- Review the [Configuration Reference](../configuration/reference) to fine-tune engine behavior
-- Learn about the [Detection Engine](../detection/) to understand how threats are identified
+- Review the [Configuration Reference](/en/sd/configuration/#reference) to fine-tune engine behavior
+- Learn about the [Detection Engine](/en/sd/detection/) to understand how threats are identified
 - Set up [Alerts](../alerts/) to get notified of issues proactively

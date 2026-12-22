@@ -2,7 +2,6 @@
 title: 安装指南
 description: PRX 支持一键脚本、cargo install、源码编译和 Docker 四种安装方式，覆盖 Linux、macOS 和 Windows WSL2 平台。
 ---
-
 # 安装指南
 
 PRX 提供多种安装方式，选择最适合你环境的一种即可。
@@ -273,4 +272,4 @@ rm -rf ~/.local/share/prx
 
 ## 下一步
 
-安装完成后，请继续阅读 [快速开始](./quickstart) 章节，5 分钟内完成首次配置和对话。
+安装完成后，请继续阅读 [快速开始](/zh/prx/getting-started/quickstart) 章节，5 分钟内完成首次配置和对话。

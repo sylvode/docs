@@ -2,7 +2,6 @@
 title: インストール
 description: "Docker、Docker Compose、またはGoとNode.jsでソースからビルドしてDistをインストールします。"
 ---
-
 # インストール
 
 Distは2つのインストール方法をサポートしています：Docker（推奨）とソースからのビルド。
@@ -34,7 +33,7 @@ docker run -d \
 `http://localhost:8000/admin`にアクセスし、デフォルトトークン`dev-admin-token`でログインします。
 
 ::: warning セキュリティ
-デフォルトトークンは開発用のみです。Distをインターネットに公開する前に、安全なトークンを設定するために[プロダクションデプロイ](../deployment/production)を参照してください。
+デフォルトトークンは開発用のみです。Distをインターネットに公開する前に、安全なトークンを設定するために[プロダクションデプロイ](/ja/dist/deployment/#production)を参照してください。
 :::
 
 ### 永続ストレージを使用する場合
@@ -66,7 +65,7 @@ docker run -d \
   dist/dist:latest
 ```
 
-利用可能なすべてのオプションについては[設定リファレンス](../configuration/)を参照してください。
+利用可能なすべてのオプションについては[設定リファレンス](/ja/dist/deployment/#configuration)を参照してください。
 
 ### 環境変数
 
@@ -181,6 +180,105 @@ curl http://localhost:8000/healthz
 
 ## 次のステップ
 
-- [クイックスタート](./quickstart) -- 5分で最初のビルドをアップロード
-- [設定リファレンス](../configuration/) -- すべての設定オプション
-- [Dockerデプロイ](../deployment/docker) -- Docker Composeとマルチアーキテクチャビルド
+- [クイックスタート](#quickstart) -- 5分で最初のビルドをアップロード
+- [設定リファレンス](/ja/dist/deployment/#configuration) -- すべての設定オプション
+- [Dockerデプロイ](/ja/dist/deployment/#docker) -- Docker Composeとマルチアーキテクチャビルド
+
+---
+
+## クイックスタート {#quickstart}
+
+このガイドでは、Distの起動、製品の作成、ビルドのアップロード、ダウンロードページの共有を5分以内に実行する手順を説明します。
+
+### ステップ1: Distを起動する
+
+```bash
+docker run -d --name dist -p 8000:8000 dist/dist:latest
+```
+
+ブラウザで`http://localhost:8000/admin`を開きます。デフォルトの管理トークン`dev-admin-token`でログインします。
+
+### ステップ2: 製品を作成する
+
+1. 管理パネルのサイドバーで**製品**をクリックします。
+2. **製品を作成**をクリックします。
+3. 製品の詳細を入力します：
+   - **名前**: アプリ名（例：「MyApp」）
+   - **スラッグ**: URLフレンドリーな識別子（例：「myapp」）-- これがダウンロードページのURLになります
+   - **説明**: アプリの簡単な説明
+4. **保存**をクリックします。
+
+### ステップ3: バリアントを追加する
+
+バリアントはプラットフォーム固有のビルドターゲットを表します。各製品には複数のバリアント（iOS、Android、macOSなど）を持てます。
+
+1. 作成した製品を開きます。
+2. **バリアントを追加**をクリックします。
+3. バリアントを設定します：
+   - **プラットフォーム**: ターゲットプラットフォームを選択（例：「ios」）
+   - **表示名**: 人間が読める名前（例：「iOS App Store」）
+   - **識別子**: バンドルIDまたはパッケージ名（例：「com.example.myapp」）
+   - **アーキテクチャ**: CPUアーキテクチャ（例：「arm64」）
+   - **インストーラータイプ**: ファイルタイプ（例：「ipa」、「apk」、「dmg」）
+4. **保存**をクリックします。
+
+### ステップ4: ビルドをアップロードする
+
+#### 管理パネルから
+
+1. 作成したバリアントに移動します。
+2. **リリースをアップロード**をクリックします。
+3. ビルドファイル（IPA、APK、DMGなど）を選択します。
+4. バージョンとチェンジログを入力します（オプション -- DistはIPA/APKメタデータから自動検出します）。
+5. **アップロード**をクリックします。
+
+#### APIから（CI/CD）
+
+ビルドパイプラインから直接アップロードします：
+
+```bash
+curl -X POST http://localhost:8000/upload \
+  -H "X-Auth-Token: dev-upload-token" \
+  -F "variant_id=var_xxxxx" \
+  -F "app_file=@build/MyApp.ipa" \
+  -F "version=1.0.0" \
+  -F "changelog=Initial release"
+```
+
+::: tip スマートアップロード
+自動メタデータ検出のためにスマートアップロードエンドポイントを使用します：
+```bash
+curl -X POST http://localhost:8000/admin/api/smart-upload \
+  -H "X-Auth-Token: dev-admin-token" \
+  -F "variant_id=var_xxxxx" \
+  -F "app_file=@build/MyApp.ipa"
+```
+これにより、アップロードされたパッケージからバンドルID、バージョン、ビルド番号、アイコンが自動的に抽出されます。
+:::
+
+### ステップ5: ダウンロードページを共有する
+
+アプリは以下で利用可能になります：
+
+```
+http://localhost:8000/products/myapp
+```
+
+このページの機能：
+
+- **プラットフォーム検出** -- 訪問者のデバイスに基づいて正しいダウンロードボタンを自動的に表示します。
+- **QRコード** -- スキャンしてモバイルデバイスでダウンロードページを開きます。
+- **リリースごとのチェンジログ** -- 各リリースにはバージョンとチェンジログが表示されます。
+- **iOS OTAインストール** -- iOSビルドは直接インストールに`itms-services://`を使用します（プロダクションではHTTPSが必要）。
+
+このURLまたはQRコードをテスターやステークホルダーと共有します。
+
+### 次のステップ
+
+| 目標 | ガイド |
+|------|-------|
+| UDIDバインディングを使用したiOSアドホック配布のセットアップ | [iOS配布](/ja/dist/distribution/#ios) |
+| スケーラブルなファイルストレージのためのS3/R2設定 | [設定](/ja/dist/deployment/#configuration) |
+| CI/CDからのアップロード自動化 | [アップロードAPI](/ja/dist/api/#upload) |
+| HTTPSを使用したNginxへのデプロイ | [プロダクションデプロイ](/ja/dist/deployment/#production) |
+| Android、macOS、Windowsバリアントの追加 | [プラットフォームバリアント](/ja/dist/products/#variants) |

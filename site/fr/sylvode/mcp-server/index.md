@@ -2,7 +2,6 @@
 title: Serveur MCP
 description: "Le serveur MCP de Sylvode expose 140 outils, 4 ressources statiques et 22 modèles de ressources sur HTTP, stdio et SSE. Chaque requête HTTP et SSE agit en tant que bot de l'espace de travail de l'appelant."
 ---
-
 # Serveur MCP
 
 Sylvode inclut un **serveur MCP (Model Context Protocol)** intégré qui permet aux assistants IA de travailler avec les projets, problèmes, sprints, étiquettes, commentaires, propositions, formulaires, plugins, objets Flow, et plus encore. Il expose **140 outils** ; ce nombre ainsi qu'un hachage des noms d'outils triés sont figés dans `apps/mcp-server/tool-registry-baseline.json` et vérifiés par rapport au registre réel.
@@ -25,7 +24,7 @@ Le transport et l'adresse d'écoute proviennent de `mcp.transport` (par défaut 
 
 Le transport stdio et la CLI n'ont pas d'en-tête par requête ; ils agissent donc en tant que `mcp.bot_token` défini dans le fichier de configuration.
 
-Un jeton bot appartient à un seul espace de travail, porte le préfixe `opr_` et dispose de permissions : `read` (méthodes HTTP sûres), `write` (ajoute les méthodes non sûres) et `admin` (compte également comme administrateur de l'espace de travail). Il est aussi lié à une seule surface de transport, et l'API le refuse sur toute autre : utilisez `mcp_stdio` pour un client stdio, `mcp_http` ou `mcp_sse` pour un client d'un serveur HTTP ou SSE partagé. Les jetons créés dans l'interface web utilisent la surface `rest` ; créez donc les jetons MCP avec `POST /api/v1/workspaces/{workspace_id}/bots` et un `transport_surface` ; voir [Jetons bot](../workspace/members#bot-tokens). Le jeton brut n'est affiché qu'une seule fois, à sa création.
+Un jeton bot appartient à un seul espace de travail, porte le préfixe `opr_` et dispose de permissions : `read` (méthodes HTTP sûres), `write` (ajoute les méthodes non sûres) et `admin` (compte également comme administrateur de l'espace de travail). Il est aussi lié à une seule surface de transport, et l'API le refuse sur toute autre : utilisez `mcp_stdio` pour un client stdio, `mcp_http` ou `mcp_sse` pour un client d'un serveur HTTP ou SSE partagé. Les jetons créés dans l'interface web utilisent la surface `rest` ; créez donc les jetons MCP avec `POST /api/v1/workspaces/{workspace_id}/bots` et un `transport_surface` ; voir [Jetons bot](/fr/sylvode/workspace/#bot-tokens). Le jeton brut n'est affiché qu'une seule fois, à sa création.
 
 ## Configuration
 
@@ -40,7 +39,7 @@ transport = "stdio"                   # stdio | http | sse
 bind_addr = "127.0.0.1:8090"          # http and sse only
 ```
 
-Consultez la [Référence de configuration](../configuration/) pour le fichier complet. `--api-url`, `--bot-token`, `--workspace-id`, `--transport` et `--bind-addr` ont priorité sur le fichier ; conservez le jeton dans le fichier, car une valeur passée dans `argv` est lisible par les autres processus locaux.
+Consultez la [Référence de configuration](/fr/sylvode/configuration/) pour le fichier complet. `--api-url`, `--bot-token`, `--workspace-id`, `--transport` et `--bind-addr` ont priorité sur le fichier ; conservez le jeton dans le fichier, car une valeur passée dans `argv` est lisible par les autres processus locaux.
 
 ### Claude Desktop / Cursor / Codex (stdio)
 
@@ -219,7 +218,7 @@ Workflow recommandé :
 
 ## Étapes suivantes
 
-- [CLI](../cli/) -- commandes d'espace de travail `sylvode` et `tools call`
-- [Vue d'ensemble de l'API](../api/) -- API REST
-- [Membres & Permissions](../workspace/members) -- Jetons bot
-- [Configuration](../configuration/) -- La section `[mcp]`
+- [CLI](/fr/sylvode/cli/) -- commandes d'espace de travail `sylvode` et `tools call`
+- [Vue d'ensemble de l'API](/fr/sylvode/api/) -- API REST
+- [Membres & Permissions](/fr/sylvode/workspace/#members) -- Jetons bot
+- [Configuration](/fr/sylvode/configuration/) -- La section `[mcp]`

@@ -2,7 +2,6 @@
 title: Kanalübersicht
 description: PRX verbindet sich mit 19 Messaging-Plattformen. Überblick über alle Kanäle, Vergleichsmatrix, Konfigurationsmuster und DM-Richtlinien.
 ---
-
 # Kanäle
 
 Kanäle sind Messaging-Plattform-Integrationen, die PRX mit der Außenwelt verbinden. Jeder Kanal implementiert eine einheitliche Schnittstelle zum Senden und Empfangen von Nachrichten, zur Medienverarbeitung, zur Verwaltung von Tipp-Indikatoren und zur Durchführung von Gesundheitschecks. PRX kann mehrere Kanäle gleichzeitig aus einem einzigen Daemon-Prozess betreiben.
@@ -15,23 +14,23 @@ PRX unterstützt 19 Messaging-Kanäle, die Verbraucherplattformen, Unternehmensw
 
 | Kanal | DM | Gruppe | Medien | Sprache | E2EE | Plattform | Status |
 |-------|:--:|:------:|:------:|:-------:|:----:|-----------|:------:|
-| [Telegram](./telegram) | Ja | Ja | Ja | Nein | Nein | Plattformübergreifend | Stabil |
-| [Discord](./discord) | Ja | Ja | Ja | Nein | Nein | Plattformübergreifend | Stabil |
-| [Slack](./slack) | Ja | Ja | Ja | Nein | Nein | Plattformübergreifend | Stabil |
-| [WhatsApp](./whatsapp) | Ja | Ja | Ja | Nein | Ja | Cloud-API | Stabil |
-| [WhatsApp Web](./whatsapp-web) | Ja | Ja | Ja | Nein | Ja | Multi-Device | Beta |
-| [Signal](./signal) | Ja | Ja | Ja | Nein | Ja | Plattformübergreifend | Stabil |
-| [iMessage](./imessage) | Ja | Ja | Ja | Nein | Ja | Nur macOS | Beta |
-| [Matrix](./matrix) | Ja | Ja | Ja | Nein | Ja | Föderiert | Stabil |
-| [E-Mail](./email) | Ja | Nein | Ja | Nein | Nein | IMAP/SMTP | Stabil |
-| [Lark / Feishu](./lark) | Ja | Ja | Ja | Nein | Nein | Plattformübergreifend | Stabil |
-| [DingTalk](./dingtalk) | Ja | Ja | Ja | Nein | Nein | Plattformübergreifend | Stabil |
-| [QQ](./qq) | Ja | Ja | Ja | Nein | Nein | Plattformübergreifend | Beta |
-| [Mattermost](./mattermost) | Ja | Ja | Ja | Nein | Nein | Selbstgehostet | Stabil |
-| [Nextcloud Talk](./nextcloud-talk) | Ja | Ja | Ja | Nein | Nein | Selbstgehostet | Beta |
-| [IRC](./irc) | Ja | Ja | Nein | Nein | Nein | Föderiert | Stabil |
-| [LINQ](./linq) | Ja | Ja | Ja | Nein | Nein | Partner-API | Alpha |
-| [CLI](./cli) | Ja | Nein | Nein | Nein | N/A | Terminal | Stabil |
+| [Telegram](/de/prx/channels/messaging#telegram) | Ja | Ja | Ja | Nein | Nein | Plattformübergreifend | Stabil |
+| [Discord](/de/prx/channels/messaging#discord) | Ja | Ja | Ja | Nein | Nein | Plattformübergreifend | Stabil |
+| [Slack](/de/prx/channels/messaging#slack) | Ja | Ja | Ja | Nein | Nein | Plattformübergreifend | Stabil |
+| [WhatsApp](/de/prx/channels/messaging#whatsapp) | Ja | Ja | Ja | Nein | Ja | Cloud-API | Stabil |
+| [WhatsApp Web](/de/prx/channels/messaging#whatsapp-web) | Ja | Ja | Ja | Nein | Ja | Multi-Device | Beta |
+| [Signal](/de/prx/channels/messaging#signal) | Ja | Ja | Ja | Nein | Ja | Plattformübergreifend | Stabil |
+| [iMessage](/de/prx/channels/messaging#imessage) | Ja | Ja | Ja | Nein | Ja | Nur macOS | Beta |
+| [Matrix](/de/prx/channels/enterprise#matrix) | Ja | Ja | Ja | Nein | Ja | Föderiert | Stabil |
+| [E-Mail](/de/prx/channels/enterprise#email) | Ja | Nein | Ja | Nein | Nein | IMAP/SMTP | Stabil |
+| [Lark / Feishu](/de/prx/channels/enterprise#lark) | Ja | Ja | Ja | Nein | Nein | Plattformübergreifend | Stabil |
+| [DingTalk](/de/prx/channels/enterprise#dingtalk) | Ja | Ja | Ja | Nein | Nein | Plattformübergreifend | Stabil |
+| [QQ](/de/prx/channels/enterprise#qq) | Ja | Ja | Ja | Nein | Nein | Plattformübergreifend | Beta |
+| [Mattermost](/de/prx/channels/enterprise#mattermost) | Ja | Ja | Ja | Nein | Nein | Selbstgehostet | Stabil |
+| [Nextcloud Talk](/de/prx/channels/enterprise#nextcloud-talk) | Ja | Ja | Ja | Nein | Nein | Selbstgehostet | Beta |
+| [IRC](/de/prx/channels/enterprise#irc) | Ja | Ja | Nein | Nein | Nein | Föderiert | Stabil |
+| [LINQ](/de/prx/channels/enterprise#linq) | Ja | Ja | Ja | Nein | Nein | Partner-API | Alpha |
+| [CLI](#cli) | Ja | Nein | Nein | Nein | N/A | Terminal | Stabil |
 | Terminal | Ja | Nein | Nein | Nein | N/A | Terminal | Stabil |
 | Wacli | Ja | Ja | Ja | Nein | Ja | JSON-RPC | Beta |
 
@@ -252,11 +251,95 @@ Alle Kanäle laufen gleichzeitig innerhalb des Daemon-Prozesses und teilen sich 
 
 Wählen Sie einen Kanal, um mehr über seine spezifische Einrichtung zu erfahren:
 
-- [Telegram](./telegram) -- Bot-API-Integration
-- [Discord](./discord) -- Bot mit Slash-Befehlen
-- [Slack](./slack) -- Slack-App mit Socket Mode
-- [WhatsApp](./whatsapp) -- Cloud-API-Integration
-- [Signal](./signal) -- Signal-CLI-Bridge
-- [Matrix](./matrix) -- Föderierter Chat mit E2EE
-- [Lark / Feishu](./lark) -- Enterprise-Messaging
-- [E-Mail](./email) -- IMAP/SMTP-Integration
+- [Telegram](/de/prx/channels/messaging#telegram) -- Bot-API-Integration
+- [Discord](/de/prx/channels/messaging#discord) -- Bot mit Slash-Befehlen
+- [Slack](/de/prx/channels/messaging#slack) -- Slack-App mit Socket Mode
+- [WhatsApp](/de/prx/channels/messaging#whatsapp) -- Cloud-API-Integration
+- [Signal](/de/prx/channels/messaging#signal) -- Signal-CLI-Bridge
+- [Matrix](/de/prx/channels/enterprise#matrix) -- Föderierter Chat mit E2EE
+- [Lark / Feishu](/de/prx/channels/enterprise#lark) -- Enterprise-Messaging
+- [E-Mail](/de/prx/channels/enterprise#email) -- IMAP/SMTP-Integration
+
+---
+
+## CLI {#cli}
+
+> PRX direkt vom Terminal mit stdin/stdout für interaktive Gespräche ohne externe Dienstabhängigkeiten verwenden.
+
+### Voraussetzungen
+
+- PRX installiert und mit mindestens einem LLM-Anbieter konfiguriert
+- Ein Terminal mit stdin/stdout-Unterstützung
+
+### Schnelleinrichtung
+
+#### 1. Konfigurieren
+
+Der CLI-Kanal ist standardmäßig aktiviert. Keine zusätzliche Konfiguration erforderlich.
+
+```toml
+[channels_config]
+cli = true  # Standard, kann weggelassen werden
+```
+
+#### 2. Starten
+
+```bash
+prx
+```
+
+PRX startet im interaktiven Modus, liest von stdin und schreibt Antworten nach stdout.
+
+#### 3. Verwendung
+
+Geben Sie Ihre Nachricht ein und drücken Sie Enter. Spezialbefehle:
+
+```
+> Hello, how are you?
+[PRX antwortet...]
+
+> /quit    # Sitzung beenden
+> /exit    # Sitzung beenden (Alternative)
+```
+
+### Konfigurationsreferenz
+
+| Feld | Typ | Standard | Beschreibung |
+|------|-----|----------|-------------|
+| `cli` | `bool` | `true` | CLI-interaktiven Kanal aktivieren oder deaktivieren |
+
+### Funktionen
+
+- **Keine Abhängigkeiten** -- keine externen Konten, Token oder APIs nötig außer dem LLM-Anbieter
+- **Immer verfügbar** -- standardmäßig aktiviert; funktioniert direkt nach der Installation
+- **stdin/stdout-Schnittstelle** -- Standard-Unix-E/A für einfaches Skripten und Piping
+- **Leerzeilen-Filterung** -- leere Zeilen werden stillschweigend ignoriert
+- **Ordnungsgemäßes Beenden** -- `/quit` oder `/exit` eingeben, um die Sitzung sauber zu beenden
+- **Voller Werkzeugzugriff** -- alle konfigurierten Werkzeuge (Shell, Datei, Browser, Gedächtnis usw.) sind verfügbar
+
+### Einschränkungen
+
+- Nur Einzelbenutzer, Einzelsitzung
+- Kein persistenter Gesprächsverlauf über Sitzungen hinweg (es sei denn, Sitzungspersistenz ist global aktiviert)
+- Keine Medien- oder Dateianhang-Unterstützung (nur Texteingabe)
+- Kein Streaming/progressive Ausgabe (Antworten werden vollständig nach der Generierung ausgegeben)
+- Kann nicht gleichzeitig mit anderen Kanälen im selben Prozess laufen, es sei denn explizit konfiguriert
+
+### Fehlerbehebung
+
+#### PRX startet nicht im CLI-Modus
+- Stellen Sie sicher, dass `cli = true` (oder weglassen, da der Standard `true` ist) in `[channels_config]`
+- Wenn andere Kanäle konfiguriert sind, priorisiert PRX diese möglicherweise; prüfen Sie die Start-Logs
+- Überprüfen Sie, ob mindestens ein LLM-Anbieter konfiguriert ist
+
+#### Eingabe wird nicht verarbeitet
+- Stellen Sie sicher, dass Sie im Terminal tippen, in dem PRX läuft (kein Hintergrundprozess)
+- Leere Zeilen werden ignoriert; geben Sie eine nicht-leere Nachricht ein
+- Prüfen Sie, ob stdin verbunden ist (nicht von `/dev/null` umgeleitet)
+
+#### CLI mit Pipes verwenden
+- PRX liest von stdin Zeile für Zeile, sodass Sie Eingabe weiterleiten können:
+  ```bash
+  echo "What is 2 + 2?" | prx
+  ```
+- Für Mehrrunden-Konversationen über Skripte verwenden Sie einen FIFO- oder `expect`-basierten Ansatz

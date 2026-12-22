@@ -2,7 +2,6 @@
 title: Dépannage
 description: "Solutions aux problèmes courants de SD incluant les mises à jour de signatures, les performances d'analyse, les permissions, les faux positifs, les problèmes de démon et l'utilisation mémoire."
 ---
-
 # Dépannage
 
 Cette page couvre les problèmes les plus courants rencontrés lors de l'exécution de SD, ainsi que leurs causes et solutions.
@@ -393,6 +392,6 @@ Si aucune des solutions ci-dessus ne résout votre problème :
 
 ## Étapes suivantes
 
-- Consultez la [Référence de configuration](../configuration/reference) pour affiner le comportement du moteur
-- Apprenez le [Moteur de détection](../detection/) pour comprendre comment les menaces sont identifiées
+- Consultez la [Référence de configuration](/fr/sd/configuration/#reference) pour affiner le comportement du moteur
+- Apprenez le [Moteur de détection](/fr/sd/detection/) pour comprendre comment les menaces sont identifiées
 - Configurez les [Alertes](../alerts/) pour être notifié des problèmes de manière proactive

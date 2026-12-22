@@ -2,7 +2,6 @@
 title: Référence de configuration
 description: "Référence complète de la configuration Email incluant les paramètres de transport, les options de stockage, les politiques de pièces jointes, les variables d'environnement et le réglage du runtime."
 ---
-
 # Référence de configuration
 
 Cette page est la référence complète de toutes les options de configuration, variables d'environnement et paramètres runtime de Email.
@@ -187,6 +186,6 @@ Email écrit les journaux structurés vers stderr au format :
 
 ## Étapes suivantes
 
-- [Installation](../getting-started/installation) -- Configurer Email
-- [Gestion des comptes](../accounts/) -- Configurer les comptes et fonctionnalités
-- [Dépannage](../troubleshooting/) -- Résoudre les problèmes de configuration
+- [Installation](/fr/email/getting-started/installation) -- Configurer Email
+- [Gestion des comptes](/fr/email/accounts/) -- Configurer les comptes et fonctionnalités
+- [Dépannage](/fr/email/troubleshooting/) -- Résoudre les problèmes de configuration

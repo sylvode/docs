@@ -2,7 +2,6 @@
 title: トラブルシューティング
 description: "OAuthエラー、IMAP同期失敗、SMTP送信問題、SQLiteエラー、WASMプラグイン問題を含むEmailの一般的な問題の解決策。"
 ---
-
 # トラブルシューティング
 
 このページではEmailを実行する際によく発生する問題とその原因・解決策を説明します。
@@ -341,6 +340,6 @@ println!("Retry count: {}", metrics.retry_count);
 
 ## 次のステップ
 
-- [設定リファレンス](../configuration/) -- すべての設定を確認
-- [OAuth認証](../accounts/oauth) -- OAuth固有の問題を解決
-- [SQLiteストレージ](../storage/) -- データベースのメンテナンスと回復
+- [設定リファレンス](/ja/email/configuration/) -- すべての設定を確認
+- [OAuth認証](/ja/email/accounts/#oauth) -- OAuth固有の問題を解決
+- [SQLiteストレージ](/ja/email/storage/) -- データベースのメンテナンスと回復

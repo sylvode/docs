@@ -2,7 +2,6 @@
 title: SD Übersicht
 description: "SD ist eine quelloffene Antivirus-Engine in Rust. Mehrschichtige Erkennungspipeline mit Hash-Matching, 38.800+ YARA-Regeln, heuristischer Analyse, Echtzeitschutz und plattformübergreifender Unterstützung."
 ---
-
 # SD
 
 **SD** ist eine leistungsstarke, quelloffene Antivirus-Engine, geschrieben in Rust. Sie kombiniert hash-basiertes Signatur-Matching, 38.800+ YARA-Regeln, dateityp-bewusste heuristische Analyse und optionale ML-Inferenz zu einer einzigen mehrschichtigen Erkennungspipeline. SD wird als Kommandozeilen-Tool (`sd`), als System-Daemon für Echtzeitschutz und als Tauri + Vue 3 Desktop-GUI geliefert.
@@ -89,23 +88,23 @@ Dann die Signaturdatenbank aktualisieren:
 sd update
 ```
 
-Weitere Installationsmethoden einschließlich Docker und Build aus dem Quellcode finden Sie in der [Installationsanleitung](./getting-started/installation).
+Weitere Installationsmethoden einschließlich Docker und Build aus dem Quellcode finden Sie in der [Installationsanleitung](/de/sd/getting-started/installation).
 
 ## Dokumentationsabschnitte
 
 | Abschnitt | Beschreibung |
 |-----------|--------------|
-| [Installation](./getting-started/installation) | SD auf Linux, macOS oder Windows WSL2 installieren |
-| [Schnellstart](./getting-started/quickstart) | SD in 5 Minuten zum Scannen bringen |
-| [Datei- und Verzeichnisscan](./scanning/file-scan) | Vollständige Referenz für den Befehl `sd scan` |
-| [Arbeitsspeicher-Scan](./scanning/memory-scan) | Laufenden Prozessarbeitsspeicher auf Bedrohungen scannen |
-| [Rootkit-Erkennung](./scanning/rootkit) | Kernel- und Userspace-Rootkits erkennen |
-| [USB-Scan](./scanning/usb-scan) | Wechselmedien automatisch scannen |
-| [Erkennungsengine](./detection/) | Funktionsweise der mehrschichtigen Pipeline |
-| [Hash-Matching](./detection/hash-matching) | LMDB-Hash-Datenbank und Datenquellen |
-| [YARA-Regeln](./detection/yara-rules) | 38.800+ Regeln aus 8 Quellen |
-| [Heuristische Analyse](./detection/heuristics) | Dateityp-bewusste Verhaltensanalyse |
-| [Unterstützte Dateitypen](./detection/file-types) | Dateiformat-Matrix und Magic-Erkennung |
+| [Installation](/de/sd/getting-started/installation) | SD auf Linux, macOS oder Windows WSL2 installieren |
+| [Schnellstart](/de/sd/getting-started/installation#quickstart) | SD in 5 Minuten zum Scannen bringen |
+| [Datei- und Verzeichnisscan](/de/sd/scanning/#file-scan) | Vollständige Referenz für den Befehl `sd scan` |
+| [Arbeitsspeicher-Scan](/de/sd/scanning/#memory-scan) | Laufenden Prozessarbeitsspeicher auf Bedrohungen scannen |
+| [Rootkit-Erkennung](/de/sd/scanning/#rootkit) | Kernel- und Userspace-Rootkits erkennen |
+| [USB-Scan](/de/sd/scanning/#usb-scan) | Wechselmedien automatisch scannen |
+| [Erkennungsengine](/de/sd/detection/) | Funktionsweise der mehrschichtigen Pipeline |
+| [Hash-Matching](/de/sd/detection/#hash-matching) | LMDB-Hash-Datenbank und Datenquellen |
+| [YARA-Regeln](/de/sd/detection/#yara-rules) | 38.800+ Regeln aus 8 Quellen |
+| [Heuristische Analyse](/de/sd/detection/#heuristics) | Dateityp-bewusste Verhaltensanalyse |
+| [Unterstützte Dateitypen](/de/sd/detection/#file-types) | Dateiformat-Matrix und Magic-Erkennung |
 
 ## Projektinformationen
 

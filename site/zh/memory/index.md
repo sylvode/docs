@@ -2,7 +2,6 @@
 title: Memory 概览
 description: Memory 是面向编程 Agent 的本地优先语义记忆引擎，提供向量嵌入、重排序、向量搜索、治理控制、进化支持和 MCP 协议集成。
 ---
-
 # Memory
 
 **Memory** 是一个面向编程 Agent 的本地优先语义记忆引擎。它将基于嵌入的检索、重排序、治理控制和可度量的进化能力整合到一个 MCP 兼容组件中。Memory 以独立守护进程（`memoryd`）的形式运行，通过 stdio 或 HTTP 通信，兼容 Codex、Claude Code、OpenClaw、Sylvode 及其他任何 MCP 客户端。
@@ -98,7 +97,7 @@ PRX_MEMORY_DB=./data/memory-db.json \
 cargo install memory-mcp
 ```
 
-详见[安装指南](./getting-started/installation)了解所有方法和配置选项。
+详见[安装指南](/zh/memory/getting-started/installation)了解所有方法和配置选项。
 
 ## 工作区 Crate
 
@@ -116,16 +115,16 @@ cargo install memory-mcp
 
 | 章节 | 说明 |
 |------|------|
-| [安装](./getting-started/installation) | 从源码构建或通过 Cargo 安装 |
-| [快速上手](./getting-started/quickstart) | 5 分钟内运行 Memory |
-| [嵌入引擎](./embedding/) | 嵌入供应商和批量处理 |
-| [支持的模型](./embedding/models) | OpenAI 兼容、Jina、Gemini 模型 |
-| [重排序引擎](./reranking/) | 第二阶段重排序管道 |
-| [存储后端](./storage/) | JSON、SQLite 和向量搜索 |
-| [MCP 集成](./mcp/) | MCP 协议、工具、资源和模板 |
-| [Rust API 参考](./api/) | 用于在 Rust 项目中嵌入 Memory 的库 API |
-| [配置参考](./configuration/) | 所有环境变量和配置文件 |
-| [故障排除](./troubleshooting/) | 常见问题和解决方案 |
+| [安装](/zh/memory/getting-started/installation) | 从源码构建或通过 Cargo 安装 |
+| [快速上手](/zh/memory/getting-started/installation#quickstart) | 5 分钟内运行 Memory |
+| [嵌入引擎](/zh/memory/embedding/) | 嵌入供应商和批量处理 |
+| [支持的模型](/zh/memory/embedding/#embedding-models) | OpenAI 兼容、Jina、Gemini 模型 |
+| [重排序引擎](/zh/memory/embedding/#reranking) | 第二阶段重排序管道 |
+| [存储后端](/zh/memory/storage/) | JSON、SQLite 和向量搜索 |
+| [MCP 集成](/zh/memory/mcp/) | MCP 协议、工具、资源和模板 |
+| [Rust API 参考](/zh/memory/mcp/#api) | 用于在 Rust 项目中嵌入 Memory 的库 API |
+| [配置参考](/zh/memory/configuration/) | 所有环境变量和配置文件 |
+| [故障排除](/zh/memory/troubleshooting/) | 常见问题和解决方案 |
 
 ## 项目信息
 

@@ -2,7 +2,6 @@
 title: Référence de configuration
 description: "Sylvode lit tous ses paramètres dans un seul fichier TOML (config/sylvode.toml) et aucune variable d'environnement. Référence de chaque section, des fichiers compose, des variables compose et de la journalisation."
 ---
-
 # Référence de configuration
 
 **Un seul fichier TOML, aucune variable d'environnement.** Les binaires `api`, `worker`, `mcp-server` et `sylvode` lisent tous leurs paramètres dans un fichier de configuration unique, et aucune variable d'environnement.
@@ -46,7 +45,7 @@ openssl rand -hex 32
 Changer `auth.jwt_secret` invalide tous les jetons d'accès et de rafraîchissement déjà émis.
 
 ::: warning Clé retirée
-`mcp.auth_token`, l'ancien secret entrant partagé du serveur MCP, a été supprimé. Un fichier qui le contient encore est refusé au démarrage : supprimez la ligne. Les appelants HTTP et SSE s'authentifient désormais avec leur propre jeton bot (voir [Serveur MCP](../mcp-server/#authentication)).
+`mcp.auth_token`, l'ancien secret entrant partagé du serveur MCP, a été supprimé. Un fichier qui le contient encore est refusé au démarrage : supprimez la ligne. Les appelants HTTP et SSE s'authentifient désormais avec leur propre jeton bot (voir [Serveur MCP](/fr/sylvode/mcp-server/#authentication)).
 :::
 
 ### Exemple : API et worker
@@ -133,10 +132,10 @@ Le fichier compose lance le serveur MCP avec `--transport http --bind-addr 0.0.0
 | `SYLVODE_RUNTIME_BASE` | `debian:bookworm-slim` ; `scripts/start.sh` l'aligne sur un hôte Debian | Image de base d'exécution de `Dockerfile.prebuilt` ; doit embarquer une glibc au moins aussi récente que celle de l'hôte |
 | `SYLVODE_FRONTEND_DOCKERFILE` | `Dockerfile` | `Dockerfile.prebuilt` sert un `frontend/build` existant au lieu de le construire |
 | `SYLVODE_APP_CONFIG_PATH`, `SYLVODE_MCP_CONFIG_PATH` | `./config/sylvode.compose.toml`, `./config/sylvode.compose.mcp.toml` | Fichiers de configuration à monter ; `scripts/start.sh` les définit |
-| `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` | `9090`, `ghcr.io/sylvode/sylvode-webhook:latest`, `./config/sylvode-webhook.example.toml` | Service `webhook` facultatif du profil `connectors` ; le nom d'image existe à partir de la première version de Sylvode Webhook postérieure à 0.3.3, voir [Déploiement Docker](../deployment/docker#webhook) |
+| `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` | `9090`, `ghcr.io/sylvode/sylvode-webhook:latest`, `./config/sylvode-webhook.example.toml` | Service `webhook` facultatif du profil `connectors` ; le nom d'image existe à partir de la première version de Sylvode Webhook postérieure à 0.3.3, voir [Déploiement Docker](/fr/sylvode/deployment/#webhook) |
 | `SYLVODE_COMPOSE_STAGED` | `0` | `1` fait démarrer les services un par un par `scripts/start.sh` (pour podman-compose) |
 
-Les anciens noms `OPENPR_*` et `MCP_SERVER_PORT` sont toujours lus par `scripts/start.sh`, avec un avertissement de dépréciation ; voir [Migrer depuis OpenPR](../getting-started/migrating-from-openpr).
+Les anciens noms `OPENPR_*` et `MCP_SERVER_PORT` sont toujours lus par `scripts/start.sh`, avec un avertissement de dépréciation ; voir [Migrer depuis OpenPR](/fr/sylvode/getting-started/installation#migrating-from-openpr).
 
 ## Journalisation
 
@@ -153,6 +152,6 @@ output = "stderr"
 
 ## Étapes suivantes
 
-- [Déploiement Docker](../deployment/docker) -- La pile compose
-- [Déploiement en production](../deployment/production) -- Proxy inverse, secrets et sauvegardes
-- [Installation](../getting-started/installation) -- Démarrage
+- [Déploiement Docker](/fr/sylvode/deployment/#docker) -- La pile compose
+- [Déploiement en production](/fr/sylvode/deployment/#production) -- Proxy inverse, secrets et sauvegardes
+- [Installation](/fr/sylvode/getting-started/installation) -- Démarrage

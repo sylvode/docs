@@ -2,7 +2,6 @@
 title: Справочник конфигурации
 description: Sylvode читает все настройки из одного TOML-файла (config/sylvode.toml) и не использует переменные окружения. Справочник по всем разделам, compose-файлам, переменным compose и логированию.
 ---
-
 # Справочник конфигурации
 
 **Один TOML-файл, никаких переменных окружения.** Бинарные файлы `api`, `worker`, `mcp-server` и `sylvode` читают все настройки из единственного файла конфигурации и не используют ни одной переменной окружения.
@@ -46,7 +45,7 @@ openssl rand -hex 32
 Смена `auth.jwt_secret` делает недействительными все выданные токены доступа и обновления.
 
 ::: warning Удалённый ключ
-`mcp.auth_token`, прежний общий входящий секрет MCP-сервера, удалён. Файл, который всё ещё его содержит, отклоняется при запуске: удалите эту строку. Вызывающие по HTTP и SSE теперь аутентифицируются собственным токеном бота (см. [MCP-сервер](../mcp-server/#authentication)).
+`mcp.auth_token`, прежний общий входящий секрет MCP-сервера, удалён. Файл, который всё ещё его содержит, отклоняется при запуске: удалите эту строку. Вызывающие по HTTP и SSE теперь аутентифицируются собственным токеном бота (см. [MCP-сервер](/ru/sylvode/mcp-server/#authentication)).
 :::
 
 ### Пример: API и worker
@@ -133,10 +132,10 @@ Compose-файл запускает MCP-сервер с `--transport http --bind
 | `SYLVODE_RUNTIME_BASE` | `debian:bookworm-slim`; `scripts/start.sh` подбирает его под хост Debian | Базовый образ среды выполнения для `Dockerfile.prebuilt`; должен содержать glibc не старее, чем на хосте |
 | `SYLVODE_FRONTEND_DOCKERFILE` | `Dockerfile` | `Dockerfile.prebuilt` раздаёт существующий `frontend/build` вместо сборки |
 | `SYLVODE_APP_CONFIG_PATH`, `SYLVODE_MCP_CONFIG_PATH` | `./config/sylvode.compose.toml`, `./config/sylvode.compose.mcp.toml` | Монтируемые файлы конфигурации; их задаёт `scripts/start.sh` |
-| `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` | `9090`, `ghcr.io/sylvode/sylvode-webhook:latest`, `./config/sylvode-webhook.example.toml` | Необязательный сервис `webhook` профиля `connectors`; это имя образа существует начиная с первого выпуска Sylvode Webhook после 0.3.3, см. [Развёртывание в Docker](../deployment/docker#webhook) |
+| `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` | `9090`, `ghcr.io/sylvode/sylvode-webhook:latest`, `./config/sylvode-webhook.example.toml` | Необязательный сервис `webhook` профиля `connectors`; это имя образа существует начиная с первого выпуска Sylvode Webhook после 0.3.3, см. [Развёртывание в Docker](/ru/sylvode/deployment/#webhook) |
 | `SYLVODE_COMPOSE_STAGED` | `0` | `1` заставляет `scripts/start.sh` запускать сервисы по одному (для podman-compose) |
 
-Устаревшие имена `OPENPR_*` и `MCP_SERVER_PORT` по-прежнему читаются `scripts/start.sh` с предупреждением об устаревании; см. [Миграция с OpenPR](../getting-started/migrating-from-openpr).
+Устаревшие имена `OPENPR_*` и `MCP_SERVER_PORT` по-прежнему читаются `scripts/start.sh` с предупреждением об устаревании; см. [Миграция с OpenPR](/ru/sylvode/getting-started/installation#migrating-from-openpr).
 
 ## Логирование
 
@@ -153,6 +152,6 @@ output = "stderr"
 
 ## Следующие шаги
 
-- [Развёртывание в Docker](../deployment/docker) -- Compose-стек
-- [Продакшен-развёртывание](../deployment/production) -- Обратный прокси, секреты и резервные копии
-- [Установка](../getting-started/installation) -- Начало работы
+- [Развёртывание в Docker](/ru/sylvode/deployment/#docker) -- Compose-стек
+- [Продакшен-развёртывание](/ru/sylvode/deployment/#production) -- Обратный прокси, секреты и резервные копии
+- [Установка](/ru/sylvode/getting-started/installation) -- Начало работы

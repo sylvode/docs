@@ -2,7 +2,6 @@
 title: Présentation de Dist
 description: "Dist est une plateforme de distribution d'applications multi-plateforme auto-hébergée. Téléversez des builds iOS, Android, macOS, Windows et Linux, générez des pages d'installation avec codes QR, et gérez les versions via un panneau d'administration."
 ---
-
 # Dist
 
 **Dist** (分发, "distribuer" en chinois) est une plateforme de distribution d'applications auto-hébergée pour iOS, Android, macOS, Windows et Linux. Téléversez des builds, obtenez des pages d'installation avec codes QR, et gérez les versions via un panneau d'administration -- le tout depuis un seul binaire Go avec frontend intégré et stockage SQLite.
@@ -98,28 +97,28 @@ docker run -d --name dist -p 8000:8000 dist/dist:latest
 
 Visitez `http://localhost:8000/admin` et connectez-vous avec le jeton `dev-admin-token`.
 
-Consultez le [Guide d'installation](./getting-started/installation) pour Docker Compose, les builds depuis les sources et la configuration en production.
+Consultez le [Guide d'installation](/fr/dist/getting-started/installation) pour Docker Compose, les builds depuis les sources et la configuration en production.
 
 ## Sections de documentation
 
 | Section | Description |
 |---------|-------------|
-| [Installation](./getting-started/installation) | Installer Dist avec Docker ou compiler depuis les sources |
-| [Démarrage rapide](./getting-started/quickstart) | Faire fonctionner Dist et téléverser votre premier build en 5 minutes |
-| [Gestion des produits](./products/) | Créer et gérer des produits multi-plateformes |
-| [Variantes de plateforme](./products/variants) | Configurer les variantes iOS, Android et bureau |
-| [Gestion des versions](./products/releases) | Téléverser, versionner et gérer les versions |
-| [Aperçu de distribution](./distribution/) | Comment Dist distribue les applications aux utilisateurs finaux |
-| [Distribution iOS](./distribution/ios) | Installation iOS OTA, génération de manifeste, liaison UDID |
-| [Distribution Android](./distribution/android) | Distribution d'APK Android |
-| [Distribution bureau](./distribution/desktop) | Distribution macOS, Windows et Linux |
-| [Aperçu API](./api/) | Référence API REST |
-| [API de téléversement](./api/upload) | Téléverser des builds via API ou CI/CD |
-| [API d'administration](./api/admin) | Référence complète de l'API d'administration |
-| [Configuration](./configuration/) | Toutes les options de configuration |
-| [Déploiement Docker](./deployment/docker) | Déploiement Docker et Docker Compose |
-| [Déploiement en production](./deployment/production) | Proxy inverse, TLS, sauvegardes et surveillance |
-| [Dépannage](./troubleshooting/) | Problèmes courants et solutions |
+| [Installation](/fr/dist/getting-started/installation) | Installer Dist avec Docker ou compiler depuis les sources |
+| [Démarrage rapide](/fr/dist/getting-started/installation#quickstart) | Faire fonctionner Dist et téléverser votre premier build en 5 minutes |
+| [Gestion des produits](/fr/dist/products/) | Créer et gérer des produits multi-plateformes |
+| [Variantes de plateforme](/fr/dist/products/#variants) | Configurer les variantes iOS, Android et bureau |
+| [Gestion des versions](/fr/dist/products/#releases) | Téléverser, versionner et gérer les versions |
+| [Aperçu de distribution](/fr/dist/distribution/) | Comment Dist distribue les applications aux utilisateurs finaux |
+| [Distribution iOS](/fr/dist/distribution/#ios) | Installation iOS OTA, génération de manifeste, liaison UDID |
+| [Distribution Android](/fr/dist/distribution/#android) | Distribution d'APK Android |
+| [Distribution bureau](/fr/dist/distribution/#desktop) | Distribution macOS, Windows et Linux |
+| [Aperçu API](/fr/dist/api/) | Référence API REST |
+| [API de téléversement](/fr/dist/api/#upload) | Téléverser des builds via API ou CI/CD |
+| [API d'administration](/fr/dist/api/#admin) | Référence complète de l'API d'administration |
+| [Configuration](/fr/dist/deployment/#configuration) | Toutes les options de configuration |
+| [Déploiement Docker](/fr/dist/deployment/#docker) | Déploiement Docker et Docker Compose |
+| [Déploiement en production](/fr/dist/deployment/#production) | Proxy inverse, TLS, sauvegardes et surveillance |
+| [Dépannage](/fr/dist/troubleshooting/) | Problèmes courants et solutions |
 
 ## Informations sur le projet
 

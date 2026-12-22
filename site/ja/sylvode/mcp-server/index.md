@@ -2,7 +2,6 @@
 title: MCPサーバー
 description: SylvodeのMCPサーバーは、HTTP、stdio、SSEで140のツール、4つの静的リソース、22のリソーステンプレートを公開します。HTTPとSSEのリクエストはすべて、呼び出し元自身のワークスペースボットとして実行されます。
 ---
-
 # MCPサーバー
 
 Sylvodeには組み込みの**MCP（Model Context Protocol）サーバー**が含まれており、AIアシスタントはプロジェクト、イシュー、スプリント、ラベル、コメント、提案、フォーム、プラグイン、Flowオブジェクトなどを扱えます。公開されるツールは**140個**です。ツール数とソート済みツール名のハッシュは `apps/mcp-server/tool-registry-baseline.json` に固定されており、実際のレジストリと照合されます。
@@ -25,7 +24,7 @@ Sylvodeには組み込みの**MCP（Model Context Protocol）サーバー**が�
 
 stdioトランスポートとCLIにはリクエストごとのヘッダーがないため、設定ファイルの `mcp.bot_token` として動作します。
 
-ボットトークンは1つのワークスペースに属し、`opr_` プレフィックスを持ち、権限を持ちます：`read`（安全なHTTPメソッド）、`write`（安全でないメソッドを追加）、`admin`（ワークスペース管理者としても扱われる）。また、1つのトランスポートサーフェスに紐付いており、それ以外ではAPIに拒否されます。stdioクライアントには `mcp_stdio`、共有HTTPまたはSSEサーバーのクライアントには `mcp_http` または `mcp_sse` を使用してください。Web UIで作成したトークンは `rest` サーフェスを使うため、MCP用のトークンは `POST /api/v1/workspaces/{workspace_id}/bots` に `transport_surface` を指定して作成します。[ボットトークン](../workspace/members#bot-tokens)を参照してください。生のトークンは作成時に一度だけ表示されます。
+ボットトークンは1つのワークスペースに属し、`opr_` プレフィックスを持ち、権限を持ちます：`read`（安全なHTTPメソッド）、`write`（安全でないメソッドを追加）、`admin`（ワークスペース管理者としても扱われる）。また、1つのトランスポートサーフェスに紐付いており、それ以外ではAPIに拒否されます。stdioクライアントには `mcp_stdio`、共有HTTPまたはSSEサーバーのクライアントには `mcp_http` または `mcp_sse` を使用してください。Web UIで作成したトークンは `rest` サーフェスを使うため、MCP用のトークンは `POST /api/v1/workspaces/{workspace_id}/bots` に `transport_surface` を指定して作成します。[ボットトークン](/ja/sylvode/workspace/#bot-tokens)を参照してください。生のトークンは作成時に一度だけ表示されます。
 
 ## 設定
 
@@ -40,7 +39,7 @@ transport = "stdio"                   # stdio | http | sse
 bind_addr = "127.0.0.1:8090"          # http and sse only
 ```
 
-ファイル全体については[設定リファレンス](../configuration/)を参照してください。`--api-url`、`--bot-token`、`--workspace-id`、`--transport`、`--bind-addr` は設定ファイルより優先されます。`argv` に含まれる値は他のローカルプロセスから読み取れるため、トークンは設定ファイルに記載してください。
+ファイル全体については[設定リファレンス](/ja/sylvode/configuration/)を参照してください。`--api-url`、`--bot-token`、`--workspace-id`、`--transport`、`--bind-addr` は設定ファイルより優先されます。`argv` に含まれる値は他のローカルプロセスから読み取れるため、トークンは設定ファイルに記載してください。
 
 ### Claude Desktop / Cursor / Codex（stdio）
 
@@ -219,7 +218,7 @@ MCPサーバーまたはCLIがAPIを呼び出すときは、`X-Sylvode-MCP-Tool`
 
 ## 次のステップ
 
-- [CLI](../cli/) -- `sylvode` のワークスペースコマンドと `tools call`
-- [API概要](../api/) -- REST API
-- [メンバーと権限](../workspace/members) -- ボットトークン
-- [設定](../configuration/) -- `[mcp]` セクション
+- [CLI](/ja/sylvode/cli/) -- `sylvode` のワークスペースコマンドと `tools call`
+- [API概要](/ja/sylvode/api/) -- REST API
+- [メンバーと権限](/ja/sylvode/workspace/#members) -- ボットトークン
+- [設定](/ja/sylvode/configuration/) -- `[mcp]` セクション

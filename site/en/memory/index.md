@@ -2,7 +2,6 @@
 title: Memory Overview
 description: Memory is a local-first semantic memory engine for coding agents. It provides embedding, reranking, vector search, governance controls, evolution support, and MCP protocol integration.
 ---
-
 # Memory
 
 **Memory** is a local-first semantic memory engine designed for coding agents. It combines embedding-based retrieval, reranking, governance controls, and measurable evolution into a single MCP-compatible component. Memory ships as a standalone daemon (`memoryd`) that communicates over stdio or HTTP, making it compatible with Codex, Claude Code, OpenClaw, Sylvode, and any other MCP client.
@@ -98,7 +97,7 @@ Or install via Cargo:
 cargo install memory-mcp
 ```
 
-See the [Installation Guide](./getting-started/installation) for all methods and configuration options.
+See the [Installation Guide](/en/memory/getting-started/installation) for all methods and configuration options.
 
 ## Workspace Crates
 
@@ -116,16 +115,16 @@ See the [Installation Guide](./getting-started/installation) for all methods and
 
 | Section | Description |
 |---------|-------------|
-| [Installation](./getting-started/installation) | Build from source or install via Cargo |
-| [Quick Start](./getting-started/quickstart) | Get Memory running in 5 minutes |
-| [Embedding Engine](./embedding/) | Embedding providers and batch processing |
-| [Supported Models](./embedding/models) | OpenAI-compatible, Jina, Gemini models |
-| [Reranking Engine](./reranking/) | Second-stage reranking pipeline |
-| [Storage Backends](./storage/) | JSON, SQLite, and vector search |
-| [MCP Integration](./mcp/) | MCP protocol, tools, resources, and templates |
-| [Rust API Reference](./api/) | Library API for embedding Memory in Rust projects |
-| [Configuration](./configuration/) | All environment variables and profiles |
-| [Troubleshooting](./troubleshooting/) | Common issues and solutions |
+| [Installation](/en/memory/getting-started/installation) | Build from source or install via Cargo |
+| [Quick Start](/en/memory/getting-started/installation#quickstart) | Get Memory running in 5 minutes |
+| [Embedding Engine](/en/memory/embedding/) | Embedding providers and batch processing |
+| [Supported Models](/en/memory/embedding/#embedding-models) | OpenAI-compatible, Jina, Gemini models |
+| [Reranking Engine](/en/memory/embedding/#reranking) | Second-stage reranking pipeline |
+| [Storage Backends](/en/memory/storage/) | JSON, SQLite, and vector search |
+| [MCP Integration](/en/memory/mcp/) | MCP protocol, tools, resources, and templates |
+| [Rust API Reference](/en/memory/mcp/#api) | Library API for embedding Memory in Rust projects |
+| [Configuration](/en/memory/configuration/) | All environment variables and profiles |
+| [Troubleshooting](/en/memory/troubleshooting/) | Common issues and solutions |
 
 ## Project Info
 

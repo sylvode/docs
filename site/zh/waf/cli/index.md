@@ -2,7 +2,6 @@
 title: CLI 命令参考
 description: WAF 所有 CLI 命令和子命令的完整参考。服务管理、规则操作、CrowdSec 集成和 Bot 检测。
 ---
-
 # CLI 命令参考
 
 `waf` 命令行接口提供服务管理、规则操作、CrowdSec 集成和 Bot 检测等命令。
@@ -209,6 +208,6 @@ waf rules reload
 
 ## 下一步
 
-- [快速开始](../getting-started/quickstart) —— 开始使用 WAF
-- [规则引擎](../rules/) —— 了解检测流水线
-- [配置参考](../configuration/reference) —— 所有配置项
+- [快速开始](/zh/waf/getting-started/installation#quickstart) —— 开始使用 WAF
+- [规则引擎](/zh/waf/rules/) —— 了解检测流水线
+- [配置参考](/zh/waf/configuration/#reference) —— 所有配置项

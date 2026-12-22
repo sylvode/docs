@@ -2,7 +2,6 @@
 title: SD 概览
 description: SD 是一款使用 Rust 编写的开源杀毒引擎。采用多层检测流水线，集成哈希匹配、38,800+ YARA 规则、启发式分析、实时防护及跨平台支持。
 ---
-
 # SD
 
 **SD** 是一款高性能的开源杀毒引擎，使用 Rust 编写。它将基于哈希的签名匹配、38,800+ YARA 规则、文件类型感知的启发式分析以及可选的 ML 推理整合到一条多层检测流水线中。SD 提供命令行工具 (`sd`)、系统守护进程（用于实时防护）以及 Tauri + Vue 3 桌面 GUI 三种使用方式。
@@ -89,23 +88,23 @@ cargo install sd
 sd update
 ```
 
-完整安装方法（包括 Docker 和源码构建）请参阅[安装指南](./getting-started/installation)。
+完整安装方法（包括 Docker 和源码构建）请参阅[安装指南](/zh/sd/getting-started/installation)。
 
 ## 文档目录
 
 | 章节 | 说明 |
 |------|------|
-| [安装](./getting-started/installation) | 在 Linux、macOS 或 Windows WSL2 上安装 SD |
-| [快速开始](./getting-started/quickstart) | 5 分钟内开始使用 SD 进行扫描 |
-| [文件与目录扫描](./scanning/file-scan) | `sd scan` 命令完整参考 |
-| [内存扫描](./scanning/memory-scan) | 扫描运行中进程的内存以发现威胁 |
-| [Rootkit 检测](./scanning/rootkit) | 检测内核级和用户空间 Rootkit |
-| [USB 扫描](./scanning/usb-scan) | 自动扫描可移动存储设备 |
-| [检测引擎](./detection/) | 多层流水线的工作原理 |
-| [哈希匹配](./detection/hash-matching) | LMDB 哈希数据库及数据来源 |
-| [YARA 规则](./detection/yara-rules) | 来自 8 个来源的 38,800+ 规则 |
-| [启发式分析](./detection/heuristics) | 文件类型感知的行为分析 |
-| [支持的文件类型](./detection/file-types) | 文件格式矩阵与魔数检测 |
+| [安装](/zh/sd/getting-started/installation) | 在 Linux、macOS 或 Windows WSL2 上安装 SD |
+| [快速开始](/zh/sd/getting-started/installation#quickstart) | 5 分钟内开始使用 SD 进行扫描 |
+| [文件与目录扫描](/zh/sd/scanning/#file-scan) | `sd scan` 命令完整参考 |
+| [内存扫描](/zh/sd/scanning/#memory-scan) | 扫描运行中进程的内存以发现威胁 |
+| [Rootkit 检测](/zh/sd/scanning/#rootkit) | 检测内核级和用户空间 Rootkit |
+| [USB 扫描](/zh/sd/scanning/#usb-scan) | 自动扫描可移动存储设备 |
+| [检测引擎](/zh/sd/detection/) | 多层流水线的工作原理 |
+| [哈希匹配](/zh/sd/detection/#hash-matching) | LMDB 哈希数据库及数据来源 |
+| [YARA 规则](/zh/sd/detection/#yara-rules) | 来自 8 个来源的 38,800+ 规则 |
+| [启发式分析](/zh/sd/detection/#heuristics) | 文件类型感知的行为分析 |
+| [支持的文件类型](/zh/sd/detection/#file-types) | 文件格式矩阵与魔数检测 |
 
 ## 项目信息
 

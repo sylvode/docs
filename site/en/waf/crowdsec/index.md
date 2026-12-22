@@ -2,7 +2,6 @@
 title: CrowdSec Integration
 description: WAF CrowdSec integration for collaborative threat intelligence. Bouncer mode with in-memory decision cache, AppSec mode for real-time HTTP analysis, and log pusher for community sharing.
 ---
-
 # CrowdSec Integration
 
 WAF integrates with [CrowdSec](https://www.crowdsec.net/) to bring collaborative, community-driven threat intelligence directly into the WAF detection pipeline. Instead of relying solely on local rules and heuristics, WAF can leverage the CrowdSec network -- where thousands of machines share attack signals in real time -- to block known malicious IPs, detect application-layer attacks, and contribute WAF events back to the community.
@@ -730,7 +729,7 @@ Update `pusher_login` and `pusher_password` in the configuration accordingly.
 
 ## Next Steps
 
-- [Configuration Reference](../configuration/reference) -- Full TOML configuration reference
-- [CLI Reference](../cli/) -- All CLI commands including CrowdSec subcommands
-- [Rule Engine](../rules/) -- How CrowdSec fits into the detection pipeline
-- [Admin UI](../admin-ui/) -- Managing CrowdSec from the dashboard
+- [Configuration Reference](/en/waf/configuration/#reference) -- Full TOML configuration reference
+- [CLI Reference](/en/waf/cli/) -- All CLI commands including CrowdSec subcommands
+- [Rule Engine](/en/waf/rules/) -- How CrowdSec fits into the detection pipeline
+- [Admin UI](/en/waf/admin-ui/) -- Managing CrowdSec from the dashboard

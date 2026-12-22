@@ -2,7 +2,6 @@
 title: 管理UI
 description: "WAF Vue 3管理ダッシュボード。JWT + TOTP認証、ホスト管理、ルール管理、セキュリティイベント監視、リアルタイムWebSocketダッシュボード、通知設定。"
 ---
-
 # 管理UI
 
 WAFにはバイナリに埋め込まれたVue 3 + Tailwind CSS管理ダッシュボードが含まれています。ホスト、ルール、証明書、セキュリティイベント、クラスターステータスを管理するためのグラフィカルインターフェースを提供します。
@@ -191,6 +190,6 @@ cors_origins = ["https://admin.example.com"]
 
 ## 次のステップ
 
-- [クイックスタート](../getting-started/quickstart) -- 最初の保護済みホストをセットアップする
-- [設定リファレンス](../configuration/reference) -- 管理セキュリティ設定
-- [CLIリファレンス](../cli/) -- 代替のコマンドライン管理
+- [クイックスタート](/ja/waf/getting-started/installation#quickstart) -- 最初の保護済みホストをセットアップする
+- [設定リファレンス](/ja/waf/configuration/#reference) -- 管理セキュリティ設定
+- [CLIリファレンス](/ja/waf/cli/) -- 代替のコマンドライン管理

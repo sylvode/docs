@@ -2,7 +2,6 @@
 title: PRX Überblick
 description: PRX ist ein selbstentwickelndes KI-Agent-Framework in Rust. 19 Kanäle, 9 LLM-Anbieter, 46+ Werkzeuge, WASM-Plugins und ein 3-stufiges Selbstentwicklungssystem.
 ---
-
 # PRX
 
 **PRX** ist eine hochperformante, selbstentwickelnde KI-Agent-Laufzeitumgebung in Rust. Sie verbindet große Sprachmodelle mit 19 Messaging-Plattformen, bietet 46+ integrierte Werkzeuge, unterstützt WASM-Plugin-Erweiterungen und verbessert ihr eigenes Verhalten autonom durch ein 3-stufiges Selbstentwicklungssystem.
@@ -143,23 +142,23 @@ Dann den Einrichtungsassistenten starten:
 prx onboard
 ```
 
-Alle Methoden einschließlich Docker und Kompilierung aus dem Quellcode finden Sie im [Installationsleitfaden](./getting-started/installation).
+Alle Methoden einschließlich Docker und Kompilierung aus dem Quellcode finden Sie im [Installationsleitfaden](/de/prx/getting-started/installation).
 
 ## Dokumentationsabschnitte
 
 | Abschnitt | Beschreibung |
 |-----------|-------------|
-| [Installation](./getting-started/installation) | PRX unter Linux, macOS oder Windows WSL2 installieren |
-| [Schnellstart](./getting-started/quickstart) | PRX in 5 Minuten zum Laufen bringen |
-| [Einrichtungsassistent](./getting-started/onboarding) | LLM-Anbieter und Grundeinstellungen konfigurieren |
-| [Kanäle](./channels/) | Verbindung zu Telegram, Discord, Slack und 16 weiteren Plattformen |
-| [Anbieter](./providers/) | Anthropic, OpenAI, Gemini, Ollama und weitere konfigurieren |
-| [Werkzeuge](./tools/) | 46+ integrierte Werkzeuge für Shell, Browser, Git, Gedächtnis und mehr |
-| [Selbstentwicklung](./self-evolution/) | L1/L2/L3 autonomes Verbesserungssystem |
-| [Plugins (WASM)](./plugins/) | PRX mit WebAssembly-Komponenten erweitern |
-| [Konfiguration](./config/) | Vollständige Konfigurationsreferenz und Hot-Reload |
-| [Sicherheit](./security/) | Policy-Engine, Sandbox, Schlüssel, Bedrohungsmodell |
-| [CLI-Referenz](./cli/) | Vollständige Befehlsreferenz für die `prx`-Binärdatei |
+| [Installation](/de/prx/getting-started/installation) | PRX unter Linux, macOS oder Windows WSL2 installieren |
+| [Schnellstart](/de/prx/getting-started/quickstart) | PRX in 5 Minuten zum Laufen bringen |
+| [Einrichtungsassistent](/de/prx/getting-started/quickstart#onboarding) | LLM-Anbieter und Grundeinstellungen konfigurieren |
+| [Kanäle](/de/prx/channels/) | Verbindung zu Telegram, Discord, Slack und 16 weiteren Plattformen |
+| [Anbieter](/de/prx/providers/) | Anthropic, OpenAI, Gemini, Ollama und weitere konfigurieren |
+| [Werkzeuge](/de/prx/tools/) | 46+ integrierte Werkzeuge für Shell, Browser, Git, Gedächtnis und mehr |
+| [Selbstentwicklung](/de/prx/self-evolution/) | L1/L2/L3 autonomes Verbesserungssystem |
+| [Plugins (WASM)](/de/prx/plugins/) | PRX mit WebAssembly-Komponenten erweitern |
+| [Konfiguration](/de/prx/config/) | Vollständige Konfigurationsreferenz und Hot-Reload |
+| [Sicherheit](/de/prx/security/) | Policy-Engine, Sandbox, Schlüssel, Bedrohungsmodell |
+| [CLI-Referenz](/de/prx/cli/) | Vollständige Befehlsreferenz für die `prx`-Binärdatei |
 
 ## Projektinformationen
 

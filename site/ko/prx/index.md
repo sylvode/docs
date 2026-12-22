@@ -2,7 +2,6 @@
 title: PRX 개요
 description: PRX는 Rust로 작성된 자기 진화형 AI 에이전트 프레임워크입니다. 19개 채널, 9개 LLM 프로바이더, 46개 이상의 도구, WASM 플러그인, 3계층 자기 진화 시스템을 제공합니다.
 ---
-
 # PRX
 
 **PRX**는 Rust로 작성된 고성능 자기 진화형 AI 에이전트 런타임입니다. 대규모 언어 모델을 19개 메시징 플랫폼에 연결하고, 46개 이상의 내장 도구를 제공하며, WASM 플러그인 확장을 지원하고, 3계층 자기 진화 시스템을 통해 자율적으로 동작을 개선합니다.
@@ -143,23 +142,23 @@ cargo install prx
 prx onboard
 ```
 
-Docker 및 소스 빌드를 포함한 모든 설치 방법은 [설치 가이드](./getting-started/installation)를 참조하세요.
+Docker 및 소스 빌드를 포함한 모든 설치 방법은 [설치 가이드](/ko/prx/getting-started/installation)를 참조하세요.
 
 ## 문서 섹션
 
 | 섹션 | 설명 |
 |------|------|
-| [설치](./getting-started/installation) | Linux, macOS 또는 Windows WSL2에 PRX 설치 |
-| [빠른 시작](./getting-started/quickstart) | 5분 만에 PRX 실행하기 |
-| [온보딩 마법사](./getting-started/onboarding) | LLM 프로바이더 및 초기 설정 구성 |
-| [채널](./channels/) | Telegram, Discord, Slack 및 16개 이상의 플랫폼 연결 |
-| [프로바이더](./providers/) | Anthropic, OpenAI, Gemini, Ollama 등 구성 |
-| [도구](./tools/) | 셸, 브라우저, git, 메모리 등 46개 이상의 내장 도구 |
-| [자기 진화](./self-evolution/) | L1/L2/L3 자율 개선 시스템 |
-| [플러그인 (WASM)](./plugins/) | WebAssembly 컴포넌트로 PRX 확장 |
-| [설정](./config/) | 전체 설정 레퍼런스 및 핫 리로드 |
-| [보안](./security/) | 정책 엔진, 샌드박스, 시크릿, 위협 모델 |
-| [CLI 레퍼런스](./cli/) | `prx` 바이너리의 전체 명령어 레퍼런스 |
+| [설치](/ko/prx/getting-started/installation) | Linux, macOS 또는 Windows WSL2에 PRX 설치 |
+| [빠른 시작](/ko/prx/getting-started/quickstart) | 5분 만에 PRX 실행하기 |
+| [온보딩 마법사](/ko/prx/getting-started/quickstart#onboarding) | LLM 프로바이더 및 초기 설정 구성 |
+| [채널](/ko/prx/channels/) | Telegram, Discord, Slack 및 16개 이상의 플랫폼 연결 |
+| [프로바이더](/ko/prx/providers/) | Anthropic, OpenAI, Gemini, Ollama 등 구성 |
+| [도구](/ko/prx/tools/) | 셸, 브라우저, git, 메모리 등 46개 이상의 내장 도구 |
+| [자기 진화](/ko/prx/self-evolution/) | L1/L2/L3 자율 개선 시스템 |
+| [플러그인 (WASM)](/ko/prx/plugins/) | WebAssembly 컴포넌트로 PRX 확장 |
+| [설정](/ko/prx/config/) | 전체 설정 레퍼런스 및 핫 리로드 |
+| [보안](/ko/prx/security/) | 정책 엔진, 샌드박스, 시크릿, 위협 모델 |
+| [CLI 레퍼런스](/ko/prx/cli/) | `prx` 바이너리의 전체 명령어 레퍼런스 |
 
 ## 프로젝트 정보
 

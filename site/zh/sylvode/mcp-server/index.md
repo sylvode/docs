@@ -2,7 +2,6 @@
 title: MCP 服务器
 description: Sylvode MCP 服务器通过 HTTP、stdio 和 SSE 提供 140 个工具、4 个静态资源和 22 个资源模板。每个 HTTP 和 SSE 请求都以调用方自己的工作区 Bot 身份执行。
 ---
-
 # MCP 服务器
 
 Sylvode 内置 **MCP (Model Context Protocol) 服务器**，让 AI 助手可以操作项目、Issue、Sprint、标签、评论、提案、表单、插件、Flow 对象等。它提供 **140 个工具**；工具数量和排序后工具名的哈希固定在 `apps/mcp-server/tool-registry-baseline.json` 中，并与运行时注册表进行比对。
@@ -25,7 +24,7 @@ Sylvode 内置 **MCP (Model Context Protocol) 服务器**，让 AI 助手可以�
 
 stdio 传输和 CLI 没有逐请求的请求头，因此它们以配置文件中的 `mcp.bot_token` 身份执行。
 
-Bot Token 属于一个工作区，带有 `opr_` 前缀，并携带权限：`read`（安全的 HTTP 方法）、`write`（增加不安全的方法）和 `admin`（同时视为工作区管理员）。它还绑定到一个传输面，API 会在其他传输面上拒绝它：stdio 客户端使用 `mcp_stdio`，共享 HTTP 或 SSE 服务器的客户端使用 `mcp_http` 或 `mcp_sse`。在 Web 界面中创建的 token 使用 `rest` 传输面，因此 MCP token 需要通过 `POST /api/v1/workspaces/{workspace_id}/bots` 并指定 `transport_surface` 来创建；参见 [Bot Token](../workspace/members#bot-tokens)。原始 token 只在创建时显示一次。
+Bot Token 属于一个工作区，带有 `opr_` 前缀，并携带权限：`read`（安全的 HTTP 方法）、`write`（增加不安全的方法）和 `admin`（同时视为工作区管理员）。它还绑定到一个传输面，API 会在其他传输面上拒绝它：stdio 客户端使用 `mcp_stdio`，共享 HTTP 或 SSE 服务器的客户端使用 `mcp_http` 或 `mcp_sse`。在 Web 界面中创建的 token 使用 `rest` 传输面，因此 MCP token 需要通过 `POST /api/v1/workspaces/{workspace_id}/bots` 并指定 `transport_surface` 来创建；参见 [Bot Token](/zh/sylvode/workspace/#bot-tokens)。原始 token 只在创建时显示一次。
 
 ## 配置
 
@@ -40,7 +39,7 @@ transport = "stdio"                   # stdio | http | sse
 bind_addr = "127.0.0.1:8090"          # http and sse only
 ```
 
-完整文件参见[配置参考](../configuration/)。`--api-url`、`--bot-token`、`--workspace-id`、`--transport` 和 `--bind-addr` 会覆盖配置文件；请把 token 放在配置文件中，因为 `argv` 中的值可以被本机其他进程读取。
+完整文件参见[配置参考](/zh/sylvode/configuration/)。`--api-url`、`--bot-token`、`--workspace-id`、`--transport` 和 `--bind-addr` 会覆盖配置文件；请把 token 放在配置文件中，因为 `argv` 中的值可以被本机其他进程读取。
 
 ### Claude Desktop / Cursor / Codex（stdio）
 
@@ -219,7 +218,7 @@ MCP 服务器或 CLI 调用 API 时，会发送 `X-Sylvode-MCP-Tool` 和 `X-Sylv
 
 ## 下一步
 
-- [CLI](../cli/) -- `sylvode` 工作区命令与 `tools call`
-- [API 概述](../api/) -- REST API
-- [成员与权限](../workspace/members) -- Bot Token
-- [配置](../configuration/) -- `[mcp]` 段
+- [CLI](/zh/sylvode/cli/) -- `sylvode` 工作区命令与 `tools call`
+- [API 概述](/zh/sylvode/api/) -- REST API
+- [成员与权限](/zh/sylvode/workspace/#members) -- Bot Token
+- [配置](/zh/sylvode/configuration/) -- `[mcp]` 段

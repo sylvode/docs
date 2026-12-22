@@ -2,7 +2,6 @@
 title: 消息渠道概述
 description: PRX 支持 19 个消息渠道，覆盖国内外主流通讯平台。统一的渠道抽象层让你一次配置、全平台可用。
 ---
-
 # 消息渠道
 
 PRX 的消息渠道（Channel）是连接 AI 助手与用户的桥梁。通过统一的渠道抽象层，PRX 将 19 个不同平台的消息协议归一化，让 Agent 逻辑只需编写一次，就能在所有平台上运行。
@@ -21,22 +20,22 @@ PRX 的消息渠道（Channel）是连接 AI 助手与用户的桥梁。通过�
 
 | 渠道 | 私聊 | 群聊 | 媒体 | 语音 | 端到端加密 | 平台 |
 |:-----|:----:|:----:|:----:|:----:|:----------:|:-----|
-| [Telegram](./telegram) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | 跨平台 |
-| [Discord](./discord) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | 跨平台 |
-| [Slack](./slack) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :x: | 跨平台 |
-| [WhatsApp](./whatsapp) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | 跨平台 |
-| [WhatsApp Web](./whatsapp-web) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :white_check_mark: | 跨平台 |
-| [Signal](./signal) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | 跨平台 |
-| [iMessage](./imessage) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :white_check_mark: | macOS |
-| [Matrix](./matrix) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | 跨平台 |
-| [邮件 (IMAP/SMTP)](./email) | :white_check_mark: | :x: | :white_check_mark: | :x: | :x: | 跨平台 |
-| [飞书 / Lark](./lark) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :x: | 跨平台 |
-| [钉钉](./dingtalk) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :x: | 跨平台 |
-| [Mattermost](./mattermost) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :x: | 跨平台 |
-| [Nextcloud Talk](./nextcloud-talk) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | 跨平台 |
-| [IRC](./irc) | :white_check_mark: | :white_check_mark: | :x: | :x: | :x: | 跨平台 |
-| [LINQ](./linq) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :x: | 跨平台 |
-| [命令行 (CLI)](./cli) | :white_check_mark: | :x: | :x: | :x: | :x: | 本地 |
+| [Telegram](/zh/prx/channels/messaging#telegram) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | 跨平台 |
+| [Discord](/zh/prx/channels/messaging#discord) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | 跨平台 |
+| [Slack](/zh/prx/channels/messaging#slack) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :x: | 跨平台 |
+| [WhatsApp](/zh/prx/channels/messaging#whatsapp) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | 跨平台 |
+| [WhatsApp Web](/zh/prx/channels/messaging#whatsapp-web) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :white_check_mark: | 跨平台 |
+| [Signal](/zh/prx/channels/messaging#signal) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | 跨平台 |
+| [iMessage](/zh/prx/channels/messaging#imessage) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :white_check_mark: | macOS |
+| [Matrix](/zh/prx/channels/enterprise#matrix) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | 跨平台 |
+| [邮件 (IMAP/SMTP)](/zh/prx/channels/enterprise#email) | :white_check_mark: | :x: | :white_check_mark: | :x: | :x: | 跨平台 |
+| [飞书 / Lark](/zh/prx/channels/enterprise#lark) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :x: | 跨平台 |
+| [钉钉](/zh/prx/channels/enterprise#dingtalk) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :x: | 跨平台 |
+| [Mattermost](/zh/prx/channels/enterprise#mattermost) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :x: | 跨平台 |
+| [Nextcloud Talk](/zh/prx/channels/enterprise#nextcloud-talk) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | 跨平台 |
+| [IRC](/zh/prx/channels/enterprise#irc) | :white_check_mark: | :white_check_mark: | :x: | :x: | :x: | 跨平台 |
+| [LINQ](/zh/prx/channels/enterprise#linq) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :x: | 跨平台 |
+| [命令行 (CLI)](#cli) | :white_check_mark: | :x: | :x: | :x: | :x: | 本地 |
 | Gateway API | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :x: | HTTP/WS |
 | Webhook (入站) | :white_check_mark: | :x: | :white_check_mark: | :x: | :x: | HTTP |
 | Webhook (出站) | :white_check_mark: | :x: | :white_check_mark: | :x: | :x: | HTTP |
@@ -274,9 +273,99 @@ prx config reload
 
 选择你要接入的渠道，查看详细配置文档：
 
-- **即时通讯**: [Telegram](./telegram) | [Discord](./discord) | [Slack](./slack) | [Matrix](./matrix)
-- **端到端加密**: [WhatsApp](./whatsapp) | [Signal](./signal) | [iMessage](./imessage)
-- **中国平台**: [飞书 / Lark](./lark) | [钉钉](./dingtalk)
-- **企业协作**: [Mattermost](./mattermost) | [Nextcloud Talk](./nextcloud-talk)
-- **传统协议**: [邮件](./email) | [IRC](./irc)
-- **开发调试**: [命令行](./cli)
+- **即时通讯**: [Telegram](/zh/prx/channels/messaging#telegram) | [Discord](/zh/prx/channels/messaging#discord) | [Slack](/zh/prx/channels/messaging#slack) | [Matrix](/zh/prx/channels/enterprise#matrix)
+- **端到端加密**: [WhatsApp](/zh/prx/channels/messaging#whatsapp) | [Signal](/zh/prx/channels/messaging#signal) | [iMessage](/zh/prx/channels/messaging#imessage)
+- **中国平台**: [飞书 / Lark](/zh/prx/channels/enterprise#lark) | [钉钉](/zh/prx/channels/enterprise#dingtalk)
+- **企业协作**: [Mattermost](/zh/prx/channels/enterprise#mattermost) | [Nextcloud Talk](/zh/prx/channels/enterprise#nextcloud-talk)
+- **传统协议**: [邮件](/zh/prx/channels/enterprise#email) | [IRC](/zh/prx/channels/enterprise#irc)
+- **开发调试**: [命令行](#cli)
+
+---
+
+## 命令行 (CLI) {#cli}
+
+> PRX 内置 CLI 渠道，提供交互式终端对话界面，是最简单的与 PRX 交互方式，默认启用。
+
+### 前置条件
+
+- PRX 已安装
+- PRX 守护进程已运行
+
+### 快速配置
+
+CLI 渠道默认启用，无需额外配置。如需显式控制：
+
+#### 编辑配置
+
+在 `~/.config/prx/config.toml` 中：
+
+```toml
+[channels_config]
+cli = true
+```
+
+#### 启动对话
+
+```bash
+prx chat
+```
+
+### 配置参考
+
+| 字段 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `cli` | bool | `true` | 是否启用 CLI 渠道 |
+
+### 使用方式
+
+#### 交互式对话
+
+```bash
+# 启动默认对话
+prx chat
+
+# 指定提供商和模型
+prx chat --provider ollama --model llama3.2
+
+# 指定系统提示词
+prx chat --system "你是一个 Rust 专家"
+```
+
+#### 对话中的命令
+
+| 命令 | 说明 |
+|------|------|
+| `/quit` | 退出对话 |
+| `/clear` | 清空对话历史 |
+| `/model <name>` | 切换模型 |
+| `/system <prompt>` | 修改系统提示词 |
+| `/tools` | 列出可用工具 |
+| `/help` | 显示帮助信息 |
+
+按 `Ctrl+C` 中断当前请求，`Ctrl+D` 退出对话。
+
+### 功能特性
+
+- **零配置** — 默认启用，安装后即可使用
+- **交互式 REPL** — 支持历史记录、Tab 补全
+- **工具调用** — 完整的工具调用能力（Shell、浏览器、文件操作等）
+- **流式输出** — 实时显示 LLM 生成的内容
+- **多行输入** — 支持粘贴多行文本
+
+### 限制
+
+- 仅支持文本交互，不支持图片等媒体消息的直接显示
+- 对话历史不跨会话持久化（但记忆系统会保存重要信息）
+
+### 故障排除
+
+**`prx chat` 无响应**
+
+1. 确认守护进程正在运行：`prx status`
+2. 检查是否配置了有效的 LLM 提供商
+3. 查看日志：`prx daemon logs --follow`
+
+**工具调用被拒绝**
+
+- 检查自治级别（autonomy level）配置
+- 某些高风险操作需要手动确认

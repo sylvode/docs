@@ -2,7 +2,6 @@
 title: Présentation de WAF
 description: "WAF est un pare-feu d'applications web haute performance construit sur Pingora. Pipeline de détection multi-phases avec règles YAML, OWASP CRS, import ModSecurity, intégration CrowdSec, plugins WASM, mode cluster et interface d'administration Vue 3."
 ---
-
 # WAF
 
 **WAF** est un proxy de pare-feu d'applications web prêt pour la production, construit sur [Pingora](https://github.com/cloudflare/pingora) (la bibliothèque proxy HTTP Rust de Cloudflare). Il combine un pipeline de détection d'attaques en 16 phases, un moteur de script Rhai, le support OWASP CRS, l'import de règles ModSecurity, l'intégration CrowdSec, des plugins WASM et une interface d'administration Vue 3 en un seul binaire déployable.
@@ -109,28 +108,28 @@ docker compose up -d
 
 Interface d'administration : `http://localhost:9527` (identifiants par défaut : `admin` / `admin`)
 
-Consultez le [Guide d'installation](./getting-started/installation) pour toutes les méthodes, y compris l'installation Cargo et la compilation depuis les sources.
+Consultez le [Guide d'installation](/fr/waf/getting-started/installation) pour toutes les méthodes, y compris l'installation Cargo et la compilation depuis les sources.
 
 ## Sections de documentation
 
 | Section | Description |
 |---------|-------------|
-| [Installation](./getting-started/installation) | Installer WAF via Docker, Cargo ou compilation depuis les sources |
-| [Démarrage rapide](./getting-started/quickstart) | Protéger votre application en 5 minutes |
-| [Moteur de règles](./rules/) | Comment fonctionne le moteur de règles YAML |
-| [Syntaxe YAML](./rules/yaml-syntax) | Référence complète du schéma de règles YAML |
-| [Règles intégrées](./rules/builtin-rules) | OWASP CRS, ModSecurity, correctifs CVE |
-| [Règles personnalisées](./rules/custom-rules) | Écrire vos propres règles de détection |
-| [Passerelle](./gateway/) | Présentation du proxy inverse Pingora |
-| [Proxy inverse](./gateway/reverse-proxy) | Routage backend et équilibrage de charge |
-| [SSL/TLS](./gateway/ssl-tls) | HTTPS, Let's Encrypt, HTTP/3 |
-| [Mode cluster](./cluster/) | Présentation du déploiement multi-nœuds |
-| [Déploiement cluster](./cluster/deployment) | Configuration de cluster étape par étape |
-| [Interface d'administration](./admin-ui/) | Tableau de bord d'administration Vue 3 |
-| [Configuration](./configuration/) | Présentation de la configuration |
-| [Référence de configuration](./configuration/reference) | Chaque clé TOML documentée |
-| [Référence CLI](./cli/) | Toutes les commandes et sous-commandes CLI |
-| [Dépannage](./troubleshooting/) | Problèmes courants et solutions |
+| [Installation](/fr/waf/getting-started/installation) | Installer WAF via Docker, Cargo ou compilation depuis les sources |
+| [Démarrage rapide](/fr/waf/getting-started/installation#quickstart) | Protéger votre application en 5 minutes |
+| [Moteur de règles](/fr/waf/rules/) | Comment fonctionne le moteur de règles YAML |
+| [Syntaxe YAML](/fr/waf/rules/#yaml-syntax) | Référence complète du schéma de règles YAML |
+| [Règles intégrées](/fr/waf/rules/#builtin-rules) | OWASP CRS, ModSecurity, correctifs CVE |
+| [Règles personnalisées](/fr/waf/rules/#custom-rules) | Écrire vos propres règles de détection |
+| [Passerelle](/fr/waf/gateway/) | Présentation du proxy inverse Pingora |
+| [Proxy inverse](/fr/waf/gateway/#reverse-proxy) | Routage backend et équilibrage de charge |
+| [SSL/TLS](/fr/waf/gateway/#ssl-tls) | HTTPS, Let's Encrypt, HTTP/3 |
+| [Mode cluster](/fr/waf/cluster/) | Présentation du déploiement multi-nœuds |
+| [Déploiement cluster](/fr/waf/cluster/#deployment) | Configuration de cluster étape par étape |
+| [Interface d'administration](/fr/waf/admin-ui/) | Tableau de bord d'administration Vue 3 |
+| [Configuration](/fr/waf/configuration/) | Présentation de la configuration |
+| [Référence de configuration](/fr/waf/configuration/#reference) | Chaque clé TOML documentée |
+| [Référence CLI](/fr/waf/cli/) | Toutes les commandes et sous-commandes CLI |
+| [Dépannage](/fr/waf/troubleshooting/) | Problèmes courants et solutions |
 
 ## Informations sur le projet
 

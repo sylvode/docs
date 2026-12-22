@@ -2,7 +2,6 @@
 title: 故障排除
 description: Email 常见问题解决方案，包括 OAuth 错误、IMAP 同步失败、SMTP 发送问题、SQLite 错误和 WASM 插件问题。
 ---
-
 # 故障排除
 
 本页涵盖运行 Email 时最常遇到的问题及其原因和解决方案。
@@ -326,6 +325,6 @@ println!("重试次数: {}", metrics.retry_count);
 
 ## 后续步骤
 
-- [配置参考](../configuration/) —— 审查所有设置
-- [OAuth 认证](../accounts/oauth) —— 解决 OAuth 相关问题
-- [SQLite 存储](../storage/) —— 数据库维护和恢复
+- [配置参考](/zh/email/configuration/) —— 审查所有设置
+- [OAuth 认证](/zh/email/accounts/#oauth) —— 解决 OAuth 相关问题
+- [SQLite 存储](/zh/email/storage/) —— 数据库维护和恢复

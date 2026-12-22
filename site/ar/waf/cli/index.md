@@ -2,7 +2,6 @@
 title: مرجع أوامر CLI
 description: "مرجع كامل لجميع أوامر CLI الخاصة بـ WAF وأوامرها الفرعية. إدارة الخادم وعمليات القواعد وتكامل CrowdSec وكشف الروبوتات."
 ---
-
 # مرجع أوامر CLI
 
 توفر واجهة سطر أوامر `waf` أوامر لإدارة الخادم وعمليات القواعد وتكامل CrowdSec وكشف الروبوتات.
@@ -222,6 +221,6 @@ waf crowdsec decisions
 
 ## الخطوات التالية
 
-- [البدء السريع](../getting-started/quickstart) -- البدء مع WAF
-- [محرك القواعد](../rules/) -- فهم خط أنابيب الكشف
-- [مرجع الإعداد](../configuration/reference) -- جميع مفاتيح الإعداد
+- [البدء السريع](/ar/waf/getting-started/installation#quickstart) -- البدء مع WAF
+- [محرك القواعد](/ar/waf/rules/) -- فهم خط أنابيب الكشف
+- [مرجع الإعداد](/ar/waf/configuration/#reference) -- جميع مفاتيح الإعداد

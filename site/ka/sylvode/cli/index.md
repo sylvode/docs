@@ -2,7 +2,6 @@
 title: CLI ცნობარი
 description: ბრძანების ხაზის ინსტრუმენტი sylvode -- Flow-ის ბრძანებები და სამუშაო სივრცის ბრძანებები, გლობალური ოფციები, კონფიგურაცია, გამონატანის ფორმატები და დასრულების კოდები -- და CLI mcp-server-ის ძველი სახელები.
 ---
-
 # CLI ცნობარი
 
 `sylvode` არის Sylvode-ს ბრძანების ხაზის ინსტრუმენტი. ის ბრძანებების ორ ოჯახს მოიცავს:
@@ -10,7 +9,7 @@ description: ბრძანების ხაზის ინსტრუმ�
 - **Flow-ის ბრძანებები** -- `features`, `objects`, `collections`, `records`, `collab`, `deliveries` -- Flow-ის ობიექტებისთვის, Collection-ებისთვის, ჩანაწერებისთვის და თანამშრომლობის დიაგნოსტიკისთვის.
 - **სამუშაო სივრცის ბრძანებები** -- `projects`, `work-items`, `comments`, `labels`, `sprints`, `search`, `files`, `operation-logs`, `tools` -- პროექტებისთვის, issue-ებისთვის და სამუშაო სივრცის დანარჩენი ნაწილისთვის.
 
-ყოველი ბრძანება გაშვებულ Sylvode API-ს უკავშირდება; CLI ლოკალურ მდგომარეობას არ ინახავს. `sylvode`-ს არ აქვს `serve` ბრძანება: MCP სერვერი ეშვება `mcp-server serve`-ით (იხილეთ [MCP სერვერი](../mcp-server/)).
+ყოველი ბრძანება გაშვებულ Sylvode API-ს უკავშირდება; CLI ლოკალურ მდგომარეობას არ ინახავს. `sylvode`-ს არ აქვს `serve` ბრძანება: MCP სერვერი ეშვება `mcp-server serve`-ით (იხილეთ [MCP სერვერი](/ka/sylvode/mcp-server/)).
 
 ## ინსტალაცია
 
@@ -36,7 +35,7 @@ workspace_id = "your-workspace-uuid"     # required
 
 ფაილი არის `config/sylvode.toml` სამუშაო დირექტორიის მიმართ, თუ `--config` სხვას არ ასახელებს. ძველი `config/openpr.toml` გამოიყენება, როცა ახალი ფაილი არ არსებობს, stderr-ში მოძველების გაფრთხილებით; თუ ორივე არსებობს, ბრძანება ჩავარდება, სანამ `--config` ერთ-ერთს არ აირჩევს.
 
-CLI თავის ტოკენს `cli` ტრანსპორტით წარადგენს, ბოტ-ტოკენი კი მხოლოდ იმ სატრანსპორტო ზედაპირზე მუშაობს, რომლისთვისაც შეიქმნა. შექმენით ტოკენი `POST /api/v1/workspaces/{workspace_id}/bots`-ით და `"transport_surface": "cli"`-ით; იხილეთ [ბოტ-ტოკენები](../workspace/members#bot-tokens).
+CLI თავის ტოკენს `cli` ტრანსპორტით წარადგენს, ბოტ-ტოკენი კი მხოლოდ იმ სატრანსპორტო ზედაპირზე მუშაობს, რომლისთვისაც შეიქმნა. შექმენით ტოკენი `POST /api/v1/workspaces/{workspace_id}/bots`-ით და `"transport_surface": "cli"`-ით; იხილეთ [ბოტ-ტოკენები](/ka/sylvode/workspace/#bot-tokens).
 
 ## გლობალური ოფციები
 
@@ -169,7 +168,7 @@ sylvode tools call --name forms.list --args-json '{"project_id":"<project-uuid>"
 warning: `mcp-server projects list` is deprecated; use `sylvode projects list` instead (the mcp-server CLI subcommands are not removed before Sylvode v2.0)
 ```
 
-`mcp-server serve` გაფრთხილებას არ იძლევა. Flow-ის ბრძანებები არსებობს მხოლოდ `sylvode`-ში. CLI-ის ძველი სახელები Sylvode v2.0-მდე არ წაიშლება; იხილეთ [OpenPR-დან მიგრაცია](../getting-started/migrating-from-openpr).
+`mcp-server serve` გაფრთხილებას არ იძლევა. Flow-ის ბრძანებები არსებობს მხოლოდ `sylvode`-ში. CLI-ის ძველი სახელები Sylvode v2.0-მდე არ წაიშლება; იხილეთ [OpenPR-დან მიგრაცია](/ka/sylvode/getting-started/installation#migrating-from-openpr).
 
 ## სკრიპტის მაგალითი
 
@@ -184,6 +183,6 @@ echo "exit code: $?"
 
 ## იხილეთ ასევე
 
-- [MCP სერვერი](../mcp-server/) -- MCP ინსტრუმენტები, რომლებსაც სამუშაო სივრცის ბრძანებები იძახებენ
-- [კონფიგურაცია](../configuration/) -- `[mcp]` სექცია
-- [API ცნობარი](../api/) -- REST API
+- [MCP სერვერი](/ka/sylvode/mcp-server/) -- MCP ინსტრუმენტები, რომლებსაც სამუშაო სივრცის ბრძანებები იძახებენ
+- [კონფიგურაცია](/ka/sylvode/configuration/) -- `[mcp]` სექცია
+- [API ცნობარი](/ka/sylvode/api/) -- REST API

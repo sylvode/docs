@@ -2,7 +2,6 @@
 title: نظرة عامة على WAF
 description: "WAF هو جدار حماية تطبيقات ويب عالي الأداء مبني على Pingora. خط أنابيب كشف متعدد المراحل مع قواعد YAML ودعم OWASP CRS واستيراد ModSecurity وتكامل CrowdSec وإضافات WASM ووضع الكتلة وواجهة مستخدم إدارية بـ Vue 3."
 ---
-
 # WAF
 
 **WAF** هو وكيل جدار حماية تطبيقات ويب جاهز للإنتاج مبني على [Pingora](https://github.com/cloudflare/pingora) (مكتبة وكيل HTTP من Cloudflare بـ Rust). يجمع خط أنابيب كشف من 16 مرحلة ومحرك نصوص Rhai ودعم OWASP CRS واستيراد قواعد ModSecurity وتكامل CrowdSec وإضافات WASM وواجهة مستخدم إدارية بـ Vue 3 في ملف ثنائي واحد قابل للنشر.
@@ -109,28 +108,28 @@ docker compose up -d
 
 واجهة المستخدم الإدارية: `http://localhost:9527` (بيانات الاعتماد الافتراضية: `admin` / `admin`)
 
-راجع [دليل التثبيت](./getting-started/installation) لجميع الطرق بما فيها تثبيت Cargo والبناء من المصدر.
+راجع [دليل التثبيت](/ar/waf/getting-started/installation) لجميع الطرق بما فيها تثبيت Cargo والبناء من المصدر.
 
 ## أقسام التوثيق
 
 | القسم | الوصف |
 |---------|-------------|
-| [التثبيت](./getting-started/installation) | تثبيت WAF عبر Docker أو Cargo أو البناء من المصدر |
-| [البدء السريع](./getting-started/quickstart) | حماية تطبيقك بـ WAF في 5 دقائق |
-| [محرك القواعد](./rules/) | كيفية عمل محرك قواعد YAML |
-| [بنية YAML](./rules/yaml-syntax) | مرجع مخطط قاعدة YAML الكامل |
-| [القواعد المدمجة](./rules/builtin-rules) | OWASP CRS وModSecurity وتصحيحات CVE |
-| [القواعد المخصصة](./rules/custom-rules) | كتابة قواعد الكشف الخاصة بك |
-| [البوابة](./gateway/) | نظرة عامة على الوكيل العكسي Pingora |
-| [الوكيل العكسي](./gateway/reverse-proxy) | توجيه الخادم الخلفي وموازنة الحمل |
-| [SSL/TLS](./gateway/ssl-tls) | HTTPS وLet's Encrypt وHTTP/3 |
-| [وضع الكتلة](./cluster/) | نظرة عامة على النشر متعدد العقد |
-| [نشر الكتلة](./cluster/deployment) | إعداد الكتلة خطوة بخطوة |
-| [واجهة المستخدم الإدارية](./admin-ui/) | لوحة إدارة Vue 3 |
-| [الإعداد](./configuration/) | نظرة عامة على الإعداد |
-| [مرجع الإعداد](./configuration/reference) | توثيق كل مفتاح TOML |
-| [مرجع CLI](./cli/) | جميع أوامر CLI والأوامر الفرعية |
-| [استكشاف الأخطاء](./troubleshooting/) | المشكلات الشائعة وحلولها |
+| [التثبيت](/ar/waf/getting-started/installation) | تثبيت WAF عبر Docker أو Cargo أو البناء من المصدر |
+| [البدء السريع](/ar/waf/getting-started/installation#quickstart) | حماية تطبيقك بـ WAF في 5 دقائق |
+| [محرك القواعد](/ar/waf/rules/) | كيفية عمل محرك قواعد YAML |
+| [بنية YAML](/ar/waf/rules/#yaml-syntax) | مرجع مخطط قاعدة YAML الكامل |
+| [القواعد المدمجة](/ar/waf/rules/#builtin-rules) | OWASP CRS وModSecurity وتصحيحات CVE |
+| [القواعد المخصصة](/ar/waf/rules/#custom-rules) | كتابة قواعد الكشف الخاصة بك |
+| [البوابة](/ar/waf/gateway/) | نظرة عامة على الوكيل العكسي Pingora |
+| [الوكيل العكسي](/ar/waf/gateway/#reverse-proxy) | توجيه الخادم الخلفي وموازنة الحمل |
+| [SSL/TLS](/ar/waf/gateway/#ssl-tls) | HTTPS وLet's Encrypt وHTTP/3 |
+| [وضع الكتلة](/ar/waf/cluster/) | نظرة عامة على النشر متعدد العقد |
+| [نشر الكتلة](/ar/waf/cluster/#deployment) | إعداد الكتلة خطوة بخطوة |
+| [واجهة المستخدم الإدارية](/ar/waf/admin-ui/) | لوحة إدارة Vue 3 |
+| [الإعداد](/ar/waf/configuration/) | نظرة عامة على الإعداد |
+| [مرجع الإعداد](/ar/waf/configuration/#reference) | توثيق كل مفتاح TOML |
+| [مرجع CLI](/ar/waf/cli/) | جميع أوامر CLI والأوامر الفرعية |
+| [استكشاف الأخطاء](/ar/waf/troubleshooting/) | المشكلات الشائعة وحلولها |
 
 ## معلومات المشروع
 

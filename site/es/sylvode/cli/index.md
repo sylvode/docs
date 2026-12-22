@@ -2,7 +2,6 @@
 title: Referencia de CLI
 description: La herramienta de línea de comandos sylvode -- comandos de Flow y comandos del espacio de trabajo, opciones globales, configuración, formatos de salida y códigos de salida -- y los nombres heredados de la CLI de mcp-server.
 ---
-
 # Referencia de CLI
 
 `sylvode` es la herramienta de línea de comandos de Sylvode. Incluye dos familias de comandos:
@@ -10,7 +9,7 @@ description: La herramienta de línea de comandos sylvode -- comandos de Flow y 
 - **Comandos de Flow** -- `features`, `objects`, `collections`, `records`, `collab`, `deliveries` -- para objetos de Flow, Collections, registros y diagnósticos de colaboración.
 - **Comandos del espacio de trabajo** -- `projects`, `work-items`, `comments`, `labels`, `sprints`, `search`, `files`, `operation-logs`, `tools` -- para proyectos, incidencias y el resto del espacio de trabajo.
 
-Cada comando se conecta a una API de Sylvode en ejecución; la CLI no guarda estado local. `sylvode` no tiene comando `serve`: el servidor MCP se inicia con `mcp-server serve` (consulta [Servidor MCP](../mcp-server/)).
+Cada comando se conecta a una API de Sylvode en ejecución; la CLI no guarda estado local. `sylvode` no tiene comando `serve`: el servidor MCP se inicia con `mcp-server serve` (consulta [Servidor MCP](/es/sylvode/mcp-server/)).
 
 ## Instalación
 
@@ -36,7 +35,7 @@ workspace_id = "your-workspace-uuid"     # required
 
 El archivo es `config/sylvode.toml`, relativo al directorio de trabajo, salvo que `--config` indique otro. Si el archivo nuevo no existe, se usa un `config/openpr.toml` heredado, con un aviso de obsolescencia en stderr; si existen ambos, el comando falla hasta que `--config` seleccione uno.
 
-La CLI presenta su token a través del transporte `cli`, y un token de bot solo funciona en la superficie de transporte para la que se creó. Crea el token con `POST /api/v1/workspaces/{workspace_id}/bots` y `"transport_surface": "cli"`; consulta [Tokens de Bot](../workspace/members#bot-tokens).
+La CLI presenta su token a través del transporte `cli`, y un token de bot solo funciona en la superficie de transporte para la que se creó. Crea el token con `POST /api/v1/workspaces/{workspace_id}/bots` y `"transport_surface": "cli"`; consulta [Tokens de Bot](/es/sylvode/workspace/#bot-tokens).
 
 ## Opciones Globales
 
@@ -169,7 +168,7 @@ El ejecutable `mcp-server` sigue aceptando los nueve comandos del espacio de tra
 warning: `mcp-server projects list` is deprecated; use `sylvode projects list` instead (the mcp-server CLI subcommands are not removed before Sylvode v2.0)
 ```
 
-`mcp-server serve` no muestra el aviso. Los comandos de Flow solo existen en `sylvode`. Los nombres heredados de la CLI no se eliminarán antes de Sylvode v2.0; consulta [Migrar desde OpenPR](../getting-started/migrating-from-openpr).
+`mcp-server serve` no muestra el aviso. Los comandos de Flow solo existen en `sylvode`. Los nombres heredados de la CLI no se eliminarán antes de Sylvode v2.0; consulta [Migrar desde OpenPR](/es/sylvode/getting-started/installation#migrating-from-openpr).
 
 ## Ejemplo de Scripting
 
@@ -184,6 +183,6 @@ echo "exit code: $?"
 
 ## Ver También
 
-- [Servidor MCP](../mcp-server/) -- Las herramientas MCP a las que llaman los comandos del espacio de trabajo
-- [Configuración](../configuration/) -- La sección `[mcp]`
-- [Referencia de la API](../api/) -- API REST
+- [Servidor MCP](/es/sylvode/mcp-server/) -- Las herramientas MCP a las que llaman los comandos del espacio de trabajo
+- [Configuración](/es/sylvode/configuration/) -- La sección `[mcp]`
+- [Referencia de la API](/es/sylvode/api/) -- API REST

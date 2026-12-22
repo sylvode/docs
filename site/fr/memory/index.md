@@ -2,7 +2,6 @@
 title: Présentation de Memory
 description: "Memory est un moteur de mémoire sémantique local pour les agents de codage. Il fournit l'embedding, le reranking, la recherche vectorielle, les contrôles de gouvernance, le support d'évolution et l'intégration du protocole MCP."
 ---
-
 # Memory
 
 **Memory** est un moteur de mémoire sémantique local conçu pour les agents de codage. Il combine la récupération basée sur l'embedding, le reranking, les contrôles de gouvernance et une évolution mesurable en un seul composant compatible MCP. Memory est livré comme un démon autonome (`memoryd`) qui communique via stdio ou HTTP, le rendant compatible avec Codex, Claude Code, OpenClaw, Sylvode et tout autre client MCP.
@@ -98,7 +97,7 @@ Ou installez via Cargo :
 cargo install memory-mcp
 ```
 
-Consultez le [Guide d'installation](./getting-started/installation) pour toutes les méthodes et options de configuration.
+Consultez le [Guide d'installation](/fr/memory/getting-started/installation) pour toutes les méthodes et options de configuration.
 
 ## Crates du workspace
 
@@ -116,16 +115,16 @@ Consultez le [Guide d'installation](./getting-started/installation) pour toutes 
 
 | Section | Description |
 |---------|-------------|
-| [Installation](./getting-started/installation) | Compiler depuis les sources ou installer via Cargo |
-| [Démarrage rapide](./getting-started/quickstart) | Mettre Memory en route en 5 minutes |
-| [Moteur d'embedding](./embedding/) | Fournisseurs d'embedding et traitement par lots |
-| [Modèles pris en charge](./embedding/models) | Modèles compatibles OpenAI, Jina, Gemini |
-| [Moteur de reranking](./reranking/) | Pipeline de reranking en deuxième étape |
-| [Backends de stockage](./storage/) | JSON, SQLite et recherche vectorielle |
-| [Intégration MCP](./mcp/) | Protocole MCP, outils, ressources et modèles |
-| [Référence API Rust](./api/) | API bibliothèque pour intégrer Memory dans des projets Rust |
-| [Configuration](./configuration/) | Toutes les variables d'environnement et profils |
-| [Dépannage](./troubleshooting/) | Problèmes courants et solutions |
+| [Installation](/fr/memory/getting-started/installation) | Compiler depuis les sources ou installer via Cargo |
+| [Démarrage rapide](/fr/memory/getting-started/installation#quickstart) | Mettre Memory en route en 5 minutes |
+| [Moteur d'embedding](/fr/memory/embedding/) | Fournisseurs d'embedding et traitement par lots |
+| [Modèles pris en charge](/fr/memory/embedding/#embedding-models) | Modèles compatibles OpenAI, Jina, Gemini |
+| [Moteur de reranking](/fr/memory/embedding/#reranking) | Pipeline de reranking en deuxième étape |
+| [Backends de stockage](/fr/memory/storage/) | JSON, SQLite et recherche vectorielle |
+| [Intégration MCP](/fr/memory/mcp/) | Protocole MCP, outils, ressources et modèles |
+| [Référence API Rust](/fr/memory/mcp/#api) | API bibliothèque pour intégrer Memory dans des projets Rust |
+| [Configuration](/fr/memory/configuration/) | Toutes les variables d'environnement et profils |
+| [Dépannage](/fr/memory/troubleshooting/) | Problèmes courants et solutions |
 
 ## Informations sur le projet
 

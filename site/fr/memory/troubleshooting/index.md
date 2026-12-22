@@ -2,7 +2,6 @@
 title: Dépannage
 description: "Problèmes courants de Memory et solutions pour la configuration, l'embedding, le reranking, le stockage et l'intégration MCP."
 ---
-
 # Dépannage
 
 Cette page couvre les problèmes courants rencontrés lors de l'exécution de Memory, ainsi que leurs causes et solutions.

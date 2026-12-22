@@ -2,7 +2,6 @@
 title: مرجع الإعداد
 description: "مرجع كامل لإعداد Email بما فيه إعدادات النقل وخيارات التخزين وسياسات المرفقات ومتغيرات البيئة وضبط وقت التشغيل."
 ---
-
 # مرجع الإعداد
 
 هذه الصفحة هي المرجع الكامل لجميع خيارات إعداد Email ومتغيرات البيئة وإعدادات وقت التشغيل.
@@ -187,6 +186,6 @@ PRAGMA wal_autocheckpoint = 1000; -- matches wal_autocheckpoint_pages
 
 ## الخطوات التالية
 
-- [التثبيت](../getting-started/installation) -- إعداد Email
-- [إدارة الحسابات](../accounts/) -- إعداد الحسابات والميزات
-- [استكشاف الأخطاء](../troubleshooting/) -- حل مشكلات الإعداد
+- [التثبيت](/ar/email/getting-started/installation) -- إعداد Email
+- [إدارة الحسابات](/ar/email/accounts/) -- إعداد الحسابات والميزات
+- [استكشاف الأخطاء](/ar/email/troubleshooting/) -- حل مشكلات الإعداد

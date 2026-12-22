@@ -2,7 +2,6 @@
 title: خادم MCP
 description: يوفّر خادم MCP في Sylvode 140 أداة و4 موارد ثابتة و22 قالب موارد عبر HTTP وstdio وSSE. يعمل كل طلب HTTP وSSE باسم بوت مساحة العمل الخاص بالمستدعي نفسه.
 ---
-
 # خادم MCP
 
 يتضمن Sylvode **خادم MCP (Model Context Protocol)** مدمجًا يتيح لمساعدي الذكاء الاصطناعي العمل مع المشاريع والمهام والسبرينت والوسوم والتعليقات والمقترحات والنماذج والإضافات وكائنات Flow وغيرها. يوفّر **140 أداة**؛ والعدد وتجزئة لأسماء الأدوات المرتبة مثبّتان في `apps/mcp-server/tool-registry-baseline.json` ويُتحقق منهما مقابل السجل الحي.
@@ -25,7 +24,7 @@ description: يوفّر خادم MCP في Sylvode 140 أداة و4 موارد ث
 
 لا تملك بروتوكول النقل stdio وأداة CLI ترويسة لكل طلب، لذا يعملان باسم `mcp.bot_token` من ملف الإعدادات.
 
-ينتمي رمز البوت إلى مساحة عمل واحدة، ويحمل البادئة `opr_`، ويحمل أذونات: `read` (طرق HTTP الآمنة)، و`write` (يضيف الطرق غير الآمنة)، و`admin` (يُحتسب أيضًا مديرًا لمساحة العمل). كما يرتبط بسطح نقل واحد، ويرفضه الـ API على أي سطح آخر: استخدم `mcp_stdio` لعميل stdio، و`mcp_http` أو `mcp_sse` لعميل خادم HTTP أو SSE مشترك. تستخدم الرموز المُنشأة في واجهة الويب السطح `rest`، لذا أنشئ رموز MCP عبر `POST /api/v1/workspaces/{workspace_id}/bots` مع `transport_surface`؛ راجع [رموز البوت](../workspace/members#bot-tokens). لا يُعرض الرمز الخام إلا مرة واحدة عند إنشائه.
+ينتمي رمز البوت إلى مساحة عمل واحدة، ويحمل البادئة `opr_`، ويحمل أذونات: `read` (طرق HTTP الآمنة)، و`write` (يضيف الطرق غير الآمنة)، و`admin` (يُحتسب أيضًا مديرًا لمساحة العمل). كما يرتبط بسطح نقل واحد، ويرفضه الـ API على أي سطح آخر: استخدم `mcp_stdio` لعميل stdio، و`mcp_http` أو `mcp_sse` لعميل خادم HTTP أو SSE مشترك. تستخدم الرموز المُنشأة في واجهة الويب السطح `rest`، لذا أنشئ رموز MCP عبر `POST /api/v1/workspaces/{workspace_id}/bots` مع `transport_surface`؛ راجع [رموز البوت](/ar/sylvode/workspace/#bot-tokens). لا يُعرض الرمز الخام إلا مرة واحدة عند إنشائه.
 
 ## الإعدادات
 
@@ -40,7 +39,7 @@ transport = "stdio"                   # stdio | http | sse
 bind_addr = "127.0.0.1:8090"          # http and sse only
 ```
 
-راجع [مرجع الإعدادات](../configuration/) للملف كاملًا. تتجاوز `--api-url` و`--bot-token` و`--workspace-id` و`--transport` و`--bind-addr` الملف؛ احتفظ بالرمز في الملف، لأن القيمة الموجودة في `argv` يمكن للعمليات المحلية الأخرى قراءتها.
+راجع [مرجع الإعدادات](/ar/sylvode/configuration/) للملف كاملًا. تتجاوز `--api-url` و`--bot-token` و`--workspace-id` و`--transport` و`--bind-addr` الملف؛ احتفظ بالرمز في الملف، لأن القيمة الموجودة في `argv` يمكن للعمليات المحلية الأخرى قراءتها.
 
 ### Claude Desktop / Cursor / Codex (stdio)
 
@@ -219,7 +218,7 @@ cargo run --bin list-tools
 
 ## الخطوات التالية
 
-- [CLI](../cli/) -- أوامر مساحة العمل في `sylvode` و`tools call`
-- [نظرة عامة على الـ API](../api/) -- REST API
-- [الأعضاء والأذونات](../workspace/members) -- رموز البوت
-- [الإعدادات](../configuration/) -- القسم `[mcp]`
+- [CLI](/ar/sylvode/cli/) -- أوامر مساحة العمل في `sylvode` و`tools call`
+- [نظرة عامة على الـ API](/ar/sylvode/api/) -- REST API
+- [الأعضاء والأذونات](/ar/sylvode/workspace/#members) -- رموز البوت
+- [الإعدادات](/ar/sylvode/configuration/) -- القسم `[mcp]`
