@@ -7,7 +7,7 @@
 | 타입 | 사용 사례 | 기능 플래그 필요 |
 |------|----------|----------------------|
 | `openclaw` | OpenClaw CLI를 통해 알림 전송(예: Signal 또는 Telegram) | 아니요 |
-| `openprx` | OpenPRX Signal API 데몬 또는 CLI를 통해 메시지 전송 | 아니요 |
+| `sylvode` | Sylvode Signal API 데몬 또는 CLI를 통해 메시지 전송 | 아니요 |
 | `webhook` | HTTP 엔드포인트로 이벤트 전달 | 아니요 |
 | `custom` | 렌더링된 메시지를 마지막 인수로 하여 명령 실행 | 아니요 |
 | `cli` | AI 코딩 에이전트(`codex`, `claude-code`, `opencode`) 실행 | 예 (`cli_enabled`) |
@@ -20,14 +20,14 @@
 [[agents]]
 id = "unique-id"              # Matched exactly against the bot key
 name = "Human-Readable Name"  # Matched against the bot key ignoring ASCII case; also used in logs
-agent_type = "openclaw"       # One of: openclaw, openprx, webhook, custom, cli
-message_template = "..."      # Optional: message format for openclaw, openprx and custom
+agent_type = "openclaw"       # One of: openclaw, sylvode, webhook, custom, cli
+message_template = "..."      # Optional: message format for openclaw, sylvode and custom
 ```
 
 그런 다음 `agent_type`에 따라 타입별 설정 블록을 제공합니다.
 
 - openclaw 에이전트의 경우 `[agents.openclaw]`
-- openprx 에이전트의 경우 `[agents.openprx]`
+- sylvode 에이전트의 경우 `[agents.sylvode]`
 - webhook 에이전트의 경우 `[agents.webhook]`
 - custom 에이전트의 경우 `[agents.custom]`
 - cli 에이전트의 경우 `[agents.cli]`
@@ -38,7 +38,7 @@ message_template = "..."      # Optional: message format for openclaw, openprx a
 
 ## 메시지 템플릿 {#message-templates}
 
-`message_template`은 `openclaw`, `openprx`, `custom` 에이전트에서 사용됩니다. `webhook` 에이전트는 페이로드 자체를 전달하므로 이 값을 무시하고, `cli` 에이전트는 대신 `prompt_template`을 사용합니다([실행기 레퍼런스](executors.md#cli) 참조).
+`message_template`은 `openclaw`, `sylvode`, `custom` 에이전트에서 사용됩니다. `webhook` 에이전트는 페이로드 자체를 전달하므로 이 값을 무시하고, `cli` 에이전트는 대신 `prompt_template`을 사용합니다([실행기 레퍼런스](executors.md#cli) 참조).
 
 플레이스홀더는 페이로드의 값으로 대체됩니다. 비어 있지 않은 값을 가진 첫 번째 출처가 사용되며, 아래 표에는 Sylvode 웹훅 전달 시의 주요 출처가 먼저 나열되어 있습니다.
 

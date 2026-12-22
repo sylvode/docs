@@ -7,7 +7,7 @@
 | النوع | حالة الاستخدام | يتطلب علامة ميزة |
 |------|----------|----------------------|
 | `openclaw` | إرسال الإشعارات عبر OpenClaw CLI (مثل Signal أو Telegram) | لا |
-| `openprx` | إرسال الرسائل عبر خدمة OpenPRX Signal API أو CLI | لا |
+| `sylvode` | إرسال الرسائل عبر خدمة Sylvode Signal API أو CLI | لا |
 | `webhook` | تمرير الأحداث إلى نقطة نهاية HTTP | لا |
 | `custom` | تشغيل أمر مع تمرير الرسالة المُصيَّرة كآخر وسيط له | لا |
 | `cli` | تشغيل وكلاء البرمجة بالذكاء الاصطناعي (`codex`، `claude-code`، `opencode`) | نعم (`cli_enabled`) |
@@ -20,14 +20,14 @@
 [[agents]]
 id = "unique-id"              # Matched exactly against the bot key
 name = "Human-Readable Name"  # Matched against the bot key ignoring ASCII case; also used in logs
-agent_type = "openclaw"       # One of: openclaw, openprx, webhook, custom, cli
-message_template = "..."      # Optional: message format for openclaw, openprx and custom
+agent_type = "openclaw"       # One of: openclaw, sylvode, webhook, custom, cli
+message_template = "..."      # Optional: message format for openclaw, sylvode and custom
 ```
 
 ثم، وفقًا لـ `agent_type`، توفّر كتلة الإعدادات الخاصة بالنوع:
 
 - `[agents.openclaw]` لوكلاء openclaw
-- `[agents.openprx]` لوكلاء openprx
+- `[agents.sylvode]` لوكلاء sylvode
 - `[agents.webhook]` لوكلاء webhook
 - `[agents.custom]` لوكلاء custom
 - `[agents.cli]` لوكلاء cli
@@ -38,7 +38,7 @@ message_template = "..."      # Optional: message format for openclaw, openprx a
 
 ## قوالب الرسائل {#message-templates}
 
-يستخدم الوكلاء `openclaw` و`openprx` و`custom` الحقل `message_template`. أما وكيل `webhook` فيمرّر الحمولة نفسها ويتجاهله؛ ويستخدم وكيل `cli` الحقل `prompt_template` بدلًا منه (راجع [مرجع المنفّذين](executors.md#cli)).
+يستخدم الوكلاء `openclaw` و`sylvode` و`custom` الحقل `message_template`. أما وكيل `webhook` فيمرّر الحمولة نفسها ويتجاهله؛ ويستخدم وكيل `cli` الحقل `prompt_template` بدلًا منه (راجع [مرجع المنفّذين](executors.md#cli)).
 
 تُستبدل العناصر النائبة بقيم من الحمولة. يُستخدم أول مصدر يحتوي على قيمة غير فارغة؛ ويسرد الجدول أولًا المصدر الرئيسي لتسليم webhook من Sylvode:
 

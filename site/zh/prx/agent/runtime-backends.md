@@ -141,7 +141,7 @@ backend = "docker"
 
 [agent.runtime.docker]
 # 默认执行镜像
-image = "openprx/runtime:latest"
+image = "prx/runtime:latest"
 
 # 容器复用策略: "per_call" | "per_session" | "persistent"
 container_policy = "per_session"
@@ -280,7 +280,7 @@ prx runtime docker prune
 | `backend` | string | `"native"` | 默认执行后端 |
 | `native.shell` | string | `"/bin/bash"` | Native 后端使用的 shell |
 | `native.timeout` | u64 | `30` | 默认超时（秒） |
-| `docker.image` | string | `"openprx/runtime:latest"` | Docker 镜像 |
+| `docker.image` | string | `"prx/runtime:latest"` | Docker 镜像 |
 | `docker.container_policy` | string | `"per_session"` | 容器策略 |
 | `docker.limits.memory` | string | `"512m"` | 内存限制 |
 | `docker.limits.cpus` | f64 | `1.0` | CPU 限制 |

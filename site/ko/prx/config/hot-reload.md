@@ -60,7 +60,7 @@ PRX는 라이브 설정 업데이트를 위해 3계층 메커니즘을 사용합
 
 ```bash
 # systemd 서비스로 실행 중인 경우
-sudo systemctl restart openprx
+sudo systemctl restart prx
 
 # 포그라운드에서 실행 중인 경우
 # Ctrl+C로 중지한 다음 다시 시작

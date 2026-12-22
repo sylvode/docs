@@ -72,7 +72,7 @@ min_severity = "info"           # ჟურნალირების მინ
 
 [security.audit.file]
 enabled = true
-path = "~/.local/share/openprx/audit.log"
+path = "~/.local/share/prx/audit.log"
 format = "jsonl"                # "jsonl" ან "csv"
 max_size_mb = 100               # როტაცია ფაილის ამ ზომის გადაჭარბებისას
 max_files = 10                  # 10-მდე როტაციული ფაილის შენახვა
@@ -81,7 +81,7 @@ compress_rotated = true         # როტაციული ფაილებ
 [security.audit.database]
 enabled = false
 backend = "sqlite"              # "sqlite" ან "postgres"
-path = "~/.local/share/openprx/audit.db"
+path = "~/.local/share/prx/audit.db"
 retention_days = 90             # 90 დღეზე ძველი მოვლენების ავტო-წაშლა
 ```
 
@@ -92,7 +92,7 @@ retention_days = 90             # 90 დღეზე ძველი მოვ�
 | `enabled` | `bool` | `true` | აუდიტის ჟურნალირების გლობალური ჩართვა ან გამორთვა |
 | `min_severity` | `String` | `"info"` | ჩაწერის მინიმალური სიმწვავის დონე |
 | `file.enabled` | `bool` | `true` | აუდიტის მოვლენების ჟურნალის ფაილში ჩაწერა |
-| `file.path` | `String` | `"~/.local/share/openprx/audit.log"` | აუდიტის ჟურნალის ფაილის ბილიკი |
+| `file.path` | `String` | `"~/.local/share/prx/audit.log"` | აუდიტის ჟურნალის ფაილის ბილიკი |
 | `file.format` | `String` | `"jsonl"` | ჟურნალის ფორმატი: `"jsonl"` (ერთი JSON ობიექტი თითო ხაზზე) ან `"csv"` |
 | `file.max_size_mb` | `u64` | `100` | მაქსიმალური ფაილის ზომა როტაციამდე (MB) |
 | `file.max_files` | `u32` | `10` | შესანახი როტაციული ფაილების რაოდენობა |

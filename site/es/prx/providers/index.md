@@ -26,7 +26,7 @@ PRX incluye 9 proveedores integrados, un endpoint compatible con OpenAI para ser
 
 ## Configuracion rapida
 
-Los proveedores se configuran en `~/.config/openprx/config.toml` (o `~/.openprx/config.toml`). Como minimo, establece el proveedor por defecto y proporciona una clave API:
+Los proveedores se configuran en `~/.config/prx/config.toml` (o `~/.prx/config.toml`). Como minimo, establece el proveedor por defecto y proporciona una clave API:
 
 ```toml
 # Select the default provider and model

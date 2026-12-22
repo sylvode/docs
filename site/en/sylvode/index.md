@@ -82,7 +82,7 @@ The ports shown are the host ports the bundled `docker-compose.yml` publishes on
 ## Quick Start
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -118,15 +118,15 @@ See the [Installation Guide](./getting-started/installation) for all deployment 
 
 | Repository | Description |
 |------------|-------------|
-| [sylvode](https://github.com/openprx/sylvode) | Sylvode core platform (this project) |
-| [openpr-webhook](https://github.com/openprx/openpr-webhook) | [Sylvode Webhook](/en/sylvode-webhook/), a receiver that dispatches Sylvode webhook deliveries to agents |
-| [prx](https://github.com/openprx/prx) | AI assistant framework |
-| [prx-memory](https://github.com/openprx/prx-memory) | Local-first MCP memory for coding agents |
+| [sylvode](https://github.com/sylvode/sylvode) | Sylvode core platform (this project) |
+| [openpr-webhook](https://github.com/sylvode/sylvode) | [Sylvode Webhook](/en/sylvode-webhook/), a receiver that dispatches Sylvode webhook deliveries to agents |
+| [prx](https://github.com/sylvode/prx) | AI assistant framework |
+| [memory](https://github.com/sylvode/memory) | Local-first MCP memory for coding agents |
 
 ## Project Info
 
 - **License:** MIT OR Apache-2.0
 - **Language:** Rust (edition 2024)
-- **Repository:** [github.com/openprx/sylvode](https://github.com/openprx/sylvode)
+- **Repository:** [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
 - **Rust toolchain:** pinned to 1.97.1 by `rust-toolchain.toml`
 - **Frontend:** SvelteKit, built with Bun

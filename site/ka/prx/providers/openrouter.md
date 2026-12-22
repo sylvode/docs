@@ -79,8 +79,8 @@ OpenRouter ასობით მოდელზე წვდომას უზ
 OpenRouter OpenAI-თავსებად Chat Completions API-ს ავრცელებს მისამართზე `https://openrouter.ai/api/v1/chat/completions`. PRX მოთხოვნებს აგზავნის შემდეგით:
 
 - `Authorization: Bearer <key>` ავტენტიფიკაციისთვის
-- `HTTP-Referer: https://github.com/theonlyhennygod/openprx` აპლიკაციის იდენტიფიკაციისთვის
-- `X-Title: OpenPRX` აპლიკაციის სახელის ატრიბუციისთვის
+- `HTTP-Referer: https://github.com/theonlyhennygod/prx` აპლიკაციის იდენტიფიკაციისთვის
+- `X-Title: PRX` აპლიკაციის სახელის ატრიბუციისთვის
 
 ### მშობლიური ინსტრუმენტების გამოძახება
 

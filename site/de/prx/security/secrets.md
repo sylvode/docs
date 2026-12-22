@@ -18,7 +18,7 @@ Das Geheimnissystem:
 
 ## Speicherung
 
-Geheimnisse werden in einer verschlusselten Datei unter `~/.local/share/openprx/secrets.enc` gespeichert. Der Verschlusselungsschlussel wird abgeleitet von:
+Geheimnisse werden in einer verschlusselten Datei unter `~/.local/share/prx/secrets.enc` gespeichert. Der Verschlusselungsschlussel wird abgeleitet von:
 
 1. System-Keyring (bevorzugt, wenn verfugbar)
 2. Master-Passwort (interaktive Eingabe)
@@ -28,7 +28,7 @@ Geheimnisse werden in einer verschlusselten Datei unter `~/.local/share/openprx/
 
 ```toml
 [security.secrets]
-store_path = "~/.local/share/openprx/secrets.enc"
+store_path = "~/.local/share/prx/secrets.enc"
 key_derivation = "argon2id"
 auto_rotate_days = 90
 ```

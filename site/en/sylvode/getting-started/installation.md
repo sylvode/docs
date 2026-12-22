@@ -27,7 +27,7 @@ Sylvode can be installed with Docker Compose through `scripts/start.sh`, with Po
 Clone the repository and run the start script:
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -92,7 +92,7 @@ Under rootless Podman, `scripts/start.sh` warns when `./uploads` is not owned by
 ### Backend
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 cargo build --workspace --release
 ```

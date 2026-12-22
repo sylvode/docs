@@ -37,9 +37,9 @@ target = "+1234567890"                 # Passed as --target
 
 ---
 
-## openprx
+## sylvode
 
-通过 OpenPRX 消息基础设施发送消息。支持两种模式：HTTP API（Signal 守护进程）和 CLI 命令。设置了 `signal_api` 时使用该模式，`command` 会被忽略。
+通过 Sylvode 消息基础设施发送消息。支持两种模式：HTTP API（Signal 守护进程）和 CLI 命令。设置了 `signal_api` 时使用该模式，`command` 会被忽略。
 
 **模式一：Signal API**
 
@@ -47,12 +47,12 @@ target = "+1234567890"                 # Passed as --target
 
 ```toml
 [[agents]]
-id = "my-openprx"
-name = "OpenPRX Signal"
-agent_type = "openprx"
+id = "my-sylvode"
+name = "Sylvode Signal"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
+[agents.sylvode]
 signal_api = "http://127.0.0.1:8686"  # Signal daemon HTTP API base URL
 account = "+1234567890"                 # Sender account, part of the URL path
 target = "+0987654321"                  # Recipient phone number or UUID
@@ -77,8 +77,8 @@ Content-Type: application/json
 未设置 `signal_api` 时使用。运行 `{command} --channel {channel} --target {target} --message {message}`，超时规则与 `openclaw` 相同：
 
 ```toml
-[agents.openprx]
-command = "/usr/local/bin/openprx-send"
+[agents.sylvode]
+command = "/usr/local/bin/sylvode-send"
 channel = "signal"
 target = "+0987654321"
 ```
@@ -93,7 +93,7 @@ target = "+0987654321"
 | `channel` | 否 | CLI 模式下 `--channel` 的值（默认：`signal`） |
 | `command` | 否 | 未设置 `signal_api` 时使用的可执行文件 |
 
-如果 `signal_api` 和 `command` 都未设置，分发结果为 `openprx config needs either signal_api or command`。
+如果 `signal_api` 和 `command` 都未设置，分发结果为 `sylvode config needs either signal_api or command`。
 
 **结果：** 成功时返回 `ok`；API 返回非 2xx 响应时返回 `error: <status> <body>`，请求失败或退出码非 0 时返回 `error: <reason>`；命令无法启动或超时时返回 `exec_error: <reason>`。
 
@@ -358,7 +358,7 @@ After completing your work:
 
 **MCP 设置：**
 
-Sylvode MCP 服务器从其自身配置文件的 `[mcp]` 段（`api_url`、`bot_token`、`workspace_id`、`transport`、`bind_addr`）读取 API URL、机器人令牌和工作区，而不是从环境变量读取。请用绝对路径将代理的 MCP 客户端指向它；参见 [Sylvode 仓库](https://github.com/openprx/sylvode)中的 `config/sylvode.example.toml`。
+Sylvode MCP 服务器从其自身配置文件的 `[mcp]` 段（`api_url`、`bot_token`、`workspace_id`、`transport`、`bind_addr`）读取 API URL、机器人令牌和工作区，而不是从环境变量读取。请用绝对路径将代理的 MCP 客户端指向它；参见 [Sylvode 仓库](https://github.com/sylvode/sylvode)中的 `config/sylvode.example.toml`。
 
 对于 **Codex**，在 `~/.codex/config.toml` 中添加：
 

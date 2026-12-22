@@ -194,7 +194,7 @@ tunnel_reconnect_backoff_max_secs = 120  # Max backoff
 2. **غير مشترك.** يجب أن يشترك الـ webhook في الحدث، ولا يمكن الاشتراك إلا في هذه الأحداث: `issue.created` و`issue.updated` و`issue.assigned` و`issue.deleted` و`issue.state_changed` و`comment.created` و`comment.updated` و`comment.deleted` و`label.added` و`label.removed` و`sprint.started` و`sprint.completed` و`ai.task_completed` و`ai.task_failed`.
 3. **فشل التسليم.** لا تُعاد محاولة التسليمات. يسجّل Sylvode كل تسليم مع حالة الاستجابة والخطأ؛ اسردها عبر `GET /api/v1/workspaces/{workspace_id}/webhooks/{webhook_id}/deliveries`.
 
-### أخطاء تنفيذ وكلاء OpenClaw/OpenPRX/Custom
+### أخطاء تنفيذ وكلاء OpenClaw/Sylvode/Custom
 
 **العَرَض:** تحتوي النتيجة على `exec_error: ...` أو `error: ...` أو `custom_error: ...`.
 
@@ -203,7 +203,7 @@ tunnel_reconnect_backoff_max_secs = 120  # Max backoff
 1. **الملف التنفيذي غير موجود.** تحقق من أن `command` موجود وقابل للتنفيذ. يجب أن يكون `command` ملفًا تنفيذيًا واحدًا؛ فالقيمة التي تحتوي على مسافات مثل `openclaw message send` يُبحث عنها كاسم ملف واحد وتفشل.
 2. **رفض الإذن.** يجب أن تملك عملية sylvode-webhook إذن التنفيذ.
 3. **انتهاء المهلة.** تُوقف هذه الأوامر بعد `runtime.http_timeout_secs` أو 60 ثانية، أيهما أكبر.
-4. **رمز خروج غير صفري.** بالنسبة لـ `openclaw` و`openprx` تكون النتيجة `error: <stderr>`. أما وكيل `custom` فيُعيد stdout الخاص به أيًّا كان رمز الخروج.
+4. **رمز خروج غير صفري.** بالنسبة لـ `openclaw` و`sylvode` تكون النتيجة `error: <stderr>`. أما وكيل `custom` فيُعيد stdout الخاص به أيًّا كان رمز الخروج.
 
 **التصحيح:**
 

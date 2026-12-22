@@ -12,7 +12,7 @@ description: Запуск PRX за 5 минут. Установка, настр�
 Установите последний релиз:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 Проверьте установку:
@@ -40,7 +40,7 @@ prx onboard
 3. **Выбор модели по умолчанию** — мастер запрашивает список доступных моделей у вашего провайдера
 4. **Выбор бэкенда памяти** — Markdown (по умолчанию), SQLite или PostgreSQL
 
-После завершения работы мастера конфигурация сохраняется в `~/.config/openprx/openprx.toml`.
+После завершения работы мастера конфигурация сохраняется в `~/.config/prx/prx.toml`.
 
 ::: info Быстрая настройка
 Если вы уже знаете своего провайдера и модель, можно пропустить интерактивный мастер:
@@ -101,7 +101,7 @@ prx chat --provider ollama --model llama3.2
 
 ## Шаг 5: Подключение канала
 
-PRX поддерживает 19 каналов обмена сообщениями. Чтобы подключить канал, добавьте его конфигурацию в файл `~/.config/openprx/openprx.toml`.
+PRX поддерживает 19 каналов обмена сообщениями. Чтобы подключить канал, добавьте его конфигурацию в файл `~/.config/prx/prx.toml`.
 
 Например, для подключения Telegram-бота:
 
@@ -149,10 +149,10 @@ prx status
 PRX Status
 
 Version:     0.3.0
-Workspace:   /home/user/.local/share/openprx
-Config:      /home/user/.config/openprx/openprx.toml
+Workspace:   /home/user/.local/share/prx
+Config:      /home/user/.config/prx/prx.toml
 Provider:    anthropic (claude-sonnet-4-20250514)
-Memory:      markdown (/home/user/.local/share/openprx/memory)
+Memory:      markdown (/home/user/.local/share/prx/memory)
 Channels:    telegram (connected), cli (active)
 Gateway:     http://127.0.0.1:3120
 Uptime:      2h 15m

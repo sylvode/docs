@@ -7,7 +7,7 @@
 | Тип | Сценарий использования | Требует флага функции |
 |-----|------------------------|-----------------------|
 | `openclaw` | Отправка уведомлений через OpenClaw CLI (например, в Signal или Telegram) | Нет |
-| `openprx` | Отправка сообщений через демон OpenPRX Signal API или CLI | Нет |
+| `sylvode` | Отправка сообщений через демон Sylvode Signal API или CLI | Нет |
 | `webhook` | Пересылка событий на HTTP-эндпоинт | Нет |
 | `custom` | Запуск команды с отрисованным сообщением в качестве последнего аргумента | Нет |
 | `cli` | Запуск AI-агентов для программирования (`codex`, `claude-code`, `opencode`) | Да (`cli_enabled`) |
@@ -20,14 +20,14 @@
 [[agents]]
 id = "unique-id"              # Matched exactly against the bot key
 name = "Human-Readable Name"  # Matched against the bot key ignoring ASCII case; also used in logs
-agent_type = "openclaw"       # One of: openclaw, openprx, webhook, custom, cli
-message_template = "..."      # Optional: message format for openclaw, openprx and custom
+agent_type = "openclaw"       # One of: openclaw, sylvode, webhook, custom, cli
+message_template = "..."      # Optional: message format for openclaw, sylvode and custom
 ```
 
 Затем, в зависимости от `agent_type`, указывается блок конфигурации конкретного типа:
 
 - `[agents.openclaw]` для агентов openclaw
-- `[agents.openprx]` для агентов openprx
+- `[agents.sylvode]` для агентов sylvode
 - `[agents.webhook]` для агентов webhook
 - `[agents.custom]` для агентов custom
 - `[agents.cli]` для агентов cli
@@ -38,7 +38,7 @@ message_template = "..."      # Optional: message format for openclaw, openprx a
 
 ## Шаблоны сообщений {#message-templates}
 
-`message_template` используют агенты `openclaw`, `openprx` и `custom`. Агент `webhook` пересылает саму полезную нагрузку и игнорирует его; агент `cli` вместо него использует `prompt_template` (см. [Справочник исполнителей](executors.md#cli)).
+`message_template` используют агенты `openclaw`, `sylvode` и `custom`. Агент `webhook` пересылает саму полезную нагрузку и игнорирует его; агент `cli` вместо него использует `prompt_template` (см. [Справочник исполнителей](executors.md#cli)).
 
 Плейсхолдеры заменяются значениями из полезной нагрузки. Используется первый источник, содержащий непустое значение; в таблице первым указан основной источник для webhook-доставки Sylvode:
 

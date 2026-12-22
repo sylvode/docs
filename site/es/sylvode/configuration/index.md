@@ -133,7 +133,7 @@ El archivo de compose ejecuta el servidor MCP con `--transport http --bind-addr 
 | `SYLVODE_RUNTIME_BASE` | `debian:bookworm-slim`; `scripts/start.sh` lo ajusta a un host Debian | Imagen base de ejecución de `Dockerfile.prebuilt`; debe incluir una glibc al menos tan reciente como la del host |
 | `SYLVODE_FRONTEND_DOCKERFILE` | `Dockerfile` | `Dockerfile.prebuilt` sirve un `frontend/build` existente en lugar de compilarlo |
 | `SYLVODE_APP_CONFIG_PATH`, `SYLVODE_MCP_CONFIG_PATH` | `./config/sylvode.compose.toml`, `./config/sylvode.compose.mcp.toml` | Archivos de configuración que se montan; los fija `scripts/start.sh` |
-| `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` | `9090`, `ghcr.io/openprx/sylvode-webhook:latest`, `./config/sylvode-webhook.example.toml` | Servicio opcional `webhook` del perfil `connectors`; el nombre de la imagen existe a partir de la primera versión de Sylvode Webhook posterior a 0.3.3, consulta [Despliegue con Docker](../deployment/docker#webhook) |
+| `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` | `9090`, `ghcr.io/sylvode/sylvode-webhook:latest`, `./config/sylvode-webhook.example.toml` | Servicio opcional `webhook` del perfil `connectors`; el nombre de la imagen existe a partir de la primera versión de Sylvode Webhook posterior a 0.3.3, consulta [Despliegue con Docker](../deployment/docker#webhook) |
 | `SYLVODE_COMPOSE_STAGED` | `0` | `1` hace que `scripts/start.sh` inicie los servicios de uno en uno (para podman-compose) |
 
 `scripts/start.sh` todavía lee los nombres heredados `OPENPR_*` y `MCP_SERVER_PORT`, con un aviso de obsolescencia; consulta [Migrar desde OpenPR](../getting-started/migrating-from-openpr).

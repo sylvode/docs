@@ -161,7 +161,7 @@ MCP-инструменты обнаруживаются автоматическ
 {
   "name": "gh_create_issue",
   "arguments": {
-    "owner": "openprx",
+    "owner": "prx",
     "repo": "prx",
     "title": "Add support for MCP resource subscriptions",
     "body": "PRX should support MCP resource change notifications..."

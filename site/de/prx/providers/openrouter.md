@@ -79,8 +79,8 @@ Mit einem einzigen OpenRouter-API-Schlüssel können Sie auf Modelle von OpenAI,
 OpenRouter stellt eine OpenAI-kompatible Chat Completions API unter `https://openrouter.ai/api/v1/chat/completions` bereit. PRX sendet Anfragen mit:
 
 - `Authorization: Bearer <key>` für die Authentifizierung
-- `HTTP-Referer: https://github.com/theonlyhennygod/openprx` für die App-Identifikation
-- `X-Title: OpenPRX` für die App-Namens-Zuordnung
+- `HTTP-Referer: https://github.com/theonlyhennygod/prx` für die App-Identifikation
+- `X-Title: PRX` für die App-Namens-Zuordnung
 
 ### Natives Tool Calling
 

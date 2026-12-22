@@ -260,197 +260,197 @@ const prxSidebar: DefaultTheme.SidebarItem[] = [
   },
 ]
 
-const prxSdSidebar: DefaultTheme.SidebarItem[] = [
+const sdSidebar: DefaultTheme.SidebarItem[] = [
   {
     text: '시작하기',
     collapsed: false,
     items: [
-      { text: '개요', link: '/ko/prx-sd/' },
-      { text: '설치', link: '/ko/prx-sd/getting-started/installation' },
-      { text: '빠른 시작', link: '/ko/prx-sd/getting-started/quickstart' },
+      { text: '개요', link: '/ko/sd/' },
+      { text: '설치', link: '/ko/sd/getting-started/installation' },
+      { text: '빠른 시작', link: '/ko/sd/getting-started/quickstart' },
     ],
   },
   {
     text: '스캔',
     collapsed: false,
     items: [
-      { text: '파일 및 디렉토리 스캔', link: '/ko/prx-sd/scanning/file-scan' },
-      { text: '메모리 스캔', link: '/ko/prx-sd/scanning/memory-scan' },
-      { text: 'Rootkit 탐지', link: '/ko/prx-sd/scanning/rootkit' },
-      { text: 'USB 장치 스캔', link: '/ko/prx-sd/scanning/usb-scan' },
+      { text: '파일 및 디렉토리 스캔', link: '/ko/sd/scanning/file-scan' },
+      { text: '메모리 스캔', link: '/ko/sd/scanning/memory-scan' },
+      { text: 'Rootkit 탐지', link: '/ko/sd/scanning/rootkit' },
+      { text: 'USB 장치 스캔', link: '/ko/sd/scanning/usb-scan' },
     ],
   },
   {
     text: '탐지 엔진',
     collapsed: true,
     items: [
-      { text: '개요', link: '/ko/prx-sd/detection/' },
-      { text: '해시 매칭', link: '/ko/prx-sd/detection/hash-matching' },
-      { text: 'YARA 규칙', link: '/ko/prx-sd/detection/yara-rules' },
-      { text: '휴리스틱 분석', link: '/ko/prx-sd/detection/heuristics' },
-      { text: '지원 파일 형식', link: '/ko/prx-sd/detection/file-types' },
+      { text: '개요', link: '/ko/sd/detection/' },
+      { text: '해시 매칭', link: '/ko/sd/detection/hash-matching' },
+      { text: 'YARA 규칙', link: '/ko/sd/detection/yara-rules' },
+      { text: '휴리스틱 분석', link: '/ko/sd/detection/heuristics' },
+      { text: '지원 파일 형식', link: '/ko/sd/detection/file-types' },
     ],
   },
   {
     text: '실시간 보호',
     collapsed: true,
     items: [
-      { text: '파일 모니터링', link: '/ko/prx-sd/realtime/monitor' },
-      { text: '데몬', link: '/ko/prx-sd/realtime/daemon' },
-      { text: '랜섬웨어 보호', link: '/ko/prx-sd/realtime/ransomware' },
+      { text: '파일 모니터링', link: '/ko/sd/realtime/monitor' },
+      { text: '데몬', link: '/ko/sd/realtime/daemon' },
+      { text: '랜섬웨어 보호', link: '/ko/sd/realtime/ransomware' },
     ],
   },
   {
     text: '위협 인텔리전스',
     collapsed: true,
     items: [
-      { text: '개요', link: '/ko/prx-sd/signatures/' },
-      { text: '시그니처 업데이트', link: '/ko/prx-sd/signatures/update' },
-      { text: '인텔리전스 소스', link: '/ko/prx-sd/signatures/sources' },
-      { text: '해시 가져오기', link: '/ko/prx-sd/signatures/import' },
-      { text: '사용자 정의 YARA 규칙', link: '/ko/prx-sd/signatures/custom-rules' },
+      { text: '개요', link: '/ko/sd/signatures/' },
+      { text: '시그니처 업데이트', link: '/ko/sd/signatures/update' },
+      { text: '인텔리전스 소스', link: '/ko/sd/signatures/sources' },
+      { text: '해시 가져오기', link: '/ko/sd/signatures/import' },
+      { text: '사용자 정의 YARA 규칙', link: '/ko/sd/signatures/custom-rules' },
     ],
   },
   {
     text: '격리',
     collapsed: true,
     items: [
-      { text: '격리 관리', link: '/ko/prx-sd/quarantine/' },
+      { text: '격리 관리', link: '/ko/sd/quarantine/' },
     ],
   },
   {
     text: '위협 대응',
     collapsed: true,
     items: [
-      { text: '자동 복구', link: '/ko/prx-sd/remediation/' },
+      { text: '자동 복구', link: '/ko/sd/remediation/' },
     ],
   },
   {
     text: '알림 및 스케줄링',
     collapsed: true,
     items: [
-      { text: 'Webhook 알림', link: '/ko/prx-sd/alerts/webhook' },
-      { text: '이메일 알림', link: '/ko/prx-sd/alerts/email' },
-      { text: '예약 스캔', link: '/ko/prx-sd/alerts/schedule' },
+      { text: 'Webhook 알림', link: '/ko/sd/alerts/webhook' },
+      { text: '이메일 알림', link: '/ko/sd/alerts/email' },
+      { text: '예약 스캔', link: '/ko/sd/alerts/schedule' },
     ],
   },
   {
     text: '네트워크 보호',
     collapsed: true,
     items: [
-      { text: '광고 및 악성 도메인 차단', link: '/ko/prx-sd/network/adblock' },
-      { text: 'DNS 프록시', link: '/ko/prx-sd/network/dns-proxy' },
+      { text: '광고 및 악성 도메인 차단', link: '/ko/sd/network/adblock' },
+      { text: 'DNS 프록시', link: '/ko/sd/network/dns-proxy' },
     ],
   },
   {
     text: '구성',
     collapsed: true,
     items: [
-      { text: '개요', link: '/ko/prx-sd/configuration/' },
-      { text: '전체 레퍼런스', link: '/ko/prx-sd/configuration/reference' },
+      { text: '개요', link: '/ko/sd/configuration/' },
+      { text: '전체 레퍼런스', link: '/ko/sd/configuration/reference' },
     ],
   },
   {
     text: 'CLI 레퍼런스',
     collapsed: true,
     items: [
-      { text: '명령어 목록', link: '/ko/prx-sd/cli/' },
+      { text: '명령어 목록', link: '/ko/sd/cli/' },
     ],
   },
   {
     text: '플러그인 (WASM)',
     collapsed: true,
     items: [
-      { text: '플러그인 개발', link: '/ko/prx-sd/plugins/' },
+      { text: '플러그인 개발', link: '/ko/sd/plugins/' },
     ],
   },
   {
     text: '데스크톱 앱',
     collapsed: true,
     items: [
-      { text: 'Tauri GUI', link: '/ko/prx-sd/gui/' },
+      { text: 'Tauri GUI', link: '/ko/sd/gui/' },
     ],
   },
   {
     text: '문제 해결',
     collapsed: true,
     items: [
-      { text: '자주 묻는 질문', link: '/ko/prx-sd/troubleshooting/' },
+      { text: '자주 묻는 질문', link: '/ko/sd/troubleshooting/' },
     ],
   },
 ]
 
-const prxWafSidebar: DefaultTheme.SidebarItem[] = [
+const wafSidebar: DefaultTheme.SidebarItem[] = [
   {
     text: '시작하기',
     collapsed: false,
     items: [
-      { text: '개요', link: '/ko/prx-waf/' },
-      { text: '설치', link: '/ko/prx-waf/getting-started/installation' },
-      { text: '빠른 시작', link: '/ko/prx-waf/getting-started/quickstart' },
+      { text: '개요', link: '/ko/waf/' },
+      { text: '설치', link: '/ko/waf/getting-started/installation' },
+      { text: '빠른 시작', link: '/ko/waf/getting-started/quickstart' },
     ],
   },
   {
     text: '규칙 엔진',
     collapsed: false,
     items: [
-      { text: '개요', link: '/ko/prx-waf/rules/' },
-      { text: 'YAML 문법', link: '/ko/prx-waf/rules/yaml-syntax' },
-      { text: '기본 규칙', link: '/ko/prx-waf/rules/builtin-rules' },
-      { text: '사용자 정의 규칙', link: '/ko/prx-waf/rules/custom-rules' },
+      { text: '개요', link: '/ko/waf/rules/' },
+      { text: 'YAML 문법', link: '/ko/waf/rules/yaml-syntax' },
+      { text: '기본 규칙', link: '/ko/waf/rules/builtin-rules' },
+      { text: '사용자 정의 규칙', link: '/ko/waf/rules/custom-rules' },
     ],
   },
   {
     text: '게이트웨이',
     collapsed: true,
     items: [
-      { text: '개요', link: '/ko/prx-waf/gateway/' },
-      { text: '리버스 프록시', link: '/ko/prx-waf/gateway/reverse-proxy' },
-      { text: 'SSL / TLS', link: '/ko/prx-waf/gateway/ssl-tls' },
+      { text: '개요', link: '/ko/waf/gateway/' },
+      { text: '리버스 프록시', link: '/ko/waf/gateway/reverse-proxy' },
+      { text: 'SSL / TLS', link: '/ko/waf/gateway/ssl-tls' },
     ],
   },
   {
     text: '클러스터',
     collapsed: true,
     items: [
-      { text: '개요', link: '/ko/prx-waf/cluster/' },
-      { text: '배포', link: '/ko/prx-waf/cluster/deployment' },
+      { text: '개요', link: '/ko/waf/cluster/' },
+      { text: '배포', link: '/ko/waf/cluster/deployment' },
     ],
   },
   {
     text: 'CrowdSec',
     collapsed: true,
     items: [
-      { text: '통합', link: '/ko/prx-waf/crowdsec/' },
+      { text: '통합', link: '/ko/waf/crowdsec/' },
     ],
   },
   {
     text: '관리 UI',
     collapsed: true,
     items: [
-      { text: '대시보드', link: '/ko/prx-waf/admin-ui/' },
+      { text: '대시보드', link: '/ko/waf/admin-ui/' },
     ],
   },
   {
     text: '구성',
     collapsed: true,
     items: [
-      { text: '개요', link: '/ko/prx-waf/configuration/' },
-      { text: '전체 레퍼런스', link: '/ko/prx-waf/configuration/reference' },
+      { text: '개요', link: '/ko/waf/configuration/' },
+      { text: '전체 레퍼런스', link: '/ko/waf/configuration/reference' },
     ],
   },
   {
     text: 'CLI 레퍼런스',
     collapsed: true,
     items: [
-      { text: '명령어 목록', link: '/ko/prx-waf/cli/' },
+      { text: '명령어 목록', link: '/ko/waf/cli/' },
     ],
   },
   {
     text: '문제 해결',
     collapsed: true,
     items: [
-      { text: '자주 묻는 질문', link: '/ko/prx-waf/troubleshooting/' },
+      { text: '자주 묻는 질문', link: '/ko/waf/troubleshooting/' },
     ],
   },
 ]
@@ -583,223 +583,210 @@ const sylvodeWebhookSidebar: DefaultTheme.SidebarItem[] = [
   },
 ]
 
-const prxMemorySidebar: DefaultTheme.SidebarItem[] = [
+const memorySidebar: DefaultTheme.SidebarItem[] = [
   {
     text: '시작하기',
     collapsed: false,
     items: [
-      { text: '개요', link: '/ko/prx-memory/' },
-      { text: '설치', link: '/ko/prx-memory/getting-started/installation' },
-      { text: '빠른 시작', link: '/ko/prx-memory/getting-started/quickstart' },
+      { text: '개요', link: '/ko/memory/' },
+      { text: '설치', link: '/ko/memory/getting-started/installation' },
+      { text: '빠른 시작', link: '/ko/memory/getting-started/quickstart' },
     ],
   },
   {
     text: '벡터 임베딩',
     collapsed: false,
     items: [
-      { text: '개요', link: '/ko/prx-memory/embedding/' },
-      { text: '모델', link: '/ko/prx-memory/embedding/models' },
-      { text: '배치 처리', link: '/ko/prx-memory/embedding/batch-processing' },
+      { text: '개요', link: '/ko/memory/embedding/' },
+      { text: '모델', link: '/ko/memory/embedding/models' },
+      { text: '배치 처리', link: '/ko/memory/embedding/batch-processing' },
     ],
   },
   {
     text: '리랭킹',
     collapsed: true,
     items: [
-      { text: '개요', link: '/ko/prx-memory/reranking/' },
-      { text: '모델', link: '/ko/prx-memory/reranking/models' },
+      { text: '개요', link: '/ko/memory/reranking/' },
+      { text: '모델', link: '/ko/memory/reranking/models' },
     ],
   },
   {
     text: '스토리지',
     collapsed: true,
     items: [
-      { text: '개요', link: '/ko/prx-memory/storage/' },
-      { text: 'SQLite', link: '/ko/prx-memory/storage/sqlite' },
-      { text: '벡터 검색', link: '/ko/prx-memory/storage/vector-search' },
+      { text: '개요', link: '/ko/memory/storage/' },
+      { text: 'SQLite', link: '/ko/memory/storage/sqlite' },
+      { text: '벡터 검색', link: '/ko/memory/storage/vector-search' },
     ],
   },
   {
     text: 'MCP 프로토콜',
     collapsed: true,
     items: [
-      { text: '통합', link: '/ko/prx-memory/mcp/' },
+      { text: '통합', link: '/ko/memory/mcp/' },
     ],
   },
   {
     text: 'API 레퍼런스',
     collapsed: true,
     items: [
-      { text: 'Rust API', link: '/ko/prx-memory/api/' },
+      { text: 'Rust API', link: '/ko/memory/api/' },
     ],
   },
   {
     text: '구성',
     collapsed: true,
     items: [
-      { text: '레퍼런스', link: '/ko/prx-memory/configuration/' },
+      { text: '레퍼런스', link: '/ko/memory/configuration/' },
     ],
   },
   {
     text: '문제 해결',
     collapsed: true,
     items: [
-      { text: '자주 묻는 질문', link: '/ko/prx-memory/troubleshooting/' },
+      { text: '자주 묻는 질문', link: '/ko/memory/troubleshooting/' },
     ],
   },
 ]
 
-const prxEmailSidebar: DefaultTheme.SidebarItem[] = [
+const emailSidebar: DefaultTheme.SidebarItem[] = [
   {
     text: '시작하기',
     collapsed: false,
     items: [
-      { text: '개요', link: '/ko/prx-email/' },
-      { text: '설치', link: '/ko/prx-email/getting-started/installation' },
-      { text: '빠른 시작', link: '/ko/prx-email/getting-started/quickstart' },
+      { text: '개요', link: '/ko/email/' },
+      { text: '설치', link: '/ko/email/getting-started/installation' },
+      { text: '빠른 시작', link: '/ko/email/getting-started/quickstart' },
     ],
   },
   {
     text: '이메일 계정',
     collapsed: false,
     items: [
-      { text: '개요', link: '/ko/prx-email/accounts/' },
-      { text: 'IMAP', link: '/ko/prx-email/accounts/imap' },
-      { text: 'SMTP', link: '/ko/prx-email/accounts/smtp' },
-      { text: 'OAuth', link: '/ko/prx-email/accounts/oauth' },
+      { text: '개요', link: '/ko/email/accounts/' },
+      { text: 'IMAP', link: '/ko/email/accounts/imap' },
+      { text: 'SMTP', link: '/ko/email/accounts/smtp' },
+      { text: 'OAuth', link: '/ko/email/accounts/oauth' },
     ],
   },
   {
     text: '스토리지',
     collapsed: true,
     items: [
-      { text: 'SQLite', link: '/ko/prx-email/storage/' },
+      { text: 'SQLite', link: '/ko/email/storage/' },
     ],
   },
   {
     text: '플러그인',
     collapsed: true,
     items: [
-      { text: 'WASM 플러그인', link: '/ko/prx-email/plugins/' },
+      { text: 'WASM 플러그인', link: '/ko/email/plugins/' },
     ],
   },
   {
     text: '구성',
     collapsed: true,
     items: [
-      { text: '레퍼런스', link: '/ko/prx-email/configuration/' },
+      { text: '레퍼런스', link: '/ko/email/configuration/' },
     ],
   },
   {
     text: '문제 해결',
     collapsed: true,
     items: [
-      { text: '자주 묻는 질문', link: '/ko/prx-email/troubleshooting/' },
+      { text: '자주 묻는 질문', link: '/ko/email/troubleshooting/' },
     ],
   },
 ]
 
-const fenfaSidebar: DefaultTheme.SidebarItem[] = [
+const distSidebar: DefaultTheme.SidebarItem[] = [
   {
     text: '시작하기',
     collapsed: false,
     items: [
-      { text: '개요', link: '/ko/fenfa/' },
-      { text: '설치', link: '/ko/fenfa/getting-started/installation' },
-      { text: '빠른 시작', link: '/ko/fenfa/getting-started/quickstart' },
+      { text: '개요', link: '/ko/dist/' },
+      { text: '설치', link: '/ko/dist/getting-started/installation' },
+      { text: '빠른 시작', link: '/ko/dist/getting-started/quickstart' },
     ],
   },
   {
     text: '제품 관리',
     collapsed: false,
     items: [
-      { text: '개요', link: '/ko/fenfa/products/' },
-      { text: '변형', link: '/ko/fenfa/products/variants' },
-      { text: '릴리스', link: '/ko/fenfa/products/releases' },
+      { text: '개요', link: '/ko/dist/products/' },
+      { text: '변형', link: '/ko/dist/products/variants' },
+      { text: '릴리스', link: '/ko/dist/products/releases' },
     ],
   },
   {
     text: '앱 배포',
     collapsed: false,
     items: [
-      { text: '개요', link: '/ko/fenfa/distribution/' },
-      { text: 'iOS', link: '/ko/fenfa/distribution/ios' },
-      { text: 'Android', link: '/ko/fenfa/distribution/android' },
-      { text: '데스크톱', link: '/ko/fenfa/distribution/desktop' },
+      { text: '개요', link: '/ko/dist/distribution/' },
+      { text: 'iOS', link: '/ko/dist/distribution/ios' },
+      { text: 'Android', link: '/ko/dist/distribution/android' },
+      { text: '데스크톱', link: '/ko/dist/distribution/desktop' },
     ],
   },
   {
     text: 'API',
     collapsed: true,
     items: [
-      { text: '개요', link: '/ko/fenfa/api/' },
-      { text: '업로드 API', link: '/ko/fenfa/api/upload' },
-      { text: '관리 API', link: '/ko/fenfa/api/admin' },
+      { text: '개요', link: '/ko/dist/api/' },
+      { text: '업로드 API', link: '/ko/dist/api/upload' },
+      { text: '관리 API', link: '/ko/dist/api/admin' },
     ],
   },
   {
     text: '배포',
     collapsed: true,
     items: [
-      { text: 'Docker', link: '/ko/fenfa/deployment/docker' },
-      { text: '프로덕션', link: '/ko/fenfa/deployment/production' },
+      { text: 'Docker', link: '/ko/dist/deployment/docker' },
+      { text: '프로덕션', link: '/ko/dist/deployment/production' },
     ],
   },
   {
     text: '구성',
     collapsed: true,
     items: [
-      { text: '레퍼런스', link: '/ko/fenfa/configuration/' },
+      { text: '레퍼런스', link: '/ko/dist/configuration/' },
     ],
   },
   {
     text: '문제 해결',
     collapsed: true,
     items: [
-      { text: '자주 묻는 질문', link: '/ko/fenfa/troubleshooting/' },
+      { text: '자주 묻는 질문', link: '/ko/dist/troubleshooting/' },
+    ],
+  },
+]
+
+const tensvodeSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: 'Tensvode',
+    collapsed: false,
+    items: [
+      { text: 'Overview', link: '/ko/tensvode/' },
+      { text: '설치', link: '/ko/tensvode/installation' },
+      { text: 'CLI 및 서버', link: '/ko/tensvode/cli-and-server' },
     ],
   },
 ]
 
 const nav: DefaultTheme.NavItem[] = [
-  {
-    text: 'PRX',
-    items: [
-      { text: '시작하기', link: '/ko/prx/' },
-      { text: '채널', link: '/ko/prx/channels/' },
-      { text: '제공자', link: '/ko/prx/providers/' },
-      { text: '도구', link: '/ko/prx/tools/' },
-      { text: '구성', link: '/ko/prx/config/' },
-    ],
-  },
-  {
-    text: 'PRX-SD',
-    items: [
-      { text: '시작하기', link: '/ko/prx-sd/' },
-      { text: '스캔', link: '/ko/prx-sd/scanning/file-scan' },
-      { text: '탐지 엔진', link: '/ko/prx-sd/detection/' },
-      { text: '위협 인텔리전스', link: '/ko/prx-sd/signatures/' },
-      { text: '구성', link: '/ko/prx-sd/configuration/' },
-    ],
-  },
-  {
-    text: 'PRX-WAF',
-    items: [
-      { text: '시작하기', link: '/ko/prx-waf/' },
-      { text: '규칙 엔진', link: '/ko/prx-waf/rules/' },
-      { text: '게이트웨이', link: '/ko/prx-waf/gateway/' },
-      { text: '클러스터', link: '/ko/prx-waf/cluster/' },
-      { text: '구성', link: '/ko/prx-waf/configuration/' },
-    ],
-  },
+  { text: 'Sylvode', link: '/ko/sylvode/' },
+  { text: 'PRX', link: '/ko/prx/' },
+  { text: 'WAF', link: '/ko/waf/' },
+  { text: 'SD', link: '/ko/sd/' },
+  { text: 'Tensvode', link: '/ko/tensvode/' },
+  { text: 'Dist', link: '/ko/dist/' },
   {
     text: '더 보기',
     items: [
-      { text: 'Sylvode', link: '/ko/sylvode/' },
-      { text: 'Sylvode Webhook', link: '/ko/sylvode-webhook/' },
-      { text: 'PRX-Memory', link: '/ko/prx-memory/' },
-      { text: 'PRX-Email', link: '/ko/prx-email/' },
-      { text: 'Fenfa', link: '/ko/fenfa/' },
+      { text: 'Memory', link: '/ko/memory/' },
+      { text: 'Email', link: '/ko/email/' },
+      { text: 'Sylvode Runner', link: '/ko/sylvode-webhook/' },
+      { text: 'sylvode.org', link: 'https://sylvode.org/' },
     ],
   },
 ]
@@ -809,16 +796,17 @@ export const koConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
     nav,
     sidebar: {
       '/ko/prx/': prxSidebar,
-      '/ko/prx-sd/': prxSdSidebar,
-      '/ko/prx-waf/': prxWafSidebar,
+      '/ko/sd/': sdSidebar,
+      '/ko/waf/': wafSidebar,
       '/ko/sylvode/': sylvodeSidebar,
       '/ko/sylvode-webhook/': sylvodeWebhookSidebar,
-      '/ko/prx-memory/': prxMemorySidebar,
-      '/ko/prx-email/': prxEmailSidebar,
-      '/ko/fenfa/': fenfaSidebar,
+      '/ko/memory/': memorySidebar,
+      '/ko/email/': emailSidebar,
+      '/ko/tensvode/': tensvodeSidebar,
+      '/ko/dist/': distSidebar,
     },
     editLink: {
-      pattern: 'https://github.com/openprx/docs/edit/main/site/:path',
+      pattern: 'https://github.com/sylvode/docs/edit/main/site/:path',
       text: 'GitHub에서 이 페이지 편집',
     },
     lastUpdated: {

@@ -172,7 +172,7 @@ backend = "wasm"
 engine = "wasmtime"
 
 # Каталог, содержащий модули .wasm.
-module_path = "~/.local/share/openprx/wasm/"
+module_path = "~/.local/share/prx/wasm/"
 
 # Возможности WASI, предоставляемые модулям WASM.
 [runtime.wasm.capabilities]

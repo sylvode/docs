@@ -61,7 +61,7 @@ Benutzerprofile speichern benutzerspezifische Präferenzen und Metadaten:
 [identity.profiles]
 # Storage backend for user profiles: "memory" | "sqlite" | "postgres"
 backend = "sqlite"
-path = "~/.local/share/openprx/identities.db"
+path = "~/.local/share/prx/identities.db"
 ```
 
 ### Workspace-Konfiguration

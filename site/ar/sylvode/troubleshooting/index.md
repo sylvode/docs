@@ -181,6 +181,6 @@ reverse_proxy /sse localhost:8090 {
 
 إذا لم تكن مشكلتك مغطاة هنا:
 
-1. راجع [مشكلات GitHub](https://github.com/openprx/sylvode/issues) بحثًا عن المشكلات المعروفة.
+1. راجع [مشكلات GitHub](https://github.com/sylvode/sylvode/issues) بحثًا عن المشكلات المعروفة.
 2. راجع سجلات الـ API والـ worker وخادم MCP (`docker compose logs`).
 3. افتح مشكلة جديدة تتضمن مخرجات الخطأ وبيئتك وخطوات إعادة الإنتاج.

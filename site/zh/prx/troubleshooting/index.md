@@ -66,7 +66,7 @@ prx doctor
 ## 获取帮助
 
 - 查看[诊断](./diagnostics)页面了解详细诊断流程
-- 在 GitHub 上提 issue：`https://github.com/openprx/prx/issues`
+- 在 GitHub 上提 issue：`https://github.com/sylvode/prx/issues`
 - 加入社区 Discord 获取实时帮助
 
 ## 相关页面

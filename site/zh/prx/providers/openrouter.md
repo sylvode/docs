@@ -23,7 +23,7 @@ description: 在 PRX 中配置 OpenRouter 作为 LLM 提供商
 
 ### 2. 编辑配置
 
-在 `~/.config/openprx/config.toml` 中设置：
+在 `~/.config/prx/config.toml` 中设置：
 
 ```toml
 default_provider = "openrouter"

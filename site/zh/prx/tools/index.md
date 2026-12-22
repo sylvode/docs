@@ -244,7 +244,7 @@ HTTP 请求、网页搜索、网页获取和 MCP 协议集成。
 # ── 浏览器工具 ─────────────────────────────────────────────────
 [browser]
 enabled = true
-allowed_domains = ["github.com", "stackoverflow.com", "*.openprx.dev"]
+allowed_domains = ["github.com", "stackoverflow.com", "*.sylvode.org"]
 backend = "agent_browser"   # "agent_browser" | "rust_native" | "computer_use"
 
 # ── HTTP 请求工具 ──────────────────────────────────────────────

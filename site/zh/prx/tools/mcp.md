@@ -166,7 +166,7 @@ Agent:
    server: "github"
    tool: "create_issue"
    arguments: {
-     "repo": "openprx/prx",
+     "repo": "sylvode/prx",
      "title": "Bug: 配置热重载后记忆工具失效",
      "body": "## 复现步骤\n1. 修改 config.toml...",
      "labels": ["bug"]

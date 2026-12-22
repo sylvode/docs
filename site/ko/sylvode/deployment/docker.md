@@ -10,7 +10,7 @@ Sylvode는 PostgreSQL, API, 워커, MCP 서버, 프론트엔드를 실행하는 
 ## 빠른 시작
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -154,7 +154,7 @@ docker compose --profile connectors up -d webhook
 webhook:
   profiles:
     - connectors
-  image: ${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/openprx/sylvode-webhook:latest}
+  image: ${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/sylvode/sylvode-webhook:latest}
   volumes:
     - ${SYLVODE_WEBHOOK_CONFIG:-./config/sylvode-webhook.example.toml}:/etc/sylvode-webhook/config.toml:ro
   command: ["/app/sylvode-webhook", "/etc/sylvode-webhook/config.toml"]
@@ -165,9 +165,9 @@ webhook:
 
 `SYLVODE_WEBHOOK_IMAGE`와 `SYLVODE_WEBHOOK_CONFIG`로 이미지와 설정 파일을 재정의합니다. `scripts/start.sh`는 레거시 `OPENPR_WEBHOOK_IMAGE`와 `OPENPR_WEBHOOK_CONFIG`도 이들에 대응시키며 지원 중단 경고를 출력합니다.
 
-`ghcr.io/openprx/sylvode-webhook` 이미지 이름은 0.3.3 이후 첫 Sylvode Webhook 릴리스부터만 존재합니다. 이 릴리스들은 같은 이미지를 레거시 이미지 이름으로도 같은 다이제스트로 게시하며, 이미지에는 `/app/sylvode-webhook`과 레거시 실행 파일이 모두 들어 있습니다([설치](/ko/sylvode-webhook/getting-started/installation) 참조). 해당 릴리스가 게시되기 전에는 기본값으로 프로필을 시작하면 이미지를 받지 못해 실패합니다. 그 이전 릴리스를 실행하려면 `SYLVODE_WEBHOOK_IMAGE`를 레거시 이미지의 고정 태그로 설정하고 서비스의 `command`를 레거시 실행 파일로 재정의하세요. 0.3.3까지의 이미지에는 `/app/sylvode-webhook`이 없기 때문입니다. 두 레거시 이름은 [OpenPR에서 마이그레이션](../getting-started/migrating-from-openpr)에 나와 있습니다.
+`ghcr.io/sylvode/sylvode-webhook` 이미지 이름은 0.3.3 이후 첫 Sylvode Webhook 릴리스부터만 존재합니다. 이 릴리스들은 같은 이미지를 레거시 이미지 이름으로도 같은 다이제스트로 게시하며, 이미지에는 `/app/sylvode-webhook`과 레거시 실행 파일이 모두 들어 있습니다([설치](/ko/sylvode-webhook/getting-started/installation) 참조). 해당 릴리스가 게시되기 전에는 기본값으로 프로필을 시작하면 이미지를 받지 못해 실패합니다. 그 이전 릴리스를 실행하려면 `SYLVODE_WEBHOOK_IMAGE`를 레거시 이미지의 고정 태그로 설정하고 서비스의 `command`를 레거시 실행 파일로 재정의하세요. 0.3.3까지의 이미지에는 `/app/sylvode-webhook`이 없기 때문입니다. 두 레거시 이름은 [OpenPR에서 마이그레이션](../getting-started/migrating-from-openpr)에 나와 있습니다.
 
-서비스를 시작하기 전에 설정 파일을 수정하세요. `security.webhook_secrets` 항목은 자리 표시자 `replace_with_webhook_secret`이며, Sylvode에서 만든 웹훅 구독의 `secret`으로 바꿔야 합니다. Sylvode Webhook은 빈 시크릿이나 자체 예제의 자리 표시자로는 시작을 거부하지만 이 자리 표시자는 인식하지 못합니다. 그대로 시작하면 서비스는 공개적으로 알려진 값으로 서명된 요청을 받아들입니다. 예제는 컨테이너에 필요한 대로 `0.0.0.0:9090`에서 수신하며 `security.allow_unsigned = false`입니다. 루프백이 아닌 이 주소에서 `allow_unsigned = true`로 설정하면 `security.allow_unsigned_non_loopback = true`도 설정하지 않는 한 서비스가 시작을 거부합니다. 거부된 설정은 상태 1로 종료되고, `restart: unless-stopped`가 계속 다시 시작하며, 오류는 `docker compose logs webhook`에서 확인할 수 있습니다. 시작 거부 조건 전체는 웹훅의 [업그레이드 점검](https://github.com/openprx/openpr-webhook#upgrade-checks)에 나와 있습니다.
+서비스를 시작하기 전에 설정 파일을 수정하세요. `security.webhook_secrets` 항목은 자리 표시자 `replace_with_webhook_secret`이며, Sylvode에서 만든 웹훅 구독의 `secret`으로 바꿔야 합니다. Sylvode Webhook은 빈 시크릿이나 자체 예제의 자리 표시자로는 시작을 거부하지만 이 자리 표시자는 인식하지 못합니다. 그대로 시작하면 서비스는 공개적으로 알려진 값으로 서명된 요청을 받아들입니다. 예제는 컨테이너에 필요한 대로 `0.0.0.0:9090`에서 수신하며 `security.allow_unsigned = false`입니다. 루프백이 아닌 이 주소에서 `allow_unsigned = true`로 설정하면 `security.allow_unsigned_non_loopback = true`도 설정하지 않는 한 서비스가 시작을 거부합니다. 거부된 설정은 상태 1로 종료되고, `restart: unless-stopped`가 계속 다시 시작하며, 오류는 `docker compose logs webhook`에서 확인할 수 있습니다. 시작 거부 조건 전체는 웹훅의 [업그레이드 점검](https://github.com/sylvode/sylvode#upgrade-checks)에 나와 있습니다.
 
 ## 볼륨
 

@@ -39,7 +39,7 @@ Sylvode の旧名称は **OpenPR** です。製品本体、コマンドライン
 | `OPENPR_BIND_HOST`、`OPENPR_API_PORT`、`OPENPR_FRONTEND_PORT`、`MCP_SERVER_PORT`、`OPENPR_RUNTIME_BASE`、`OPENPR_FRONTEND_DOCKERFILE`、`OPENPR_WEBHOOK_PORT`、`OPENPR_WEBHOOK_IMAGE`、`OPENPR_WEBHOOK_CONFIG`（compose 変数） | `SYLVODE_BIND_HOST`、`SYLVODE_API_PORT`、`SYLVODE_FRONTEND_PORT`、`SYLVODE_MCP_PORT`、`SYLVODE_RUNTIME_BASE`、`SYLVODE_FRONTEND_DOCKERFILE`、`SYLVODE_WEBHOOK_PORT`、`SYLVODE_WEBHOOK_IMAGE`、`SYLVODE_WEBHOOK_CONFIG` |
 | `openpr://` の MCP リソース URI | `sylvode://` |
 | `openpr-<target>` のリリースアーカイブ | `sylvode-<target>`（`openpr-<target>` アーカイブにも同じバイナリが入っています） |
-| リポジトリ `https://github.com/openprx/openpr` | `https://github.com/openprx/sylvode`。GitHub は旧 URL へのクローン、フェッチ、Web リンクをリダイレクトするため、既存のクローンはそのまま動作します。クローンの参照先を新しい URL に変更するには `git remote set-url origin https://github.com/openprx/sylvode.git` を実行してください |
+| リポジトリ `https://github.com/sylvode/openpr` | `https://github.com/sylvode/sylvode`。GitHub は旧 URL へのクローン、フェッチ、Web リンクをリダイレクトするため、既存のクローンはそのまま動作します。クローンの参照先を新しい URL に変更するには `git remote set-url origin https://github.com/sylvode/sylvode.git` を実行してください |
 
 上記の compose 変数を読むのは `docker compose` と `scripts/start.sh` だけです。`api`、`worker`、`mcp-server` は環境変数を一切読まず、すべての設定を TOML 設定ファイルから取得します。以前のリリースで環境変数から取得していたアプリケーション設定（データベース URL、JWT シークレット、MCP サーバーの API URL・ボットトークン・ワークスペースなど）は、現在はこのファイルのキーになっています。[設定リファレンス](../configuration/) を参照してください。
 
@@ -51,7 +51,7 @@ Flow 系のコマンド（`features`、`objects`、`collections`、`records`、`
 |---|---|
 | 表示名 OpenPR Webhook | Sylvode Webhook |
 | 実行ファイル `openpr-webhook` | `sylvode-webhook` |
-| イメージ `ghcr.io/openprx/openpr-webhook` | `ghcr.io/openprx/sylvode-webhook`（同じダイジェスト） |
+| イメージ `ghcr.io/sylvode/openpr-webhook` | `ghcr.io/sylvode/sylvode-webhook`（同じダイジェスト） |
 | アーカイブ `openpr-webhook-<platform>.tar.gz` | `sylvode-webhook-<platform>.tar.gz` |
 | 受信署名ヘッダー `X-OpenPR-Signature` | `X-Sylvode-Signature`（または `X-Webhook-Signature`） |
 | 環境変数 `OPENPR_WEBHOOK_SAFE_MODE` | `SYLVODE_WEBHOOK_SAFE_MODE` |
@@ -80,7 +80,7 @@ Flow 系のコマンド（`features`、`objects`、`collections`、`records`、`
 - compose のサービスラベル `api`、`worker`、`mcp-server`、`frontend` と、compose ネットワーク名 `openpr-network`
 - サービス用実行ファイル `mcp-server serve`
 - 開発・CI 用の変数 `OPENPR_TEST_DATABASE_URL`
-- Webhook のリポジトリ `https://github.com/openprx/openpr-webhook`
+- Webhook のリポジトリ `https://github.com/sylvode/sylvode`
 
 ## 競合時のルール
 

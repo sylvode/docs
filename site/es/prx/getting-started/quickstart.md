@@ -12,7 +12,7 @@ Esta guia te lleva de cero a un agente PRX en funcionamiento en menos de 5 minut
 Instala la ultima version:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 Verifica la instalacion:
@@ -40,7 +40,7 @@ El asistente te guia a traves de:
 3. **Elegir un modelo por defecto** -- el asistente obtiene los modelos disponibles de tu proveedor
 4. **Configurar un backend de memoria** -- Markdown (por defecto), SQLite o PostgreSQL
 
-Despues de que el asistente finalice, tu configuracion se guarda en `~/.config/openprx/openprx.toml`.
+Despues de que el asistente finalice, tu configuracion se guarda en `~/.config/prx/prx.toml`.
 
 ::: info Configuracion rapida
 Si ya conoces tu proveedor y modelo, omite el asistente interactivo:
@@ -101,7 +101,7 @@ Presiona `Ctrl+C` o escribe `/quit` para salir del chat.
 
 ## Paso 5: Conectar un canal
 
-PRX soporta 19 canales de mensajeria. Para conectar uno, agrega su configuracion a tu archivo `~/.config/openprx/openprx.toml`.
+PRX soporta 19 canales de mensajeria. Para conectar uno, agrega su configuracion a tu archivo `~/.config/prx/prx.toml`.
 
 Por ejemplo, para conectar un bot de Telegram:
 
@@ -149,10 +149,10 @@ Ejemplo de salida:
 PRX Status
 
 Version:     0.3.0
-Workspace:   /home/user/.local/share/openprx
-Config:      /home/user/.config/openprx/openprx.toml
+Workspace:   /home/user/.local/share/prx
+Config:      /home/user/.config/prx/prx.toml
 Provider:    anthropic (claude-sonnet-4-20250514)
-Memory:      markdown (/home/user/.local/share/openprx/memory)
+Memory:      markdown (/home/user/.local/share/prx/memory)
 Channels:    telegram (connected), cli (active)
 Gateway:     http://127.0.0.1:3120
 Uptime:      2h 15m

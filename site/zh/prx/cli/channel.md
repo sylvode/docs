@@ -1,11 +1,11 @@
 ---
 title: prx channel — 渠道管理
-description: 管理 OpenPRX 消息渠道，支持添加、删除、列出、诊断和启动操作。
+description: 管理 PRX 消息渠道，支持添加、删除、列出、诊断和启动操作。
 ---
 
 # prx channel
 
-管理 OpenPRX 的消息渠道。渠道是连接 OpenPRX 到各消息平台（Telegram/Discord/Slack/WhatsApp/Matrix/iMessage/Email 等）的桥梁。
+管理 PRX 的消息渠道。渠道是连接 PRX 到各消息平台（Telegram/Discord/Slack/WhatsApp/Matrix/iMessage/Email 等）的桥梁。
 
 ## 用法
 

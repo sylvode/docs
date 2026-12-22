@@ -66,7 +66,7 @@ prx doctor
 ## ヘルプの取得
 
 - 詳細な診断手順は [診断](./diagnostics) ページを確認
-- GitHub で Issue を開く: `https://github.com/openprx/prx/issues`
+- GitHub で Issue を開く: `https://github.com/sylvode/prx/issues`
 - リアルタイムヘルプはコミュニティ Discord に参加
 
 ## 関連ページ

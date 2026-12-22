@@ -82,7 +82,7 @@ graph TB
 ## 快速开始
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -118,15 +118,15 @@ Web 界面没有注册页面。第一个账号（会成为系统管理员）需�
 
 | 仓库 | 说明 |
 |------------|-------------|
-| [sylvode](https://github.com/openprx/sylvode) | Sylvode 核心平台（本项目） |
-| [openpr-webhook](https://github.com/openprx/openpr-webhook) | [Sylvode Webhook](/zh/sylvode-webhook/)，把 Sylvode 的 Webhook 投递分派给代理的接收器 |
-| [prx](https://github.com/openprx/prx) | AI 助手框架 |
-| [prx-memory](https://github.com/openprx/prx-memory) | 面向编码代理的本地优先 MCP 记忆 |
+| [sylvode](https://github.com/sylvode/sylvode) | Sylvode 核心平台（本项目） |
+| [openpr-webhook](https://github.com/sylvode/sylvode) | [Sylvode Webhook](/zh/sylvode-webhook/)，把 Sylvode 的 Webhook 投递分派给代理的接收器 |
+| [prx](https://github.com/sylvode/prx) | AI 助手框架 |
+| [memory](https://github.com/sylvode/memory) | 面向编码代理的本地优先 MCP 记忆 |
 
 ## 项目信息
 
 - **许可证：** MIT OR Apache-2.0
 - **语言：** Rust（2024 edition）
-- **仓库：** [github.com/openprx/sylvode](https://github.com/openprx/sylvode)
+- **仓库：** [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
 - **Rust 工具链：** 由 `rust-toolchain.toml` 固定为 1.97.1
 - **前端：** SvelteKit，使用 Bun 构建

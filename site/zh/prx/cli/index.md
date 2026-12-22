@@ -5,20 +5,20 @@ description: PRX 命令行工具完整参考手册，涵盖所有子命令、全
 
 # CLI 参考
 
-`prx` 是 OpenPRX 的唯一入口二进制，所有功能均通过子命令暴露。
+`prx` 是 PRX 的唯一入口二进制，所有功能均通过子命令暴露。
 
 ## 全局选项
 
 | 参数 | 缩写 | 默认值 | 说明 |
 |------|------|--------|------|
-| `--config-dir <PATH>` | — | `~/.openprx` | 指定配置目录，覆盖默认路径 |
+| `--config-dir <PATH>` | — | `~/.prx` | 指定配置目录，覆盖默认路径 |
 | `--version` | `-V` | — | 显示版本号并退出 |
 | `--help` | `-h` | — | 显示帮助信息 |
 
 `--config-dir` 为全局选项，可放在任何子命令之前：
 
 ```bash
-prx --config-dir /etc/openprx daemon
+prx --config-dir /etc/prx daemon
 ```
 
 ## 命令总览
@@ -79,7 +79,7 @@ prx --config-dir /etc/openprx daemon
 
 ## prx status
 
-显示当前 OpenPRX 实例的完整状态，包括版本、工作区路径、提供商、模型、可观测性后端、自治级别、运行时、心跳、记忆后端和渠道配置情况。
+显示当前 PRX 实例的完整状态，包括版本、工作区路径、提供商、模型、可观测性后端、自治级别、运行时、心跳、记忆后端和渠道配置情况。
 
 ```bash
 prx status
@@ -88,11 +88,11 @@ prx status
 输出示例：
 
 ```
-OpenPRX Status
+PRX Status
 
 Version:     0.2.1
-Workspace:   /home/user/.openprx/workspace
-Config:      /home/user/.openprx/config.toml
+Workspace:   /home/user/.prx/workspace
+Config:      /home/user/.prx/config.toml
 
 Provider:      openrouter
    Model:         (default)
@@ -141,9 +141,9 @@ prx completions powershell >> $PROFILE
 
 | 变量 | 说明 |
 |------|------|
-| `OPENPRX_CONFIG_DIR` | 等效于 `--config-dir`，指定配置目录 |
-| `OPENPRX_EVOLUTION_CONFIG` | 覆盖自进化配置文件路径 |
-| `OPENPRX_AUTOSTART_CHANNELS` | 设为 `1` 时，onboard 完成后自动启动渠道 |
+| `PRX_CONFIG_DIR` | 等效于 `--config-dir`，指定配置目录 |
+| `PRX_EVOLUTION_CONFIG` | 覆盖自进化配置文件路径 |
+| `PRX_AUTOSTART_CHANNELS` | 设为 `1` 时，onboard 完成后自动启动渠道 |
 | `RUST_LOG` | 控制日志级别，默认 `info`，支持 `debug`/`trace`/模块级过滤 |
 
 ## 相关链接

@@ -14,8 +14,8 @@ description: 详解 prx onboard 引导向导的工作流程、交互模式、快
 1. **配置 LLM 提供商** — 选择提供商、模型，设置 API Key
 2. **配置网关** — 设置 HTTP/WebSocket 监听地址和端口
 3. **初始化记忆后端** — 选择并初始化记忆存储（默认 SQLite）
-4. **创建数据目录** — 初始化 `~/.local/share/openprx/` 下的数据结构
-5. **生成配置文件** — 写入 `~/.config/openprx/openprx.toml`
+4. **创建数据目录** — 初始化 `~/.local/share/prx/` 下的数据结构
+5. **生成配置文件** — 写入 `~/.config/prx/prx.toml`
 6. **运行连通性检查** — 验证 API Key 有效、模型可用
 
 ## 交互模式
@@ -63,8 +63,8 @@ Welcome to PRX! Let's get you set up.
     PostgreSQL
     Markdown (file-based)
 
-  ✓ Configuration written to ~/.config/openprx/openprx.toml
-  ✓ Data directory initialized at ~/.local/share/openprx/
+  ✓ Configuration written to ~/.config/prx/prx.toml
+  ✓ Data directory initialized at ~/.local/share/prx/
   ✓ Memory backend (sqlite) ready
 
 All done! Run `prx daemon` to start, then `prx chat` to talk.
@@ -123,29 +123,29 @@ export CUSTOM_API_KEY="..."
 | `--memory-backend <type>` | 记忆后端 (`sqlite`/`postgres`/`markdown`) | `sqlite` |
 | `--ollama-url <url>` | Ollama 服务地址 | `http://localhost:11434` |
 | `--base-url <url>` | 自定义兼容端点 URL | - |
-| `--data-dir <path>` | 数据目录 | `~/.local/share/openprx` |
-| `--config-dir <path>` | 配置目录 | `~/.config/openprx` |
+| `--data-dir <path>` | 数据目录 | `~/.local/share/prx` |
+| `--config-dir <path>` | 配置目录 | `~/.config/prx` |
 
 ## 配置文件位置
 
 引导向导生成的主配置文件位于：
 
 ```
-~/.config/openprx/openprx.toml
+~/.config/prx/prx.toml
 ```
 
 完整的目录结构：
 
 ```
-~/.config/openprx/
-├── openprx.toml           # 主配置文件
+~/.config/prx/
+├── prx.toml           # 主配置文件
 ├── channels/              # 渠道专属配置（可选）
 │   ├── telegram.toml
 │   └── discord.toml
 └── policies/              # 策略规则（可选）
     └── default.toml
 
-~/.local/share/openprx/
+~/.local/share/prx/
 ├── memory/                # 记忆数据
 │   └── memory.db          # SQLite 记忆数据库
 ├── plugins/               # WASM 插件
@@ -161,7 +161,7 @@ export CUSTOM_API_KEY="..."
 以下是一个典型的 `prx onboard` 生成的配置文件：
 
 ```toml
-# ~/.config/openprx/openprx.toml
+# ~/.config/prx/prx.toml
 # 由 prx onboard 生成
 
 # ─── Agent 核心配置 ─────────────────────────
@@ -202,7 +202,7 @@ cors = false
 # 后端类型: sqlite | postgres | markdown
 backend = "sqlite"
 # SQLite 数据库路径
-sqlite_path = "~/.local/share/openprx/memory/memory.db"
+sqlite_path = "~/.local/share/prx/memory/memory.db"
 
 # ─── 自进化 ────────────────────────────────
 [evolution]
@@ -255,7 +255,7 @@ PRX Doctor — System Diagnostics
 ────────────────────────────────
 
 Configuration
-  ✓ Config file found at ~/.config/openprx/openprx.toml
+  ✓ Config file found at ~/.config/prx/prx.toml
   ✓ Config syntax valid
   ✓ Data directory exists
 
@@ -268,7 +268,7 @@ Memory
   ✓ database writable
 
 Channels
-  ○ No channels configured (add in openprx.toml)
+  ○ No channels configured (add in prx.toml)
 
 Security
   ✓ Secrets store initialized

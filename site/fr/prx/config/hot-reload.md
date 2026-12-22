@@ -60,7 +60,7 @@ Pour ces parametres, vous devez redemarrer le daemon PRX :
 
 ```bash
 # Si execute en tant que service systemd
-sudo systemctl restart openprx
+sudo systemctl restart prx
 
 # Si execute au premier plan
 # Arretez avec Ctrl+C, puis redemarrez

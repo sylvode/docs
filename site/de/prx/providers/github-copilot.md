@@ -74,13 +74,13 @@ Der Copilot-Anbieter implementiert denselben OAuth-Device-Code-Flow, der von der
 1. **Device-Code-Anfrage**: PRX fordert einen Gerätecode von GitHub an
 2. **Benutzerautorisierung**: Sie besuchen `github.com/login/device` und geben den Code ein
 3. **Token-Austausch**: Das GitHub-OAuth-Token wird gegen einen kurzlebigen Copilot-API-Schlüssel ausgetauscht
-4. **Automatisches Caching**: Tokens werden in `~/.config/openprx/copilot/` mit sicheren Dateiberechtigungen (0600) gecacht
+4. **Automatisches Caching**: Tokens werden in `~/.config/prx/copilot/` mit sicheren Dateiberechtigungen (0600) gecacht
 5. **Auto-Refresh**: Abgelaufene Copilot-API-Schlüssel werden automatisch ohne erneute Authentifizierung ausgetauscht
 
 ### Sichere Token-Speicherung
 
 Tokens werden mit strikter Sicherheit gespeichert:
-- Verzeichnis: `~/.config/openprx/copilot/` mit 0700-Berechtigungen
+- Verzeichnis: `~/.config/prx/copilot/` mit 0700-Berechtigungen
 - Dateien: `access-token` und `api-key.json` mit 0600-Berechtigungen
 - Auf Nicht-Unix-Plattformen wird die Standard-Dateierstellung verwendet
 

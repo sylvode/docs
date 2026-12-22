@@ -82,7 +82,7 @@ graph TB
 ## Быстрый старт
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -118,15 +118,15 @@ bash scripts/start.sh
 
 | Репозиторий | Описание |
 |-------------|----------|
-| [sylvode](https://github.com/openprx/sylvode) | Основная платформа Sylvode (этот проект) |
-| [openpr-webhook](https://github.com/openprx/openpr-webhook) | [Sylvode Webhook](/ru/sylvode-webhook/) — приёмник, распределяющий webhook-доставки Sylvode по агентам |
-| [prx](https://github.com/openprx/prx) | Фреймворк AI-ассистентов |
-| [prx-memory](https://github.com/openprx/prx-memory) | Локальная MCP-память для агентов программирования |
+| [sylvode](https://github.com/sylvode/sylvode) | Основная платформа Sylvode (этот проект) |
+| [openpr-webhook](https://github.com/sylvode/sylvode) | [Sylvode Webhook](/ru/sylvode-webhook/) — приёмник, распределяющий webhook-доставки Sylvode по агентам |
+| [prx](https://github.com/sylvode/prx) | Фреймворк AI-ассистентов |
+| [memory](https://github.com/sylvode/memory) | Локальная MCP-память для агентов программирования |
 
 ## Информация о проекте
 
 - **Лицензия:** MIT OR Apache-2.0
 - **Язык:** Rust (edition 2024)
-- **Репозиторий:** [github.com/openprx/sylvode](https://github.com/openprx/sylvode)
+- **Репозиторий:** [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
 - **Набор инструментов Rust:** закреплён на версии 1.97.1 в `rust-toolchain.toml`
 - **Фронтенд:** SvelteKit, сборка с Bun

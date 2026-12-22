@@ -10,7 +10,7 @@ description: انشر Sylvode باستخدام Docker Compose أو Podman. ال�
 ## البدء السريع
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -154,7 +154,7 @@ docker compose --profile connectors up -d webhook
 webhook:
   profiles:
     - connectors
-  image: ${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/openprx/sylvode-webhook:latest}
+  image: ${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/sylvode/sylvode-webhook:latest}
   volumes:
     - ${SYLVODE_WEBHOOK_CONFIG:-./config/sylvode-webhook.example.toml}:/etc/sylvode-webhook/config.toml:ro
   command: ["/app/sylvode-webhook", "/etc/sylvode-webhook/config.toml"]
@@ -165,9 +165,9 @@ webhook:
 
 يتجاوز `SYLVODE_WEBHOOK_IMAGE` و`SYLVODE_WEBHOOK_CONFIG` الصورة وملف الإعداد؛ ويحوّل `scripts/start.sh` إليهما أيضًا المتغيرين القديمين `OPENPR_WEBHOOK_IMAGE` و`OPENPR_WEBHOOK_CONFIG`، مع تحذير إهمال.
 
-لا يوجد اسم الصورة `ghcr.io/openprx/sylvode-webhook` إلا بدءًا من أول إصدار من Sylvode Webhook بعد 0.3.3. ينشر كل إصدار من هذه الإصدارات الصورة نفسها أيضًا باسم الصورة القديم وبالملخّص (digest) نفسه، وتحتوي الصورة على `/app/sylvode-webhook` وعلى الملف التنفيذي القديم معًا (راجع [التثبيت](/ar/sylvode-webhook/getting-started/installation)). وإلى أن يُنشر ذلك الإصدار، يفشل تشغيل الملف الشخصي بالقيم الافتراضية في سحب الصورة. لتشغيل إصدار أقدم، عيّن `SYLVODE_WEBHOOK_IMAGE` إلى وسم مثبّت من الصورة القديمة واستبدل `command` الخاص بالخدمة بالملف التنفيذي القديم، لأن الصور حتى 0.3.3 لا تحتوي على `/app/sylvode-webhook`؛ والاسمان القديمان مذكوران في [الترحيل من OpenPR](../getting-started/migrating-from-openpr).
+لا يوجد اسم الصورة `ghcr.io/sylvode/sylvode-webhook` إلا بدءًا من أول إصدار من Sylvode Webhook بعد 0.3.3. ينشر كل إصدار من هذه الإصدارات الصورة نفسها أيضًا باسم الصورة القديم وبالملخّص (digest) نفسه، وتحتوي الصورة على `/app/sylvode-webhook` وعلى الملف التنفيذي القديم معًا (راجع [التثبيت](/ar/sylvode-webhook/getting-started/installation)). وإلى أن يُنشر ذلك الإصدار، يفشل تشغيل الملف الشخصي بالقيم الافتراضية في سحب الصورة. لتشغيل إصدار أقدم، عيّن `SYLVODE_WEBHOOK_IMAGE` إلى وسم مثبّت من الصورة القديمة واستبدل `command` الخاص بالخدمة بالملف التنفيذي القديم، لأن الصور حتى 0.3.3 لا تحتوي على `/app/sylvode-webhook`؛ والاسمان القديمان مذكوران في [الترحيل من OpenPR](../getting-started/migrating-from-openpr).
 
-عدّل ملف الإعداد قبل تشغيل الخدمة. إدخال `security.webhook_secrets` فيه هو العنصر النائب `replace_with_webhook_secret`، ويجب استبداله بقيمة `secret` لاشتراك webhook المُنشأ في Sylvode. يرفض Sylvode Webhook البدء بسرّ فارغ أو بالعناصر النائبة الموجودة في أمثلته الخاصة، لكنه لا يتعرّف على هذا العنصر النائب: إذا شُغّلت الخدمة دون تغييره فإنها تقبل الطلبات الموقّعة بقيمة معروفة للجميع. يستمع المثال على `0.0.0.0:9090` مع `security.allow_unsigned = false` كما تتطلب الحاوية؛ ومع `allow_unsigned = true` على هذا العنوان، وهو ليس عنوان loopback، ترفض الخدمة البدء ما لم يُعيَّن أيضًا `security.allow_unsigned_non_loopback = true`. ينتهي الإعداد المرفوض برمز الحالة 1، ويعيد `restart: unless-stopped` تشغيله مرارًا، ويعرض `docker compose logs webhook` الخطأ. جميع حالات رفض البدء مذكورة في [فحوصات الترقية](https://github.com/openprx/openpr-webhook#upgrade-checks) الخاصة بخدمة webhook.
+عدّل ملف الإعداد قبل تشغيل الخدمة. إدخال `security.webhook_secrets` فيه هو العنصر النائب `replace_with_webhook_secret`، ويجب استبداله بقيمة `secret` لاشتراك webhook المُنشأ في Sylvode. يرفض Sylvode Webhook البدء بسرّ فارغ أو بالعناصر النائبة الموجودة في أمثلته الخاصة، لكنه لا يتعرّف على هذا العنصر النائب: إذا شُغّلت الخدمة دون تغييره فإنها تقبل الطلبات الموقّعة بقيمة معروفة للجميع. يستمع المثال على `0.0.0.0:9090` مع `security.allow_unsigned = false` كما تتطلب الحاوية؛ ومع `allow_unsigned = true` على هذا العنوان، وهو ليس عنوان loopback، ترفض الخدمة البدء ما لم يُعيَّن أيضًا `security.allow_unsigned_non_loopback = true`. ينتهي الإعداد المرفوض برمز الحالة 1، ويعيد `restart: unless-stopped` تشغيله مرارًا، ويعرض `docker compose logs webhook` الخطأ. جميع حالات رفض البدء مذكورة في [فحوصات الترقية](https://github.com/sylvode/sylvode#upgrade-checks) الخاصة بخدمة webhook.
 
 ## وحدات التخزين
 

@@ -244,7 +244,7 @@ De nombreux outils sont actives via leurs sections de configuration respectives.
 # ── Browser tools ──────────────────────────────────────────────
 [browser]
 enabled = true
-allowed_domains = ["github.com", "stackoverflow.com", "*.openprx.dev"]
+allowed_domains = ["github.com", "stackoverflow.com", "*.sylvode.org"]
 backend = "agent_browser"   # "agent_browser" | "rust_native" | "computer_use"
 
 # ── HTTP request tool ─────────────────────────────────────────

@@ -82,7 +82,7 @@ graph TB
 ## クイックスタート
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -118,15 +118,15 @@ Web UI にはサインアップページがありません。最初のアカウ�
 
 | リポジトリ | 説明 |
 |------------|-------------|
-| [sylvode](https://github.com/openprx/sylvode) | Sylvode コアプラットフォーム（このプロジェクト） |
-| [openpr-webhook](https://github.com/openprx/openpr-webhook) | [Sylvode Webhook](/ja/sylvode-webhook/)。Sylvode の Webhook 配信をエージェントへディスパッチするレシーバー |
-| [prx](https://github.com/openprx/prx) | AI アシスタントフレームワーク |
-| [prx-memory](https://github.com/openprx/prx-memory) | コーディングエージェント向けのローカルファースト MCP メモリ |
+| [sylvode](https://github.com/sylvode/sylvode) | Sylvode コアプラットフォーム（このプロジェクト） |
+| [openpr-webhook](https://github.com/sylvode/sylvode) | [Sylvode Webhook](/ja/sylvode-webhook/)。Sylvode の Webhook 配信をエージェントへディスパッチするレシーバー |
+| [prx](https://github.com/sylvode/prx) | AI アシスタントフレームワーク |
+| [memory](https://github.com/sylvode/memory) | コーディングエージェント向けのローカルファースト MCP メモリ |
 
 ## プロジェクト情報
 
 - **ライセンス:** MIT OR Apache-2.0
 - **言語:** Rust（2024 エディション）
-- **リポジトリ:** [github.com/openprx/sylvode](https://github.com/openprx/sylvode)
+- **リポジトリ:** [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
 - **Rust ツールチェーン:** `rust-toolchain.toml` により 1.97.1 に固定
 - **フロントエンド:** SvelteKit（Bun でビルド）

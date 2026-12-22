@@ -260,106 +260,106 @@ const prxSidebar: DefaultTheme.SidebarItem[] = [
   },
 ]
 
-const prxSdSidebar: DefaultTheme.SidebarItem[] = [
+const sdSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'Начало работы', collapsed: false, items: [
-    { text: 'Обзор', link: '/ru/prx-sd/' },
-    { text: 'Установка', link: '/ru/prx-sd/getting-started/installation' },
-    { text: 'Быстрый старт', link: '/ru/prx-sd/getting-started/quickstart' },
+    { text: 'Обзор', link: '/ru/sd/' },
+    { text: 'Установка', link: '/ru/sd/getting-started/installation' },
+    { text: 'Быстрый старт', link: '/ru/sd/getting-started/quickstart' },
   ] },
   { text: 'Сканирование', collapsed: false, items: [
-    { text: 'Сканирование файлов и каталогов', link: '/ru/prx-sd/scanning/file-scan' },
-    { text: 'Сканирование памяти', link: '/ru/prx-sd/scanning/memory-scan' },
-    { text: 'Обнаружение Rootkit', link: '/ru/prx-sd/scanning/rootkit' },
-    { text: 'Сканирование USB-устройств', link: '/ru/prx-sd/scanning/usb-scan' },
+    { text: 'Сканирование файлов и каталогов', link: '/ru/sd/scanning/file-scan' },
+    { text: 'Сканирование памяти', link: '/ru/sd/scanning/memory-scan' },
+    { text: 'Обнаружение Rootkit', link: '/ru/sd/scanning/rootkit' },
+    { text: 'Сканирование USB-устройств', link: '/ru/sd/scanning/usb-scan' },
   ] },
   { text: 'Движок обнаружения', collapsed: true, items: [
-    { text: 'Обзор', link: '/ru/prx-sd/detection/' },
-    { text: 'Сопоставление хэшей', link: '/ru/prx-sd/detection/hash-matching' },
-    { text: 'Правила YARA', link: '/ru/prx-sd/detection/yara-rules' },
-    { text: 'Эвристический анализ', link: '/ru/prx-sd/detection/heuristics' },
-    { text: 'Поддерживаемые типы файлов', link: '/ru/prx-sd/detection/file-types' },
+    { text: 'Обзор', link: '/ru/sd/detection/' },
+    { text: 'Сопоставление хэшей', link: '/ru/sd/detection/hash-matching' },
+    { text: 'Правила YARA', link: '/ru/sd/detection/yara-rules' },
+    { text: 'Эвристический анализ', link: '/ru/sd/detection/heuristics' },
+    { text: 'Поддерживаемые типы файлов', link: '/ru/sd/detection/file-types' },
   ] },
   { text: 'Защита в реальном времени', collapsed: true, items: [
-    { text: 'Мониторинг файлов', link: '/ru/prx-sd/realtime/monitor' },
-    { text: 'Демон', link: '/ru/prx-sd/realtime/daemon' },
-    { text: 'Защита от вымогателей', link: '/ru/prx-sd/realtime/ransomware' },
+    { text: 'Мониторинг файлов', link: '/ru/sd/realtime/monitor' },
+    { text: 'Демон', link: '/ru/sd/realtime/daemon' },
+    { text: 'Защита от вымогателей', link: '/ru/sd/realtime/ransomware' },
   ] },
   { text: 'Разведка угроз', collapsed: true, items: [
-    { text: 'Обзор', link: '/ru/prx-sd/signatures/' },
-    { text: 'Обновление сигнатур', link: '/ru/prx-sd/signatures/update' },
-    { text: 'Источники разведки', link: '/ru/prx-sd/signatures/sources' },
-    { text: 'Импорт хэшей', link: '/ru/prx-sd/signatures/import' },
-    { text: 'Пользовательские правила YARA', link: '/ru/prx-sd/signatures/custom-rules' },
+    { text: 'Обзор', link: '/ru/sd/signatures/' },
+    { text: 'Обновление сигнатур', link: '/ru/sd/signatures/update' },
+    { text: 'Источники разведки', link: '/ru/sd/signatures/sources' },
+    { text: 'Импорт хэшей', link: '/ru/sd/signatures/import' },
+    { text: 'Пользовательские правила YARA', link: '/ru/sd/signatures/custom-rules' },
   ] },
   { text: 'Карантин', collapsed: true, items: [
-    { text: 'Управление карантином', link: '/ru/prx-sd/quarantine/' },
+    { text: 'Управление карантином', link: '/ru/sd/quarantine/' },
   ] },
   { text: 'Реагирование на угрозы', collapsed: true, items: [
-    { text: 'Автоматическое исправление', link: '/ru/prx-sd/remediation/' },
+    { text: 'Автоматическое исправление', link: '/ru/sd/remediation/' },
   ] },
   { text: 'Оповещения и планирование', collapsed: true, items: [
-    { text: 'Webhook-оповещения', link: '/ru/prx-sd/alerts/webhook' },
-    { text: 'E-mail-оповещения', link: '/ru/prx-sd/alerts/email' },
-    { text: 'Запланированные сканирования', link: '/ru/prx-sd/alerts/schedule' },
+    { text: 'Webhook-оповещения', link: '/ru/sd/alerts/webhook' },
+    { text: 'E-mail-оповещения', link: '/ru/sd/alerts/email' },
+    { text: 'Запланированные сканирования', link: '/ru/sd/alerts/schedule' },
   ] },
   { text: 'Защита сети', collapsed: true, items: [
-    { text: 'Блокировка рекламы и вредоносных доменов', link: '/ru/prx-sd/network/adblock' },
-    { text: 'DNS-прокси', link: '/ru/prx-sd/network/dns-proxy' },
+    { text: 'Блокировка рекламы и вредоносных доменов', link: '/ru/sd/network/adblock' },
+    { text: 'DNS-прокси', link: '/ru/sd/network/dns-proxy' },
   ] },
   { text: 'Конфигурация', collapsed: true, items: [
-    { text: 'Обзор', link: '/ru/prx-sd/configuration/' },
-    { text: 'Полный справочник', link: '/ru/prx-sd/configuration/reference' },
+    { text: 'Обзор', link: '/ru/sd/configuration/' },
+    { text: 'Полный справочник', link: '/ru/sd/configuration/reference' },
   ] },
   { text: 'Справочник CLI', collapsed: true, items: [
-    { text: 'Список команд', link: '/ru/prx-sd/cli/' },
+    { text: 'Список команд', link: '/ru/sd/cli/' },
   ] },
   { text: 'Плагины (WASM)', collapsed: true, items: [
-    { text: 'Разработка плагинов', link: '/ru/prx-sd/plugins/' },
+    { text: 'Разработка плагинов', link: '/ru/sd/plugins/' },
   ] },
   { text: 'Десктопное приложение', collapsed: true, items: [
-    { text: 'Tauri GUI', link: '/ru/prx-sd/gui/' },
+    { text: 'Tauri GUI', link: '/ru/sd/gui/' },
   ] },
   { text: 'Устранение неполадок', collapsed: true, items: [
-    { text: 'Частые вопросы', link: '/ru/prx-sd/troubleshooting/' },
+    { text: 'Частые вопросы', link: '/ru/sd/troubleshooting/' },
   ] },
 ]
 
-const prxWafSidebar: DefaultTheme.SidebarItem[] = [
+const wafSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'Начало работы', collapsed: false, items: [
-    { text: 'Обзор', link: '/ru/prx-waf/' },
-    { text: 'Установка', link: '/ru/prx-waf/getting-started/installation' },
-    { text: 'Быстрый старт', link: '/ru/prx-waf/getting-started/quickstart' },
+    { text: 'Обзор', link: '/ru/waf/' },
+    { text: 'Установка', link: '/ru/waf/getting-started/installation' },
+    { text: 'Быстрый старт', link: '/ru/waf/getting-started/quickstart' },
   ] },
   { text: 'Движок правил', collapsed: false, items: [
-    { text: 'Обзор', link: '/ru/prx-waf/rules/' },
-    { text: 'Синтаксис YAML', link: '/ru/prx-waf/rules/yaml-syntax' },
-    { text: 'Встроенные правила', link: '/ru/prx-waf/rules/builtin-rules' },
-    { text: 'Пользовательские правила', link: '/ru/prx-waf/rules/custom-rules' },
+    { text: 'Обзор', link: '/ru/waf/rules/' },
+    { text: 'Синтаксис YAML', link: '/ru/waf/rules/yaml-syntax' },
+    { text: 'Встроенные правила', link: '/ru/waf/rules/builtin-rules' },
+    { text: 'Пользовательские правила', link: '/ru/waf/rules/custom-rules' },
   ] },
   { text: 'Шлюз', collapsed: true, items: [
-    { text: 'Обзор', link: '/ru/prx-waf/gateway/' },
-    { text: 'Обратный прокси', link: '/ru/prx-waf/gateway/reverse-proxy' },
-    { text: 'SSL / TLS', link: '/ru/prx-waf/gateway/ssl-tls' },
+    { text: 'Обзор', link: '/ru/waf/gateway/' },
+    { text: 'Обратный прокси', link: '/ru/waf/gateway/reverse-proxy' },
+    { text: 'SSL / TLS', link: '/ru/waf/gateway/ssl-tls' },
   ] },
   { text: 'Кластер', collapsed: true, items: [
-    { text: 'Обзор', link: '/ru/prx-waf/cluster/' },
-    { text: 'Развертывание', link: '/ru/prx-waf/cluster/deployment' },
+    { text: 'Обзор', link: '/ru/waf/cluster/' },
+    { text: 'Развертывание', link: '/ru/waf/cluster/deployment' },
   ] },
   { text: 'CrowdSec', collapsed: true, items: [
-    { text: 'Интеграция', link: '/ru/prx-waf/crowdsec/' },
+    { text: 'Интеграция', link: '/ru/waf/crowdsec/' },
   ] },
   { text: 'Панель администратора', collapsed: true, items: [
-    { text: 'Дашборд', link: '/ru/prx-waf/admin-ui/' },
+    { text: 'Дашборд', link: '/ru/waf/admin-ui/' },
   ] },
   { text: 'Конфигурация', collapsed: true, items: [
-    { text: 'Обзор', link: '/ru/prx-waf/configuration/' },
-    { text: 'Полный справочник', link: '/ru/prx-waf/configuration/reference' },
+    { text: 'Обзор', link: '/ru/waf/configuration/' },
+    { text: 'Полный справочник', link: '/ru/waf/configuration/reference' },
   ] },
   { text: 'Справочник CLI', collapsed: true, items: [
-    { text: 'Список команд', link: '/ru/prx-waf/cli/' },
+    { text: 'Список команд', link: '/ru/waf/cli/' },
   ] },
   { text: 'Устранение неполадок', collapsed: true, items: [
-    { text: 'Частые вопросы', link: '/ru/prx-waf/troubleshooting/' },
+    { text: 'Частые вопросы', link: '/ru/waf/troubleshooting/' },
   ] },
 ]
 
@@ -431,129 +431,128 @@ const sylvodeWebhookSidebar: DefaultTheme.SidebarItem[] = [
   ] },
 ]
 
-const prxMemorySidebar: DefaultTheme.SidebarItem[] = [
+const memorySidebar: DefaultTheme.SidebarItem[] = [
   { text: 'Начало работы', collapsed: false, items: [
-    { text: 'Обзор', link: '/ru/prx-memory/' },
-    { text: 'Установка', link: '/ru/prx-memory/getting-started/installation' },
-    { text: 'Быстрый старт', link: '/ru/prx-memory/getting-started/quickstart' },
+    { text: 'Обзор', link: '/ru/memory/' },
+    { text: 'Установка', link: '/ru/memory/getting-started/installation' },
+    { text: 'Быстрый старт', link: '/ru/memory/getting-started/quickstart' },
   ] },
   { text: 'Векторные эмбеддинги', collapsed: false, items: [
-    { text: 'Обзор', link: '/ru/prx-memory/embedding/' },
-    { text: 'Модели', link: '/ru/prx-memory/embedding/models' },
-    { text: 'Пакетная обработка', link: '/ru/prx-memory/embedding/batch-processing' },
+    { text: 'Обзор', link: '/ru/memory/embedding/' },
+    { text: 'Модели', link: '/ru/memory/embedding/models' },
+    { text: 'Пакетная обработка', link: '/ru/memory/embedding/batch-processing' },
   ] },
   { text: 'Ранжирование', collapsed: true, items: [
-    { text: 'Обзор', link: '/ru/prx-memory/reranking/' },
-    { text: 'Модели', link: '/ru/prx-memory/reranking/models' },
+    { text: 'Обзор', link: '/ru/memory/reranking/' },
+    { text: 'Модели', link: '/ru/memory/reranking/models' },
   ] },
   { text: 'Хранилище', collapsed: true, items: [
-    { text: 'Обзор', link: '/ru/prx-memory/storage/' },
-    { text: 'SQLite', link: '/ru/prx-memory/storage/sqlite' },
-    { text: 'Векторный поиск', link: '/ru/prx-memory/storage/vector-search' },
+    { text: 'Обзор', link: '/ru/memory/storage/' },
+    { text: 'SQLite', link: '/ru/memory/storage/sqlite' },
+    { text: 'Векторный поиск', link: '/ru/memory/storage/vector-search' },
   ] },
   { text: 'Протокол MCP', collapsed: true, items: [
-    { text: 'Интеграция', link: '/ru/prx-memory/mcp/' },
+    { text: 'Интеграция', link: '/ru/memory/mcp/' },
   ] },
   { text: 'Справочник API', collapsed: true, items: [
-    { text: 'Rust API', link: '/ru/prx-memory/api/' },
+    { text: 'Rust API', link: '/ru/memory/api/' },
   ] },
   { text: 'Конфигурация', collapsed: true, items: [
-    { text: 'Справочник', link: '/ru/prx-memory/configuration/' },
+    { text: 'Справочник', link: '/ru/memory/configuration/' },
   ] },
   { text: 'Устранение неполадок', collapsed: true, items: [
-    { text: 'Частые вопросы', link: '/ru/prx-memory/troubleshooting/' },
+    { text: 'Частые вопросы', link: '/ru/memory/troubleshooting/' },
   ] },
 ]
 
-const prxEmailSidebar: DefaultTheme.SidebarItem[] = [
+const emailSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'Начало работы', collapsed: false, items: [
-    { text: 'Обзор', link: '/ru/prx-email/' },
-    { text: 'Установка', link: '/ru/prx-email/getting-started/installation' },
-    { text: 'Быстрый старт', link: '/ru/prx-email/getting-started/quickstart' },
+    { text: 'Обзор', link: '/ru/email/' },
+    { text: 'Установка', link: '/ru/email/getting-started/installation' },
+    { text: 'Быстрый старт', link: '/ru/email/getting-started/quickstart' },
   ] },
   { text: 'Учетные записи', collapsed: false, items: [
-    { text: 'Обзор', link: '/ru/prx-email/accounts/' },
-    { text: 'IMAP', link: '/ru/prx-email/accounts/imap' },
-    { text: 'SMTP', link: '/ru/prx-email/accounts/smtp' },
-    { text: 'OAuth', link: '/ru/prx-email/accounts/oauth' },
+    { text: 'Обзор', link: '/ru/email/accounts/' },
+    { text: 'IMAP', link: '/ru/email/accounts/imap' },
+    { text: 'SMTP', link: '/ru/email/accounts/smtp' },
+    { text: 'OAuth', link: '/ru/email/accounts/oauth' },
   ] },
   { text: 'Хранилище', collapsed: true, items: [
-    { text: 'SQLite', link: '/ru/prx-email/storage/' },
+    { text: 'SQLite', link: '/ru/email/storage/' },
   ] },
   { text: 'Плагины', collapsed: true, items: [
-    { text: 'WASM-плагины', link: '/ru/prx-email/plugins/' },
+    { text: 'WASM-плагины', link: '/ru/email/plugins/' },
   ] },
   { text: 'Конфигурация', collapsed: true, items: [
-    { text: 'Справочник', link: '/ru/prx-email/configuration/' },
+    { text: 'Справочник', link: '/ru/email/configuration/' },
   ] },
   { text: 'Устранение неполадок', collapsed: true, items: [
-    { text: 'Частые вопросы', link: '/ru/prx-email/troubleshooting/' },
+    { text: 'Частые вопросы', link: '/ru/email/troubleshooting/' },
   ] },
 ]
 
-const fenfaSidebar: DefaultTheme.SidebarItem[] = [
+const distSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'Начало работы', collapsed: false, items: [
-    { text: 'Обзор', link: '/ru/fenfa/' },
-    { text: 'Установка', link: '/ru/fenfa/getting-started/installation' },
-    { text: 'Быстрый старт', link: '/ru/fenfa/getting-started/quickstart' },
+    { text: 'Обзор', link: '/ru/dist/' },
+    { text: 'Установка', link: '/ru/dist/getting-started/installation' },
+    { text: 'Быстрый старт', link: '/ru/dist/getting-started/quickstart' },
   ] },
   { text: 'Управление продуктами', collapsed: false, items: [
-    { text: 'Обзор', link: '/ru/fenfa/products/' },
-    { text: 'Варианты', link: '/ru/fenfa/products/variants' },
-    { text: 'Релизы', link: '/ru/fenfa/products/releases' },
+    { text: 'Обзор', link: '/ru/dist/products/' },
+    { text: 'Варианты', link: '/ru/dist/products/variants' },
+    { text: 'Релизы', link: '/ru/dist/products/releases' },
   ] },
   { text: 'Дистрибуция приложений', collapsed: false, items: [
-    { text: 'Обзор', link: '/ru/fenfa/distribution/' },
-    { text: 'iOS', link: '/ru/fenfa/distribution/ios' },
-    { text: 'Android', link: '/ru/fenfa/distribution/android' },
-    { text: 'Десктоп', link: '/ru/fenfa/distribution/desktop' },
+    { text: 'Обзор', link: '/ru/dist/distribution/' },
+    { text: 'iOS', link: '/ru/dist/distribution/ios' },
+    { text: 'Android', link: '/ru/dist/distribution/android' },
+    { text: 'Десктоп', link: '/ru/dist/distribution/desktop' },
   ] },
   { text: 'API', collapsed: true, items: [
-    { text: 'Обзор', link: '/ru/fenfa/api/' },
-    { text: 'API загрузки', link: '/ru/fenfa/api/upload' },
-    { text: 'API администрирования', link: '/ru/fenfa/api/admin' },
+    { text: 'Обзор', link: '/ru/dist/api/' },
+    { text: 'API загрузки', link: '/ru/dist/api/upload' },
+    { text: 'API администрирования', link: '/ru/dist/api/admin' },
   ] },
   { text: 'Развертывание', collapsed: true, items: [
-    { text: 'Docker', link: '/ru/fenfa/deployment/docker' },
-    { text: 'Продакшен', link: '/ru/fenfa/deployment/production' },
+    { text: 'Docker', link: '/ru/dist/deployment/docker' },
+    { text: 'Продакшен', link: '/ru/dist/deployment/production' },
   ] },
   { text: 'Конфигурация', collapsed: true, items: [
-    { text: 'Справочник', link: '/ru/fenfa/configuration/' },
+    { text: 'Справочник', link: '/ru/dist/configuration/' },
   ] },
   { text: 'Устранение неполадок', collapsed: true, items: [
-    { text: 'Частые вопросы', link: '/ru/fenfa/troubleshooting/' },
+    { text: 'Частые вопросы', link: '/ru/dist/troubleshooting/' },
   ] },
+]
+
+const tensvodeSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: 'Tensvode',
+    collapsed: false,
+    items: [
+      { text: 'Overview', link: '/ru/tensvode/' },
+      { text: 'Установка', link: '/ru/tensvode/installation' },
+      { text: 'CLI и сервер', link: '/ru/tensvode/cli-and-server' },
+    ],
+  },
 ]
 
 const nav: DefaultTheme.NavItem[] = [
-  { text: 'PRX', items: [
-    { text: 'Начало работы', link: '/ru/prx/' },
-    { text: 'Каналы', link: '/ru/prx/channels/' },
-    { text: 'Провайдеры', link: '/ru/prx/providers/' },
-    { text: 'Инструменты', link: '/ru/prx/tools/' },
-    { text: 'Конфигурация', link: '/ru/prx/config/' },
-  ] },
-  { text: 'PRX-SD', items: [
-    { text: 'Начало работы', link: '/ru/prx-sd/' },
-    { text: 'Сканирование', link: '/ru/prx-sd/scanning/file-scan' },
-    { text: 'Движок обнаружения', link: '/ru/prx-sd/detection/' },
-    { text: 'Разведка угроз', link: '/ru/prx-sd/signatures/' },
-    { text: 'Конфигурация', link: '/ru/prx-sd/configuration/' },
-  ] },
-  { text: 'PRX-WAF', items: [
-    { text: 'Начало работы', link: '/ru/prx-waf/' },
-    { text: 'Движок правил', link: '/ru/prx-waf/rules/' },
-    { text: 'Шлюз', link: '/ru/prx-waf/gateway/' },
-    { text: 'Кластер', link: '/ru/prx-waf/cluster/' },
-    { text: 'Конфигурация', link: '/ru/prx-waf/configuration/' },
-  ] },
-  { text: 'Ещё', items: [
-    { text: 'Sylvode', link: '/ru/sylvode/' },
-    { text: 'Sylvode Webhook', link: '/ru/sylvode-webhook/' },
-    { text: 'PRX-Memory', link: '/ru/prx-memory/' },
-    { text: 'PRX-Email', link: '/ru/prx-email/' },
-    { text: 'Fenfa', link: '/ru/fenfa/' },
-  ] },
+  { text: 'Sylvode', link: '/ru/sylvode/' },
+  { text: 'PRX', link: '/ru/prx/' },
+  { text: 'WAF', link: '/ru/waf/' },
+  { text: 'SD', link: '/ru/sd/' },
+  { text: 'Tensvode', link: '/ru/tensvode/' },
+  { text: 'Dist', link: '/ru/dist/' },
+  {
+    text: 'Ещё',
+    items: [
+      { text: 'Memory', link: '/ru/memory/' },
+      { text: 'Email', link: '/ru/email/' },
+      { text: 'Sylvode Runner', link: '/ru/sylvode-webhook/' },
+      { text: 'sylvode.org', link: 'https://sylvode.org/' },
+    ],
+  },
 ]
 
 export const ruConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
@@ -561,16 +560,17 @@ export const ruConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
     nav,
     sidebar: {
       '/ru/prx/': prxSidebar,
-      '/ru/prx-sd/': prxSdSidebar,
-      '/ru/prx-waf/': prxWafSidebar,
+      '/ru/sd/': sdSidebar,
+      '/ru/waf/': wafSidebar,
       '/ru/sylvode/': sylvodeSidebar,
       '/ru/sylvode-webhook/': sylvodeWebhookSidebar,
-      '/ru/prx-memory/': prxMemorySidebar,
-      '/ru/prx-email/': prxEmailSidebar,
-      '/ru/fenfa/': fenfaSidebar,
+      '/ru/memory/': memorySidebar,
+      '/ru/email/': emailSidebar,
+      '/ru/tensvode/': tensvodeSidebar,
+      '/ru/dist/': distSidebar,
     },
     editLink: {
-      pattern: 'https://github.com/openprx/docs/edit/main/site/:path',
+      pattern: 'https://github.com/sylvode/docs/edit/main/site/:path',
       text: 'Редактировать эту страницу на GitHub',
     },
     lastUpdated: {

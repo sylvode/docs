@@ -41,7 +41,7 @@ PRX 自动处理：
 ```toml
 [auth.oauth2]
 redirect_port = 8400
-token_cache_path = "~/.local/share/openprx/tokens"
+token_cache_path = "~/.local/share/prx/tokens"
 auto_refresh = true
 ```
 

@@ -72,7 +72,7 @@ min_severity = "info"           # минимальная серьёзность 
 
 [security.audit.file]
 enabled = true
-path = "~/.local/share/openprx/audit.log"
+path = "~/.local/share/prx/audit.log"
 format = "jsonl"                # "jsonl" или "csv"
 max_size_mb = 100               # ротация при превышении этого размера
 max_files = 10                  # хранить до 10 ротированных файлов
@@ -81,7 +81,7 @@ compress_rotated = true         # gzip-сжатие ротированных ф�
 [security.audit.database]
 enabled = false
 backend = "sqlite"              # "sqlite" или "postgres"
-path = "~/.local/share/openprx/audit.db"
+path = "~/.local/share/prx/audit.db"
 retention_days = 90             # автоудаление событий старше 90 дней
 ```
 
@@ -92,7 +92,7 @@ retention_days = 90             # автоудаление событий ста
 | `enabled` | `bool` | `true` | Включить или отключить аудиторское журналирование глобально |
 | `min_severity` | `String` | `"info"` | Минимальный уровень серьёзности для записи |
 | `file.enabled` | `bool` | `true` | Записывать события аудита в файл журнала |
-| `file.path` | `String` | `"~/.local/share/openprx/audit.log"` | Путь к файлу журнала аудита |
+| `file.path` | `String` | `"~/.local/share/prx/audit.log"` | Путь к файлу журнала аудита |
 | `file.format` | `String` | `"jsonl"` | Формат журнала: `"jsonl"` (один JSON-объект на строку) или `"csv"` |
 | `file.max_size_mb` | `u64` | `100` | Максимальный размер файла перед ротацией (МБ) |
 | `file.max_files` | `u32` | `10` | Количество сохраняемых ротированных файлов |

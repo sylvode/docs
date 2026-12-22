@@ -37,9 +37,9 @@ target = "+1234567890"                 # Passed as --target
 
 ---
 
-## openprx
+## sylvode
 
-Отправляет сообщения через инфраструктуру обмена сообщениями OpenPRX. Поддерживает два режима: HTTP API (демон Signal) или команду CLI. Если задан `signal_api`, используется он, а `command` игнорируется.
+Отправляет сообщения через инфраструктуру обмена сообщениями Sylvode. Поддерживает два режима: HTTP API (демон Signal) или команду CLI. Если задан `signal_api`, используется он, а `command` игнорируется.
 
 **Режим 1: Signal API**
 
@@ -47,12 +47,12 @@ target = "+1234567890"                 # Passed as --target
 
 ```toml
 [[agents]]
-id = "my-openprx"
-name = "OpenPRX Signal"
-agent_type = "openprx"
+id = "my-sylvode"
+name = "Sylvode Signal"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
+[agents.sylvode]
 signal_api = "http://127.0.0.1:8686"  # Signal daemon HTTP API base URL
 account = "+1234567890"                 # Sender account, part of the URL path
 target = "+0987654321"                  # Recipient phone number or UUID
@@ -77,8 +77,8 @@ Content-Type: application/json
 Используется, если `signal_api` не задан. Запускает `{command} --channel {channel} --target {target} --message {message}` с тем же правилом тайм-аута, что и у `openclaw`:
 
 ```toml
-[agents.openprx]
-command = "/usr/local/bin/openprx-send"
+[agents.sylvode]
+command = "/usr/local/bin/sylvode-send"
 channel = "signal"
 target = "+0987654321"
 ```
@@ -93,7 +93,7 @@ target = "+0987654321"
 | `channel` | Нет | Значение `--channel` в режиме CLI (по умолчанию: `signal`) |
 | `command` | Нет | Исполняемый файл, используемый, если `signal_api` не задан |
 
-Если не заданы ни `signal_api`, ни `command`, результат диспетчеризации — `openprx config needs either signal_api or command`.
+Если не заданы ни `signal_api`, ни `command`, результат диспетчеризации — `sylvode config needs either signal_api or command`.
 
 **Результат:** `ok` при успехе; `error: <status> <body>` при ответе API с кодом не из диапазона 2xx, `error: <reason>` при неудавшемся запросе или ненулевом коде выхода; `exec_error: <reason>`, если команду не удалось запустить или она была прервана по тайм-ауту.
 
@@ -358,7 +358,7 @@ After completing your work:
 
 **Настройка MCP:**
 
-MCP-сервер Sylvode читает свой URL API, токен бота и рабочее пространство из раздела `[mcp]` собственного файла конфигурации (`api_url`, `bot_token`, `workspace_id`, `transport`, `bind_addr`), а не из переменных окружения. Укажите его клиенту MCP агента с абсолютным путём; см. `config/sylvode.example.toml` в [репозитории Sylvode](https://github.com/openprx/sylvode).
+MCP-сервер Sylvode читает свой URL API, токен бота и рабочее пространство из раздела `[mcp]` собственного файла конфигурации (`api_url`, `bot_token`, `workspace_id`, `transport`, `bind_addr`), а не из переменных окружения. Укажите его клиенту MCP агента с абсолютным путём; см. `config/sylvode.example.toml` в [репозитории Sylvode](https://github.com/sylvode/sylvode).
 
 Для **Codex** добавьте в `~/.codex/config.toml`:
 

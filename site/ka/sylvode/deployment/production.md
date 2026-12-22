@@ -30,7 +30,7 @@ Frontend-ის nginx ემსახურება ვებ-ინტერ�
 ## ნაბიჯი 1: კონფიგურაციის გენერირება და გადახედვა
 
 ```bash
-git clone https://github.com/openprx/sylvode.git /opt/sylvode
+git clone https://github.com/sylvode/sylvode.git /opt/sylvode
 cd /opt/sylvode
 bash scripts/start.sh --check-config
 ```

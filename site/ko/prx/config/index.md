@@ -12,17 +12,17 @@ PRX는 핫 리로드를 지원하는 TOML 기반 설정 시스템을 사용합�
 기본 설정 파일의 위치:
 
 ```
-~/.openprx/config.toml
+~/.prx/config.toml
 ```
 
 PRX는 다음 순서로 설정 디렉터리를 결정합니다:
 
-1. `OPENPRX_CONFIG_DIR` 환경 변수 (설정된 경우)
-2. `OPENPRX_WORKSPACE` 환경 변수 (설정된 경우)
-3. 활성 워크스페이스 마커 (`~/.openprx/active_workspace.toml`)
-4. `~/.openprx/` (기본값)
+1. `PRX_CONFIG_DIR` 환경 변수 (설정된 경우)
+2. `PRX_WORKSPACE` 환경 변수 (설정된 경우)
+3. 활성 워크스페이스 마커 (`~/.prx/active_workspace.toml`)
+4. `~/.prx/` (기본값)
 
-워크스페이스 디렉터리(메모리, 세션, 데이터가 저장되는 곳)의 기본값은 `~/.openprx/workspace/`입니다.
+워크스페이스 디렉터리(메모리, 세션, 데이터가 저장되는 곳)의 기본값은 `~/.prx/workspace/`입니다.
 
 ## TOML 형식
 
@@ -86,7 +86,7 @@ host = "127.0.0.1"
 복잡한 배포의 경우 PRX는 `config.toml` 옆의 `config.d/` 디렉터리 아래에 프래그먼트 파일로 설정을 분할하는 것을 지원합니다:
 
 ```
-~/.openprx/
+~/.prx/
   config.toml          # 메인 설정 (최상위 + 재정의)
   config.d/
     channels.toml      # [channels_config] 섹션
@@ -128,7 +128,7 @@ prx config reload
 
 ### 직접 편집
 
-텍스트 에디터로 `~/.openprx/config.toml`을 엽니다. 변경 사항은 파일 감시자에 의해 자동으로 감지되며 1초 이내에 적용됩니다 ([핫 리로드](/ko/prx/config/hot-reload) 참조).
+텍스트 에디터로 `~/.prx/config.toml`을 엽니다. 변경 사항은 파일 감시자에 의해 자동으로 감지되며 1초 이내에 적용됩니다 ([핫 리로드](/ko/prx/config/hot-reload) 참조).
 
 ### 스키마 내보내기
 

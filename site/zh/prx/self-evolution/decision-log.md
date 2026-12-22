@@ -91,7 +91,7 @@ proposed → approved → executed → confirmed
 决策日志以 JSON Lines 格式存储在数据目录中：
 
 ```
-~/.local/share/openprx/evolution/decisions.jsonl
+~/.local/share/prx/evolution/decisions.jsonl
 ```
 
 每行一条完整的决策记录。日志文件按月自动轮转。

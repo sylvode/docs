@@ -161,7 +161,7 @@ L'agent invoque les outils MCP de la meme maniere que les outils integres :
 {
   "name": "gh_create_issue",
   "arguments": {
-    "owner": "openprx",
+    "owner": "prx",
     "repo": "prx",
     "title": "Add support for MCP resource subscriptions",
     "body": "PRX should support MCP resource change notifications..."

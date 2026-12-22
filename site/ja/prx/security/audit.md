@@ -72,7 +72,7 @@ min_severity = "info"           # ログ記録する最小重要度: "info"、"w
 
 [security.audit.file]
 enabled = true
-path = "~/.local/share/openprx/audit.log"
+path = "~/.local/share/prx/audit.log"
 format = "jsonl"                # "jsonl" または "csv"
 max_size_mb = 100               # このサイズを超えたらローテーション
 max_files = 10                  # 最大 10 個のローテーションファイルを保持
@@ -81,7 +81,7 @@ compress_rotated = true         # ローテーションファイルを gzip 圧�
 [security.audit.database]
 enabled = false
 backend = "sqlite"              # "sqlite" または "postgres"
-path = "~/.local/share/openprx/audit.db"
+path = "~/.local/share/prx/audit.db"
 retention_days = 90             # 90 日以上古いイベントを自動削除
 ```
 
@@ -92,7 +92,7 @@ retention_days = 90             # 90 日以上古いイベントを自動削除
 | `enabled` | `bool` | `true` | 監査ログをグローバルに有効/無効化 |
 | `min_severity` | `String` | `"info"` | 記録する最小重要度レベル |
 | `file.enabled` | `bool` | `true` | 監査イベントをログファイルに書き込み |
-| `file.path` | `String` | `"~/.local/share/openprx/audit.log"` | 監査ログファイルのパス |
+| `file.path` | `String` | `"~/.local/share/prx/audit.log"` | 監査ログファイルのパス |
 | `file.format` | `String` | `"jsonl"` | ログ形式: `"jsonl"`（1 行 1 JSON オブジェクト）または `"csv"` |
 | `file.max_size_mb` | `u64` | `100` | ローテーション前の最大ファイルサイズ（MB） |
 | `file.max_files` | `u32` | `10` | 保持するローテーションファイル数 |

@@ -10,7 +10,7 @@ Sylvodeには、PostgreSQL、API、ワーカー、MCPサーバー、フロント
 ## クイックスタート
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -154,7 +154,7 @@ docker compose --profile connectors up -d webhook
 webhook:
   profiles:
     - connectors
-  image: ${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/openprx/sylvode-webhook:latest}
+  image: ${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/sylvode/sylvode-webhook:latest}
   volumes:
     - ${SYLVODE_WEBHOOK_CONFIG:-./config/sylvode-webhook.example.toml}:/etc/sylvode-webhook/config.toml:ro
   command: ["/app/sylvode-webhook", "/etc/sylvode-webhook/config.toml"]
@@ -165,9 +165,9 @@ webhook:
 
 `SYLVODE_WEBHOOK_IMAGE` と `SYLVODE_WEBHOOK_CONFIG` でイメージと設定ファイルを上書きできます。`scripts/start.sh` は旧来の `OPENPR_WEBHOOK_IMAGE` と `OPENPR_WEBHOOK_CONFIG` もこれらに対応付け、非推奨の警告を出力します。
 
-`ghcr.io/openprx/sylvode-webhook` というイメージ名は、0.3.3 より後の最初の Sylvode Webhook リリース以降にのみ存在します。これらの各リリースは同じイメージをレガシーのイメージ名でも同じダイジェストで公開し、イメージには `/app/sylvode-webhook` とレガシーの実行ファイルの両方が含まれます（[インストール](/ja/sylvode-webhook/getting-started/installation) を参照）。そのリリースが公開されるまでは、既定値のままプロファイルを起動するとイメージの取得に失敗します。それより前のリリースを動かすには、`SYLVODE_WEBHOOK_IMAGE` にレガシーイメージの固定タグを設定し、サービスの `command` をレガシーの実行ファイルで上書きしてください。0.3.3 までのイメージには `/app/sylvode-webhook` が含まれないためです。両方のレガシー名は [OpenPR からの移行](../getting-started/migrating-from-openpr) に記載されています。
+`ghcr.io/sylvode/sylvode-webhook` というイメージ名は、0.3.3 より後の最初の Sylvode Webhook リリース以降にのみ存在します。これらの各リリースは同じイメージをレガシーのイメージ名でも同じダイジェストで公開し、イメージには `/app/sylvode-webhook` とレガシーの実行ファイルの両方が含まれます（[インストール](/ja/sylvode-webhook/getting-started/installation) を参照）。そのリリースが公開されるまでは、既定値のままプロファイルを起動するとイメージの取得に失敗します。それより前のリリースを動かすには、`SYLVODE_WEBHOOK_IMAGE` にレガシーイメージの固定タグを設定し、サービスの `command` をレガシーの実行ファイルで上書きしてください。0.3.3 までのイメージには `/app/sylvode-webhook` が含まれないためです。両方のレガシー名は [OpenPR からの移行](../getting-started/migrating-from-openpr) に記載されています。
 
-サービスを起動する前に設定ファイルを編集してください。`security.webhook_secrets` のエントリはプレースホルダー `replace_with_webhook_secret` であり、Sylvode で作成した Webhook サブスクリプションの `secret` に置き換える必要があります。Sylvode Webhook は空のシークレットや自身のサンプルのプレースホルダーでは起動を拒否しますが、このプレースホルダーは認識しません。変更せずに起動すると、公開されている値で署名されたリクエストを受け付けてしまいます。サンプルはコンテナに必要なとおり `0.0.0.0:9090` で待ち受け、`security.allow_unsigned = false` です。ループバックではないこのアドレスで `allow_unsigned = true` にすると、`security.allow_unsigned_non_loopback = true` も設定しない限りサービスは起動を拒否します。拒否された設定はステータス 1 で終了し、`restart: unless-stopped` によって何度も再起動され、エラーは `docker compose logs webhook` で確認できます。起動時の拒否条件はすべて Webhook の [アップグレード時の確認事項](https://github.com/openprx/openpr-webhook#upgrade-checks) に記載されています。
+サービスを起動する前に設定ファイルを編集してください。`security.webhook_secrets` のエントリはプレースホルダー `replace_with_webhook_secret` であり、Sylvode で作成した Webhook サブスクリプションの `secret` に置き換える必要があります。Sylvode Webhook は空のシークレットや自身のサンプルのプレースホルダーでは起動を拒否しますが、このプレースホルダーは認識しません。変更せずに起動すると、公開されている値で署名されたリクエストを受け付けてしまいます。サンプルはコンテナに必要なとおり `0.0.0.0:9090` で待ち受け、`security.allow_unsigned = false` です。ループバックではないこのアドレスで `allow_unsigned = true` にすると、`security.allow_unsigned_non_loopback = true` も設定しない限りサービスは起動を拒否します。拒否された設定はステータス 1 で終了し、`restart: unless-stopped` によって何度も再起動され、エラーは `docker compose logs webhook` で確認できます。起動時の拒否条件はすべて Webhook の [アップグレード時の確認事項](https://github.com/sylvode/sylvode#upgrade-checks) に記載されています。
 
 ## ボリューム
 

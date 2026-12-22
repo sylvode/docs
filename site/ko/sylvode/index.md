@@ -82,7 +82,7 @@ graph TB
 ## 빠른 시작
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -118,15 +118,15 @@ bash scripts/start.sh
 
 | 저장소 | 설명 |
 |------------|-------------|
-| [sylvode](https://github.com/openprx/sylvode) | Sylvode 코어 플랫폼 (이 프로젝트) |
-| [openpr-webhook](https://github.com/openprx/openpr-webhook) | Sylvode 웹훅 전달을 에이전트로 분배하는 수신기 [Sylvode Webhook](/ko/sylvode-webhook/) |
-| [prx](https://github.com/openprx/prx) | AI 어시스턴트 프레임워크 |
-| [prx-memory](https://github.com/openprx/prx-memory) | 코딩 에이전트를 위한 로컬 우선 MCP 메모리 |
+| [sylvode](https://github.com/sylvode/sylvode) | Sylvode 코어 플랫폼 (이 프로젝트) |
+| [openpr-webhook](https://github.com/sylvode/sylvode) | Sylvode 웹훅 전달을 에이전트로 분배하는 수신기 [Sylvode Webhook](/ko/sylvode-webhook/) |
+| [prx](https://github.com/sylvode/prx) | AI 어시스턴트 프레임워크 |
+| [memory](https://github.com/sylvode/memory) | 코딩 에이전트를 위한 로컬 우선 MCP 메모리 |
 
 ## 프로젝트 정보
 
 - **라이선스:** MIT OR Apache-2.0
 - **언어:** Rust (edition 2024)
-- **저장소:** [github.com/openprx/sylvode](https://github.com/openprx/sylvode)
+- **저장소:** [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
 - **Rust 툴체인:** `rust-toolchain.toml`에서 1.97.1로 고정
 - **프론트엔드:** SvelteKit, Bun으로 빌드

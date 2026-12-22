@@ -181,6 +181,6 @@ Search uses case-insensitive substring matching (`ILIKE`) over issue titles and 
 
 If your issue is not covered here:
 
-1. Check the [GitHub issues](https://github.com/openprx/sylvode/issues) for known problems.
+1. Check the [GitHub issues](https://github.com/sylvode/sylvode/issues) for known problems.
 2. Review the API, worker and MCP server logs (`docker compose logs`).
 3. Open a new issue with your error output, environment and steps to reproduce.

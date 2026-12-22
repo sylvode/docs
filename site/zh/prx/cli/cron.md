@@ -1,6 +1,6 @@
 ---
 title: prx cron — 定时任务管理
-description: 配置和管理 OpenPRX 定时任务，支持 cron 表达式、一次性定时、固定间隔和延迟执行。
+description: 配置和管理 PRX 定时任务，支持 cron 表达式、一次性定时、固定间隔和延迟执行。
 ---
 
 # prx cron

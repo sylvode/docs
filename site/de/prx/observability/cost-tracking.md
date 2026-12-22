@@ -50,7 +50,7 @@ flush_interval_secs = 60
 
 # Kostendaten uber Neustarts hinweg persistieren.
 persist = true
-persist_path = "~/.local/share/openprx/cost.db"
+persist_path = "~/.local/share/prx/cost.db"
 ```
 
 ### Budgetlimits

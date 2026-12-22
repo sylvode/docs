@@ -82,7 +82,7 @@ Die gezeigten Ports sind die Host-Ports, die die mitgelieferte `docker-compose.y
 ## Schnellstart
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -118,15 +118,15 @@ Alle Bereitstellungsmethoden finden Sie in der [Installationsanleitung](./gettin
 
 | Repository | Beschreibung |
 |------------|-------------|
-| [sylvode](https://github.com/openprx/sylvode) | Sylvode-Kernplattform (dieses Projekt) |
-| [openpr-webhook](https://github.com/openprx/openpr-webhook) | [Sylvode Webhook](/de/sylvode-webhook/), ein Empfänger, der Sylvode-Webhook-Zustellungen an Agenten weiterleitet |
-| [prx](https://github.com/openprx/prx) | Framework für KI-Assistenten |
-| [prx-memory](https://github.com/openprx/prx-memory) | Lokales MCP-Gedächtnis für Coding-Agenten |
+| [sylvode](https://github.com/sylvode/sylvode) | Sylvode-Kernplattform (dieses Projekt) |
+| [openpr-webhook](https://github.com/sylvode/sylvode) | [Sylvode Webhook](/de/sylvode-webhook/), ein Empfänger, der Sylvode-Webhook-Zustellungen an Agenten weiterleitet |
+| [prx](https://github.com/sylvode/prx) | Framework für KI-Assistenten |
+| [memory](https://github.com/sylvode/memory) | Lokales MCP-Gedächtnis für Coding-Agenten |
 
 ## Projektinformationen
 
 - **Lizenz:** MIT OR Apache-2.0
 - **Sprache:** Rust (Edition 2024)
-- **Repository:** [github.com/openprx/sylvode](https://github.com/openprx/sylvode)
+- **Repository:** [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
 - **Rust-Toolchain:** durch `rust-toolchain.toml` auf 1.97.1 festgelegt
 - **Frontend:** SvelteKit, gebaut mit Bun

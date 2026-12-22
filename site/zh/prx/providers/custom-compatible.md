@@ -20,7 +20,7 @@ description: 在 PRX 中配置任何 OpenAI 兼容 API 端点
 
 ### 2. 编辑配置
 
-在 `~/.config/openprx/config.toml` 中设置：
+在 `~/.config/prx/config.toml` 中设置：
 
 ```toml
 default_provider = "compatible"

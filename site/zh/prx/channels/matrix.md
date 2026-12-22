@@ -29,7 +29,7 @@ curl -X POST "https://matrix.org/_matrix/client/r0/login" \
 
 ### 2. 编辑配置
 
-在 `~/.config/openprx/config.toml` 中添加：
+在 `~/.config/prx/config.toml` 中添加：
 
 ```toml
 [channels_config.matrix]

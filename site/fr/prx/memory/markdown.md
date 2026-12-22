@@ -14,7 +14,7 @@ Les souvenirs sont organises sous forme de fichiers Markdown dans un repertoire 
 ## File Structure
 
 ```
-~/.local/share/openprx/memory/
+~/.local/share/prx/memory/
   ├── facts.md          # Extracted key facts
   ├── preferences.md    # User preferences
   ├── projects/
@@ -31,7 +31,7 @@ Les souvenirs sont organises sous forme de fichiers Markdown dans un repertoire 
 backend = "markdown"
 
 [memory.markdown]
-directory = "~/.local/share/openprx/memory"
+directory = "~/.local/share/prx/memory"
 max_file_size_kb = 512
 auto_archive_days = 30
 ```

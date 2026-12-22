@@ -17,7 +17,7 @@ PRX에는 시각적 작업에서 브라우저 도구를 보완하는 비전 관�
 [browser]
 enabled = true
 backend = "agent_browser"       # "agent_browser" | "rust_native" | "computer_use"
-allowed_domains = ["github.com", "docs.rs", "*.openprx.dev", "stackoverflow.com"]
+allowed_domains = ["github.com", "docs.rs", "*.sylvode.org", "stackoverflow.com"]
 session_name = "default"        # 영구 상태를 위한 명명된 브라우저 세션
 ```
 
@@ -34,7 +34,7 @@ session_name = "default"        # 영구 상태를 위한 명명된 브라우저
 `allowed_domains` 리스트는 브라우저가 접근할 수 있는 도메인을 제어합니다. 도메인 매칭은 다음을 지원합니다:
 
 - **정확한 매칭**: `"github.com"`은 `github.com`만 매칭
-- **서브도메인 와일드카드**: `"*.openprx.dev"`는 `docs.openprx.dev`, `api.openprx.dev` 등을 매칭
+- **서브도메인 와일드카드**: `"*.sylvode.org"`는 `docs.sylvode.org`, `api.sylvode.org` 등을 매칭
 - **와일드카드 없음**: 빈 리스트는 모든 브라우저 내비게이션을 차단
 
 ```toml
@@ -45,7 +45,7 @@ allowed_domains = [
   "docs.rs",
   "crates.io",
   "stackoverflow.com",
-  "*.openprx.dev"
+  "*.sylvode.org"
 ]
 ```
 
@@ -62,7 +62,7 @@ allowed_domains = [
   "name": "browser",
   "arguments": {
     "action": "navigate",
-    "url": "https://github.com/openprx/prx"
+    "url": "https://github.com/sylvode/prx"
   }
 }
 ```

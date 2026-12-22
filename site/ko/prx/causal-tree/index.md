@@ -33,7 +33,7 @@ description: PRX 인과 트리 엔진 (CTE) 개요 — 투기적 다중 분기 �
 
 ## 빠른 시작
 
-PRX 설정 파일 (`~/.openprx/config.toml`)에 추가:
+PRX 설정 파일 (`~/.prx/config.toml`)에 추가:
 
 ```toml
 [causal_tree]

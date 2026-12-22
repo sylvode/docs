@@ -80,7 +80,7 @@ PRX 的消息渠道（Channel）是连接 AI 助手与用户的桥梁。通过�
 
 ## 通用配置模式
 
-所有渠道遵循统一的配置模式。在 `~/.config/openprx/openprx.toml` 中添加渠道配置：
+所有渠道遵循统一的配置模式。在 `~/.config/prx/prx.toml` 中添加渠道配置：
 
 ### 基础配置
 

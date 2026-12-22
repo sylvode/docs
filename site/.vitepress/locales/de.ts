@@ -260,106 +260,106 @@ const prxSidebar: DefaultTheme.SidebarItem[] = [
   },
 ]
 
-const prxSdSidebar: DefaultTheme.SidebarItem[] = [
+const sdSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'Erste Schritte', collapsed: false, items: [
-    { text: 'Ubersicht', link: '/de/prx-sd/' },
-    { text: 'Installation', link: '/de/prx-sd/getting-started/installation' },
-    { text: 'Schnellstart', link: '/de/prx-sd/getting-started/quickstart' },
+    { text: 'Ubersicht', link: '/de/sd/' },
+    { text: 'Installation', link: '/de/sd/getting-started/installation' },
+    { text: 'Schnellstart', link: '/de/sd/getting-started/quickstart' },
   ] },
   { text: 'Scannen', collapsed: false, items: [
-    { text: 'Datei- und Verzeichnis-Scan', link: '/de/prx-sd/scanning/file-scan' },
-    { text: 'Speicher-Scan', link: '/de/prx-sd/scanning/memory-scan' },
-    { text: 'Rootkit-Erkennung', link: '/de/prx-sd/scanning/rootkit' },
-    { text: 'USB-Gerate-Scan', link: '/de/prx-sd/scanning/usb-scan' },
+    { text: 'Datei- und Verzeichnis-Scan', link: '/de/sd/scanning/file-scan' },
+    { text: 'Speicher-Scan', link: '/de/sd/scanning/memory-scan' },
+    { text: 'Rootkit-Erkennung', link: '/de/sd/scanning/rootkit' },
+    { text: 'USB-Gerate-Scan', link: '/de/sd/scanning/usb-scan' },
   ] },
   { text: 'Erkennungs-Engine', collapsed: true, items: [
-    { text: 'Ubersicht', link: '/de/prx-sd/detection/' },
-    { text: 'Hash-Abgleich', link: '/de/prx-sd/detection/hash-matching' },
-    { text: 'YARA-Regeln', link: '/de/prx-sd/detection/yara-rules' },
-    { text: 'Heuristische Analyse', link: '/de/prx-sd/detection/heuristics' },
-    { text: 'Unterstutzte Dateitypen', link: '/de/prx-sd/detection/file-types' },
+    { text: 'Ubersicht', link: '/de/sd/detection/' },
+    { text: 'Hash-Abgleich', link: '/de/sd/detection/hash-matching' },
+    { text: 'YARA-Regeln', link: '/de/sd/detection/yara-rules' },
+    { text: 'Heuristische Analyse', link: '/de/sd/detection/heuristics' },
+    { text: 'Unterstutzte Dateitypen', link: '/de/sd/detection/file-types' },
   ] },
   { text: 'Echtzeitschutz', collapsed: true, items: [
-    { text: 'Dateiuberwachung', link: '/de/prx-sd/realtime/monitor' },
-    { text: 'Daemon', link: '/de/prx-sd/realtime/daemon' },
-    { text: 'Ransomware-Schutz', link: '/de/prx-sd/realtime/ransomware' },
+    { text: 'Dateiuberwachung', link: '/de/sd/realtime/monitor' },
+    { text: 'Daemon', link: '/de/sd/realtime/daemon' },
+    { text: 'Ransomware-Schutz', link: '/de/sd/realtime/ransomware' },
   ] },
   { text: 'Bedrohungsintelligenz', collapsed: true, items: [
-    { text: 'Ubersicht', link: '/de/prx-sd/signatures/' },
-    { text: 'Signaturen aktualisieren', link: '/de/prx-sd/signatures/update' },
-    { text: 'Intelligenzquellen', link: '/de/prx-sd/signatures/sources' },
-    { text: 'Hashes importieren', link: '/de/prx-sd/signatures/import' },
-    { text: 'Benutzerdefinierte YARA-Regeln', link: '/de/prx-sd/signatures/custom-rules' },
+    { text: 'Ubersicht', link: '/de/sd/signatures/' },
+    { text: 'Signaturen aktualisieren', link: '/de/sd/signatures/update' },
+    { text: 'Intelligenzquellen', link: '/de/sd/signatures/sources' },
+    { text: 'Hashes importieren', link: '/de/sd/signatures/import' },
+    { text: 'Benutzerdefinierte YARA-Regeln', link: '/de/sd/signatures/custom-rules' },
   ] },
   { text: 'Quarantane', collapsed: true, items: [
-    { text: 'Quarantane-Verwaltung', link: '/de/prx-sd/quarantine/' },
+    { text: 'Quarantane-Verwaltung', link: '/de/sd/quarantine/' },
   ] },
   { text: 'Bedrohungsreaktion', collapsed: true, items: [
-    { text: 'Automatische Behebung', link: '/de/prx-sd/remediation/' },
+    { text: 'Automatische Behebung', link: '/de/sd/remediation/' },
   ] },
   { text: 'Warnungen und Zeitplanung', collapsed: true, items: [
-    { text: 'Webhook-Warnungen', link: '/de/prx-sd/alerts/webhook' },
-    { text: 'E-Mail-Warnungen', link: '/de/prx-sd/alerts/email' },
-    { text: 'Geplante Scans', link: '/de/prx-sd/alerts/schedule' },
+    { text: 'Webhook-Warnungen', link: '/de/sd/alerts/webhook' },
+    { text: 'E-Mail-Warnungen', link: '/de/sd/alerts/email' },
+    { text: 'Geplante Scans', link: '/de/sd/alerts/schedule' },
   ] },
   { text: 'Netzwerkschutz', collapsed: true, items: [
-    { text: 'Werbung- und Malware-Blockierung', link: '/de/prx-sd/network/adblock' },
-    { text: 'DNS-Proxy', link: '/de/prx-sd/network/dns-proxy' },
+    { text: 'Werbung- und Malware-Blockierung', link: '/de/sd/network/adblock' },
+    { text: 'DNS-Proxy', link: '/de/sd/network/dns-proxy' },
   ] },
   { text: 'Konfiguration', collapsed: true, items: [
-    { text: 'Ubersicht', link: '/de/prx-sd/configuration/' },
-    { text: 'Vollstandige Referenz', link: '/de/prx-sd/configuration/reference' },
+    { text: 'Ubersicht', link: '/de/sd/configuration/' },
+    { text: 'Vollstandige Referenz', link: '/de/sd/configuration/reference' },
   ] },
   { text: 'CLI-Referenz', collapsed: true, items: [
-    { text: 'Befehlsubersicht', link: '/de/prx-sd/cli/' },
+    { text: 'Befehlsubersicht', link: '/de/sd/cli/' },
   ] },
   { text: 'Plugins (WASM)', collapsed: true, items: [
-    { text: 'Plugin-Entwicklung', link: '/de/prx-sd/plugins/' },
+    { text: 'Plugin-Entwicklung', link: '/de/sd/plugins/' },
   ] },
   { text: 'Desktop-App', collapsed: true, items: [
-    { text: 'Tauri GUI', link: '/de/prx-sd/gui/' },
+    { text: 'Tauri GUI', link: '/de/sd/gui/' },
   ] },
   { text: 'Fehlerbehebung', collapsed: true, items: [
-    { text: 'Haufige Probleme', link: '/de/prx-sd/troubleshooting/' },
+    { text: 'Haufige Probleme', link: '/de/sd/troubleshooting/' },
   ] },
 ]
 
-const prxWafSidebar: DefaultTheme.SidebarItem[] = [
+const wafSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'Erste Schritte', collapsed: false, items: [
-    { text: 'Ubersicht', link: '/de/prx-waf/' },
-    { text: 'Installation', link: '/de/prx-waf/getting-started/installation' },
-    { text: 'Schnellstart', link: '/de/prx-waf/getting-started/quickstart' },
+    { text: 'Ubersicht', link: '/de/waf/' },
+    { text: 'Installation', link: '/de/waf/getting-started/installation' },
+    { text: 'Schnellstart', link: '/de/waf/getting-started/quickstart' },
   ] },
   { text: 'Regel-Engine', collapsed: false, items: [
-    { text: 'Ubersicht', link: '/de/prx-waf/rules/' },
-    { text: 'YAML-Syntax', link: '/de/prx-waf/rules/yaml-syntax' },
-    { text: 'Eingebaute Regeln', link: '/de/prx-waf/rules/builtin-rules' },
-    { text: 'Benutzerdefinierte Regeln', link: '/de/prx-waf/rules/custom-rules' },
+    { text: 'Ubersicht', link: '/de/waf/rules/' },
+    { text: 'YAML-Syntax', link: '/de/waf/rules/yaml-syntax' },
+    { text: 'Eingebaute Regeln', link: '/de/waf/rules/builtin-rules' },
+    { text: 'Benutzerdefinierte Regeln', link: '/de/waf/rules/custom-rules' },
   ] },
   { text: 'Gateway', collapsed: true, items: [
-    { text: 'Ubersicht', link: '/de/prx-waf/gateway/' },
-    { text: 'Reverse Proxy', link: '/de/prx-waf/gateway/reverse-proxy' },
-    { text: 'SSL / TLS', link: '/de/prx-waf/gateway/ssl-tls' },
+    { text: 'Ubersicht', link: '/de/waf/gateway/' },
+    { text: 'Reverse Proxy', link: '/de/waf/gateway/reverse-proxy' },
+    { text: 'SSL / TLS', link: '/de/waf/gateway/ssl-tls' },
   ] },
   { text: 'Cluster', collapsed: true, items: [
-    { text: 'Ubersicht', link: '/de/prx-waf/cluster/' },
-    { text: 'Bereitstellung', link: '/de/prx-waf/cluster/deployment' },
+    { text: 'Ubersicht', link: '/de/waf/cluster/' },
+    { text: 'Bereitstellung', link: '/de/waf/cluster/deployment' },
   ] },
   { text: 'CrowdSec', collapsed: true, items: [
-    { text: 'Integration', link: '/de/prx-waf/crowdsec/' },
+    { text: 'Integration', link: '/de/waf/crowdsec/' },
   ] },
   { text: 'Admin-UI', collapsed: true, items: [
-    { text: 'Dashboard', link: '/de/prx-waf/admin-ui/' },
+    { text: 'Dashboard', link: '/de/waf/admin-ui/' },
   ] },
   { text: 'Konfiguration', collapsed: true, items: [
-    { text: 'Ubersicht', link: '/de/prx-waf/configuration/' },
-    { text: 'Vollstandige Referenz', link: '/de/prx-waf/configuration/reference' },
+    { text: 'Ubersicht', link: '/de/waf/configuration/' },
+    { text: 'Vollstandige Referenz', link: '/de/waf/configuration/reference' },
   ] },
   { text: 'CLI-Referenz', collapsed: true, items: [
-    { text: 'Befehlsubersicht', link: '/de/prx-waf/cli/' },
+    { text: 'Befehlsubersicht', link: '/de/waf/cli/' },
   ] },
   { text: 'Fehlerbehebung', collapsed: true, items: [
-    { text: 'Haufige Probleme', link: '/de/prx-waf/troubleshooting/' },
+    { text: 'Haufige Probleme', link: '/de/waf/troubleshooting/' },
   ] },
 ]
 
@@ -431,129 +431,128 @@ const sylvodeWebhookSidebar: DefaultTheme.SidebarItem[] = [
   ] },
 ]
 
-const prxMemorySidebar: DefaultTheme.SidebarItem[] = [
+const memorySidebar: DefaultTheme.SidebarItem[] = [
   { text: 'Erste Schritte', collapsed: false, items: [
-    { text: 'Ubersicht', link: '/de/prx-memory/' },
-    { text: 'Installation', link: '/de/prx-memory/getting-started/installation' },
-    { text: 'Schnellstart', link: '/de/prx-memory/getting-started/quickstart' },
+    { text: 'Ubersicht', link: '/de/memory/' },
+    { text: 'Installation', link: '/de/memory/getting-started/installation' },
+    { text: 'Schnellstart', link: '/de/memory/getting-started/quickstart' },
   ] },
   { text: 'Vektor-Embeddings', collapsed: false, items: [
-    { text: 'Ubersicht', link: '/de/prx-memory/embedding/' },
-    { text: 'Modelle', link: '/de/prx-memory/embedding/models' },
-    { text: 'Stapelverarbeitung', link: '/de/prx-memory/embedding/batch-processing' },
+    { text: 'Ubersicht', link: '/de/memory/embedding/' },
+    { text: 'Modelle', link: '/de/memory/embedding/models' },
+    { text: 'Stapelverarbeitung', link: '/de/memory/embedding/batch-processing' },
   ] },
   { text: 'Reranking', collapsed: true, items: [
-    { text: 'Ubersicht', link: '/de/prx-memory/reranking/' },
-    { text: 'Modelle', link: '/de/prx-memory/reranking/models' },
+    { text: 'Ubersicht', link: '/de/memory/reranking/' },
+    { text: 'Modelle', link: '/de/memory/reranking/models' },
   ] },
   { text: 'Speicher', collapsed: true, items: [
-    { text: 'Ubersicht', link: '/de/prx-memory/storage/' },
-    { text: 'SQLite', link: '/de/prx-memory/storage/sqlite' },
-    { text: 'Vektorsuche', link: '/de/prx-memory/storage/vector-search' },
+    { text: 'Ubersicht', link: '/de/memory/storage/' },
+    { text: 'SQLite', link: '/de/memory/storage/sqlite' },
+    { text: 'Vektorsuche', link: '/de/memory/storage/vector-search' },
   ] },
   { text: 'MCP-Protokoll', collapsed: true, items: [
-    { text: 'Integration', link: '/de/prx-memory/mcp/' },
+    { text: 'Integration', link: '/de/memory/mcp/' },
   ] },
   { text: 'API-Referenz', collapsed: true, items: [
-    { text: 'Rust API', link: '/de/prx-memory/api/' },
+    { text: 'Rust API', link: '/de/memory/api/' },
   ] },
   { text: 'Konfiguration', collapsed: true, items: [
-    { text: 'Referenz', link: '/de/prx-memory/configuration/' },
+    { text: 'Referenz', link: '/de/memory/configuration/' },
   ] },
   { text: 'Fehlerbehebung', collapsed: true, items: [
-    { text: 'Haufige Probleme', link: '/de/prx-memory/troubleshooting/' },
+    { text: 'Haufige Probleme', link: '/de/memory/troubleshooting/' },
   ] },
 ]
 
-const prxEmailSidebar: DefaultTheme.SidebarItem[] = [
+const emailSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'Erste Schritte', collapsed: false, items: [
-    { text: 'Ubersicht', link: '/de/prx-email/' },
-    { text: 'Installation', link: '/de/prx-email/getting-started/installation' },
-    { text: 'Schnellstart', link: '/de/prx-email/getting-started/quickstart' },
+    { text: 'Ubersicht', link: '/de/email/' },
+    { text: 'Installation', link: '/de/email/getting-started/installation' },
+    { text: 'Schnellstart', link: '/de/email/getting-started/quickstart' },
   ] },
   { text: 'E-Mail-Konten', collapsed: false, items: [
-    { text: 'Ubersicht', link: '/de/prx-email/accounts/' },
-    { text: 'IMAP', link: '/de/prx-email/accounts/imap' },
-    { text: 'SMTP', link: '/de/prx-email/accounts/smtp' },
-    { text: 'OAuth', link: '/de/prx-email/accounts/oauth' },
+    { text: 'Ubersicht', link: '/de/email/accounts/' },
+    { text: 'IMAP', link: '/de/email/accounts/imap' },
+    { text: 'SMTP', link: '/de/email/accounts/smtp' },
+    { text: 'OAuth', link: '/de/email/accounts/oauth' },
   ] },
   { text: 'Speicher', collapsed: true, items: [
-    { text: 'SQLite', link: '/de/prx-email/storage/' },
+    { text: 'SQLite', link: '/de/email/storage/' },
   ] },
   { text: 'Plugins', collapsed: true, items: [
-    { text: 'WASM-Plugins', link: '/de/prx-email/plugins/' },
+    { text: 'WASM-Plugins', link: '/de/email/plugins/' },
   ] },
   { text: 'Konfiguration', collapsed: true, items: [
-    { text: 'Referenz', link: '/de/prx-email/configuration/' },
+    { text: 'Referenz', link: '/de/email/configuration/' },
   ] },
   { text: 'Fehlerbehebung', collapsed: true, items: [
-    { text: 'Haufige Probleme', link: '/de/prx-email/troubleshooting/' },
+    { text: 'Haufige Probleme', link: '/de/email/troubleshooting/' },
   ] },
 ]
 
-const fenfaSidebar: DefaultTheme.SidebarItem[] = [
+const distSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'Erste Schritte', collapsed: false, items: [
-    { text: 'Ubersicht', link: '/de/fenfa/' },
-    { text: 'Installation', link: '/de/fenfa/getting-started/installation' },
-    { text: 'Schnellstart', link: '/de/fenfa/getting-started/quickstart' },
+    { text: 'Ubersicht', link: '/de/dist/' },
+    { text: 'Installation', link: '/de/dist/getting-started/installation' },
+    { text: 'Schnellstart', link: '/de/dist/getting-started/quickstart' },
   ] },
   { text: 'Produktverwaltung', collapsed: false, items: [
-    { text: 'Ubersicht', link: '/de/fenfa/products/' },
-    { text: 'Varianten', link: '/de/fenfa/products/variants' },
-    { text: 'Veroffentlichungen', link: '/de/fenfa/products/releases' },
+    { text: 'Ubersicht', link: '/de/dist/products/' },
+    { text: 'Varianten', link: '/de/dist/products/variants' },
+    { text: 'Veroffentlichungen', link: '/de/dist/products/releases' },
   ] },
   { text: 'App-Verteilung', collapsed: false, items: [
-    { text: 'Ubersicht', link: '/de/fenfa/distribution/' },
-    { text: 'iOS', link: '/de/fenfa/distribution/ios' },
-    { text: 'Android', link: '/de/fenfa/distribution/android' },
-    { text: 'Desktop', link: '/de/fenfa/distribution/desktop' },
+    { text: 'Ubersicht', link: '/de/dist/distribution/' },
+    { text: 'iOS', link: '/de/dist/distribution/ios' },
+    { text: 'Android', link: '/de/dist/distribution/android' },
+    { text: 'Desktop', link: '/de/dist/distribution/desktop' },
   ] },
   { text: 'API', collapsed: true, items: [
-    { text: 'Ubersicht', link: '/de/fenfa/api/' },
-    { text: 'Upload-API', link: '/de/fenfa/api/upload' },
-    { text: 'Admin-API', link: '/de/fenfa/api/admin' },
+    { text: 'Ubersicht', link: '/de/dist/api/' },
+    { text: 'Upload-API', link: '/de/dist/api/upload' },
+    { text: 'Admin-API', link: '/de/dist/api/admin' },
   ] },
   { text: 'Bereitstellung', collapsed: true, items: [
-    { text: 'Docker', link: '/de/fenfa/deployment/docker' },
-    { text: 'Produktion', link: '/de/fenfa/deployment/production' },
+    { text: 'Docker', link: '/de/dist/deployment/docker' },
+    { text: 'Produktion', link: '/de/dist/deployment/production' },
   ] },
   { text: 'Konfiguration', collapsed: true, items: [
-    { text: 'Referenz', link: '/de/fenfa/configuration/' },
+    { text: 'Referenz', link: '/de/dist/configuration/' },
   ] },
   { text: 'Fehlerbehebung', collapsed: true, items: [
-    { text: 'Haufige Probleme', link: '/de/fenfa/troubleshooting/' },
+    { text: 'Haufige Probleme', link: '/de/dist/troubleshooting/' },
   ] },
+]
+
+const tensvodeSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: 'Tensvode',
+    collapsed: false,
+    items: [
+      { text: 'Overview', link: '/de/tensvode/' },
+      { text: 'Installation', link: '/de/tensvode/installation' },
+      { text: 'CLI & Server', link: '/de/tensvode/cli-and-server' },
+    ],
+  },
 ]
 
 const nav: DefaultTheme.NavItem[] = [
-  { text: 'PRX', items: [
-    { text: 'Erste Schritte', link: '/de/prx/' },
-    { text: 'Kanale', link: '/de/prx/channels/' },
-    { text: 'Anbieter', link: '/de/prx/providers/' },
-    { text: 'Werkzeuge', link: '/de/prx/tools/' },
-    { text: 'Konfiguration', link: '/de/prx/config/' },
-  ] },
-  { text: 'PRX-SD', items: [
-    { text: 'Erste Schritte', link: '/de/prx-sd/' },
-    { text: 'Scannen', link: '/de/prx-sd/scanning/file-scan' },
-    { text: 'Erkennungs-Engine', link: '/de/prx-sd/detection/' },
-    { text: 'Bedrohungsintelligenz', link: '/de/prx-sd/signatures/' },
-    { text: 'Konfiguration', link: '/de/prx-sd/configuration/' },
-  ] },
-  { text: 'PRX-WAF', items: [
-    { text: 'Erste Schritte', link: '/de/prx-waf/' },
-    { text: 'Regel-Engine', link: '/de/prx-waf/rules/' },
-    { text: 'Gateway', link: '/de/prx-waf/gateway/' },
-    { text: 'Cluster', link: '/de/prx-waf/cluster/' },
-    { text: 'Konfiguration', link: '/de/prx-waf/configuration/' },
-  ] },
-  { text: 'Mehr', items: [
-    { text: 'Sylvode', link: '/de/sylvode/' },
-    { text: 'Sylvode Webhook', link: '/de/sylvode-webhook/' },
-    { text: 'PRX-Memory', link: '/de/prx-memory/' },
-    { text: 'PRX-Email', link: '/de/prx-email/' },
-    { text: 'Fenfa', link: '/de/fenfa/' },
-  ] },
+  { text: 'Sylvode', link: '/de/sylvode/' },
+  { text: 'PRX', link: '/de/prx/' },
+  { text: 'WAF', link: '/de/waf/' },
+  { text: 'SD', link: '/de/sd/' },
+  { text: 'Tensvode', link: '/de/tensvode/' },
+  { text: 'Dist', link: '/de/dist/' },
+  {
+    text: 'Mehr',
+    items: [
+      { text: 'Memory', link: '/de/memory/' },
+      { text: 'Email', link: '/de/email/' },
+      { text: 'Sylvode Runner', link: '/de/sylvode-webhook/' },
+      { text: 'sylvode.org', link: 'https://sylvode.org/' },
+    ],
+  },
 ]
 
 export const deConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
@@ -561,16 +560,17 @@ export const deConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
     nav,
     sidebar: {
       '/de/prx/': prxSidebar,
-      '/de/prx-sd/': prxSdSidebar,
-      '/de/prx-waf/': prxWafSidebar,
+      '/de/sd/': sdSidebar,
+      '/de/waf/': wafSidebar,
       '/de/sylvode/': sylvodeSidebar,
       '/de/sylvode-webhook/': sylvodeWebhookSidebar,
-      '/de/prx-memory/': prxMemorySidebar,
-      '/de/prx-email/': prxEmailSidebar,
-      '/de/fenfa/': fenfaSidebar,
+      '/de/memory/': memorySidebar,
+      '/de/email/': emailSidebar,
+      '/de/tensvode/': tensvodeSidebar,
+      '/de/dist/': distSidebar,
     },
     editLink: {
-      pattern: 'https://github.com/openprx/docs/edit/main/site/:path',
+      pattern: 'https://github.com/sylvode/docs/edit/main/site/:path',
       text: 'Diese Seite auf GitHub bearbeiten',
     },
     lastUpdated: {

@@ -172,7 +172,7 @@ backend = "wasm"
 engine = "wasmtime"
 
 # .wasm მოდულების შემცველი დირექტორია.
-module_path = "~/.local/share/openprx/wasm/"
+module_path = "~/.local/share/prx/wasm/"
 
 # WASM მოდულებისთვის მინიჭებული WASI შესაძლებლობები.
 [runtime.wasm.capabilities]

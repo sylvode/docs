@@ -17,7 +17,7 @@ PRX enthalt auch visionsbezogene Werkzeuge (`screenshot`, `image`, `image_info`)
 [browser]
 enabled = true
 backend = "agent_browser"       # "agent_browser" | "rust_native" | "computer_use"
-allowed_domains = ["github.com", "docs.rs", "*.openprx.dev", "stackoverflow.com"]
+allowed_domains = ["github.com", "docs.rs", "*.sylvode.org", "stackoverflow.com"]
 session_name = "default"        # Benannte Browser-Sitzung fur persistenten Zustand
 ```
 
@@ -34,7 +34,7 @@ session_name = "default"        # Benannte Browser-Sitzung fur persistenten Zust
 Die `allowed_domains`-Liste steuert, auf welche Domains der Browser zugreifen kann. Domain-Matching unterstutzt:
 
 - **Exakte Ubereinstimmung**: `"github.com"` stimmt nur mit `github.com` uberein
-- **Subdomain-Platzhalter**: `"*.openprx.dev"` stimmt mit `docs.openprx.dev`, `api.openprx.dev` usw. uberein
+- **Subdomain-Platzhalter**: `"*.sylvode.org"` stimmt mit `docs.sylvode.org`, `api.sylvode.org` usw. uberein
 - **Kein Platzhalter**: Eine leere Liste blockiert jegliche Browser-Navigation
 
 ```toml
@@ -45,7 +45,7 @@ allowed_domains = [
   "docs.rs",
   "crates.io",
   "stackoverflow.com",
-  "*.openprx.dev"
+  "*.sylvode.org"
 ]
 ```
 
@@ -62,7 +62,7 @@ Das Haupt-`browser`-Werkzeug unterstutzt mehrere Aktionen fur komplexe Web-Workf
   "name": "browser",
   "arguments": {
     "action": "navigate",
-    "url": "https://github.com/openprx/prx"
+    "url": "https://github.com/sylvode/prx"
   }
 }
 ```

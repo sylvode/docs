@@ -128,13 +128,13 @@ graph TB
 ## 빠른 설치
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 또는 Cargo로 설치:
 
 ```bash
-cargo install openprx
+cargo install prx
 ```
 
 그런 다음 온보딩 마법사를 실행합니다:
@@ -165,5 +165,5 @@ Docker 및 소스 빌드를 포함한 모든 설치 방법은 [설치 가이드]
 
 - **라이선스:** MIT OR Apache-2.0
 - **언어:** Rust (2024 에디션)
-- **저장소:** [github.com/openprx/prx](https://github.com/openprx/prx)
+- **저장소:** [github.com/sylvode/prx](https://github.com/sylvode/prx)
 - **최소 Rust 버전:** 1.92.0

@@ -244,7 +244,7 @@ HTTP 요청, 웹 검색, 웹 페치, MCP 프로토콜 통합입니다.
 # ── 브라우저 도구 ──────────────────────────────────────────────
 [browser]
 enabled = true
-allowed_domains = ["github.com", "stackoverflow.com", "*.openprx.dev"]
+allowed_domains = ["github.com", "stackoverflow.com", "*.sylvode.org"]
 backend = "agent_browser"   # "agent_browser" | "rust_native" | "computer_use"
 
 # ── HTTP 요청 도구 ─────────────────────────────────────────────

@@ -1,6 +1,6 @@
 ---
 layout: page
-title: OpenPRX — ღია ინფრასტრუქტურა AI ეპოქისთვის
+title: Sylvode — ღია ინფრასტრუქტურა AI ეპოქისთვის
 ---
 
 <HomePage />

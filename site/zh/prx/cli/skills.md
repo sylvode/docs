@@ -1,6 +1,6 @@
 ---
 title: prx skills — 技能管理
-description: 管理 OpenPRX 用户自定义技能，支持从 Git 仓库或本地路径安装。
+description: 管理 PRX 用户自定义技能，支持从 Git 仓库或本地路径安装。
 ---
 
 # prx skills
@@ -48,13 +48,13 @@ prx skills install <SOURCE>
 #### 从 HTTPS Git 仓库安装
 
 ```bash
-prx skills install https://github.com/openprx/skill-web-search.git
+prx skills install https://github.com/sylvode/skill-web-search.git
 ```
 
 #### 从 SSH Git 仓库安装
 
 ```bash
-prx skills install git@github.com:openprx/skill-code-review.git
+prx skills install git@github.com:prx/skill-code-review.git
 ```
 
 #### 从本地路径安装

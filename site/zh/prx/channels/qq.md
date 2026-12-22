@@ -38,7 +38,7 @@ QQ 渠道基于腾讯 QQ 开放平台官方 Bot API 实现，通过 WebSocket �
 
 ### 2. 编辑配置
 
-在 `~/.config/openprx/config.toml` 中添加：
+在 `~/.config/prx/config.toml` 中添加：
 
 ```toml
 [channels_config.qq]
@@ -54,9 +54,9 @@ intents = ["guild_messages", "direct_messages", "group_messages"]
 也可以通过环境变量设置凭据：
 
 ```bash
-export OPENPRX_QQ_APP_ID="102012345"
-export OPENPRX_QQ_TOKEN="your-bot-token-here"
-export OPENPRX_QQ_APP_SECRET="your-app-secret"
+export PRX_QQ_APP_ID="102012345"
+export PRX_QQ_TOKEN="your-bot-token-here"
+export PRX_QQ_APP_SECRET="your-app-secret"
 ```
 
 ### 3. 验证

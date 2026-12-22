@@ -66,7 +66,7 @@ prx doctor
 ## 도움 받기
 
 - 자세한 진단 절차는 [진단](./diagnostics) 페이지를 참조하세요
-- GitHub에서 이슈 열기: `https://github.com/openprx/prx/issues`
+- GitHub에서 이슈 열기: `https://github.com/sylvode/prx/issues`
 - 실시간 도움을 위해 커뮤니티 Discord에 참여하세요
 
 ## 관련 페이지

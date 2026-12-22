@@ -16,18 +16,18 @@ Sylvode Webhook ვრცელდება რელიზის არქი�
 - `macos-amd64`
 - `macos-arm64`
 
-თითოეული არქივი შეიცავს როგორც `sylvode-webhook`, ისე `openpr-webhook` შესრულებად ფაილს. იგივე არქივი ასევე ქვეყნდება `openpr-webhook-<platform>.tar.gz` სახელით, საკუთარი `.sha256`-ით. ჩამოტვირთეთ [რელიზების გვერდიდან](https://github.com/openprx/openpr-webhook/releases).
+თითოეული არქივი შეიცავს როგორც `sylvode-webhook`, ისე `openpr-webhook` შესრულებად ფაილს. იგივე არქივი ასევე ქვეყნდება `openpr-webhook-<platform>.tar.gz` სახელით, საკუთარი `.sha256`-ით. ჩამოტვირთეთ [რელიზების გვერდიდან](https://github.com/sylvode/sylvode/releases).
 
 ## კონტეინერის იმიჯი
 
 ```bash
 docker run -v ./config.toml:/etc/sylvode-webhook/config.toml:ro -p 9090:9090 \
-  ghcr.io/openprx/sylvode-webhook:latest
+  ghcr.io/sylvode/sylvode-webhook:latest
 ```
 
-იმიჯი უშვებს `/app/sylvode-webhook /etc/sylvode-webhook/config.toml`-ს არა-root მომხმარებლით და ხსნის პორტ `9090`-ს; თქვენს კონფიგურაციაში `listen` მისამართმა სწორედ ეს პორტი უნდა გამოიყენოს და `0.0.0.0`-ზე უნდა იყოს მიბმული, რათა კონტეინერის გარედან იყოს ხელმისაწვდომი. იმიჯი ასევე შეიცავს `/app/openpr-webhook`-ს და ქვეყნდება ძველი სახელითაც `ghcr.io/openprx/openpr-webhook`, იმავე digest-ით. `ENTRYPOINT` არ არის, ამიტომ compose-ის `command` მთელ გაშვების ბრძანებას ანაცვლებს.
+იმიჯი უშვებს `/app/sylvode-webhook /etc/sylvode-webhook/config.toml`-ს არა-root მომხმარებლით და ხსნის პორტ `9090`-ს; თქვენს კონფიგურაციაში `listen` მისამართმა სწორედ ეს პორტი უნდა გამოიყენოს და `0.0.0.0`-ზე უნდა იყოს მიბმული, რათა კონტეინერის გარედან იყოს ხელმისაწვდომი. იმიჯი ასევე შეიცავს `/app/openpr-webhook`-ს და ქვეყნდება ძველი სახელითაც `ghcr.io/sylvode/openpr-webhook`, იმავე digest-ით. `ENTRYPOINT` არ არის, ამიტომ compose-ის `command` მთელ გაშვების ბრძანებას ანაცვლებს.
 
-Sylvode-ს რეპოზიტორიის `docker-compose.yml` ამ სერვისს მოიცავს `webhook` სახელით, compose-ის არასავალდებულო პროფილში `connectors`. ის იყენებს იმიჯს `${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/openprx/sylvode-webhook:latest}`, უშვებს `/app/sylvode-webhook /etc/sylvode-webhook/config.toml`-ს, `SYLVODE_WEBHOOK_CONFIG`-ით დასახელებულ ფაილს (ნაგულისხმევად `./config/sylvode-webhook.example.toml`) მხოლოდ წასაკითხად ამონტაჟებს `/etc/sylvode-webhook/config.toml`-ზე და ქვეყნდება `${SYLVODE_BIND_HOST:-127.0.0.1}:${SYLVODE_WEBHOOK_PORT:-9090}`-ზე:
+Sylvode-ს რეპოზიტორიის `docker-compose.yml` ამ სერვისს მოიცავს `webhook` სახელით, compose-ის არასავალდებულო პროფილში `connectors`. ის იყენებს იმიჯს `${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/sylvode/sylvode-webhook:latest}`, უშვებს `/app/sylvode-webhook /etc/sylvode-webhook/config.toml`-ს, `SYLVODE_WEBHOOK_CONFIG`-ით დასახელებულ ფაილს (ნაგულისხმევად `./config/sylvode-webhook.example.toml`) მხოლოდ წასაკითხად ამონტაჟებს `/etc/sylvode-webhook/config.toml`-ზე და ქვეყნდება `${SYLVODE_BIND_HOST:-127.0.0.1}:${SYLVODE_WEBHOOK_PORT:-9090}`-ზე:
 
 ```bash
 docker compose --profile connectors up -d webhook
@@ -40,7 +40,7 @@ docker compose --profile connectors up -d webhook
 დააკლონეთ რეპოზიტორია და ააწყეთ release რეჟიმში:
 
 ```bash
-git clone https://github.com/openprx/openpr-webhook.git
+git clone https://github.com/sylvode/sylvode.git
 cd openpr-webhook
 cargo build --release
 ```

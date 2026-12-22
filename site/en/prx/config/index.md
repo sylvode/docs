@@ -12,17 +12,17 @@ PRX uses a TOML-based configuration system with hot-reload support. All settings
 The primary configuration file is:
 
 ```
-~/.openprx/config.toml
+~/.prx/config.toml
 ```
 
 PRX resolves the configuration directory in the following order:
 
-1. `OPENPRX_CONFIG_DIR` environment variable (if set)
-2. `OPENPRX_WORKSPACE` environment variable (if set)
-3. Active workspace marker (`~/.openprx/active_workspace.toml`)
-4. `~/.openprx/` (default)
+1. `PRX_CONFIG_DIR` environment variable (if set)
+2. `PRX_WORKSPACE` environment variable (if set)
+3. Active workspace marker (`~/.prx/active_workspace.toml`)
+4. `~/.prx/` (default)
 
-The workspace directory (where memory, sessions, and data are stored) defaults to `~/.openprx/workspace/`.
+The workspace directory (where memory, sessions, and data are stored) defaults to `~/.prx/workspace/`.
 
 ## TOML Format
 
@@ -86,7 +86,7 @@ See [Configuration Reference](/en/prx/config/reference) for the full field-by-fi
 For complex deployments, PRX supports splitting configuration into fragment files under a `config.d/` directory next to `config.toml`:
 
 ```
-~/.openprx/
+~/.prx/
   config.toml          # Main config (top-level + overrides)
   config.d/
     channels.toml      # [channels_config] section
@@ -128,7 +128,7 @@ prx config reload
 
 ### Direct Editing
 
-Open `~/.openprx/config.toml` in any text editor. Changes are detected automatically by the file watcher and applied within 1 second (see [Hot Reload](/en/prx/config/hot-reload)).
+Open `~/.prx/config.toml` in any text editor. Changes are detected automatically by the file watcher and applied within 1 second (see [Hot Reload](/en/prx/config/hot-reload)).
 
 ### Schema Export
 

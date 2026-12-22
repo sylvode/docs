@@ -18,7 +18,7 @@ The secrets system:
 
 ## Storage
 
-Secrets are stocke dans an encrypted file at `~/.local/share/openprx/secrets.enc`. La cle de chiffrement est derivee de:
+Secrets are stocke dans an encrypted file at `~/.local/share/prx/secrets.enc`. La cle de chiffrement est derivee de:
 
 1. System keyring (preferred, when available)
 2. Master password (interactive prompt)
@@ -28,7 +28,7 @@ Secrets are stocke dans an encrypted file at `~/.local/share/openprx/secrets.enc
 
 ```toml
 [security.secrets]
-store_path = "~/.local/share/openprx/secrets.enc"
+store_path = "~/.local/share/prx/secrets.enc"
 key_derivation = "argon2id"
 auto_rotate_days = 90
 ```

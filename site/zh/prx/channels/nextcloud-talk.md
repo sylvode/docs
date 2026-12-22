@@ -28,7 +28,7 @@ description: 将 PRX 连接到 Nextcloud Talk 协作平台
 
 ### 2. 编辑配置
 
-在 `~/.config/openprx/config.toml` 中添加：
+在 `~/.config/prx/config.toml` 中添加：
 
 ```toml
 [channels_config.nextcloud_talk]
@@ -56,7 +56,7 @@ prx channel doctor nextcloud_talk
 | `mention_only` | bool | `false` | 在群聊中是否只响应 @提及 |
 
 ::: tip 环境变量
-`webhook_secret` 也可以通过环境变量 `OPENPRX_NEXTCLOUD_TALK_WEBHOOK_SECRET` 设置。
+`webhook_secret` 也可以通过环境变量 `PRX_NEXTCLOUD_TALK_WEBHOOK_SECRET` 设置。
 :::
 
 ## 功能特性

@@ -74,13 +74,13 @@ Copilot プロバイダーは VS Code の Copilot 拡張機能と同じ OAuth �
 1. **デバイスコードリクエスト**: PRX が GitHub にデバイスコードをリクエスト
 2. **ユーザー認証**: `github.com/login/device` にアクセスしてコードを入力
 3. **トークン交換**: GitHub OAuth トークンが短期の Copilot API キーに交換
-4. **自動キャッシング**: トークンは `~/.config/openprx/copilot/` にセキュアなファイルパーミッション（0600）で保存
+4. **自動キャッシング**: トークンは `~/.config/prx/copilot/` にセキュアなファイルパーミッション（0600）で保存
 5. **自動更新**: 期限切れの Copilot API キーは再認証なしで自動的に再交換
 
 ### セキュアなトークン保存
 
 トークンは厳格なセキュリティで保存されます:
-- ディレクトリ: `~/.config/openprx/copilot/`（パーミッション 0700）
+- ディレクトリ: `~/.config/prx/copilot/`（パーミッション 0700）
 - ファイル: `access-token` と `api-key.json`（パーミッション 0600）
 - 非 Unix プラットフォームでは、標準的なファイル作成が使用されます
 

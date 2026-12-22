@@ -50,7 +50,7 @@ flush_interval_secs = 60
 
 # 재시작 간 비용 데이터를 유지합니다.
 persist = true
-persist_path = "~/.local/share/openprx/cost.db"
+persist_path = "~/.local/share/prx/cost.db"
 ```
 
 ### 예산 한도

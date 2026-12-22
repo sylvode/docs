@@ -11,22 +11,28 @@ import { ruConfig } from './locales/ru'
 import { kaConfig } from './locales/ka'
 
 export default defineConfig({
-  title: 'OpenPRX Docs',
-  description: 'Documentation for the OpenPRX ecosystem',
+  title: 'Sylvode Docs',
+  description: 'Official documentation for Sylvode open-source projects',
 
   head: [
     ['link', { rel: 'icon', href: '/favicon.svg' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
-    ['link', { href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap', rel: 'stylesheet' }],
-    ['meta', { name: 'theme-color', content: '#6366F1' }],
+    ['link', { href: 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap', rel: 'stylesheet' }],
+    ['meta', { name: 'theme-color', content: '#1f6b45' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:site_name', content: 'OpenPRX Docs' }],
+    ['meta', { property: 'og:site_name', content: 'Sylvode Docs' }],
   ],
 
   cleanUrls: true,
   lastUpdated: true,
   ignoreDeadLinks: true,
+
+  // VitePress ignores directories named "dist" when scanning source markdown.
+  // Keep Dist documentation under `<locale>/dist-docs/` on disk and publish at `/<locale>/dist/`.
+  rewrites(id: string) {
+    return id.replace(/^([^/]+)\/dist-docs\//, '$1/dist/')
+  },
 
   markdown: {
     theme: {
@@ -38,10 +44,10 @@ export default defineConfig({
 
   themeConfig: {
     logo: '/logo.svg',
-    siteTitle: 'OpenPRX',
+    siteTitle: 'Sylvode Docs',
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/openprx' },
+      { icon: 'github', link: 'https://github.com/sylvode' },
     ],
 
     search: {
@@ -144,7 +150,7 @@ export default defineConfig({
 
     footer: {
       message: 'Released under the Apache-2.0 License.',
-      copyright: 'Copyright © 2026 OpenPRX',
+      copyright: 'Copyright © 2026 Sylvode',
     },
   },
 

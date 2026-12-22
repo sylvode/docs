@@ -194,7 +194,7 @@ tunnel_reconnect_backoff_max_secs = 120  # Max backoff
 2. **არ არის გამოწერილი.** Webhook-მა უნდა გამოიწეროს მოვლენა, გამოწერა კი მხოლოდ ამ მოვლენებისაა შესაძლებელი: `issue.created`, `issue.updated`, `issue.assigned`, `issue.deleted`, `issue.state_changed`, `comment.created`, `comment.updated`, `comment.deleted`, `label.added`, `label.removed`, `sprint.started`, `sprint.completed`, `ai.task_completed`, `ai.task_failed`.
 3. **ჩავარდნილი მიწოდება.** მიწოდებები არ მეორდება. Sylvode თითოეულ მიწოდებას აღრიცხავს მისი პასუხის სტატუსითა და შეცდომით; ჩამოთვალეთ ისინი `GET /api/v1/workspaces/{workspace_id}/webhooks/{webhook_id}/deliveries`-ით.
 
-### OpenClaw/OpenPRX/Custom აგენტის შესრულების შეცდომები
+### OpenClaw/Sylvode/Custom აგენტის შესრულების შეცდომები
 
 **სიმპტომი:** შედეგი შეიცავს `exec_error: ...`-ს, `error: ...`-ს ან `custom_error: ...`-ს.
 
@@ -203,7 +203,7 @@ tunnel_reconnect_backoff_max_secs = 120  # Max backoff
 1. **ბინარული ვერ მოიძებნა.** შეამოწმეთ, რომ `command` არსებობს და შესრულებადია. `command` უნდა იყოს ერთი შესრულებადი ფაილი; ჰარებიანი მნიშვნელობა, როგორიცაა `openclaw message send`, ერთ ფაილის სახელად იძებნება და ჩავარდება.
 2. **წვდომა აკრძალულია.** sylvode-webhook პროცესს შესრულების უფლება უნდა ჰქონდეს.
 3. **ვადის ამოწურვა.** ეს ბრძანებები ჩერდება `runtime.http_timeout_secs`-ის ან 60 წამის შემდეგ, იმის მიხედვით, რომელი მეტია.
-4. **არანულოვანი დასრულების კოდი.** `openclaw`-ისა და `openprx`-ისთვის შედეგია `error: <stderr>`. `custom` აგენტი თავის stdout-ს აბრუნებს დასრულების კოდის მიუხედავად.
+4. **არანულოვანი დასრულების კოდი.** `openclaw`-ისა და `sylvode`-ისთვის შედეგია `error: <stderr>`. `custom` აგენტი თავის stdout-ს აბრუნებს დასრულების კოდის მიუხედავად.
 
 **დიაგნოსტიკა:**
 

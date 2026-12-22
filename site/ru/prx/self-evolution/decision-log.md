@@ -55,14 +55,14 @@ description: Журналирование решений в циклах сам�
 [self_evolution.decision_log]
 enabled = true
 storage = "file"                # "file" или "database"
-path = "~/.local/share/openprx/decisions/"
+path = "~/.local/share/prx/decisions/"
 format = "jsonl"                # "jsonl" или "json" (с форматированием)
 retention_days = 180            # автоудаление записей старше 180 дней
 max_entries = 10000             # максимум записей до ротации
 
 [self_evolution.decision_log.database]
 backend = "sqlite"
-path = "~/.local/share/openprx/decisions.db"
+path = "~/.local/share/prx/decisions.db"
 ```
 
 ## Справочник конфигурации
@@ -71,7 +71,7 @@ path = "~/.local/share/openprx/decisions.db"
 |------|-----|--------------|----------|
 | `enabled` | `bool` | `true` | Включить или отключить журналирование решений |
 | `storage` | `String` | `"file"` | Бэкенд хранения: `"file"` или `"database"` |
-| `path` | `String` | `"~/.local/share/openprx/decisions/"` | Каталог для файлов журнала (файловый режим) |
+| `path` | `String` | `"~/.local/share/prx/decisions/"` | Каталог для файлов журнала (файловый режим) |
 | `format` | `String` | `"jsonl"` | Формат файла: `"jsonl"` (компактный) или `"json"` (читаемый) |
 | `retention_days` | `u64` | `180` | Автоудаление записей старше N дней. 0 = хранить вечно |
 | `max_entries` | `usize` | `10000` | Максимум записей на файл до ротации |

@@ -11,17 +11,17 @@ PRX читает переменные окружения для API-ключей
 
 | Переменная | По умолчанию | Описание |
 |------------|--------------|----------|
-| `OPENPRX_CONFIG_DIR` | `~/.openprx` | Переопределение каталога конфигурации. PRX ищет `config.toml` и `config.d/` внутри этого каталога |
-| `OPENPRX_WORKSPACE` | `~/.openprx/workspace` | Переопределение каталога рабочей области (память, сессии, данные) |
+| `PRX_CONFIG_DIR` | `~/.prx` | Переопределение каталога конфигурации. PRX ищет `config.toml` и `config.d/` внутри этого каталога |
+| `PRX_WORKSPACE` | `~/.prx/workspace` | Переопределение каталога рабочей области (память, сессии, данные) |
 
-Когда `OPENPRX_CONFIG_DIR` задана, она имеет приоритет над `OPENPRX_WORKSPACE` и маркером активной рабочей области.
+Когда `PRX_CONFIG_DIR` задана, она имеет приоритет над `PRX_WORKSPACE` и маркером активной рабочей области.
 
 Порядок определения каталога конфигурации:
 
-1. `OPENPRX_CONFIG_DIR` (наивысший приоритет)
-2. `OPENPRX_WORKSPACE`
-3. Маркер активной рабочей области (`~/.openprx/active_workspace.toml`)
-4. `~/.openprx/` (по умолчанию)
+1. `PRX_CONFIG_DIR` (наивысший приоритет)
+2. `PRX_WORKSPACE`
+3. Маркер активной рабочей области (`~/.prx/active_workspace.toml`)
+4. `~/.prx/` (по умолчанию)
 
 ## API-ключи провайдеров
 
@@ -99,10 +99,10 @@ PRX читает переменные окружения для API-ключей
 
 | Переменная | Описание |
 |------------|----------|
-| `OPENPRX_VERSION` | Переопределение строки отображаемой версии |
-| `OPENPRX_AUTOSTART_CHANNELS` | Установите в `"1"` для автоматического запуска слушателей каналов при загрузке |
-| `OPENPRX_EVOLUTION_CONFIG` | Переопределение пути к конфигурации эволюции |
-| `OPENPRX_EVOLUTION_DEBUG_RAW` | Включение необработанного отладочного логирования эволюции |
+| `PRX_VERSION` | Переопределение строки отображаемой версии |
+| `PRX_AUTOSTART_CHANNELS` | Установите в `"1"` для автоматического запуска слушателей каналов при загрузке |
+| `PRX_EVOLUTION_CONFIG` | Переопределение пути к конфигурации эволюции |
+| `PRX_EVOLUTION_DEBUG_RAW` | Включение необработанного отладочного логирования эволюции |
 
 ## Подстановка переменных в конфигурации
 
@@ -123,7 +123,7 @@ default_model = "anthropic/claude-sonnet-4-6"
 Генерация `config.toml` из шаблона с помощью `envsubst` или аналогичного инструмента:
 
 ```bash
-envsubst < config.toml.template > ~/.openprx/config.toml
+envsubst < config.toml.template > ~/.prx/config.toml
 ```
 
 ### 3. Использование разделённой конфигурации с секретами
@@ -132,7 +132,7 @@ envsubst < config.toml.template > ~/.openprx/config.toml
 
 ```bash
 # Генерация фрагмента секретов
-cat > ~/.openprx/config.d/secrets.toml << EOF
+cat > ~/.prx/config.d/secrets.toml << EOF
 api_key = "$ANTHROPIC_API_KEY"
 
 [channels_config.telegram]
@@ -150,8 +150,8 @@ PRX не загружает файлы `.env` автоматически. Есл
 
 ```ini
 [Service]
-EnvironmentFile=/opt/openprx/.env
-ExecStart=/usr/local/bin/openprx
+EnvironmentFile=/opt/prx/.env
+ExecStart=/usr/local/bin/prx
 ```
 
 ### С обёрткой оболочки
@@ -161,9 +161,9 @@ ExecStart=/usr/local/bin/openprx
 ```bash
 #!/bin/bash
 set -a
-source /opt/openprx/.env
+source /opt/prx/.env
 set +a
-exec openprx
+exec prx
 ```
 
 ### С direnv
@@ -182,4 +182,4 @@ export TELEGRAM_BOT_TOKEN="123456:ABC-DEF..."
 - Подсистема `[secrets]` PRX шифрует чувствительные поля в `config.toml` с помощью ChaCha20-Poly1305. Включите её через `[secrets] encrypt = true` (включена по умолчанию).
 - `.dockerignore`, поставляемый с PRX, исключает файлы `.env` и `.env.*` из сборок контейнеров.
 - Журналы аудита автоматически маскируют API-ключи и токены.
-- При использовании `OPENPRX_CONFIG_DIR` для указания на общий каталог убедитесь в корректности прав доступа к файлам (`chmod 600 config.toml`).
+- При использовании `PRX_CONFIG_DIR` для указания на общий каталог убедитесь в корректности прав доступа к файлам (`chmod 600 config.toml`).

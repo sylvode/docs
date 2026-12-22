@@ -87,7 +87,7 @@ enabled = true
 
 # 持久化后端: "memory" | "sqlite" | "postgres"
 store = "sqlite"
-store_path = "~/.local/share/openprx/cost.db"
+store_path = "~/.local/share/prx/cost.db"
 
 # 价格表（默认使用内置价格，可覆盖）
 [observability.cost.pricing]

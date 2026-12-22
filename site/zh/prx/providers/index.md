@@ -30,7 +30,7 @@ PRX 的 `ProviderCapabilities` 结构体统一声明 `native_tool_calling` 和 `
 
 ## 快速配置
 
-在 `~/.openprx/config.toml` 中设置默认提供商和模型：
+在 `~/.prx/config.toml` 中设置默认提供商和模型：
 
 ```toml
 # 默认提供商与模型

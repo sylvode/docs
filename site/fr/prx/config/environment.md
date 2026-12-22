@@ -11,17 +11,17 @@ PRX lit les variables d'environnement pour les cles API, les chemins de configur
 
 | Variable | Defaut | Description |
 |----------|--------|-------------|
-| `OPENPRX_CONFIG_DIR` | `~/.openprx` | Surcharger le repertoire de configuration. PRX cherche `config.toml` et `config.d/` dans ce repertoire |
-| `OPENPRX_WORKSPACE` | `~/.openprx/workspace` | Surcharger le repertoire de l'espace de travail (memoire, sessions, donnees) |
+| `PRX_CONFIG_DIR` | `~/.prx` | Surcharger le repertoire de configuration. PRX cherche `config.toml` et `config.d/` dans ce repertoire |
+| `PRX_WORKSPACE` | `~/.prx/workspace` | Surcharger le repertoire de l'espace de travail (memoire, sessions, donnees) |
 
-Lorsque `OPENPRX_CONFIG_DIR` est defini, il a la priorite sur `OPENPRX_WORKSPACE` et le marqueur d'espace de travail actif.
+Lorsque `PRX_CONFIG_DIR` est defini, il a la priorite sur `PRX_WORKSPACE` et le marqueur d'espace de travail actif.
 
 Ordre de resolution du repertoire de configuration :
 
-1. `OPENPRX_CONFIG_DIR` (priorite la plus elevee)
-2. `OPENPRX_WORKSPACE`
-3. Marqueur d'espace de travail actif (`~/.openprx/active_workspace.toml`)
-4. `~/.openprx/` (par defaut)
+1. `PRX_CONFIG_DIR` (priorite la plus elevee)
+2. `PRX_WORKSPACE`
+3. Marqueur d'espace de travail actif (`~/.prx/active_workspace.toml`)
+4. `~/.prx/` (par defaut)
 
 ## Cles API des fournisseurs
 
@@ -99,10 +99,10 @@ Certains fournisseurs prennent en charge l'authentification OAuth en plus de (ou
 
 | Variable | Description |
 |----------|-------------|
-| `OPENPRX_VERSION` | Surcharger la chaine de version rapportee |
-| `OPENPRX_AUTOSTART_CHANNELS` | Definir a `"1"` pour demarrer automatiquement les listeners de canaux au boot |
-| `OPENPRX_EVOLUTION_CONFIG` | Surcharger le chemin de configuration de l'evolution |
-| `OPENPRX_EVOLUTION_DEBUG_RAW` | Activer la journalisation de debogage brute de l'evolution |
+| `PRX_VERSION` | Surcharger la chaine de version rapportee |
+| `PRX_AUTOSTART_CHANNELS` | Definir a `"1"` pour demarrer automatiquement les listeners de canaux au boot |
+| `PRX_EVOLUTION_CONFIG` | Surcharger le chemin de configuration de l'evolution |
+| `PRX_EVOLUTION_DEBUG_RAW` | Activer la journalisation de debogage brute de l'evolution |
 
 ## Substitution de variables dans la configuration
 
@@ -123,7 +123,7 @@ default_model = "anthropic/claude-sonnet-4-6"
 Generer `config.toml` depuis un modele en utilisant `envsubst` ou similaire :
 
 ```bash
-envsubst < config.toml.template > ~/.openprx/config.toml
+envsubst < config.toml.template > ~/.prx/config.toml
 ```
 
 ### 3. Utiliser la configuration scindee avec les secrets
@@ -132,7 +132,7 @@ Gardez les secrets dans un fichier separe qui est genere depuis les variables d'
 
 ```bash
 # Generer le fragment de secrets
-cat > ~/.openprx/config.d/secrets.toml << EOF
+cat > ~/.prx/config.d/secrets.toml << EOF
 api_key = "$ANTHROPIC_API_KEY"
 
 [channels_config.telegram]
@@ -150,8 +150,8 @@ Ajoutez `EnvironmentFile` a votre unite de service :
 
 ```ini
 [Service]
-EnvironmentFile=/opt/openprx/.env
-ExecStart=/usr/local/bin/openprx
+EnvironmentFile=/opt/prx/.env
+ExecStart=/usr/local/bin/prx
 ```
 
 ### Avec un wrapper shell
@@ -161,9 +161,9 @@ Sourcez le fichier `.env` avant de demarrer PRX :
 ```bash
 #!/bin/bash
 set -a
-source /opt/openprx/.env
+source /opt/prx/.env
 set +a
-exec openprx
+exec prx
 ```
 
 ### Avec direnv
@@ -182,4 +182,4 @@ export TELEGRAM_BOT_TOKEN="123456:ABC-DEF..."
 - Le sous-systeme `[secrets]` de PRX chiffre les champs sensibles dans `config.toml` avec ChaCha20-Poly1305. Activez-le avec `[secrets] encrypt = true` (active par defaut).
 - Le `.dockerignore` fourni avec PRX exclut les fichiers `.env` et `.env.*` des builds de conteneurs.
 - Les journaux d'audit masquent automatiquement les cles API et les tokens.
-- Lors de l'utilisation de `OPENPRX_CONFIG_DIR` pour pointer vers un repertoire partage, assurez-vous des permissions de fichier appropriees (`chmod 600 config.toml`).
+- Lors de l'utilisation de `PRX_CONFIG_DIR` pour pointer vers un repertoire partage, assurez-vous des permissions de fichier appropriees (`chmod 600 config.toml`).

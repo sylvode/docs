@@ -15,7 +15,7 @@ description: სრული ბრაუზერის ავტომატ�
 [browser]
 enabled = true
 backend = "agent_browser"       # "agent_browser" | "rust_native" | "computer_use"
-allowed_domains = ["github.com", "docs.rs", "*.openprx.dev", "stackoverflow.com"]
+allowed_domains = ["github.com", "docs.rs", "*.sylvode.org", "stackoverflow.com"]
 session_name = "default"        # დასახელებული ბრაუზერის სესია მუდმივი მდგომარეობისთვის
 ```
 
@@ -32,7 +32,7 @@ session_name = "default"        # დასახელებული ბრა
 `allowed_domains` სია აკონტროლებს, რომელ დომენებზე შეუძლია ბრაუზერს წვდომა:
 
 - **ზუსტი შესაბამისობა**: `"github.com"` მხოლოდ `github.com`-ს ემთხვევა
-- **ქვედომენის ბადალი**: `"*.openprx.dev"` ემთხვევა `docs.openprx.dev`, `api.openprx.dev` და სხვ.
+- **ქვედომენის ბადალი**: `"*.sylvode.org"` ემთხვევა `docs.sylvode.org`, `api.sylvode.org` და სხვ.
 
 ## გამოყენება
 

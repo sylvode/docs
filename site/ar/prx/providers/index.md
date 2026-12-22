@@ -26,7 +26,7 @@ description: نظرة عامة على أكثر من 9 مزوّدين لـ LLM ي
 
 ## إعداد سريع
 
-يتم إعداد المزوّدين في `~/.config/openprx/config.toml` (أو `~/.openprx/config.toml`). كحد أدنى، اضبط المزوّد الافتراضي ومرّر مفتاح API:
+يتم إعداد المزوّدين في `~/.config/prx/config.toml` (أو `~/.prx/config.toml`). كحد أدنى، اضبط المزوّد الافتراضي ومرّر مفتاح API:
 
 ```toml
 # Select the default provider and model

@@ -79,8 +79,8 @@ OpenRouter предоставляет доступ к сотням моделе�
 OpenRouter предоставляет OpenAI-совместимый Chat Completions API по адресу `https://openrouter.ai/api/v1/chat/completions`. PRX отправляет запросы с:
 
 - `Authorization: Bearer <key>` для аутентификации
-- `HTTP-Referer: https://github.com/theonlyhennygod/openprx` для идентификации приложения
-- `X-Title: OpenPRX` для атрибуции имени приложения
+- `HTTP-Referer: https://github.com/theonlyhennygod/prx` для идентификации приложения
+- `X-Title: PRX` для атрибуции имени приложения
 
 ### Нативный вызов инструментов
 

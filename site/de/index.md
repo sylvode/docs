@@ -1,6 +1,6 @@
 ---
 layout: page
-title: OpenPRX — Offene Infrastruktur fur das KI-Zeitalter
+title: Sylvode — Offene Infrastruktur fur das KI-Zeitalter
 ---
 
 <HomePage />

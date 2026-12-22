@@ -38,7 +38,7 @@ similarity_threshold = 0.5
 
 [memory.embeddings.store]
 type = "sqlite-vec"  # or "pgvector"
-path = "~/.local/share/openprx/embeddings.db"
+path = "~/.local/share/prx/embeddings.db"
 ```
 
 ## 지원되는 임베딩 프로바이더

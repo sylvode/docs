@@ -26,7 +26,7 @@ PRX liefert 9 eingebaute Anbieter, einen OpenAI-kompatiblen Endpunkt für Dritta
 
 ## Schnellkonfiguration
 
-Anbieter werden in `~/.config/openprx/config.toml` (oder `~/.openprx/config.toml`) konfiguriert. Setzen Sie mindestens den Standardanbieter und geben Sie einen API-Schlüssel an:
+Anbieter werden in `~/.config/prx/config.toml` (oder `~/.prx/config.toml`) konfiguriert. Setzen Sie mindestens den Standardanbieter und geben Sie einen API-Schlüssel an:
 
 ```toml
 # Select the default provider and model

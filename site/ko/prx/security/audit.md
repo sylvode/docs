@@ -72,7 +72,7 @@ min_severity = "info"           # 기록할 최소 심각도: "info", "warning",
 
 [security.audit.file]
 enabled = true
-path = "~/.local/share/openprx/audit.log"
+path = "~/.local/share/prx/audit.log"
 format = "jsonl"                # "jsonl" 또는 "csv"
 max_size_mb = 100               # 이 크기 초과 시 로테이션
 max_files = 10                  # 최대 10개 로테이션 파일 유지
@@ -81,7 +81,7 @@ compress_rotated = true         # 로테이션된 파일 gzip 압축
 [security.audit.database]
 enabled = false
 backend = "sqlite"              # "sqlite" 또는 "postgres"
-path = "~/.local/share/openprx/audit.db"
+path = "~/.local/share/prx/audit.db"
 retention_days = 90             # 90일 이상 된 이벤트 자동 삭제
 ```
 
@@ -92,7 +92,7 @@ retention_days = 90             # 90일 이상 된 이벤트 자동 삭제
 | `enabled` | `bool` | `true` | 감사 로깅 전역 활성화 또는 비활성화 |
 | `min_severity` | `String` | `"info"` | 기록할 최소 심각도 레벨 |
 | `file.enabled` | `bool` | `true` | 감사 이벤트를 로그 파일에 기록 |
-| `file.path` | `String` | `"~/.local/share/openprx/audit.log"` | 감사 로그 파일 경로 |
+| `file.path` | `String` | `"~/.local/share/prx/audit.log"` | 감사 로그 파일 경로 |
 | `file.format` | `String` | `"jsonl"` | 로그 포맷: `"jsonl"` (라인당 하나의 JSON 객체) 또는 `"csv"` |
 | `file.max_size_mb` | `u64` | `100` | 로테이션 전 최대 파일 크기 (MB) |
 | `file.max_files` | `u32` | `10` | 보관할 로테이션 파일 수 |

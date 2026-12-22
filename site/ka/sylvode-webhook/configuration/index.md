@@ -51,27 +51,27 @@ command = "/usr/local/bin/openclaw"
 channel = "signal"
 target = "+1234567890"
 
-# --- OpenPRX Agent (HTTP API mode) ---
+# --- Sylvode Agent (HTTP API mode) ---
 [[agents]]
-id = "openprx-signal"
-name = "OpenPRX Signal"
-agent_type = "openprx"
+id = "sylvode-signal"
+name = "Sylvode Signal"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
+[agents.sylvode]
 signal_api = "http://127.0.0.1:8686"
 account = "+1234567890"
 target = "+0987654321"
 
-# --- OpenPRX Agent (CLI mode) ---
+# --- Sylvode Agent (CLI mode) ---
 [[agents]]
-id = "openprx-cli"
-name = "OpenPRX CLI"
-agent_type = "openprx"
+id = "sylvode-cli"
+name = "Sylvode CLI"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
-command = "/usr/local/bin/openprx-send"  # A single executable, see the Executor Reference
+[agents.sylvode]
+command = "/usr/local/bin/sylvode-send"  # A single executable, see the Executor Reference
 channel = "signal"
 target = "+0987654321"
 
@@ -164,14 +164,14 @@ skip_callback_state = false               # Set true when the AI manages state v
 | `cli_enabled` | Boolean | `false` | `cli` აგენტის ტიპის ჩართვა; წინააღმდეგ შემთხვევაში ის აბრუნებს `cli disabled by feature flag or safe mode`-ს |
 | `callback_enabled` | Boolean | `false` | `cli` აგენტების დაწყებისა და შედეგის callback-ების ჩართვა |
 
-აგენტის სხვა ტიპები (`openclaw`, `openprx`, `webhook`, `custom`) არცერთი ალმით არ იზღუდება.
+აგენტის სხვა ტიპები (`openclaw`, `sylvode`, `webhook`, `custom`) არცერთი ალმით არ იზღუდება.
 
 ### `[runtime]`
 
 | ველი | ტიპი | ნაგულისხმევი | აღწერა |
 |-------|------|---------|-------------|
 | `cli_max_concurrency` | Integer | `1` | `cli` ამოცანების მაქსიმალური რაოდენობა, რომელსაც გვირაბი ერთდროულად უშვებს (გამოიყენება სულ მცირე 1). `POST /webhook`-ით შემოსული ამოცანები მისით არ იზღუდება. |
-| `http_timeout_secs` | Integer | `15` | გამავალი HTTP მოთხოვნების ვადა (webhook-ის გადაგზავნა, Signal API, callback-ები). `openclaw`, `openprx` და `custom` აგენტების ქვეპროცესების ვადა ამოიწურება ამ მნიშვნელობის ან 60 წამის შემდეგ, იმის მიხედვით, რომელი მეტია. |
+| `http_timeout_secs` | Integer | `15` | გამავალი HTTP მოთხოვნების ვადა (webhook-ის გადაგზავნა, Signal API, callback-ები). `openclaw`, `sylvode` და `custom` აგენტების ქვეპროცესების ვადა ამოიწურება ამ მნიშვნელობის ან 60 წამის შემდეგ, იმის მიხედვით, რომელი მეტია. |
 | `tunnel_reconnect_backoff_max_secs` | Integer | `60` | გვირაბის ხელახალი დაკავშირების backoff-ის ზედა ზღვარი (არასოდეს ნაკლები `reconnect_secs`-ზე) |
 
 ### `[tunnel]`
@@ -211,7 +211,7 @@ Sylvode-ს MCP სერვერი გარემოს ცვლადე�
 - Callback-ების გაგზავნას (`callback_enabled` განიხილება როგორც `false`)
 - WSS გვირაბს (`tunnel_enabled` განიხილება როგორც `false`)
 
-აგენტის სხვა ტიპები (`openclaw`, `openprx`, `webhook`, `custom`) მუშაობას აგრძელებენ. ეს სერვისს მხოლოდ webhook-ის ქცევამდე ზღუდავს კონფიგურაციის ფაილის რედაქტირების გარეშე.
+აგენტის სხვა ტიპები (`openclaw`, `sylvode`, `webhook`, `custom`) მუშაობას აგრძელებენ. ეს სერვისს მხოლოდ webhook-ის ქცევამდე ზღუდავს კონფიგურაციის ფაილის რედაქტირების გარეშე.
 
 ```bash
 SYLVODE_WEBHOOK_SAFE_MODE=1 ./sylvode-webhook config.toml

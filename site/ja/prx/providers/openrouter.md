@@ -79,8 +79,8 @@ OpenRouter は数百のモデルへのアクセスを提供します。人気の
 OpenRouter は `https://openrouter.ai/api/v1/chat/completions` で OpenAI 互換の Chat Completions API を公開しています。PRX は以下を含めてリクエストを送信します:
 
 - 認証用の `Authorization: Bearer <key>`
-- アプリ識別用の `HTTP-Referer: https://github.com/theonlyhennygod/openprx`
-- アプリ名帰属用の `X-Title: OpenPRX`
+- アプリ識別用の `HTTP-Referer: https://github.com/theonlyhennygod/prx`
+- アプリ名帰属用の `X-Title: PRX`
 
 ### ネイティブツール呼び出し
 

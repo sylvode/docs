@@ -30,7 +30,7 @@ The frontend's nginx serves the web UI and proxies `/api` to the API, so one pub
 ## Step 1: Generate and Review the Configuration
 
 ```bash
-git clone https://github.com/openprx/sylvode.git /opt/sylvode
+git clone https://github.com/sylvode/sylvode.git /opt/sylvode
 cd /opt/sylvode
 bash scripts/start.sh --check-config
 ```

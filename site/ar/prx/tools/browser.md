@@ -17,7 +17,7 @@ description: أتمتة كاملة للمتصفح مع واجهات خلفية �
 [browser]
 enabled = true
 backend = "agent_browser"       # "agent_browser" | "rust_native" | "computer_use"
-allowed_domains = ["github.com", "docs.rs", "*.openprx.dev", "stackoverflow.com"]
+allowed_domains = ["github.com", "docs.rs", "*.sylvode.org", "stackoverflow.com"]
 session_name = "default"        # Named browser session for persistent state
 ```
 
@@ -34,7 +34,7 @@ session_name = "default"        # Named browser session for persistent state
 تتحكم قائمة `allowed_domains` في النطاقات التي يمكن للمتصفح الوصول إليها. ويدعم تطابق النطاق:
 
 - **تطابق تام**: القيمة `"github.com"` تطابق `github.com` فقط
-- **wildcard للنطاقات الفرعية**: القيمة `"*.openprx.dev"` تطابق `docs.openprx.dev` و`api.openprx.dev` وغيرها
+- **wildcard للنطاقات الفرعية**: القيمة `"*.sylvode.org"` تطابق `docs.sylvode.org` و`api.sylvode.org` وغيرها
 - **بدون wildcard**: القائمة الفارغة تمنع كل تنقّل عبر المتصفح
 
 ```toml
@@ -45,7 +45,7 @@ allowed_domains = [
   "docs.rs",
   "crates.io",
   "stackoverflow.com",
-  "*.openprx.dev"
+  "*.sylvode.org"
 ]
 ```
 
@@ -62,7 +62,7 @@ allowed_domains = [
   "name": "browser",
   "arguments": {
     "action": "navigate",
-    "url": "https://github.com/openprx/prx"
+    "url": "https://github.com/sylvode/prx"
   }
 }
 ```

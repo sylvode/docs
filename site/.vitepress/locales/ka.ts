@@ -260,106 +260,106 @@ const prxSidebar: DefaultTheme.SidebarItem[] = [
   },
 ]
 
-const prxSdSidebar: DefaultTheme.SidebarItem[] = [
+const sdSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'დაწყება', collapsed: false, items: [
-    { text: 'მიმოხილვა', link: '/ka/prx-sd/' },
-    { text: 'ინსტალაცია', link: '/ka/prx-sd/getting-started/installation' },
-    { text: 'სწრაფი დაწყება', link: '/ka/prx-sd/getting-started/quickstart' },
+    { text: 'მიმოხილვა', link: '/ka/sd/' },
+    { text: 'ინსტალაცია', link: '/ka/sd/getting-started/installation' },
+    { text: 'სწრაფი დაწყება', link: '/ka/sd/getting-started/quickstart' },
   ] },
   { text: 'სკანირება', collapsed: false, items: [
-    { text: 'ფაილების და დირექტორიების სკანირება', link: '/ka/prx-sd/scanning/file-scan' },
-    { text: 'მეხსიერების სკანირება', link: '/ka/prx-sd/scanning/memory-scan' },
-    { text: 'Rootkit აღმოჩენა', link: '/ka/prx-sd/scanning/rootkit' },
-    { text: 'USB მოწყობილობების სკანირება', link: '/ka/prx-sd/scanning/usb-scan' },
+    { text: 'ფაილების და დირექტორიების სკანირება', link: '/ka/sd/scanning/file-scan' },
+    { text: 'მეხსიერების სკანირება', link: '/ka/sd/scanning/memory-scan' },
+    { text: 'Rootkit აღმოჩენა', link: '/ka/sd/scanning/rootkit' },
+    { text: 'USB მოწყობილობების სკანირება', link: '/ka/sd/scanning/usb-scan' },
   ] },
   { text: 'აღმოჩენის ძრავი', collapsed: true, items: [
-    { text: 'მიმოხილვა', link: '/ka/prx-sd/detection/' },
-    { text: 'ჰეშის შედარება', link: '/ka/prx-sd/detection/hash-matching' },
-    { text: 'YARA წესები', link: '/ka/prx-sd/detection/yara-rules' },
-    { text: 'ევრისტიკული ანალიზი', link: '/ka/prx-sd/detection/heuristics' },
-    { text: 'მხარდაჭერილი ფაილის ტიპები', link: '/ka/prx-sd/detection/file-types' },
+    { text: 'მიმოხილვა', link: '/ka/sd/detection/' },
+    { text: 'ჰეშის შედარება', link: '/ka/sd/detection/hash-matching' },
+    { text: 'YARA წესები', link: '/ka/sd/detection/yara-rules' },
+    { text: 'ევრისტიკული ანალიზი', link: '/ka/sd/detection/heuristics' },
+    { text: 'მხარდაჭერილი ფაილის ტიპები', link: '/ka/sd/detection/file-types' },
   ] },
   { text: 'რეალურ დროში დაცვა', collapsed: true, items: [
-    { text: 'ფაილების მონიტორინგი', link: '/ka/prx-sd/realtime/monitor' },
-    { text: 'დემონი', link: '/ka/prx-sd/realtime/daemon' },
-    { text: 'გამოსასყიდის პროგრამებისგან დაცვა', link: '/ka/prx-sd/realtime/ransomware' },
+    { text: 'ფაილების მონიტორინგი', link: '/ka/sd/realtime/monitor' },
+    { text: 'დემონი', link: '/ka/sd/realtime/daemon' },
+    { text: 'გამოსასყიდის პროგრამებისგან დაცვა', link: '/ka/sd/realtime/ransomware' },
   ] },
   { text: 'საფრთხის დაზვერვა', collapsed: true, items: [
-    { text: 'მიმოხილვა', link: '/ka/prx-sd/signatures/' },
-    { text: 'ხელმოწერების განახლება', link: '/ka/prx-sd/signatures/update' },
-    { text: 'დაზვერვის წყაროები', link: '/ka/prx-sd/signatures/sources' },
-    { text: 'ჰეშების იმპორტი', link: '/ka/prx-sd/signatures/import' },
-    { text: 'მორგებული YARA წესები', link: '/ka/prx-sd/signatures/custom-rules' },
+    { text: 'მიმოხილვა', link: '/ka/sd/signatures/' },
+    { text: 'ხელმოწერების განახლება', link: '/ka/sd/signatures/update' },
+    { text: 'დაზვერვის წყაროები', link: '/ka/sd/signatures/sources' },
+    { text: 'ჰეშების იმპორტი', link: '/ka/sd/signatures/import' },
+    { text: 'მორგებული YARA წესები', link: '/ka/sd/signatures/custom-rules' },
   ] },
   { text: 'კარანტინი', collapsed: true, items: [
-    { text: 'კარანტინის მართვა', link: '/ka/prx-sd/quarantine/' },
+    { text: 'კარანტინის მართვა', link: '/ka/sd/quarantine/' },
   ] },
   { text: 'საფრთხეზე რეაგირება', collapsed: true, items: [
-    { text: 'ავტომატური გამოსწორება', link: '/ka/prx-sd/remediation/' },
+    { text: 'ავტომატური გამოსწორება', link: '/ka/sd/remediation/' },
   ] },
   { text: 'შეტყობინებები და დაგეგმვა', collapsed: true, items: [
-    { text: 'Webhook შეტყობინებები', link: '/ka/prx-sd/alerts/webhook' },
-    { text: 'ელ-ფოსტის შეტყობინებები', link: '/ka/prx-sd/alerts/email' },
-    { text: 'დაგეგმილი სკანირება', link: '/ka/prx-sd/alerts/schedule' },
+    { text: 'Webhook შეტყობინებები', link: '/ka/sd/alerts/webhook' },
+    { text: 'ელ-ფოსტის შეტყობინებები', link: '/ka/sd/alerts/email' },
+    { text: 'დაგეგმილი სკანირება', link: '/ka/sd/alerts/schedule' },
   ] },
   { text: 'ქსელის დაცვა', collapsed: true, items: [
-    { text: 'რეკლამისა და მავნე დომენების ბლოკირება', link: '/ka/prx-sd/network/adblock' },
-    { text: 'DNS პროქსი', link: '/ka/prx-sd/network/dns-proxy' },
+    { text: 'რეკლამისა და მავნე დომენების ბლოკირება', link: '/ka/sd/network/adblock' },
+    { text: 'DNS პროქსი', link: '/ka/sd/network/dns-proxy' },
   ] },
   { text: 'კონფიგურაცია', collapsed: true, items: [
-    { text: 'მიმოხილვა', link: '/ka/prx-sd/configuration/' },
-    { text: 'სრული ცნობარი', link: '/ka/prx-sd/configuration/reference' },
+    { text: 'მიმოხილვა', link: '/ka/sd/configuration/' },
+    { text: 'სრული ცნობარი', link: '/ka/sd/configuration/reference' },
   ] },
   { text: 'CLI ცნობარი', collapsed: true, items: [
-    { text: 'ბრძანებების სია', link: '/ka/prx-sd/cli/' },
+    { text: 'ბრძანებების სია', link: '/ka/sd/cli/' },
   ] },
   { text: 'დანამატები (WASM)', collapsed: true, items: [
-    { text: 'დანამატის შემუშავება', link: '/ka/prx-sd/plugins/' },
+    { text: 'დანამატის შემუშავება', link: '/ka/sd/plugins/' },
   ] },
   { text: 'დესკტოპ აპლიკაცია', collapsed: true, items: [
-    { text: 'Tauri GUI', link: '/ka/prx-sd/gui/' },
+    { text: 'Tauri GUI', link: '/ka/sd/gui/' },
   ] },
   { text: 'პრობლემების მოგვარება', collapsed: true, items: [
-    { text: 'ხშირი კითხვები', link: '/ka/prx-sd/troubleshooting/' },
+    { text: 'ხშირი კითხვები', link: '/ka/sd/troubleshooting/' },
   ] },
 ]
 
-const prxWafSidebar: DefaultTheme.SidebarItem[] = [
+const wafSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'დაწყება', collapsed: false, items: [
-    { text: 'მიმოხილვა', link: '/ka/prx-waf/' },
-    { text: 'ინსტალაცია', link: '/ka/prx-waf/getting-started/installation' },
-    { text: 'სწრაფი დაწყება', link: '/ka/prx-waf/getting-started/quickstart' },
+    { text: 'მიმოხილვა', link: '/ka/waf/' },
+    { text: 'ინსტალაცია', link: '/ka/waf/getting-started/installation' },
+    { text: 'სწრაფი დაწყება', link: '/ka/waf/getting-started/quickstart' },
   ] },
   { text: 'წესების ძრავი', collapsed: false, items: [
-    { text: 'მიმოხილვა', link: '/ka/prx-waf/rules/' },
-    { text: 'YAML სინტაქსი', link: '/ka/prx-waf/rules/yaml-syntax' },
-    { text: 'ჩაშენებული წესები', link: '/ka/prx-waf/rules/builtin-rules' },
-    { text: 'მორგებული წესები', link: '/ka/prx-waf/rules/custom-rules' },
+    { text: 'მიმოხილვა', link: '/ka/waf/rules/' },
+    { text: 'YAML სინტაქსი', link: '/ka/waf/rules/yaml-syntax' },
+    { text: 'ჩაშენებული წესები', link: '/ka/waf/rules/builtin-rules' },
+    { text: 'მორგებული წესები', link: '/ka/waf/rules/custom-rules' },
   ] },
   { text: 'კარიბჭე', collapsed: true, items: [
-    { text: 'მიმოხილვა', link: '/ka/prx-waf/gateway/' },
-    { text: 'უკუ პროქსი', link: '/ka/prx-waf/gateway/reverse-proxy' },
-    { text: 'SSL / TLS', link: '/ka/prx-waf/gateway/ssl-tls' },
+    { text: 'მიმოხილვა', link: '/ka/waf/gateway/' },
+    { text: 'უკუ პროქსი', link: '/ka/waf/gateway/reverse-proxy' },
+    { text: 'SSL / TLS', link: '/ka/waf/gateway/ssl-tls' },
   ] },
   { text: 'კლასტერი', collapsed: true, items: [
-    { text: 'მიმოხილვა', link: '/ka/prx-waf/cluster/' },
-    { text: 'განლაგება', link: '/ka/prx-waf/cluster/deployment' },
+    { text: 'მიმოხილვა', link: '/ka/waf/cluster/' },
+    { text: 'განლაგება', link: '/ka/waf/cluster/deployment' },
   ] },
   { text: 'CrowdSec', collapsed: true, items: [
-    { text: 'ინტეგრაცია', link: '/ka/prx-waf/crowdsec/' },
+    { text: 'ინტეგრაცია', link: '/ka/waf/crowdsec/' },
   ] },
   { text: 'ადმინისტრაციის UI', collapsed: true, items: [
-    { text: 'სამართავი პანელი', link: '/ka/prx-waf/admin-ui/' },
+    { text: 'სამართავი პანელი', link: '/ka/waf/admin-ui/' },
   ] },
   { text: 'კონფიგურაცია', collapsed: true, items: [
-    { text: 'მიმოხილვა', link: '/ka/prx-waf/configuration/' },
-    { text: 'სრული ცნობარი', link: '/ka/prx-waf/configuration/reference' },
+    { text: 'მიმოხილვა', link: '/ka/waf/configuration/' },
+    { text: 'სრული ცნობარი', link: '/ka/waf/configuration/reference' },
   ] },
   { text: 'CLI ცნობარი', collapsed: true, items: [
-    { text: 'ბრძანებების სია', link: '/ka/prx-waf/cli/' },
+    { text: 'ბრძანებების სია', link: '/ka/waf/cli/' },
   ] },
   { text: 'პრობლემების მოგვარება', collapsed: true, items: [
-    { text: 'ხშირი კითხვები', link: '/ka/prx-waf/troubleshooting/' },
+    { text: 'ხშირი კითხვები', link: '/ka/waf/troubleshooting/' },
   ] },
 ]
 
@@ -431,129 +431,128 @@ const sylvodeWebhookSidebar: DefaultTheme.SidebarItem[] = [
   ] },
 ]
 
-const prxMemorySidebar: DefaultTheme.SidebarItem[] = [
+const memorySidebar: DefaultTheme.SidebarItem[] = [
   { text: 'დაწყება', collapsed: false, items: [
-    { text: 'მიმოხილვა', link: '/ka/prx-memory/' },
-    { text: 'ინსტალაცია', link: '/ka/prx-memory/getting-started/installation' },
-    { text: 'სწრაფი დაწყება', link: '/ka/prx-memory/getting-started/quickstart' },
+    { text: 'მიმოხილვა', link: '/ka/memory/' },
+    { text: 'ინსტალაცია', link: '/ka/memory/getting-started/installation' },
+    { text: 'სწრაფი დაწყება', link: '/ka/memory/getting-started/quickstart' },
   ] },
   { text: 'ვექტორული ჩანერგვა', collapsed: false, items: [
-    { text: 'მიმოხილვა', link: '/ka/prx-memory/embedding/' },
-    { text: 'მოდელები', link: '/ka/prx-memory/embedding/models' },
-    { text: 'პაკეტური დამუშავება', link: '/ka/prx-memory/embedding/batch-processing' },
+    { text: 'მიმოხილვა', link: '/ka/memory/embedding/' },
+    { text: 'მოდელები', link: '/ka/memory/embedding/models' },
+    { text: 'პაკეტური დამუშავება', link: '/ka/memory/embedding/batch-processing' },
   ] },
   { text: 'ხელახალი რანჟირება', collapsed: true, items: [
-    { text: 'მიმოხილვა', link: '/ka/prx-memory/reranking/' },
-    { text: 'მოდელები', link: '/ka/prx-memory/reranking/models' },
+    { text: 'მიმოხილვა', link: '/ka/memory/reranking/' },
+    { text: 'მოდელები', link: '/ka/memory/reranking/models' },
   ] },
   { text: 'საცავი', collapsed: true, items: [
-    { text: 'მიმოხილვა', link: '/ka/prx-memory/storage/' },
-    { text: 'SQLite', link: '/ka/prx-memory/storage/sqlite' },
-    { text: 'ვექტორული ძიება', link: '/ka/prx-memory/storage/vector-search' },
+    { text: 'მიმოხილვა', link: '/ka/memory/storage/' },
+    { text: 'SQLite', link: '/ka/memory/storage/sqlite' },
+    { text: 'ვექტორული ძიება', link: '/ka/memory/storage/vector-search' },
   ] },
   { text: 'MCP პროტოკოლი', collapsed: true, items: [
-    { text: 'ინტეგრაცია', link: '/ka/prx-memory/mcp/' },
+    { text: 'ინტეგრაცია', link: '/ka/memory/mcp/' },
   ] },
   { text: 'API ცნობარი', collapsed: true, items: [
-    { text: 'Rust API', link: '/ka/prx-memory/api/' },
+    { text: 'Rust API', link: '/ka/memory/api/' },
   ] },
   { text: 'კონფიგურაცია', collapsed: true, items: [
-    { text: 'ცნობარი', link: '/ka/prx-memory/configuration/' },
+    { text: 'ცნობარი', link: '/ka/memory/configuration/' },
   ] },
   { text: 'პრობლემების მოგვარება', collapsed: true, items: [
-    { text: 'ხშირი კითხვები', link: '/ka/prx-memory/troubleshooting/' },
+    { text: 'ხშირი კითხვები', link: '/ka/memory/troubleshooting/' },
   ] },
 ]
 
-const prxEmailSidebar: DefaultTheme.SidebarItem[] = [
+const emailSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'დაწყება', collapsed: false, items: [
-    { text: 'მიმოხილვა', link: '/ka/prx-email/' },
-    { text: 'ინსტალაცია', link: '/ka/prx-email/getting-started/installation' },
-    { text: 'სწრაფი დაწყება', link: '/ka/prx-email/getting-started/quickstart' },
+    { text: 'მიმოხილვა', link: '/ka/email/' },
+    { text: 'ინსტალაცია', link: '/ka/email/getting-started/installation' },
+    { text: 'სწრაფი დაწყება', link: '/ka/email/getting-started/quickstart' },
   ] },
   { text: 'ელ-ფოსტის ანგარიშები', collapsed: false, items: [
-    { text: 'მიმოხილვა', link: '/ka/prx-email/accounts/' },
-    { text: 'IMAP', link: '/ka/prx-email/accounts/imap' },
-    { text: 'SMTP', link: '/ka/prx-email/accounts/smtp' },
-    { text: 'OAuth', link: '/ka/prx-email/accounts/oauth' },
+    { text: 'მიმოხილვა', link: '/ka/email/accounts/' },
+    { text: 'IMAP', link: '/ka/email/accounts/imap' },
+    { text: 'SMTP', link: '/ka/email/accounts/smtp' },
+    { text: 'OAuth', link: '/ka/email/accounts/oauth' },
   ] },
   { text: 'საცავი', collapsed: true, items: [
-    { text: 'SQLite', link: '/ka/prx-email/storage/' },
+    { text: 'SQLite', link: '/ka/email/storage/' },
   ] },
   { text: 'დანამატები', collapsed: true, items: [
-    { text: 'WASM დანამატები', link: '/ka/prx-email/plugins/' },
+    { text: 'WASM დანამატები', link: '/ka/email/plugins/' },
   ] },
   { text: 'კონფიგურაცია', collapsed: true, items: [
-    { text: 'ცნობარი', link: '/ka/prx-email/configuration/' },
+    { text: 'ცნობარი', link: '/ka/email/configuration/' },
   ] },
   { text: 'პრობლემების მოგვარება', collapsed: true, items: [
-    { text: 'ხშირი კითხვები', link: '/ka/prx-email/troubleshooting/' },
+    { text: 'ხშირი კითხვები', link: '/ka/email/troubleshooting/' },
   ] },
 ]
 
-const fenfaSidebar: DefaultTheme.SidebarItem[] = [
+const distSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'დაწყება', collapsed: false, items: [
-    { text: 'მიმოხილვა', link: '/ka/fenfa/' },
-    { text: 'ინსტალაცია', link: '/ka/fenfa/getting-started/installation' },
-    { text: 'სწრაფი დაწყება', link: '/ka/fenfa/getting-started/quickstart' },
+    { text: 'მიმოხილვა', link: '/ka/dist/' },
+    { text: 'ინსტალაცია', link: '/ka/dist/getting-started/installation' },
+    { text: 'სწრაფი დაწყება', link: '/ka/dist/getting-started/quickstart' },
   ] },
   { text: 'პროდუქტის მართვა', collapsed: false, items: [
-    { text: 'მიმოხილვა', link: '/ka/fenfa/products/' },
-    { text: 'ვარიანტები', link: '/ka/fenfa/products/variants' },
-    { text: 'გამოშვებები', link: '/ka/fenfa/products/releases' },
+    { text: 'მიმოხილვა', link: '/ka/dist/products/' },
+    { text: 'ვარიანტები', link: '/ka/dist/products/variants' },
+    { text: 'გამოშვებები', link: '/ka/dist/products/releases' },
   ] },
   { text: 'აპლიკაციის გავრცელება', collapsed: false, items: [
-    { text: 'მიმოხილვა', link: '/ka/fenfa/distribution/' },
-    { text: 'iOS', link: '/ka/fenfa/distribution/ios' },
-    { text: 'Android', link: '/ka/fenfa/distribution/android' },
-    { text: 'დესკტოპი', link: '/ka/fenfa/distribution/desktop' },
+    { text: 'მიმოხილვა', link: '/ka/dist/distribution/' },
+    { text: 'iOS', link: '/ka/dist/distribution/ios' },
+    { text: 'Android', link: '/ka/dist/distribution/android' },
+    { text: 'დესკტოპი', link: '/ka/dist/distribution/desktop' },
   ] },
   { text: 'API', collapsed: true, items: [
-    { text: 'მიმოხილვა', link: '/ka/fenfa/api/' },
-    { text: 'ატვირთვის API', link: '/ka/fenfa/api/upload' },
-    { text: 'ადმინისტრირების API', link: '/ka/fenfa/api/admin' },
+    { text: 'მიმოხილვა', link: '/ka/dist/api/' },
+    { text: 'ატვირთვის API', link: '/ka/dist/api/upload' },
+    { text: 'ადმინისტრირების API', link: '/ka/dist/api/admin' },
   ] },
   { text: 'განლაგება', collapsed: true, items: [
-    { text: 'Docker', link: '/ka/fenfa/deployment/docker' },
-    { text: 'პროდაქშენი', link: '/ka/fenfa/deployment/production' },
+    { text: 'Docker', link: '/ka/dist/deployment/docker' },
+    { text: 'პროდაქშენი', link: '/ka/dist/deployment/production' },
   ] },
   { text: 'კონფიგურაცია', collapsed: true, items: [
-    { text: 'ცნობარი', link: '/ka/fenfa/configuration/' },
+    { text: 'ცნობარი', link: '/ka/dist/configuration/' },
   ] },
   { text: 'პრობლემების მოგვარება', collapsed: true, items: [
-    { text: 'ხშირი კითხვები', link: '/ka/fenfa/troubleshooting/' },
+    { text: 'ხშირი კითხვები', link: '/ka/dist/troubleshooting/' },
   ] },
+]
+
+const tensvodeSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: 'Tensvode',
+    collapsed: false,
+    items: [
+      { text: 'Overview', link: '/ka/tensvode/' },
+      { text: 'ინსტალაცია', link: '/ka/tensvode/installation' },
+      { text: 'CLI და სერვერი', link: '/ka/tensvode/cli-and-server' },
+    ],
+  },
 ]
 
 const nav: DefaultTheme.NavItem[] = [
-  { text: 'PRX', items: [
-    { text: 'დაწყება', link: '/ka/prx/' },
-    { text: 'არხები', link: '/ka/prx/channels/' },
-    { text: 'პროვაიდერები', link: '/ka/prx/providers/' },
-    { text: 'ხელსაწყოები', link: '/ka/prx/tools/' },
-    { text: 'კონფიგურაცია', link: '/ka/prx/config/' },
-  ] },
-  { text: 'PRX-SD', items: [
-    { text: 'დაწყება', link: '/ka/prx-sd/' },
-    { text: 'სკანირება', link: '/ka/prx-sd/scanning/file-scan' },
-    { text: 'აღმოჩენის ძრავი', link: '/ka/prx-sd/detection/' },
-    { text: 'საფრთხის დაზვერვა', link: '/ka/prx-sd/signatures/' },
-    { text: 'კონფიგურაცია', link: '/ka/prx-sd/configuration/' },
-  ] },
-  { text: 'PRX-WAF', items: [
-    { text: 'დაწყება', link: '/ka/prx-waf/' },
-    { text: 'წესების ძრავი', link: '/ka/prx-waf/rules/' },
-    { text: 'კარიბჭე', link: '/ka/prx-waf/gateway/' },
-    { text: 'კლასტერი', link: '/ka/prx-waf/cluster/' },
-    { text: 'კონფიგურაცია', link: '/ka/prx-waf/configuration/' },
-  ] },
-  { text: 'სხვა', items: [
-    { text: 'Sylvode', link: '/ka/sylvode/' },
-    { text: 'Sylvode Webhook', link: '/ka/sylvode-webhook/' },
-    { text: 'PRX-Memory', link: '/ka/prx-memory/' },
-    { text: 'PRX-Email', link: '/ka/prx-email/' },
-    { text: 'Fenfa', link: '/ka/fenfa/' },
-  ] },
+  { text: 'Sylvode', link: '/ka/sylvode/' },
+  { text: 'PRX', link: '/ka/prx/' },
+  { text: 'WAF', link: '/ka/waf/' },
+  { text: 'SD', link: '/ka/sd/' },
+  { text: 'Tensvode', link: '/ka/tensvode/' },
+  { text: 'Dist', link: '/ka/dist/' },
+  {
+    text: 'მეტი',
+    items: [
+      { text: 'Memory', link: '/ka/memory/' },
+      { text: 'Email', link: '/ka/email/' },
+      { text: 'Sylvode Runner', link: '/ka/sylvode-webhook/' },
+      { text: 'sylvode.org', link: 'https://sylvode.org/ka/' },
+    ],
+  },
 ]
 
 export const kaConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
@@ -561,16 +560,17 @@ export const kaConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
     nav,
     sidebar: {
       '/ka/prx/': prxSidebar,
-      '/ka/prx-sd/': prxSdSidebar,
-      '/ka/prx-waf/': prxWafSidebar,
+      '/ka/sd/': sdSidebar,
+      '/ka/waf/': wafSidebar,
       '/ka/sylvode/': sylvodeSidebar,
       '/ka/sylvode-webhook/': sylvodeWebhookSidebar,
-      '/ka/prx-memory/': prxMemorySidebar,
-      '/ka/prx-email/': prxEmailSidebar,
-      '/ka/fenfa/': fenfaSidebar,
+      '/ka/memory/': memorySidebar,
+      '/ka/email/': emailSidebar,
+      '/ka/tensvode/': tensvodeSidebar,
+      '/ka/dist/': distSidebar,
     },
     editLink: {
-      pattern: 'https://github.com/openprx/docs/edit/main/site/:path',
+      pattern: 'https://github.com/sylvode/docs/edit/main/site/:path',
       text: 'GitHub-ზე ამ გვერდის რედაქტირება',
     },
     lastUpdated: {

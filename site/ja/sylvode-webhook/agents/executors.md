@@ -37,9 +37,9 @@ target = "+1234567890"                 # Passed as --target
 
 ---
 
-## openprx
+## sylvode
 
-OpenPRX のメッセージング基盤を介してメッセージを送信します。HTTP API（Signal デーモン）と CLI コマンドの 2 つのモードをサポートします。`signal_api` が設定されている場合はそれが使われ、`command` は無視されます。
+Sylvode のメッセージング基盤を介してメッセージを送信します。HTTP API（Signal デーモン）と CLI コマンドの 2 つのモードをサポートします。`signal_api` が設定されている場合はそれが使われ、`command` は無視されます。
 
 **モード 1：Signal API**
 
@@ -47,12 +47,12 @@ Signal デーモンの HTTP API に JSON の POST を送信します。
 
 ```toml
 [[agents]]
-id = "my-openprx"
-name = "OpenPRX Signal"
-agent_type = "openprx"
+id = "my-sylvode"
+name = "Sylvode Signal"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
+[agents.sylvode]
 signal_api = "http://127.0.0.1:8686"  # Signal daemon HTTP API base URL
 account = "+1234567890"                 # Sender account, part of the URL path
 target = "+0987654321"                  # Recipient phone number or UUID
@@ -77,8 +77,8 @@ Content-Type: application/json
 `signal_api` が設定されていない場合に使われます。`{command} --channel {channel} --target {target} --message {message}` を実行し、タイムアウトのルールは `openclaw` と同じです。
 
 ```toml
-[agents.openprx]
-command = "/usr/local/bin/openprx-send"
+[agents.sylvode]
+command = "/usr/local/bin/sylvode-send"
 channel = "signal"
 target = "+0987654321"
 ```
@@ -93,7 +93,7 @@ target = "+0987654321"
 | `channel` | いいえ | CLI モードでの `--channel` の値（デフォルト：`signal`） |
 | `command` | いいえ | `signal_api` が設定されていない場合に使われる実行ファイル |
 
-`signal_api` と `command` のどちらも設定されていない場合、ディスパッチ結果は `openprx config needs either signal_api or command` になります。
+`signal_api` と `command` のどちらも設定されていない場合、ディスパッチ結果は `sylvode config needs either signal_api or command` になります。
 
 **結果：** 成功時は `ok`。API が 2xx 以外を返した場合は `error: <status> <body>`、リクエストの失敗または 0 以外の終了コードの場合は `error: <reason>`、コマンドを起動できなかった場合やタイムアウトした場合は `exec_error: <reason>` です。
 
@@ -358,7 +358,7 @@ After completing your work:
 
 **MCP のセットアップ：**
 
-Sylvode MCP サーバーは、API URL、ボットトークン、ワークスペースを環境変数からではなく、自身の設定ファイルの `[mcp]` セクション（`api_url`、`bot_token`、`workspace_id`、`transport`、`bind_addr`）から読み取ります。エージェントの MCP クライアントには絶対パスでこのファイルを指定してください。[Sylvode リポジトリ](https://github.com/openprx/sylvode)の `config/sylvode.example.toml` を参照してください。
+Sylvode MCP サーバーは、API URL、ボットトークン、ワークスペースを環境変数からではなく、自身の設定ファイルの `[mcp]` セクション（`api_url`、`bot_token`、`workspace_id`、`transport`、`bind_addr`）から読み取ります。エージェントの MCP クライアントには絶対パスでこのファイルを指定してください。[Sylvode リポジトリ](https://github.com/sylvode/sylvode)の `config/sylvode.example.toml` を参照してください。
 
 **Codex** の場合は、`~/.codex/config.toml` に以下を追加します。
 

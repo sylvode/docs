@@ -12,7 +12,7 @@ PRX 使用 TOML 格式的配置文件管理所有运行时行为。配置系统�
 PRX 的配置文件存储在用户目录下：
 
 ```
-~/.openprx/
+~/.prx/
   config.toml          # 主配置文件
   workspace/           # 工作区目录（记忆、日志等）
   active_workspace.toml # 活跃工作区指针（可选）
@@ -20,10 +20,10 @@ PRX 的配置文件存储在用户目录下：
 
 **解析优先级（从高到低）：**
 
-1. `OPENPRX_CONFIG_DIR` 环境变量 - 完全覆盖配置目录
-2. `OPENPRX_WORKSPACE` 环境变量 - 指定工作区路径
+1. `PRX_CONFIG_DIR` 环境变量 - 完全覆盖配置目录
+2. `PRX_WORKSPACE` 环境变量 - 指定工作区路径
 3. `active_workspace.toml` 标记文件 - 持久化的工作区切换
-4. `~/.openprx/config.toml` - 默认位置
+4. `~/.prx/config.toml` - 默认位置
 
 ## TOML 格式说明
 
@@ -105,11 +105,11 @@ prx config reload
 
 ```bash
 # 使用默认编辑器
-$EDITOR ~/.openprx/config.toml
+$EDITOR ~/.prx/config.toml
 
 # 或者直接编辑
-nano ~/.openprx/config.toml
-vim ~/.openprx/config.toml
+nano ~/.prx/config.toml
+vim ~/.prx/config.toml
 ```
 
 ## Schema 导出
@@ -117,7 +117,7 @@ vim ~/.openprx/config.toml
 PRX 支持导出 JSON Schema，可用于编辑器自动补全和校验：
 
 ```bash
-prx config schema > openprx-schema.json
+prx config schema > prx-schema.json
 ```
 
 在 VS Code 中配置 TOML 语言服务器（如 Even Better TOML）关联此 Schema，即可获得智能提示。
@@ -157,7 +157,7 @@ PRX 使用 ChaCha20-Poly1305 对配置文件中的敏感字段进行加密存储
 encrypt = true
 ```
 
-启用后，`api_key`、`bot_token` 等敏感字段在写入 `config.toml` 时会自动加密，运行时自动解密。密钥文件存储在 `~/.openprx/` 目录下。
+启用后，`api_key`、`bot_token` 等敏感字段在写入 `config.toml` 时会自动加密，运行时自动解密。密钥文件存储在 `~/.prx/` 目录下。
 
 ## 最小配置示例
 

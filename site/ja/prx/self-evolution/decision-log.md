@@ -55,14 +55,14 @@ description: 自己進化サイクル中の決定ログ -- 記録内容、形式
 [self_evolution.decision_log]
 enabled = true
 storage = "file"                # "file" または "database"
-path = "~/.local/share/openprx/decisions/"
+path = "~/.local/share/prx/decisions/"
 format = "jsonl"                # "jsonl" または "json"（整形表示）
 retention_days = 180            # 180 日以上古いエントリを自動削除
 max_entries = 10000             # ローテーション前の最大エントリ数
 
 [self_evolution.decision_log.database]
 backend = "sqlite"
-path = "~/.local/share/openprx/decisions.db"
+path = "~/.local/share/prx/decisions.db"
 ```
 
 ## 設定リファレンス
@@ -71,7 +71,7 @@ path = "~/.local/share/openprx/decisions.db"
 |-------|------|---------|-------------|
 | `enabled` | `bool` | `true` | 決定ログの有効/無効化 |
 | `storage` | `String` | `"file"` | ストレージバックエンド: `"file"` または `"database"` |
-| `path` | `String` | `"~/.local/share/openprx/decisions/"` | ログファイルのディレクトリ（ファイルモード） |
+| `path` | `String` | `"~/.local/share/prx/decisions/"` | ログファイルのディレクトリ（ファイルモード） |
 | `format` | `String` | `"jsonl"` | ファイル形式: `"jsonl"`（コンパクト）または `"json"`（人間可読） |
 | `retention_days` | `u64` | `180` | N 日以上古いエントリを自動削除。0 = 永久保持 |
 | `max_entries` | `usize` | `10000` | ローテーション前のファイルあたり最大エントリ数 |

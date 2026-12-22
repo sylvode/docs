@@ -172,7 +172,7 @@ backend = "wasm"
 engine = "wasmtime"
 
 # .wasm 모듈이 포함된 디렉터리.
-module_path = "~/.local/share/openprx/wasm/"
+module_path = "~/.local/share/prx/wasm/"
 
 # WASM 모듈에 부여된 WASI 기능.
 [runtime.wasm.capabilities]

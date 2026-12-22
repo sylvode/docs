@@ -12,7 +12,7 @@ description: გაუშვით PRX 5 წუთში. დააინსტ�
 დააინსტალირეთ უახლესი რელიზი:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 შეამოწმეთ ინსტალაცია:
@@ -40,7 +40,7 @@ prx onboard
 3. **ნაგულისხმევი მოდელის არჩევა** -- ოსტატი იღებს ხელმისაწვდომ მოდელების სიას თქვენი პროვაიდერიდან
 4. **მეხსიერების ბექენდის დაყენება** -- Markdown (ნაგულისხმევი), SQLite ან PostgreSQL
 
-ოსტატის დასრულების შემდეგ თქვენი კონფიგურაცია შენახულია `~/.config/openprx/openprx.toml`-ში.
+ოსტატის დასრულების შემდეგ თქვენი კონფიგურაცია შენახულია `~/.config/prx/prx.toml`-ში.
 
 ::: info სწრაფი დაყენება
 თუ უკვე იცით თქვენი პროვაიდერი და მოდელი, გამოტოვეთ ინტერაქტიული ოსტატი:
@@ -101,7 +101,7 @@ prx chat --provider ollama --model llama3.2
 
 ## ნაბიჯი 5: დააკავშირეთ არხი
 
-PRX მხარს უჭერს 19 შეტყობინებების არხს. დასაკავშირებლად, დაამატეთ მისი კონფიგურაცია თქვენს `~/.config/openprx/openprx.toml` ფაილში.
+PRX მხარს უჭერს 19 შეტყობინებების არხს. დასაკავშირებლად, დაამატეთ მისი კონფიგურაცია თქვენს `~/.config/prx/prx.toml` ფაილში.
 
 მაგალითად, Telegram ბოტის დასაკავშირებლად:
 
@@ -149,10 +149,10 @@ prx status
 PRX Status
 
 Version:     0.3.0
-Workspace:   /home/user/.local/share/openprx
-Config:      /home/user/.config/openprx/openprx.toml
+Workspace:   /home/user/.local/share/prx
+Config:      /home/user/.config/prx/prx.toml
 Provider:    anthropic (claude-sonnet-4-20250514)
-Memory:      markdown (/home/user/.local/share/openprx/memory)
+Memory:      markdown (/home/user/.local/share/prx/memory)
 Channels:    telegram (connected), cli (active)
 Gateway:     http://127.0.0.1:3120
 Uptime:      2h 15m

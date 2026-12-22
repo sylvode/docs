@@ -30,7 +30,7 @@ nginx фронтенда раздаёт веб-интерфейс и прокс�
 ## Шаг 1: Сгенерируйте и проверьте конфигурацию
 
 ```bash
-git clone https://github.com/openprx/sylvode.git /opt/sylvode
+git clone https://github.com/sylvode/sylvode.git /opt/sylvode
 cd /opt/sylvode
 bash scripts/start.sh --check-config
 ```

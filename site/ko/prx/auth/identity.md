@@ -61,7 +61,7 @@ max_workspaces = 100
 [identity.profiles]
 # 사용자 프로필의 스토리지 백엔드: "memory" | "sqlite" | "postgres"
 backend = "sqlite"
-path = "~/.local/share/openprx/identities.db"
+path = "~/.local/share/prx/identities.db"
 ```
 
 ### 워크스페이스 설정

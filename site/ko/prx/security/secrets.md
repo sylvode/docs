@@ -18,7 +18,7 @@ PRX는 API 키, 토큰, 자격 증명과 같은 민감한 데이터에 대한 �
 
 ## 저장
 
-시크릿은 `~/.local/share/openprx/secrets.enc`에 암호화된 파일로 저장됩니다. 암호화 키는 다음에서 파생됩니다:
+시크릿은 `~/.local/share/prx/secrets.enc`에 암호화된 파일로 저장됩니다. 암호화 키는 다음에서 파생됩니다:
 
 1. 시스템 키링 (사용 가능한 경우 선호)
 2. 마스터 비밀번호 (대화형 프롬프트)
@@ -28,7 +28,7 @@ PRX는 API 키, 토큰, 자격 증명과 같은 민감한 데이터에 대한 �
 
 ```toml
 [security.secrets]
-store_path = "~/.local/share/openprx/secrets.enc"
+store_path = "~/.local/share/prx/secrets.enc"
 key_derivation = "argon2id"
 auto_rotate_days = 90
 ```

@@ -33,7 +33,7 @@ PRX 提供多种安装方式，选择最适合你环境的一种即可。
 最简单的安装方式，自动检测平台并下载预编译二进制：
 
 ```bash
-curl -fsSL https://get.openprx.dev | bash
+curl -fsSL https://get.sylvode.org | bash
 ```
 
 脚本会：
@@ -46,13 +46,13 @@ curl -fsSL https://get.openprx.dev | bash
 指定版本安装：
 
 ```bash
-curl -fsSL https://get.openprx.dev | bash -s -- --version 0.3.0
+curl -fsSL https://get.sylvode.org | bash -s -- --version 0.3.0
 ```
 
 安装到自定义路径：
 
 ```bash
-curl -fsSL https://get.openprx.dev | bash -s -- --prefix /usr/local
+curl -fsSL https://get.sylvode.org | bash -s -- --prefix /usr/local
 ```
 
 ## 方式 2: cargo install
@@ -60,25 +60,25 @@ curl -fsSL https://get.openprx.dev | bash -s -- --prefix /usr/local
 如果你已经安装了 Rust 工具链：
 
 ```bash
-cargo install openprx
+cargo install prx
 ```
 
 安装指定版本：
 
 ```bash
-cargo install openprx --version 0.3.0
+cargo install prx --version 0.3.0
 ```
 
 启用全部功能（包含所有渠道和提供商）：
 
 ```bash
-cargo install openprx --all-features
+cargo install prx --all-features
 ```
 
 仅安装核心功能（体积更小）：
 
 ```bash
-cargo install openprx --no-default-features --features "core,cli"
+cargo install prx --no-default-features --features "core,cli"
 ```
 
 ::: info 编译时间
@@ -91,17 +91,17 @@ cargo install openprx --no-default-features --features "core,cli"
 
 ```bash
 # 克隆仓库
-git clone https://github.com/openprx/prx.git
+git clone https://github.com/sylvode/prx.git
 cd prx
 
 # 编译 release 版本
 cargo build --release
 
-# 二进制位于 target/release/openprx
-./target/release/openprx --version
+# 二进制位于 target/release/prx
+./target/release/prx --version
 
 # （可选）安装到系统路径
-sudo install -m 755 target/release/openprx /usr/local/bin/prx
+sudo install -m 755 target/release/prx /usr/local/bin/prx
 ```
 
 ### 常用编译选项
@@ -137,14 +137,14 @@ cargo clippy
 
 ```bash
 # 拉取最新镜像
-docker pull ghcr.io/openprx/prx:latest
+docker pull ghcr.io/sylvode/prx:latest
 
 # 运行（挂载配置目录）
 docker run -d \
   --name prx \
-  -v ~/.config/openprx:/root/.config/openprx \
+  -v ~/.config/prx:/root/.config/prx \
   -v prx-data:/data \
-  ghcr.io/openprx/prx:latest \
+  ghcr.io/sylvode/prx:latest \
   daemon
 
 # 查看日志
@@ -157,10 +157,10 @@ docker logs -f prx
 # docker-compose.yml
 services:
   prx:
-    image: ghcr.io/openprx/prx:latest
+    image: ghcr.io/sylvode/prx:latest
     restart: unless-stopped
     volumes:
-      - ./config:/root/.config/openprx
+      - ./config:/root/.config/prx
       - prx-data:/data
     environment:
       - PRX_LOG=info
@@ -237,7 +237,7 @@ PRX 不原生支持 Windows，但可以在 WSL2 中完美运行：
 wsl --install -d Ubuntu
 
 # 进入 WSL2 后按 Linux 方式安装
-curl -fsSL https://get.openprx.dev | bash
+curl -fsSL https://get.sylvode.org | bash
 ```
 
 ::: info 提示
@@ -248,13 +248,13 @@ WSL2 环境下的 PRX 可以访问 Windows 文件系统（通过 `/mnt/c/` 等�
 
 ```bash
 # 一键脚本安装的更新方式
-curl -fsSL https://get.openprx.dev | bash
+curl -fsSL https://get.sylvode.org | bash
 
 # cargo 安装的更新方式
-cargo install openprx --force
+cargo install prx --force
 
 # Docker 更新
-docker pull ghcr.io/openprx/prx:latest
+docker pull ghcr.io/sylvode/prx:latest
 docker compose up -d
 ```
 
@@ -267,8 +267,8 @@ rm -f ~/.local/bin/prx
 sudo rm -f /usr/local/bin/prx
 
 # （可选）清除配置和数据
-rm -rf ~/.config/openprx
-rm -rf ~/.local/share/openprx
+rm -rf ~/.config/prx
+rm -rf ~/.local/share/prx
 ```
 
 ## 下一步

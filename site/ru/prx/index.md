@@ -128,13 +128,13 @@ graph TB
 ## Быстрая установка
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 Или установка через Cargo:
 
 ```bash
-cargo install openprx
+cargo install prx
 ```
 
 Затем запустите мастер настройки:
@@ -165,5 +165,5 @@ prx onboard
 
 - **Лицензия:** MIT OR Apache-2.0
 - **Язык:** Rust (редакция 2024)
-- **Репозиторий:** [github.com/openprx/prx](https://github.com/openprx/prx)
+- **Репозиторий:** [github.com/sylvode/prx](https://github.com/sylvode/prx)
 - **Минимальная версия Rust:** 1.92.0

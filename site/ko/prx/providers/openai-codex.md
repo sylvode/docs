@@ -20,7 +20,7 @@ description: PRX에서 OpenAI Codex (GitHub Copilot OAuth2 플로우)를 LLM 프
 prx auth login --provider openai-codex
 ```
 
-GitHub OAuth 디바이스 플로우를 시작하고 토큰을 `~/.openprx/`에 저장합니다.
+GitHub OAuth 디바이스 플로우를 시작하고 토큰을 `~/.prx/`에 저장합니다.
 
 ### 2. 설정
 
@@ -54,7 +54,7 @@ prx doctor models
 |------|------|--------|------|
 | `model` | string | `gpt-5.3-codex` | 사용할 기본 Codex 모델 |
 
-설정에 API 키가 필요하지 않습니다. 인증은 `~/.openprx/`에 저장된 OAuth 플로우를 통해 처리됩니다.
+설정에 API 키가 필요하지 않습니다. 인증은 `~/.prx/`에 저장된 OAuth 플로우를 통해 처리됩니다.
 
 ## 기능
 
@@ -88,7 +88,7 @@ PRX는 모델에 따라 추론 노력을 자동으로 조정합니다:
 PRX는 전체 OAuth2 생명주기를 관리합니다:
 
 1. **로그인**: `prx auth login --provider openai-codex`로 디바이스 코드 플로우 시작
-2. **토큰 저장**: 토큰이 `~/.openprx/`에 암호화되어 저장
+2. **토큰 저장**: 토큰이 `~/.prx/`에 암호화되어 저장
 3. **자동 갱신**: 만료된 액세스 토큰이 저장된 리프레시 토큰으로 자동 갱신
 4. **Codex CLI 가져오기**: 기존 Codex CLI 설치가 있으면 PRX가 토큰을 자동으로 가져올 수 있음
 

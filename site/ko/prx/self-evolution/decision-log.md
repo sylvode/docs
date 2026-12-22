@@ -55,14 +55,14 @@ description: 자기 진화 주기 동안의 의사결정 로깅 -- 기록 내용
 [self_evolution.decision_log]
 enabled = true
 storage = "file"                # "file" 또는 "database"
-path = "~/.local/share/openprx/decisions/"
+path = "~/.local/share/prx/decisions/"
 format = "jsonl"                # "jsonl" 또는 "json" (보기 좋게 포맷)
 retention_days = 180            # 180일 이상 된 항목 자동 삭제
 max_entries = 10000             # 로테이션 전 최대 항목 수
 
 [self_evolution.decision_log.database]
 backend = "sqlite"
-path = "~/.local/share/openprx/decisions.db"
+path = "~/.local/share/prx/decisions.db"
 ```
 
 ## 설정 레퍼런스
@@ -71,7 +71,7 @@ path = "~/.local/share/openprx/decisions.db"
 |------|------|--------|------|
 | `enabled` | `bool` | `true` | 의사결정 로깅 활성화 또는 비활성화 |
 | `storage` | `String` | `"file"` | 저장 백엔드: `"file"` 또는 `"database"` |
-| `path` | `String` | `"~/.local/share/openprx/decisions/"` | 로그 파일 디렉터리 (파일 모드) |
+| `path` | `String` | `"~/.local/share/prx/decisions/"` | 로그 파일 디렉터리 (파일 모드) |
 | `format` | `String` | `"jsonl"` | 파일 포맷: `"jsonl"` (압축) 또는 `"json"` (사람이 읽기 쉬움) |
 | `retention_days` | `u64` | `180` | N일 이상 된 항목 자동 삭제. 0 = 영구 보관 |
 | `max_entries` | `usize` | `10000` | 로테이션 전 파일당 최대 항목 수 |

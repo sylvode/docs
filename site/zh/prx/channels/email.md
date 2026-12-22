@@ -24,7 +24,7 @@ description: 将 PRX 连接到邮件渠道，通过 IMAP 接收、SMTP 发送
 
 ### 2. 编辑配置
 
-在 `~/.config/openprx/config.toml` 中添加：
+在 `~/.config/prx/config.toml` 中添加：
 
 ```toml
 [channels_config.email]

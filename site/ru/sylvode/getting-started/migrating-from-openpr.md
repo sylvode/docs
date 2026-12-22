@@ -39,7 +39,7 @@ description: Раньше Sylvode назывался OpenPR. На этой ст�
 | `OPENPR_BIND_HOST`, `OPENPR_API_PORT`, `OPENPR_FRONTEND_PORT`, `MCP_SERVER_PORT`, `OPENPR_RUNTIME_BASE`, `OPENPR_FRONTEND_DOCKERFILE`, `OPENPR_WEBHOOK_PORT`, `OPENPR_WEBHOOK_IMAGE`, `OPENPR_WEBHOOK_CONFIG` (переменные compose) | `SYLVODE_BIND_HOST`, `SYLVODE_API_PORT`, `SYLVODE_FRONTEND_PORT`, `SYLVODE_MCP_PORT`, `SYLVODE_RUNTIME_BASE`, `SYLVODE_FRONTEND_DOCKERFILE`, `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` |
 | URI ресурсов MCP `openpr://` | `sylvode://` |
 | Архивы релизов `openpr-<target>` | `sylvode-<target>` (архив `openpr-<target>` содержит те же бинарные файлы) |
-| Репозиторий `https://github.com/openprx/openpr` | `https://github.com/openprx/sylvode`; GitHub перенаправляет старый URL для клонирования, fetch и веб-ссылок, поэтому существующие клоны продолжают работать. Выполните `git remote set-url origin https://github.com/openprx/sylvode.git`, чтобы перевести клон на новый URL |
+| Репозиторий `https://github.com/sylvode/openpr` | `https://github.com/sylvode/sylvode`; GitHub перенаправляет старый URL для клонирования, fetch и веб-ссылок, поэтому существующие клоны продолжают работать. Выполните `git remote set-url origin https://github.com/sylvode/sylvode.git`, чтобы перевести клон на новый URL |
 
 Перечисленные выше переменные compose читают только `docker compose` и `scripts/start.sh`: `api`, `worker` и `mcp-server` вообще не читают переменные окружения и берут все настройки из файла конфигурации TOML. Настройки приложения, которые более старые релизы брали из переменных окружения, например URL базы данных, секрет JWT, а также URL API, токен бота и рабочее пространство MCP-сервера, теперь являются ключами этого файла; см. [Справочник конфигурации](../configuration/).
 
@@ -51,7 +51,7 @@ description: Раньше Sylvode назывался OpenPR. На этой ст�
 |---|---|
 | Отображаемое имя OpenPR Webhook | Sylvode Webhook |
 | Исполняемый файл `openpr-webhook` | `sylvode-webhook` |
-| Образ `ghcr.io/openprx/openpr-webhook` | `ghcr.io/openprx/sylvode-webhook` (тот же дайджест) |
+| Образ `ghcr.io/sylvode/openpr-webhook` | `ghcr.io/sylvode/sylvode-webhook` (тот же дайджест) |
 | Архив `openpr-webhook-<platform>.tar.gz` | `sylvode-webhook-<platform>.tar.gz` |
 | Входящий заголовок подписи `X-OpenPR-Signature` | `X-Sylvode-Signature` (или `X-Webhook-Signature`) |
 | Переменная окружения `OPENPR_WEBHOOK_SAFE_MODE` | `SYLVODE_WEBHOOK_SAFE_MODE` |
@@ -80,7 +80,7 @@ description: Раньше Sylvode назывался OpenPR. На этой ст�
 - Метки сервисов compose `api`, `worker`, `mcp-server` и `frontend`, а также имя сети compose `openpr-network`
 - Исполняемый файл сервиса `mcp-server serve`
 - `OPENPR_TEST_DATABASE_URL`, переменная для разработки и CI
-- Репозиторий webhook `https://github.com/openprx/openpr-webhook`
+- Репозиторий webhook `https://github.com/sylvode/sylvode`
 
 ## Правила разрешения конфликтов
 

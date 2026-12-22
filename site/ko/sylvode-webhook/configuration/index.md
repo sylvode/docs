@@ -51,27 +51,27 @@ command = "/usr/local/bin/openclaw"
 channel = "signal"
 target = "+1234567890"
 
-# --- OpenPRX Agent (HTTP API mode) ---
+# --- Sylvode Agent (HTTP API mode) ---
 [[agents]]
-id = "openprx-signal"
-name = "OpenPRX Signal"
-agent_type = "openprx"
+id = "sylvode-signal"
+name = "Sylvode Signal"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
+[agents.sylvode]
 signal_api = "http://127.0.0.1:8686"
 account = "+1234567890"
 target = "+0987654321"
 
-# --- OpenPRX Agent (CLI mode) ---
+# --- Sylvode Agent (CLI mode) ---
 [[agents]]
-id = "openprx-cli"
-name = "OpenPRX CLI"
-agent_type = "openprx"
+id = "sylvode-cli"
+name = "Sylvode CLI"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
-command = "/usr/local/bin/openprx-send"  # A single executable, see the Executor Reference
+[agents.sylvode]
+command = "/usr/local/bin/sylvode-send"  # A single executable, see the Executor Reference
 channel = "signal"
 target = "+0987654321"
 
@@ -164,14 +164,14 @@ skip_callback_state = false               # Set true when the AI manages state v
 | `cli_enabled` | Boolean | `false` | `cli` 에이전트 타입 활성화. 꺼져 있으면 `cli disabled by feature flag or safe mode`를 반환 |
 | `callback_enabled` | Boolean | `false` | `cli` 에이전트의 시작 및 결과 콜백 활성화 |
 
-다른 에이전트 타입(`openclaw`, `openprx`, `webhook`, `custom`)은 어떤 플래그로도 제한되지 않습니다.
+다른 에이전트 타입(`openclaw`, `sylvode`, `webhook`, `custom`)은 어떤 플래그로도 제한되지 않습니다.
 
 ### `[runtime]`
 
 | 필드 | 타입 | 기본값 | 설명 |
 |------|------|--------|------|
 | `cli_max_concurrency` | Integer | `1` | 터널이 동시에 실행하는 `cli` 태스크의 최대 수(최소 1이 사용됨). `POST /webhook`으로 들어온 태스크는 이 값의 제한을 받지 않습니다. |
-| `http_timeout_secs` | Integer | `15` | 아웃바운드 HTTP 요청(웹훅 전달, Signal API, 콜백)의 타임아웃. `openclaw`, `openprx`, `custom` 에이전트의 서브프로세스는 이 값과 60초 중 더 큰 값이 지나면 타임아웃됩니다. |
+| `http_timeout_secs` | Integer | `15` | 아웃바운드 HTTP 요청(웹훅 전달, Signal API, 콜백)의 타임아웃. `openclaw`, `sylvode`, `custom` 에이전트의 서브프로세스는 이 값과 60초 중 더 큰 값이 지나면 타임아웃됩니다. |
 | `tunnel_reconnect_backoff_max_secs` | Integer | `60` | 터널 재연결 백오프의 상한 (`reconnect_secs`보다 작아지지 않음) |
 
 ### `[tunnel]`
@@ -211,7 +211,7 @@ Sylvode MCP 서버는 환경 변수를 읽지 않으며, API URL, 봇 토큰, �
 - 콜백 전송 (`callback_enabled`를 `false`로 취급)
 - WSS 터널 (`tunnel_enabled`를 `false`로 취급)
 
-다른 에이전트 타입(`openclaw`, `openprx`, `webhook`, `custom`)은 계속 동작합니다. 이를 통해 설정 파일을 수정하지 않고도 서비스를 웹훅 전용 동작으로 잠글 수 있습니다.
+다른 에이전트 타입(`openclaw`, `sylvode`, `webhook`, `custom`)은 계속 동작합니다. 이를 통해 설정 파일을 수정하지 않고도 서비스를 웹훅 전용 동작으로 잠글 수 있습니다.
 
 ```bash
 SYLVODE_WEBHOOK_SAFE_MODE=1 ./sylvode-webhook config.toml

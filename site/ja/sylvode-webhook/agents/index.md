@@ -7,7 +7,7 @@
 | タイプ | ユースケース | フィーチャーフラグが必要 |
 |------|----------|----------------------|
 | `openclaw` | OpenClaw CLI を使って通知を送信（例：Signal や Telegram） | いいえ |
-| `openprx` | OpenPRX Signal API デーモンまたは CLI を使ってメッセージを送信 | いいえ |
+| `sylvode` | Sylvode Signal API デーモンまたは CLI を使ってメッセージを送信 | いいえ |
 | `webhook` | イベントを HTTP エンドポイントに転送 | いいえ |
 | `custom` | レンダリングしたメッセージを最後の引数としてコマンドを実行 | いいえ |
 | `cli` | AI コーディングエージェント（`codex`、`claude-code`、`opencode`）を実行 | はい（`cli_enabled`） |
@@ -20,14 +20,14 @@
 [[agents]]
 id = "unique-id"              # Matched exactly against the bot key
 name = "Human-Readable Name"  # Matched against the bot key ignoring ASCII case; also used in logs
-agent_type = "openclaw"       # One of: openclaw, openprx, webhook, custom, cli
-message_template = "..."      # Optional: message format for openclaw, openprx and custom
+agent_type = "openclaw"       # One of: openclaw, sylvode, webhook, custom, cli
+message_template = "..."      # Optional: message format for openclaw, sylvode and custom
 ```
 
 続いて、`agent_type` に応じたタイプ固有の設定ブロックを記述します。
 
 - `[agents.openclaw]`：openclaw エージェント用
-- `[agents.openprx]`：openprx エージェント用
+- `[agents.sylvode]`：sylvode エージェント用
 - `[agents.webhook]`：webhook エージェント用
 - `[agents.custom]`：custom エージェント用
 - `[agents.cli]`：cli エージェント用
@@ -38,7 +38,7 @@ message_template = "..."      # Optional: message format for openclaw, openprx a
 
 ## メッセージテンプレート {#message-templates}
 
-`message_template` は `openclaw`、`openprx`、`custom` エージェントで使用されます。`webhook` エージェントはペイロードそのものを転送するためこの値を無視し、`cli` エージェントは代わりに `prompt_template` を使用します（[エグゼキュータリファレンス](executors.md#cli)を参照）。
+`message_template` は `openclaw`、`sylvode`、`custom` エージェントで使用されます。`webhook` エージェントはペイロードそのものを転送するためこの値を無視し、`cli` エージェントは代わりに `prompt_template` を使用します（[エグゼキュータリファレンス](executors.md#cli)を参照）。
 
 プレースホルダーはペイロードの値で置換されます。空でない値を持つ最初のソースが使われます。表では、Sylvode の Webhook 配信における主なソースを先頭に記載しています。
 

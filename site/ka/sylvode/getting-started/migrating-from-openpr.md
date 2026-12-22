@@ -39,7 +39,7 @@ Sylvode-ს ადრე **OpenPR** ერქვა. პროდუქტს, �
 | `OPENPR_BIND_HOST`, `OPENPR_API_PORT`, `OPENPR_FRONTEND_PORT`, `MCP_SERVER_PORT`, `OPENPR_RUNTIME_BASE`, `OPENPR_FRONTEND_DOCKERFILE`, `OPENPR_WEBHOOK_PORT`, `OPENPR_WEBHOOK_IMAGE`, `OPENPR_WEBHOOK_CONFIG` (compose-ის ცვლადები) | `SYLVODE_BIND_HOST`, `SYLVODE_API_PORT`, `SYLVODE_FRONTEND_PORT`, `SYLVODE_MCP_PORT`, `SYLVODE_RUNTIME_BASE`, `SYLVODE_FRONTEND_DOCKERFILE`, `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` |
 | `openpr://` MCP რესურსების URI-ები | `sylvode://` |
 | `openpr-<target>` რელიზის არქივები | `sylvode-<target>` (არქივი `openpr-<target>` იგივე ბინარულებს შეიცავს) |
-| რეპოზიტორია `https://github.com/openprx/openpr` | `https://github.com/openprx/sylvode`; GitHub ძველ URL-ს გადაამისამართებს კლონირებისთვის, fetch-ისთვის და ვებ-ბმულებისთვის, ამიტომ არსებული კლონები აგრძელებენ მუშაობას. კლონის ახალ URL-ზე გადასაყვანად გაუშვით `git remote set-url origin https://github.com/openprx/sylvode.git` |
+| რეპოზიტორია `https://github.com/sylvode/openpr` | `https://github.com/sylvode/sylvode`; GitHub ძველ URL-ს გადაამისამართებს კლონირებისთვის, fetch-ისთვის და ვებ-ბმულებისთვის, ამიტომ არსებული კლონები აგრძელებენ მუშაობას. კლონის ახალ URL-ზე გადასაყვანად გაუშვით `git remote set-url origin https://github.com/sylvode/sylvode.git` |
 
 ზემოთ ჩამოთვლილ compose-ის ცვლადებს მხოლოდ `docker compose` და `scripts/start.sh` კითხულობენ: `api`, `worker` და `mcp-server` საერთოდ არ კითხულობენ გარემოს ცვლადებს და ყველა პარამეტრს TOML კონფიგურაციის ფაილიდან იღებენ. აპლიკაციის პარამეტრები, რომლებსაც ძველი რელიზები გარემოს ცვლადებიდან იღებდნენ -- მაგალითად, მონაცემთა ბაზის URL, JWT საიდუმლო და MCP სერვერის API URL, ბოტ-ტოკენი და სამუშაო სივრცე -- ახლა ამ ფაილის გასაღებებია; იხილეთ [კონფიგურაციის ცნობარი](../configuration/).
 
@@ -51,7 +51,7 @@ Flow-ის ბრძანებები (`features`, `objects`, `collections`
 |---|---|
 | საჩვენებელი სახელი OpenPR Webhook | Sylvode Webhook |
 | შესრულებადი ფაილი `openpr-webhook` | `sylvode-webhook` |
-| იმიჯი `ghcr.io/openprx/openpr-webhook` | `ghcr.io/openprx/sylvode-webhook` (იგივე digest) |
+| იმიჯი `ghcr.io/sylvode/openpr-webhook` | `ghcr.io/sylvode/sylvode-webhook` (იგივე digest) |
 | არქივი `openpr-webhook-<platform>.tar.gz` | `sylvode-webhook-<platform>.tar.gz` |
 | შემომავალი ხელმოწერის header `X-OpenPR-Signature` | `X-Sylvode-Signature` (ან `X-Webhook-Signature`) |
 | გარემოს ცვლადი `OPENPR_WEBHOOK_SAFE_MODE` | `SYLVODE_WEBHOOK_SAFE_MODE` |
@@ -80,7 +80,7 @@ webhook-ის თითოეული ძველი სახელი, გ�
 - compose-ის სერვისების ჭდეები `api`, `worker`, `mcp-server` და `frontend`, და compose-ის ქსელის სახელი `openpr-network`
 - სერვისის შესრულებადი ფაილი `mcp-server serve`
 - `OPENPR_TEST_DATABASE_URL`, დეველოპმენტისა და CI-ის ცვლადი
-- webhook-ის რეპოზიტორია `https://github.com/openprx/openpr-webhook`
+- webhook-ის რეპოზიტორია `https://github.com/sylvode/sylvode`
 
 ## კონფლიქტის წესები
 

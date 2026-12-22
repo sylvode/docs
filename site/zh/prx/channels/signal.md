@@ -33,7 +33,7 @@ signal-cli -u +1234567890 verify 123456
 
 ### 2. 编辑配置
 
-在 `~/.config/openprx/config.toml` 中添加：
+在 `~/.config/prx/config.toml` 中添加：
 
 ```toml
 [channels_config.signal]

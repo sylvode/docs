@@ -1,6 +1,6 @@
 ---
 layout: page
-title: OpenPRX — AI時代のオープンインフラストラクチャ
+title: Sylvode — AI時代のオープンインフラストラクチャ
 ---
 
 <HomePage />

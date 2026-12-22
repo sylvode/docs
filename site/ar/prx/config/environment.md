@@ -11,17 +11,17 @@ description: متغيرات البيئة لإعدادات PRX -- مفاتيح AP
 
 | المتغير | القيمة الافتراضية | الوصف |
 |---------|-------------------|-------|
-| `OPENPRX_CONFIG_DIR` | `~/.openprx` | تجاوز مجلد الإعدادات. يبحث PRX عن `config.toml` و`config.d/` داخل هذا المجلد |
-| `OPENPRX_WORKSPACE` | `~/.openprx/workspace` | تجاوز مجلد مساحة العمل (الذاكرة، الجلسات، البيانات) |
+| `PRX_CONFIG_DIR` | `~/.prx` | تجاوز مجلد الإعدادات. يبحث PRX عن `config.toml` و`config.d/` داخل هذا المجلد |
+| `PRX_WORKSPACE` | `~/.prx/workspace` | تجاوز مجلد مساحة العمل (الذاكرة، الجلسات، البيانات) |
 
-عند تعيين `OPENPRX_CONFIG_DIR`، يأخذ الأولوية على `OPENPRX_WORKSPACE` وعلامة مساحة العمل النشطة.
+عند تعيين `PRX_CONFIG_DIR`، يأخذ الأولوية على `PRX_WORKSPACE` وعلامة مساحة العمل النشطة.
 
 ترتيب تحديد مجلد الإعدادات:
 
-1. `OPENPRX_CONFIG_DIR` (الأولوية الأعلى)
-2. `OPENPRX_WORKSPACE`
-3. علامة مساحة العمل النشطة (`~/.openprx/active_workspace.toml`)
-4. `~/.openprx/` (الافتراضي)
+1. `PRX_CONFIG_DIR` (الأولوية الأعلى)
+2. `PRX_WORKSPACE`
+3. علامة مساحة العمل النشطة (`~/.prx/active_workspace.toml`)
+4. `~/.prx/` (الافتراضي)
 
 ## مفاتيح API للمزودين
 
@@ -99,10 +99,10 @@ description: متغيرات البيئة لإعدادات PRX -- مفاتيح AP
 
 | المتغير | الوصف |
 |---------|-------|
-| `OPENPRX_VERSION` | تجاوز سلسلة الإصدار المُبلغ عنها |
-| `OPENPRX_AUTOSTART_CHANNELS` | عيّن إلى `"1"` لبدء مستمعي القنوات تلقائيًا عند الإقلاع |
-| `OPENPRX_EVOLUTION_CONFIG` | تجاوز مسار إعدادات التطور |
-| `OPENPRX_EVOLUTION_DEBUG_RAW` | تفعيل تسجيل تصحيح التطور الخام |
+| `PRX_VERSION` | تجاوز سلسلة الإصدار المُبلغ عنها |
+| `PRX_AUTOSTART_CHANNELS` | عيّن إلى `"1"` لبدء مستمعي القنوات تلقائيًا عند الإقلاع |
+| `PRX_EVOLUTION_CONFIG` | تجاوز مسار إعدادات التطور |
+| `PRX_EVOLUTION_DEBUG_RAW` | تفعيل تسجيل تصحيح التطور الخام |
 
 ## استبدال المتغيرات في الإعدادات
 
@@ -123,7 +123,7 @@ default_model = "anthropic/claude-sonnet-4-6"
 أنشئ `config.toml` من قالب باستخدام `envsubst` أو ما شابه:
 
 ```bash
-envsubst < config.toml.template > ~/.openprx/config.toml
+envsubst < config.toml.template > ~/.prx/config.toml
 ```
 
 ### 3. استخدام إعدادات مقسّمة مع الأسرار
@@ -132,7 +132,7 @@ envsubst < config.toml.template > ~/.openprx/config.toml
 
 ```bash
 # إنشاء جزء الأسرار
-cat > ~/.openprx/config.d/secrets.toml << EOF
+cat > ~/.prx/config.d/secrets.toml << EOF
 api_key = "$ANTHROPIC_API_KEY"
 
 [channels_config.telegram]
@@ -150,8 +150,8 @@ EOF
 
 ```ini
 [Service]
-EnvironmentFile=/opt/openprx/.env
-ExecStart=/usr/local/bin/openprx
+EnvironmentFile=/opt/prx/.env
+ExecStart=/usr/local/bin/prx
 ```
 
 ### مع غلاف صدفة
@@ -161,9 +161,9 @@ ExecStart=/usr/local/bin/openprx
 ```bash
 #!/bin/bash
 set -a
-source /opt/openprx/.env
+source /opt/prx/.env
 set +a
-exec openprx
+exec prx
 ```
 
 ### مع direnv
@@ -182,4 +182,4 @@ export TELEGRAM_BOT_TOKEN="123456:ABC-DEF..."
 - يشفّر نظام `[secrets]` في PRX الحقول الحساسة في `config.toml` باستخدام ChaCha20-Poly1305. فعّله بـ `[secrets] encrypt = true` (مفعّل افتراضيًا).
 - يستبعد `.dockerignore` المرفق مع PRX ملفات `.env` و`.env.*` من بناء الحاويات.
 - تحجب سجلات التدقيق مفاتيح API والرموز تلقائيًا.
-- عند استخدام `OPENPRX_CONFIG_DIR` للإشارة إلى مجلد مشترك، تأكد من الصلاحيات المناسبة (`chmod 600 config.toml`).
+- عند استخدام `PRX_CONFIG_DIR` للإشارة إلى مجلد مشترك، تأكد من الصلاحيات المناسبة (`chmod 600 config.toml`).

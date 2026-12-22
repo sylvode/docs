@@ -14,7 +14,7 @@ Markdown 백엔드는 메모리를 디스크의 구조화된 Markdown 파일로 
 ## 파일 구조
 
 ```
-~/.local/share/openprx/memory/
+~/.local/share/prx/memory/
   ├── facts.md          # 추출된 핵심 팩트
   ├── preferences.md    # 사용자 선호도
   ├── projects/
@@ -31,7 +31,7 @@ Markdown 백엔드는 메모리를 디스크의 구조화된 Markdown 파일로 
 backend = "markdown"
 
 [memory.markdown]
-directory = "~/.local/share/openprx/memory"
+directory = "~/.local/share/prx/memory"
 max_file_size_kb = 512
 auto_archive_days = 30
 ```

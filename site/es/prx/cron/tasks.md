@@ -16,7 +16,7 @@ PRX incluye varias tareas cron integradas que manejan el mantenimiento rutinario
 | `log-rotation` | Diariamente a las 0:00 | Rotar y comprimir archivos de log antiguos |
 | `cache-cleanup` | Cada hora | Eliminar entradas de cache expiradas |
 | `metrics-export` | Cada 5m | Exportar metricas a los backends configurados |
-| `signature-update` | Cada 6h | Actualizar firmas de amenazas (si la integracion PRX-SD esta habilitada) |
+| `signature-update` | Cada 6h | Actualizar firmas de amenazas (si la integracion SD esta habilitada) |
 
 ## Configuracion
 

@@ -12,17 +12,17 @@ PRX はホットリロード対応の TOML ベースの設定システムを使�
 主要な設定ファイルは以下の場所にあります：
 
 ```
-~/.openprx/config.toml
+~/.prx/config.toml
 ```
 
 PRX は以下の順序で設定ディレクトリを解決します：
 
-1. `OPENPRX_CONFIG_DIR` 環境変数（設定されている場合）
-2. `OPENPRX_WORKSPACE` 環境変数（設定されている場合）
-3. アクティブワークスペースマーカー（`~/.openprx/active_workspace.toml`）
-4. `~/.openprx/`（デフォルト）
+1. `PRX_CONFIG_DIR` 環境変数（設定されている場合）
+2. `PRX_WORKSPACE` 環境変数（設定されている場合）
+3. アクティブワークスペースマーカー（`~/.prx/active_workspace.toml`）
+4. `~/.prx/`（デフォルト）
 
-ワークスペースディレクトリ（メモリ、セッション、データが保存される場所）はデフォルトで `~/.openprx/workspace/` です。
+ワークスペースディレクトリ（メモリ、セッション、データが保存される場所）はデフォルトで `~/.prx/workspace/` です。
 
 ## TOML フォーマット
 
@@ -86,7 +86,7 @@ host = "127.0.0.1"
 複雑なデプロイメントの場合、PRX は `config.toml` の隣にある `config.d/` ディレクトリ内のフラグメントファイルへの設定分割をサポートしています：
 
 ```
-~/.openprx/
+~/.prx/
   config.toml          # メイン設定（トップレベル + オーバーライド）
   config.d/
     channels.toml      # [channels_config] セクション
@@ -128,7 +128,7 @@ prx config reload
 
 ### 直接編集
 
-任意のテキストエディターで `~/.openprx/config.toml` を開きます。変更はファイルウォッチャーによって自動的に検出され、1 秒以内に適用されます（[ホットリロード](/ja/prx/config/hot-reload)を参照）。
+任意のテキストエディターで `~/.prx/config.toml` を開きます。変更はファイルウォッチャーによって自動的に検出され、1 秒以内に適用されます（[ホットリロード](/ja/prx/config/hot-reload)を参照）。
 
 ### スキーマエクスポート
 

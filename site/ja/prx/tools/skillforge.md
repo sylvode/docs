@@ -63,7 +63,7 @@ enabled = true
 # 検索する GitHub リポジトリ。
 # 組織/ユーザーパターンとトピックベースの検出をサポート。
 search_topics = ["prx-skill", "mcp-server", "ai-tool"]
-search_orgs = ["openprx", "modelcontextprotocol"]
+search_orgs = ["prx", "modelcontextprotocol"]
 
 # GitHub API 呼び出しのレート制限。
 max_requests_per_hour = 30
@@ -153,7 +153,7 @@ Evaluator は自動セキュリティ分析を実行: ライセンス互換性�
 Integrator はスキルのインストールと登録方法を記述する `Manifest` を生成:
 
 ```toml
-# 生成されたマニフェスト: ~/.local/share/openprx/skills/web-scraper/manifest.toml
+# 生成されたマニフェスト: ~/.local/share/prx/skills/web-scraper/manifest.toml
 [skill]
 name = "web-scraper"
 version = "1.2.0"

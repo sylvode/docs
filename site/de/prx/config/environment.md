@@ -11,17 +11,17 @@ PRX liest Umgebungsvariablen für API-Schlüssel, Konfigurationspfade und Laufze
 
 | Variable | Standard | Beschreibung |
 |----------|----------|-------------|
-| `OPENPRX_CONFIG_DIR` | `~/.openprx` | Konfigurationsverzeichnis überschreiben. PRX sucht `config.toml` und `config.d/` in diesem Verzeichnis |
-| `OPENPRX_WORKSPACE` | `~/.openprx/workspace` | Workspace-Verzeichnis überschreiben (Gedächtnis, Sitzungen, Daten) |
+| `PRX_CONFIG_DIR` | `~/.prx` | Konfigurationsverzeichnis überschreiben. PRX sucht `config.toml` und `config.d/` in diesem Verzeichnis |
+| `PRX_WORKSPACE` | `~/.prx/workspace` | Workspace-Verzeichnis überschreiben (Gedächtnis, Sitzungen, Daten) |
 
-Wenn `OPENPRX_CONFIG_DIR` gesetzt ist, hat es Vorrang vor `OPENPRX_WORKSPACE` und dem aktiven Workspace-Marker.
+Wenn `PRX_CONFIG_DIR` gesetzt ist, hat es Vorrang vor `PRX_WORKSPACE` und dem aktiven Workspace-Marker.
 
 Auflösungsreihenfolge für das Konfigurationsverzeichnis:
 
-1. `OPENPRX_CONFIG_DIR` (höchste Priorität)
-2. `OPENPRX_WORKSPACE`
-3. Aktiver Workspace-Marker (`~/.openprx/active_workspace.toml`)
-4. `~/.openprx/` (Standard)
+1. `PRX_CONFIG_DIR` (höchste Priorität)
+2. `PRX_WORKSPACE`
+3. Aktiver Workspace-Marker (`~/.prx/active_workspace.toml`)
+4. `~/.prx/` (Standard)
 
 ## Anbieter-API-Schlüssel
 
@@ -99,10 +99,10 @@ Einige Anbieter unterstützen zusätzlich zu (oder anstelle von) API-Schlüsseln
 
 | Variable | Beschreibung |
 |----------|-------------|
-| `OPENPRX_VERSION` | Gemeldete Versionszeichenkette überschreiben |
-| `OPENPRX_AUTOSTART_CHANNELS` | Auf `"1"` setzen, um Kanal-Listener beim Start automatisch zu starten |
-| `OPENPRX_EVOLUTION_CONFIG` | Pfad der Entwicklungskonfiguration überschreiben |
-| `OPENPRX_EVOLUTION_DEBUG_RAW` | Rohes Entwicklungs-Debug-Logging aktivieren |
+| `PRX_VERSION` | Gemeldete Versionszeichenkette überschreiben |
+| `PRX_AUTOSTART_CHANNELS` | Auf `"1"` setzen, um Kanal-Listener beim Start automatisch zu starten |
+| `PRX_EVOLUTION_CONFIG` | Pfad der Entwicklungskonfiguration überschreiben |
+| `PRX_EVOLUTION_DEBUG_RAW` | Rohes Entwicklungs-Debug-Logging aktivieren |
 
 ## Variablensubstitution in der Konfiguration
 
@@ -123,7 +123,7 @@ default_model = "anthropic/claude-sonnet-4-6"
 Generieren Sie `config.toml` aus einer Vorlage mit `envsubst` oder ähnlichem:
 
 ```bash
-envsubst < config.toml.template > ~/.openprx/config.toml
+envsubst < config.toml.template > ~/.prx/config.toml
 ```
 
 ### 3. Aufgeteilte Konfiguration mit Secrets verwenden
@@ -132,7 +132,7 @@ Halten Sie Secrets in einer separaten Datei, die bei der Bereitstellung aus Umge
 
 ```bash
 # Secrets-Fragment generieren
-cat > ~/.openprx/config.d/secrets.toml << EOF
+cat > ~/.prx/config.d/secrets.toml << EOF
 api_key = "$ANTHROPIC_API_KEY"
 
 [channels_config.telegram]
@@ -150,8 +150,8 @@ Fügen Sie `EnvironmentFile` zu Ihrer Service-Unit hinzu:
 
 ```ini
 [Service]
-EnvironmentFile=/opt/openprx/.env
-ExecStart=/usr/local/bin/openprx
+EnvironmentFile=/opt/prx/.env
+ExecStart=/usr/local/bin/prx
 ```
 
 ### Mit einem Shell-Wrapper
@@ -161,9 +161,9 @@ Sourcen Sie die `.env`-Datei, bevor Sie PRX starten:
 ```bash
 #!/bin/bash
 set -a
-source /opt/openprx/.env
+source /opt/prx/.env
 set +a
-exec openprx
+exec prx
 ```
 
 ### Mit direnv
@@ -182,4 +182,4 @@ export TELEGRAM_BOT_TOKEN="123456:ABC-DEF..."
 - Das `[secrets]`-Subsystem von PRX verschlüsselt sensible Felder in `config.toml` mit ChaCha20-Poly1305. Aktivieren Sie es mit `[secrets] encrypt = true` (standardmäßig aktiviert).
 - Die mit PRX ausgelieferte `.dockerignore` schließt `.env`- und `.env.*`-Dateien aus Container-Builds aus.
 - Audit-Logs schwärzen API-Schlüssel und Token automatisch.
-- Wenn Sie `OPENPRX_CONFIG_DIR` auf ein gemeinsames Verzeichnis verweisen, stellen Sie korrekte Dateiberechtigungen sicher (`chmod 600 config.toml`).
+- Wenn Sie `PRX_CONFIG_DIR` auf ein gemeinsames Verzeichnis verweisen, stellen Sie korrekte Dateiberechtigungen sicher (`chmod 600 config.toml`).

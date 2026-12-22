@@ -74,13 +74,13 @@ Copilot 프로바이더는 VS Code의 Copilot 확장과 동일한 OAuth 디바�
 1. **디바이스 코드 요청**: PRX가 GitHub에 디바이스 코드를 요청
 2. **사용자 인증**: `github.com/login/device`를 방문하여 코드 입력
 3. **토큰 교환**: GitHub OAuth 토큰이 단기 Copilot API 키로 교환
-4. **자동 캐싱**: 토큰이 보안 파일 권한 (0600)으로 `~/.config/openprx/copilot/`에 캐시됨
+4. **자동 캐싱**: 토큰이 보안 파일 권한 (0600)으로 `~/.config/prx/copilot/`에 캐시됨
 5. **자동 갱신**: 만료된 Copilot API 키는 재인증 없이 자동으로 다시 교환됨
 
 ### 보안 토큰 저장
 
 토큰은 엄격한 보안으로 저장됩니다:
-- 디렉터리: `~/.config/openprx/copilot/` (0700 권한)
+- 디렉터리: `~/.config/prx/copilot/` (0700 권한)
 - 파일: `access-token`과 `api-key.json` (0600 권한)
 - 비 Unix 플랫폼에서는 표준 파일 생성이 사용됩니다
 

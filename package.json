@@ -1,14 +1,14 @@
 {
-  "name": "@openprx/docs",
+  "name": "@sylvode/docs",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "OpenPRX Documentation",
+  "description": "Sylvode Documentation",
   "scripts": {
     "dev": "vitepress dev site",
     "build": "node --max-old-space-size=8192 node_modules/vitepress/bin/vitepress.js build site",
     "preview": "vitepress preview site",
-    "deploy": "npm run build && wrangler pages deploy site/.vitepress/dist --project-name=openprx-docs"
+    "deploy": "npm run build && wrangler pages deploy site/.vitepress/dist --project-name=sylvode-docs"
   },
   "devDependencies": {
     "vitepress": "^1.6.4",

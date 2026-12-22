@@ -79,8 +79,8 @@ Avec une seule cle API OpenRouter, vous pouvez acceder aux modeles d'OpenAI, Ant
 OpenRouter expose une API Chat Completions compatible OpenAI a `https://openrouter.ai/api/v1/chat/completions`. PRX envoie les requetes avec :
 
 - `Authorization: Bearer <key>` pour l'authentification
-- `HTTP-Referer: https://github.com/theonlyhennygod/openprx` pour l'identification de l'application
-- `X-Title: OpenPRX` pour l'attribution du nom de l'application
+- `HTTP-Referer: https://github.com/theonlyhennygod/prx` pour l'identification de l'application
+- `X-Title: PRX` pour l'attribution du nom de l'application
 
 ### Appel d'outils natif
 

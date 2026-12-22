@@ -82,7 +82,7 @@ Les ports indiqués sont les ports hôte que le `docker-compose.yml` fourni publ
 ## Démarrage rapide
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -118,15 +118,15 @@ Consultez le [Guide d'installation](./getting-started/installation) pour toutes 
 
 | Dépôt | Description |
 |-------|-------------|
-| [sylvode](https://github.com/openprx/sylvode) | Plateforme principale de Sylvode (ce projet) |
-| [openpr-webhook](https://github.com/openprx/openpr-webhook) | [Sylvode Webhook](/fr/sylvode-webhook/), un récepteur qui distribue les livraisons de webhooks Sylvode à des agents |
-| [prx](https://github.com/openprx/prx) | Framework d'assistant IA |
-| [prx-memory](https://github.com/openprx/prx-memory) | Mémoire MCP local-first pour les agents de développement |
+| [sylvode](https://github.com/sylvode/sylvode) | Plateforme principale de Sylvode (ce projet) |
+| [openpr-webhook](https://github.com/sylvode/sylvode) | [Sylvode Webhook](/fr/sylvode-webhook/), un récepteur qui distribue les livraisons de webhooks Sylvode à des agents |
+| [prx](https://github.com/sylvode/prx) | Framework d'assistant IA |
+| [memory](https://github.com/sylvode/memory) | Mémoire MCP local-first pour les agents de développement |
 
 ## Informations sur le projet
 
 - **Licence :** MIT OR Apache-2.0
 - **Langage :** Rust (édition 2024)
-- **Dépôt :** [github.com/openprx/sylvode](https://github.com/openprx/sylvode)
+- **Dépôt :** [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
 - **Toolchain Rust :** fixée à 1.97.1 par `rust-toolchain.toml`
 - **Frontend :** SvelteKit, compilé avec Bun

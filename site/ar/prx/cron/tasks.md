@@ -16,7 +16,7 @@ description: مرجع المهام المجدولة المدمجة في نظام
 | `log-rotation` | Daily at 0:00 | Rotate and compress old log files |
 | `cache-cleanup` | Hourly | Remove expired cache entries |
 | `metrics-export` | Every 5m | Export metrics to configured backends |
-| `signature-update` | Every 6h | Update threat signatures (if PRX-SD integration enabled) |
+| `signature-update` | Every 6h | Update threat signatures (if SD integration enabled) |
 
 ## الإعدادات
 

@@ -181,6 +181,6 @@ La recherche utilise une correspondance de sous-chaîne insensible à la casse (
 
 Si votre problème n'est pas couvert ici :
 
-1. Consultez les [Issues GitHub](https://github.com/openprx/sylvode/issues) pour les problèmes connus.
+1. Consultez les [Issues GitHub](https://github.com/sylvode/sylvode/issues) pour les problèmes connus.
 2. Examinez les journaux de l'API, du worker et du serveur MCP (`docker compose logs`).
 3. Ouvrez un nouveau ticket avec la sortie d'erreur, votre environnement et les étapes pour reproduire.

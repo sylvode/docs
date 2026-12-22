@@ -11,17 +11,17 @@ PRX კითხულობს გარემოს ცვლადებს A
 
 | ცვლადი | ნაგულისხმევი | აღწერა |
 |--------|-------------|--------|
-| `OPENPRX_CONFIG_DIR` | `~/.openprx` | კონფიგურაციის დირექტორიის ჩანაცვლება. PRX ეძებს `config.toml`-ს და `config.d/`-ს ამ დირექტორიის შიგნით |
-| `OPENPRX_WORKSPACE` | `~/.openprx/workspace` | სამუშაო სივრცის დირექტორიის ჩანაცვლება (მეხსიერება, სესიები, მონაცემები) |
+| `PRX_CONFIG_DIR` | `~/.prx` | კონფიგურაციის დირექტორიის ჩანაცვლება. PRX ეძებს `config.toml`-ს და `config.d/`-ს ამ დირექტორიის შიგნით |
+| `PRX_WORKSPACE` | `~/.prx/workspace` | სამუშაო სივრცის დირექტორიის ჩანაცვლება (მეხსიერება, სესიები, მონაცემები) |
 
-როდესაც `OPENPRX_CONFIG_DIR` დაყენებულია, ის უპირატესობას ანიჭებს `OPENPRX_WORKSPACE`-ს და აქტიური სამუშაო სივრცის მარკერს.
+როდესაც `PRX_CONFIG_DIR` დაყენებულია, ის უპირატესობას ანიჭებს `PRX_WORKSPACE`-ს და აქტიური სამუშაო სივრცის მარკერს.
 
 კონფიგურაციის დირექტორიის განსაზღვრის თანმიმდევრობა:
 
-1. `OPENPRX_CONFIG_DIR` (უმაღლესი პრიორიტეტი)
-2. `OPENPRX_WORKSPACE`
-3. აქტიური სამუშაო სივრცის მარკერი (`~/.openprx/active_workspace.toml`)
-4. `~/.openprx/` (ნაგულისხმევი)
+1. `PRX_CONFIG_DIR` (უმაღლესი პრიორიტეტი)
+2. `PRX_WORKSPACE`
+3. აქტიური სამუშაო სივრცის მარკერი (`~/.prx/active_workspace.toml`)
+4. `~/.prx/` (ნაგულისხმევი)
 
 ## პროვაიდერის API გასაღებები
 
@@ -99,10 +99,10 @@ PRX კითხულობს გარემოს ცვლადებს A
 
 | ცვლადი | აღწერა |
 |--------|--------|
-| `OPENPRX_VERSION` | შეტყობინებული ვერსიის სტრიქონის ჩანაცვლება |
-| `OPENPRX_AUTOSTART_CHANNELS` | დააყენეთ `"1"` არხის მსმენელების ჩატვირთვისას ავტომატურად დასაწყებად |
-| `OPENPRX_EVOLUTION_CONFIG` | ევოლუციის კონფიგურაციის გზის ჩანაცვლება |
-| `OPENPRX_EVOLUTION_DEBUG_RAW` | ნედლი ევოლუციის debug ლოგირების ჩართვა |
+| `PRX_VERSION` | შეტყობინებული ვერსიის სტრიქონის ჩანაცვლება |
+| `PRX_AUTOSTART_CHANNELS` | დააყენეთ `"1"` არხის მსმენელების ჩატვირთვისას ავტომატურად დასაწყებად |
+| `PRX_EVOLUTION_CONFIG` | ევოლუციის კონფიგურაციის გზის ჩანაცვლება |
+| `PRX_EVOLUTION_DEBUG_RAW` | ნედლი ევოლუციის debug ლოგირების ჩართვა |
 
 ## ცვლადების ჩანაცვლება კონფიგურაციაში
 
@@ -123,7 +123,7 @@ default_model = "anthropic/claude-sonnet-4-6"
 შექმენით `config.toml` შაბლონიდან `envsubst`-ის ან მსგავსი ინსტრუმენტის გამოყენებით:
 
 ```bash
-envsubst < config.toml.template > ~/.openprx/config.toml
+envsubst < config.toml.template > ~/.prx/config.toml
 ```
 
 ### 3. გამოიყენეთ გაყოფილი კონფიგურაცია საიდუმლოებებით
@@ -132,7 +132,7 @@ envsubst < config.toml.template > ~/.openprx/config.toml
 
 ```bash
 # საიდუმლოებების ფრაგმენტის გენერირება
-cat > ~/.openprx/config.d/secrets.toml << EOF
+cat > ~/.prx/config.d/secrets.toml << EOF
 api_key = "$ANTHROPIC_API_KEY"
 
 [channels_config.telegram]
@@ -150,8 +150,8 @@ PRX ავტომატურად არ ჩატვირთავს `.en
 
 ```ini
 [Service]
-EnvironmentFile=/opt/openprx/.env
-ExecStart=/usr/local/bin/openprx
+EnvironmentFile=/opt/prx/.env
+ExecStart=/usr/local/bin/prx
 ```
 
 ### Shell-ის გამომტანით
@@ -161,9 +161,9 @@ ExecStart=/usr/local/bin/openprx
 ```bash
 #!/bin/bash
 set -a
-source /opt/openprx/.env
+source /opt/prx/.env
 set +a
-exec openprx
+exec prx
 ```
 
 ### direnv-ით
@@ -182,4 +182,4 @@ export TELEGRAM_BOT_TOKEN="123456:ABC-DEF..."
 - PRX-ის `[secrets]` ქვესისტემა შიფრავს მგრძნობიარე ველებს `config.toml`-ში ChaCha20-Poly1305-ით. ჩართეთ `[secrets] encrypt = true`-ით (ნაგულისხმევად ჩართულია).
 - PRX-თან მოწოდებული `.dockerignore` გამორიცხავს `.env` და `.env.*` ფაილებს კონტეინერის აგებიდან.
 - აუდიტის ლოგები ავტომატურად ხაზავენ API გასაღებებსა და ტოკენებს.
-- `OPENPRX_CONFIG_DIR`-ის გამოყენებისას გაზიარებულ დირექტორიაზე მითითებისთვის, უზრუნველყავით სათანადო ფაილის უფლებები (`chmod 600 config.toml`).
+- `PRX_CONFIG_DIR`-ის გამოყენებისას გაზიარებულ დირექტორიაზე მითითებისთვის, უზრუნველყავით სათანადო ფაილის უფლებები (`chmod 600 config.toml`).

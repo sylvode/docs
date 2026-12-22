@@ -37,9 +37,9 @@ target = "+1234567890"                 # Passed as --target
 
 ---
 
-## openprx
+## sylvode
 
-يرسل الرسائل عبر بنية المراسلة التحتية لـ OpenPRX. يدعم وضعين: HTTP API (خدمة Signal) أو أمر CLI. عند تعيين `signal_api` يُستخدم ويُتجاهل `command`.
+يرسل الرسائل عبر بنية المراسلة التحتية لـ Sylvode. يدعم وضعين: HTTP API (خدمة Signal) أو أمر CLI. عند تعيين `signal_api` يُستخدم ويُتجاهل `command`.
 
 **الوضع 1: Signal API**
 
@@ -47,12 +47,12 @@ target = "+1234567890"                 # Passed as --target
 
 ```toml
 [[agents]]
-id = "my-openprx"
-name = "OpenPRX Signal"
-agent_type = "openprx"
+id = "my-sylvode"
+name = "Sylvode Signal"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
+[agents.sylvode]
 signal_api = "http://127.0.0.1:8686"  # Signal daemon HTTP API base URL
 account = "+1234567890"                 # Sender account, part of the URL path
 target = "+0987654321"                  # Recipient phone number or UUID
@@ -77,8 +77,8 @@ Content-Type: application/json
 يُستخدم عندما لا يكون `signal_api` معيَّنًا. يشغّل `{command} --channel {channel} --target {target} --message {message}`، بقاعدة المهلة نفسها المطبَّقة على `openclaw`:
 
 ```toml
-[agents.openprx]
-command = "/usr/local/bin/openprx-send"
+[agents.sylvode]
+command = "/usr/local/bin/sylvode-send"
 channel = "signal"
 target = "+0987654321"
 ```
@@ -93,7 +93,7 @@ target = "+0987654321"
 | `channel` | لا | قيمة `--channel` في وضع CLI (الافتراضي: `signal`) |
 | `command` | لا | الملف التنفيذي المستخدم عندما لا يكون `signal_api` معيَّنًا |
 
-إذا لم يُعيَّن `signal_api` ولا `command`، تكون نتيجة التوزيع `openprx config needs either signal_api or command`.
+إذا لم يُعيَّن `signal_api` ولا `command`، تكون نتيجة التوزيع `sylvode config needs either signal_api or command`.
 
 **النتيجة:** `ok` عند النجاح؛ و`error: <status> <body>` لاستجابة API بحالة غير 2xx، و`error: <reason>` لطلب فاشل أو رمز خروج غير صفري؛ و`exec_error: <reason>` عندما يتعذر بدء الأمر أو تنتهي مهلته.
 
@@ -358,7 +358,7 @@ After completing your work:
 
 **إعداد MCP:**
 
-يقرأ خادم MCP في Sylvode عنوان API الخاص به ورمز البوت ومساحة العمل من القسم `[mcp]` في ملف الإعدادات الخاص به (`api_url`، `bot_token`، `workspace_id`، `transport`، `bind_addr`)، وليس من متغيرات البيئة. وجّه عميل MCP الخاص بالوكيل إليه بمسار مطلق؛ راجع `config/sylvode.example.toml` في [مستودع Sylvode](https://github.com/openprx/sylvode).
+يقرأ خادم MCP في Sylvode عنوان API الخاص به ورمز البوت ومساحة العمل من القسم `[mcp]` في ملف الإعدادات الخاص به (`api_url`، `bot_token`، `workspace_id`، `transport`، `bind_addr`)، وليس من متغيرات البيئة. وجّه عميل MCP الخاص بالوكيل إليه بمسار مطلق؛ راجع `config/sylvode.example.toml` في [مستودع Sylvode](https://github.com/sylvode/sylvode).
 
 بالنسبة لـ **Codex**، أضف إلى `~/.codex/config.toml`:
 

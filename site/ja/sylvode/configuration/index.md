@@ -133,7 +133,7 @@ ComposeファイルはMCPサーバーを `--transport http --bind-addr 0.0.0.0:8
 | `SYLVODE_RUNTIME_BASE` | `debian:bookworm-slim`。`scripts/start.sh` がDebianホストに合わせて調整 | `Dockerfile.prebuilt` のランタイムベースイメージ。ホスト以上に新しいglibcを含む必要がある |
 | `SYLVODE_FRONTEND_DOCKERFILE` | `Dockerfile` | `Dockerfile.prebuilt` はビルドせずに既存の `frontend/build` を配信する |
 | `SYLVODE_APP_CONFIG_PATH`、`SYLVODE_MCP_CONFIG_PATH` | `./config/sylvode.compose.toml`、`./config/sylvode.compose.mcp.toml` | マウントする設定ファイル。`scripts/start.sh` が設定する |
-| `SYLVODE_WEBHOOK_PORT`、`SYLVODE_WEBHOOK_IMAGE`、`SYLVODE_WEBHOOK_CONFIG` | `9090`、`ghcr.io/openprx/sylvode-webhook:latest`、`./config/sylvode-webhook.example.toml` | `connectors` プロファイルの任意の `webhook` サービス。このイメージ名は 0.3.3 より後の最初の Sylvode Webhook リリース以降にのみ存在します。[Docker デプロイ](../deployment/docker#webhook) を参照してください |
+| `SYLVODE_WEBHOOK_PORT`、`SYLVODE_WEBHOOK_IMAGE`、`SYLVODE_WEBHOOK_CONFIG` | `9090`、`ghcr.io/sylvode/sylvode-webhook:latest`、`./config/sylvode-webhook.example.toml` | `connectors` プロファイルの任意の `webhook` サービス。このイメージ名は 0.3.3 より後の最初の Sylvode Webhook リリース以降にのみ存在します。[Docker デプロイ](../deployment/docker#webhook) を参照してください |
 | `SYLVODE_COMPOSE_STAGED` | `0` | `1` にすると `scripts/start.sh` がサービスを1つずつ起動する（podman-compose向け） |
 
 旧来の `OPENPR_*` および `MCP_SERVER_PORT` という名前も、非推奨の警告付きで引き続き `scripts/start.sh` に読み込まれます。[OpenPR からの移行](../getting-started/migrating-from-openpr) を参照してください。

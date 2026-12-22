@@ -12,7 +12,7 @@ This guide gets you from zero to a running PRX agent in under 5 minutes.
 Install the latest release:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 Verify the installation:
@@ -40,7 +40,7 @@ The wizard walks you through:
 3. **Choosing a default model** -- the wizard fetches available models from your provider
 4. **Setting a memory backend** -- Markdown (default), SQLite, or PostgreSQL
 
-After the wizard completes, your configuration is saved to `~/.config/openprx/openprx.toml`.
+After the wizard completes, your configuration is saved to `~/.config/prx/prx.toml`.
 
 ::: info Quick Setup
 If you already know your provider and model, skip the interactive wizard:
@@ -101,7 +101,7 @@ Press `Ctrl+C` or type `/quit` to exit the chat.
 
 ## Step 5: Connect a Channel
 
-PRX supports 19 messaging channels. To connect one, add its configuration to your `~/.config/openprx/openprx.toml` file.
+PRX supports 19 messaging channels. To connect one, add its configuration to your `~/.config/prx/prx.toml` file.
 
 For example, to connect a Telegram bot:
 
@@ -149,10 +149,10 @@ Example output:
 PRX Status
 
 Version:     0.3.0
-Workspace:   /home/user/.local/share/openprx
-Config:      /home/user/.config/openprx/openprx.toml
+Workspace:   /home/user/.local/share/prx
+Config:      /home/user/.config/prx/prx.toml
 Provider:    anthropic (claude-sonnet-4-20250514)
-Memory:      markdown (/home/user/.local/share/openprx/memory)
+Memory:      markdown (/home/user/.local/share/prx/memory)
 Channels:    telegram (connected), cli (active)
 Gateway:     http://127.0.0.1:3120
 Uptime:      2h 15m

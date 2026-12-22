@@ -14,7 +14,7 @@ Las memorias se organizan como archivos Markdown en un directorio configurable. 
 ## Estructura de archivos
 
 ```
-~/.local/share/openprx/memory/
+~/.local/share/prx/memory/
   ├── facts.md          # Extracted key facts
   ├── preferences.md    # User preferences
   ├── projects/
@@ -31,7 +31,7 @@ Las memorias se organizan como archivos Markdown en un directorio configurable. 
 backend = "markdown"
 
 [memory.markdown]
-directory = "~/.local/share/openprx/memory"
+directory = "~/.local/share/prx/memory"
 max_file_size_kb = 512
 auto_archive_days = 30
 ```

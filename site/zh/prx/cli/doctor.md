@@ -1,6 +1,6 @@
 ---
 title: prx doctor — 诊断检查
-description: 运行 OpenPRX 系统诊断，检查配置、渠道、提供商和模型可用性。
+description: 运行 PRX 系统诊断，检查配置、渠道、提供商和模型可用性。
 ---
 
 # prx doctor

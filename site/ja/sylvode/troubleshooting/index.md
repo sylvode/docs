@@ -181,6 +181,6 @@ API リクエストが失敗しています。ブラウザのコンソール（F
 
 ここで問題が解決しない場合：
 
-1. 既知の問題について [GitHub の Issues](https://github.com/openprx/sylvode/issues) を確認してください。
+1. 既知の問題について [GitHub の Issues](https://github.com/sylvode/sylvode/issues) を確認してください。
 2. API、ワーカー、MCP サーバーのログ（`docker compose logs`）を確認してください。
 3. エラー出力、環境、再現手順を添えて新しい issue を作成してください。

@@ -37,9 +37,9 @@ target = "+1234567890"                 # Passed as --target
 
 ---
 
-## openprx
+## sylvode
 
-აგზავნის შეტყობინებებს OpenPRX-ის შეტყობინებების ინფრასტრუქტურით. მხარს უჭერს ორ რეჟიმს: HTTP API (Signal დემონი) ან CLI ბრძანება. როცა `signal_api` დაყენებულია, გამოიყენება ის, ხოლო `command` უგულებელყოფილია.
+აგზავნის შეტყობინებებს Sylvode-ის შეტყობინებების ინფრასტრუქტურით. მხარს უჭერს ორ რეჟიმს: HTTP API (Signal დემონი) ან CLI ბრძანება. როცა `signal_api` დაყენებულია, გამოიყენება ის, ხოლო `command` უგულებელყოფილია.
 
 **რეჟიმი 1: Signal API**
 
@@ -47,12 +47,12 @@ target = "+1234567890"                 # Passed as --target
 
 ```toml
 [[agents]]
-id = "my-openprx"
-name = "OpenPRX Signal"
-agent_type = "openprx"
+id = "my-sylvode"
+name = "Sylvode Signal"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
+[agents.sylvode]
 signal_api = "http://127.0.0.1:8686"  # Signal daemon HTTP API base URL
 account = "+1234567890"                 # Sender account, part of the URL path
 target = "+0987654321"                  # Recipient phone number or UUID
@@ -77,8 +77,8 @@ Content-Type: application/json
 გამოიყენება, როცა `signal_api` დაყენებული არ არის. უშვებს `{command} --channel {channel} --target {target} --message {message}`-ს, ვადის იმავე წესით, რაც `openclaw`-ს აქვს:
 
 ```toml
-[agents.openprx]
-command = "/usr/local/bin/openprx-send"
+[agents.sylvode]
+command = "/usr/local/bin/sylvode-send"
 channel = "signal"
 target = "+0987654321"
 ```
@@ -93,7 +93,7 @@ target = "+0987654321"
 | `channel` | არა | `--channel`-ის მნიშვნელობა CLI რეჟიმში (ნაგულისხმევი: `signal`) |
 | `command` | არა | შესრულებადი ფაილი, რომელიც გამოიყენება, როცა `signal_api` დაყენებული არ არის |
 
-თუ არც `signal_api` და არც `command` არ არის დაყენებული, განაწილების შედეგია `openprx config needs either signal_api or command`.
+თუ არც `signal_api` და არც `command` არ არის დაყენებული, განაწილების შედეგია `sylvode config needs either signal_api or command`.
 
 **შედეგი:** `ok` წარმატებისას; `error: <status> <body>` API-ს არა-2xx პასუხისას, `error: <reason>` ჩავარდნილი მოთხოვნისას ან არანულოვანი დასრულების კოდისას; `exec_error: <reason>`, როცა ბრძანების გაშვება ვერ მოხერხდა ან მისი ვადა ამოიწურა.
 
@@ -358,7 +358,7 @@ After completing your work:
 
 **MCP-ის მომართვა:**
 
-Sylvode-ს MCP სერვერი თავის API URL-ს, ბოტ-ტოკენსა და სამუშაო სივრცეს საკუთარი კონფიგურაციის ფაილის `[mcp]` სექციიდან კითხულობს (`api_url`, `bot_token`, `workspace_id`, `transport`, `bind_addr`) და არა გარემოს ცვლადებიდან. მიუთითეთ აგენტის MCP კლიენტს ის აბსოლუტური გზით; იხილეთ `config/sylvode.example.toml` [Sylvode-ს რეპოზიტორიაში](https://github.com/openprx/sylvode).
+Sylvode-ს MCP სერვერი თავის API URL-ს, ბოტ-ტოკენსა და სამუშაო სივრცეს საკუთარი კონფიგურაციის ფაილის `[mcp]` სექციიდან კითხულობს (`api_url`, `bot_token`, `workspace_id`, `transport`, `bind_addr`) და არა გარემოს ცვლადებიდან. მიუთითეთ აგენტის MCP კლიენტს ის აბსოლუტური გზით; იხილეთ `config/sylvode.example.toml` [Sylvode-ს რეპოზიტორიაში](https://github.com/sylvode/sylvode).
 
 **Codex**-ისთვის დაამატეთ `~/.codex/config.toml`-ში:
 

@@ -13,29 +13,29 @@ PRX 支持通过环境变量覆盖配置文件中的设置。环境变量的优�
 
 | 环境变量 | 说明 | 示例 |
 |----------|------|------|
-| `OPENPRX_CONFIG_DIR` | 完全覆盖配置目录路径（config.toml 所在目录） | `/opt/prx/config` |
-| `OPENPRX_WORKSPACE` | 指定工作区路径（workspace 子目录） | `/data/prx-workspace` |
+| `PRX_CONFIG_DIR` | 完全覆盖配置目录路径（config.toml 所在目录） | `/opt/prx/config` |
+| `PRX_WORKSPACE` | 指定工作区路径（workspace 子目录） | `/data/prx-workspace` |
 
 **解析优先级（从高到低）：**
 
-1. `OPENPRX_CONFIG_DIR` - 最高优先级，完全覆盖
-2. `OPENPRX_WORKSPACE` - 指定工作区，配置目录自动推导
+1. `PRX_CONFIG_DIR` - 最高优先级，完全覆盖
+2. `PRX_WORKSPACE` - 指定工作区，配置目录自动推导
 3. `active_workspace.toml` - 持久化的工作区切换标记
-4. `~/.openprx/` - 默认位置
+4. `~/.prx/` - 默认位置
 
 ```bash
 # 使用自定义配置目录
-export OPENPRX_CONFIG_DIR="/opt/prx/config"
+export PRX_CONFIG_DIR="/opt/prx/config"
 
 # 或指定工作区
-export OPENPRX_WORKSPACE="/data/prx-workspace"
+export PRX_WORKSPACE="/data/prx-workspace"
 ```
 
 ### 通用 API Key
 
 | 环境变量 | 说明 |
 |----------|------|
-| `OPENPRX_API_KEY` | 覆盖 `config.toml` 中的 `api_key` 字段 |
+| `PRX_API_KEY` | 覆盖 `config.toml` 中的 `api_key` 字段 |
 | `API_KEY` | 备用 API Key 环境变量 |
 
 ## 提供商 API Key
@@ -124,7 +124,7 @@ PRX 当前版本不支持在 `config.toml` 中直接使用 `${VAR_NAME}` 语法�
 ### Shell 方式
 
 ```bash
-# ~/.openprx/.env
+# ~/.prx/.env
 ANTHROPIC_API_KEY=sk-ant-...
 OPENAI_API_KEY=sk-...
 GEMINI_API_KEY=AIza...
@@ -134,7 +134,7 @@ BRAVE_API_KEY=BSA...
 ```bash
 # 在 ~/.bashrc 或 ~/.zshrc 中加载
 set -a
-source ~/.openprx/.env
+source ~/.prx/.env
 set +a
 ```
 
@@ -150,16 +150,16 @@ ExecStart=/usr/local/bin/prx daemon
 ```bash
 # /etc/prx/env
 ANTHROPIC_API_KEY=sk-ant-...
-OPENPRX_CONFIG_DIR=/opt/prx/config
+PRX_CONFIG_DIR=/opt/prx/config
 ```
 
 ### Docker / Podman 方式
 
 ```bash
 podman run -d \
-  --env-file ~/.openprx/.env \
-  -v ~/.openprx:/home/prx/.openprx \
-  openprx/prx:latest daemon
+  --env-file ~/.prx/.env \
+  -v ~/.prx:/home/prx/.prx \
+  sylvode/prx:latest daemon
 ```
 
 ## 优先级总结
@@ -169,7 +169,7 @@ podman run -d \
 ```
 环境变量 (如 ANTHROPIC_API_KEY)
   ↓ 如果为空
-OPENPRX_API_KEY / API_KEY
+PRX_API_KEY / API_KEY
   ↓ 如果为空
 config.toml 中的 api_key 字段
 ```
@@ -177,13 +177,13 @@ config.toml 中的 api_key 字段
 对于配置目录：
 
 ```
-OPENPRX_CONFIG_DIR
+PRX_CONFIG_DIR
   ↓ 如果未设置
-OPENPRX_WORKSPACE
+PRX_WORKSPACE
   ↓ 如果未设置
 active_workspace.toml 标记
   ↓ 如果不存在
-~/.openprx/ (默认)
+~/.prx/ (默认)
 ```
 
 ## 安全建议

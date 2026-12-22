@@ -144,7 +144,7 @@ Die Werkzeuge losen symbolische Links auf und normalisieren `..`-Komponenten, be
 
 Wenn `memory.acl_enabled = true` in der Konfiguration, erzwingt das `file_read`-Werkzeug zusatzliche Einschrankungen:
 
-- **Gedachtnisdateien blockiert**: `file_read` verweigert das Lesen von Markdown-Dateien im Gedachtnisverzeichnis (typischerweise `~/.local/share/openprx/memory/`). Dies verhindert, dass der Agent die Gedachtnis-Zugriffskontrolle umgeht, indem er die Rohdateien direkt liest.
+- **Gedachtnisdateien blockiert**: `file_read` verweigert das Lesen von Markdown-Dateien im Gedachtnisverzeichnis (typischerweise `~/.local/share/prx/memory/`). Dies verhindert, dass der Agent die Gedachtnis-Zugriffskontrolle umgeht, indem er die Rohdateien direkt liest.
 - **Memory Recall deaktiviert**: Das `memory_recall`-Werkzeug wird vollstandig aus der Werkzeug-Registry entfernt, wenn ACL aktiviert ist.
 - **Nur gezielter Zugriff**: Der Agent muss `memory_get` oder `memory_search` mit ordnungsgemassen ACL-Prufungen verwenden, um auf Gedachtnisinhalte zuzugreifen.
 

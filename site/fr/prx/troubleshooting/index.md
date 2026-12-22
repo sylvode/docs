@@ -66,7 +66,7 @@ Cela verifie :
 ## Obtenir de l'aide
 
 - Consultez la page [Diagnostics](./diagnostics) pour des procedures de diagnostic detaillees
-- Ouvrez une issue sur GitHub : `https://github.com/openprx/prx/issues`
+- Ouvrez une issue sur GitHub : `https://github.com/sylvode/prx/issues`
 - Rejoignez le Discord de la communaute pour une aide en temps reel
 
 ## Pages associees

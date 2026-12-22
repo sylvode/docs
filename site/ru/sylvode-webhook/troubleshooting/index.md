@@ -194,7 +194,7 @@ tunnel_reconnect_backoff_max_secs = 120  # Max backoff
 2. **Нет подписки.** Webhook должен быть подписан на событие, причём подписаться можно только на следующие события: `issue.created`, `issue.updated`, `issue.assigned`, `issue.deleted`, `issue.state_changed`, `comment.created`, `comment.updated`, `comment.deleted`, `label.added`, `label.removed`, `sprint.started`, `sprint.completed`, `ai.task_completed`, `ai.task_failed`.
 3. **Неудавшаяся доставка.** Повторных доставок нет. Sylvode записывает каждую доставку со статусом ответа и ошибкой; список можно получить через `GET /api/v1/workspaces/{workspace_id}/webhooks/{webhook_id}/deliveries`.
 
-### Ошибки выполнения агентов OpenClaw/OpenPRX/Custom
+### Ошибки выполнения агентов OpenClaw/Sylvode/Custom
 
 **Симптом:** Результат содержит `exec_error: ...`, `error: ...` или `custom_error: ...`.
 
@@ -203,7 +203,7 @@ tunnel_reconnect_backoff_max_secs = 120  # Max backoff
 1. **Бинарный файл не найден.** Убедитесь, что `command` существует и является исполняемым. `command` должен быть одним исполняемым файлом; значение с пробелами, например `openclaw message send`, ищется как одно имя файла и приводит к ошибке.
 2. **Отказано в доступе.** У процесса sylvode-webhook должно быть право на выполнение.
 3. **Тайм-аут.** Эти команды останавливаются через `runtime.http_timeout_secs` или через 60 секунд — в зависимости от того, что больше.
-4. **Ненулевой код выхода.** Для `openclaw` и `openprx` результат — `error: <stderr>`. Агент `custom` возвращает свой stdout независимо от кода выхода.
+4. **Ненулевой код выхода.** Для `openclaw` и `sylvode` результат — `error: <stderr>`. Агент `custom` возвращает свой stdout независимо от кода выхода.
 
 **Отладка:**
 

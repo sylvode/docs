@@ -30,7 +30,7 @@ graph LR
 ## 第一步：生成并检查配置
 
 ```bash
-git clone https://github.com/openprx/sylvode.git /opt/sylvode
+git clone https://github.com/sylvode/sylvode.git /opt/sylvode
 cd /opt/sylvode
 bash scripts/start.sh --check-config
 ```

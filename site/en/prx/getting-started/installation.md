@@ -28,7 +28,7 @@ If you use the install script or Docker, you do not need Rust installed on your 
 The fastest way to get started. The script detects your OS and architecture, downloads the latest release binary, and places it in your `PATH`.
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 The script installs `prx` to `~/.local/bin/` by default. Make sure this directory is in your `PATH`:
@@ -40,13 +40,13 @@ export PATH="$HOME/.local/bin:$PATH"
 To install a specific version:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash -s -- --version 0.3.0
+curl -fsSL https://sylvode.org/install.sh | bash -s -- --version 0.3.0
 ```
 
 To install to a custom directory:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash -s -- --prefix /usr/local
+curl -fsSL https://sylvode.org/install.sh | bash -s -- --prefix /usr/local
 ```
 
 ## Method 2: Cargo Install
@@ -54,7 +54,7 @@ curl -fsSL https://openprx.dev/install.sh | bash -s -- --prefix /usr/local
 If you have the Rust toolchain installed, you can install PRX directly from crates.io:
 
 ```bash
-cargo install openprx
+cargo install prx
 ```
 
 This builds the release binary with default features and places it in `~/.cargo/bin/prx`.
@@ -62,7 +62,7 @@ This builds the release binary with default features and places it in `~/.cargo/
 To install with all optional features (Matrix E2EE, WhatsApp Web, etc.):
 
 ```bash
-cargo install openprx --all-features
+cargo install prx --all-features
 ```
 
 ::: info Feature Flags
@@ -81,7 +81,7 @@ For development or to run the latest unreleased code:
 
 ```bash
 # Clone the repository
-git clone https://github.com/openprx/prx.git
+git clone https://github.com/sylvode/prx.git
 cd prx
 
 # Build the release binary
@@ -121,7 +121,7 @@ Debug builds are significantly slower at runtime. Always use `--release` for pro
 Run PRX as a container with no local installation required:
 
 ```bash
-docker pull ghcr.io/openprx/prx:latest
+docker pull ghcr.io/sylvode/prx:latest
 ```
 
 Run with a mounted config directory:
@@ -129,9 +129,9 @@ Run with a mounted config directory:
 ```bash
 docker run -d \
   --name prx \
-  -v ~/.config/openprx:/home/prx/.config/openprx \
+  -v ~/.config/prx:/home/prx/.config/prx \
   -p 3120:3120 \
-  ghcr.io/openprx/prx:latest \
+  ghcr.io/sylvode/prx:latest \
   daemon
 ```
 
@@ -141,13 +141,13 @@ Or use Docker Compose:
 # docker-compose.yml
 services:
   prx:
-    image: ghcr.io/openprx/prx:latest
+    image: ghcr.io/sylvode/prx:latest
     restart: unless-stopped
     ports:
       - "3120:3120"
     volumes:
-      - ./config:/home/prx/.config/openprx
-      - ./data:/home/prx/.local/share/openprx
+      - ./config:/home/prx/.config/prx
+      - ./data:/home/prx/.local/share/prx
     command: daemon
 ```
 
@@ -218,7 +218,7 @@ wsl --install -d Ubuntu
 Then inside WSL2:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 ::: warning
@@ -234,11 +234,11 @@ To remove PRX:
 rm ~/.local/bin/prx
 
 # If installed via Cargo
-cargo uninstall openprx
+cargo uninstall prx
 
 # Remove configuration and data (optional)
-rm -rf ~/.config/openprx
-rm -rf ~/.local/share/openprx
+rm -rf ~/.config/prx
+rm -rf ~/.local/share/prx
 ```
 
 ## Next Steps

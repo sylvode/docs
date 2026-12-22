@@ -1,6 +1,6 @@
 # Sylvode Webhook
 
-Sylvode Webhook est un récepteur de webhooks et un répartiteur d'agents pour [Sylvode](https://github.com/openprx/sylvode). Il reçoit les livraisons webhook d'un déploiement Sylvode, ne conserve que celles qui s'adressent à un bot, et achemine chacune d'elles vers un agent configuré qui la traite.
+Sylvode Webhook est un récepteur de webhooks et un répartiteur d'agents pour [Sylvode](https://github.com/sylvode/sylvode). Il reçoit les livraisons webhook d'un déploiement Sylvode, ne conserve que celles qui s'adressent à un bot, et achemine chacune d'elles vers un agent configuré qui la traite.
 
 > Sylvode Webhook a été renommé en même temps que Sylvode. Les anciens noms d'exécutable, d'image et d'en-tête de signature continuent de fonctionner pendant toute la série 1.x ; consultez le [guide de migration](/fr/sylvode/getting-started/migrating-from-openpr).
 
@@ -29,7 +29,7 @@ Sylvode API
 +-------------------+
     |          |          |          |          |
     v          v          v          v          v
- openclaw   openprx    webhook    custom     cli agent
+ openclaw   sylvode    webhook    custom     cli agent
  (command)  (Signal    (HTTP      (command)  (codex /
             API or     forward)              claude-code /
             command)                         opencode)
@@ -39,7 +39,7 @@ Sylvode API
 
 - **Vérification de signature HMAC-SHA256** sur les webhooks entrants ; plusieurs secrets peuvent être configurés pour la rotation
 - **Filtrage des tâches bot** -- les événements qui ne s'adressent pas à un bot sont acquittés puis ignorés
-- **5 types d'agents** -- `openclaw`, `openprx`, `webhook`, `custom`, `cli`
+- **5 types d'agents** -- `openclaw`, `sylvode`, `webhook`, `custom`, `cli`
 - **Contraintes de routage** -- restreindre un agent à certains noms ou identifiants de bot, types d'agent bot, types de projet, types de déclencheur, événements ou clés de formulaire
 - **Modèles de messages** avec variables de substitution pour les agents basés sur des messages
 - **Callbacks d'état** -- les agents CLI peuvent signaler à Sylvode le démarrage et l'issue d'une tâche et définir l'état du ticket, via le serveur MCP Sylvode ou un simple point de terminaison HTTP
@@ -53,7 +53,7 @@ Sylvode API
 | Type | Objectif | Mécanisme |
 |------|---------|-----------|
 | `openclaw` | Envoyer des notifications via le CLI OpenClaw (par exemple Signal ou Telegram) | Sous-processus |
-| `openprx` | Envoyer des messages via un démon OpenPRX Signal API ou une commande CLI | API HTTP / sous-processus |
+| `sylvode` | Envoyer des messages via un démon Sylvode Signal API ou une commande CLI | API HTTP / sous-processus |
 | `webhook` | Transférer le payload de l'événement vers un point de terminaison HTTP, éventuellement signé | HTTP POST |
 | `custom` | Exécuter une commande avec le message rendu comme dernier argument | Sous-processus |
 | `cli` | Exécuter un agent de code IA (`codex`, `claude-code`, `opencode`) sur le ticket | Sous-processus, en arrière-plan |
@@ -70,6 +70,6 @@ Sylvode API
 
 ## Dépôt
 
-Code source : [github.com/openprx/openpr-webhook](https://github.com/openprx/openpr-webhook)
+Code source : [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
 
 Licence : MIT OR Apache-2.0

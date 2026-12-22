@@ -18,7 +18,7 @@ description: تخزين آمن والتحكم بالوصول إلى مفاتيح
 
 ## التخزين
 
-تُخزَّن الأسرار في ملف مشفر عند `~/.local/share/openprx/secrets.enc`. يُشتق مفتاح التشفير من:
+تُخزَّن الأسرار في ملف مشفر عند `~/.local/share/prx/secrets.enc`. يُشتق مفتاح التشفير من:
 
 1. keyring النظام (مفضل عند توفره)
 2. كلمة المرور الرئيسية (مطالبة تفاعلية)
@@ -28,7 +28,7 @@ description: تخزين آمن والتحكم بالوصول إلى مفاتيح
 
 ```toml
 [security.secrets]
-store_path = "~/.local/share/openprx/secrets.enc"
+store_path = "~/.local/share/prx/secrets.enc"
 key_derivation = "argon2id"
 auto_rotate_days = 90
 ```

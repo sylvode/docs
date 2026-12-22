@@ -161,7 +161,7 @@ MCP 도구는 MCP 클라이언트가 서버에 연결할 때 자동으로 검색
 {
   "name": "gh_create_issue",
   "arguments": {
-    "owner": "openprx",
+    "owner": "prx",
     "repo": "prx",
     "title": "Add support for MCP resource subscriptions",
     "body": "PRX should support MCP resource change notifications..."

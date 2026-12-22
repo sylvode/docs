@@ -18,7 +18,7 @@ CLI 渠道默认启用，无需额外配置。如需显式控制：
 
 ### 编辑配置
 
-在 `~/.config/openprx/config.toml` 中：
+在 `~/.config/prx/config.toml` 中：
 
 ```toml
 [channels_config]

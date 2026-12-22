@@ -39,7 +39,7 @@ Sylvode의 이전 이름은 **OpenPR**입니다. 제품, 명령줄 도구, 설�
 | `OPENPR_BIND_HOST`, `OPENPR_API_PORT`, `OPENPR_FRONTEND_PORT`, `MCP_SERVER_PORT`, `OPENPR_RUNTIME_BASE`, `OPENPR_FRONTEND_DOCKERFILE`, `OPENPR_WEBHOOK_PORT`, `OPENPR_WEBHOOK_IMAGE`, `OPENPR_WEBHOOK_CONFIG`(compose 변수) | `SYLVODE_BIND_HOST`, `SYLVODE_API_PORT`, `SYLVODE_FRONTEND_PORT`, `SYLVODE_MCP_PORT`, `SYLVODE_RUNTIME_BASE`, `SYLVODE_FRONTEND_DOCKERFILE`, `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` |
 | `openpr://` MCP 리소스 URI | `sylvode://` |
 | `openpr-<target>` 릴리스 아카이브 | `sylvode-<target>`(`openpr-<target>` 아카이브에도 같은 바이너리가 들어 있음) |
-| 저장소 `https://github.com/openprx/openpr` | `https://github.com/openprx/sylvode`. GitHub가 클론, 페치, 웹 링크에 대해 이전 URL을 리디렉션하므로 기존 클론은 그대로 동작합니다. 클론이 새 URL을 가리키도록 하려면 `git remote set-url origin https://github.com/openprx/sylvode.git`을 실행하세요 |
+| 저장소 `https://github.com/sylvode/openpr` | `https://github.com/sylvode/sylvode`. GitHub가 클론, 페치, 웹 링크에 대해 이전 URL을 리디렉션하므로 기존 클론은 그대로 동작합니다. 클론이 새 URL을 가리키도록 하려면 `git remote set-url origin https://github.com/sylvode/sylvode.git`을 실행하세요 |
 
 위의 compose 변수는 `docker compose`와 `scripts/start.sh`만 읽습니다. `api`, `worker`, `mcp-server`는 환경 변수를 전혀 읽지 않으며 모든 설정을 TOML 설정 파일에서 가져옵니다. 데이터베이스 URL, JWT 시크릿, MCP 서버의 API URL, 봇 토큰, 워크스페이스처럼 이전 릴리스에서 환경 변수로 받던 애플리케이션 설정은 이제 그 파일의 키입니다. [설정 레퍼런스](../configuration/)를 참조하세요.
 
@@ -51,7 +51,7 @@ Flow 명령어(`features`, `objects`, `collections`, `records`, `collab`, `deliv
 |---|---|
 | 표시 이름 OpenPR Webhook | Sylvode Webhook |
 | 실행 파일 `openpr-webhook` | `sylvode-webhook` |
-| 이미지 `ghcr.io/openprx/openpr-webhook` | `ghcr.io/openprx/sylvode-webhook`(동일한 다이제스트) |
+| 이미지 `ghcr.io/sylvode/openpr-webhook` | `ghcr.io/sylvode/sylvode-webhook`(동일한 다이제스트) |
 | 아카이브 `openpr-webhook-<platform>.tar.gz` | `sylvode-webhook-<platform>.tar.gz` |
 | 수신 서명 헤더 `X-OpenPR-Signature` | `X-Sylvode-Signature`(또는 `X-Webhook-Signature`) |
 | 환경 변수 `OPENPR_WEBHOOK_SAFE_MODE` | `SYLVODE_WEBHOOK_SAFE_MODE` |
@@ -80,7 +80,7 @@ Flow 명령어(`features`, `objects`, `collections`, `records`, `collab`, `deliv
 - compose 서비스 레이블 `api`, `worker`, `mcp-server`, `frontend`와 compose 네트워크 이름 `openpr-network`
 - `mcp-server serve` 서비스 실행 파일
 - 개발 및 CI용 변수인 `OPENPR_TEST_DATABASE_URL`
-- 웹훅 저장소 `https://github.com/openprx/openpr-webhook`
+- 웹훅 저장소 `https://github.com/sylvode/sylvode`
 
 ## 충돌 규칙
 

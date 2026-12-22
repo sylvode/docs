@@ -16,18 +16,18 @@ Cada release publica `sylvode-webhook-<platform>.tar.gz` con su archivo `.sha256
 - `macos-amd64`
 - `macos-arm64`
 
-Cada archivo contiene tanto el ejecutable `sylvode-webhook` como el `openpr-webhook`. El mismo archivo también se publica como `openpr-webhook-<platform>.tar.gz` con su propio `.sha256`. Descárgalo desde la [página de releases](https://github.com/openprx/openpr-webhook/releases).
+Cada archivo contiene tanto el ejecutable `sylvode-webhook` como el `openpr-webhook`. El mismo archivo también se publica como `openpr-webhook-<platform>.tar.gz` con su propio `.sha256`. Descárgalo desde la [página de releases](https://github.com/sylvode/sylvode/releases).
 
 ## Imagen de Contenedor
 
 ```bash
 docker run -v ./config.toml:/etc/sylvode-webhook/config.toml:ro -p 9090:9090 \
-  ghcr.io/openprx/sylvode-webhook:latest
+  ghcr.io/sylvode/sylvode-webhook:latest
 ```
 
-La imagen ejecuta `/app/sylvode-webhook /etc/sylvode-webhook/config.toml` como usuario no root y expone el puerto `9090`; la dirección `listen` de tu configuración debe usar ese puerto y enlazarse a `0.0.0.0` para que sea accesible desde fuera del contenedor. La imagen también contiene `/app/openpr-webhook` y se publica con el nombre heredado `ghcr.io/openprx/openpr-webhook` con el mismo digest. No hay `ENTRYPOINT`, así que un `command` de compose sustituye el comando de arranque completo.
+La imagen ejecuta `/app/sylvode-webhook /etc/sylvode-webhook/config.toml` como usuario no root y expone el puerto `9090`; la dirección `listen` de tu configuración debe usar ese puerto y enlazarse a `0.0.0.0` para que sea accesible desde fuera del contenedor. La imagen también contiene `/app/openpr-webhook` y se publica con el nombre heredado `ghcr.io/sylvode/openpr-webhook` con el mismo digest. No hay `ENTRYPOINT`, así que un `command` de compose sustituye el comando de arranque completo.
 
-El `docker-compose.yml` del repositorio de Sylvode incluye este servicio como `webhook` dentro del perfil de compose opcional `connectors`. Usa la imagen `${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/openprx/sylvode-webhook:latest}`, ejecuta `/app/sylvode-webhook /etc/sylvode-webhook/config.toml`, monta en solo lectura en `/etc/sylvode-webhook/config.toml` el archivo indicado por `SYLVODE_WEBHOOK_CONFIG` (por defecto `./config/sylvode-webhook.example.toml`) y se publica en `${SYLVODE_BIND_HOST:-127.0.0.1}:${SYLVODE_WEBHOOK_PORT:-9090}`:
+El `docker-compose.yml` del repositorio de Sylvode incluye este servicio como `webhook` dentro del perfil de compose opcional `connectors`. Usa la imagen `${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/sylvode/sylvode-webhook:latest}`, ejecuta `/app/sylvode-webhook /etc/sylvode-webhook/config.toml`, monta en solo lectura en `/etc/sylvode-webhook/config.toml` el archivo indicado por `SYLVODE_WEBHOOK_CONFIG` (por defecto `./config/sylvode-webhook.example.toml`) y se publica en `${SYLVODE_BIND_HOST:-127.0.0.1}:${SYLVODE_WEBHOOK_PORT:-9090}`:
 
 ```bash
 docker compose --profile connectors up -d webhook
@@ -40,7 +40,7 @@ El archivo de ejemplo se llamaba `./config/openpr-webhook.example.toml` antes de
 Clona el repositorio y compila en modo release:
 
 ```bash
-git clone https://github.com/openprx/openpr-webhook.git
+git clone https://github.com/sylvode/sylvode.git
 cd openpr-webhook
 cargo build --release
 ```

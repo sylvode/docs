@@ -14,7 +14,7 @@ Markdown バックエンドは、ディスク上の構造化された Markdown �
 ## ファイル構造
 
 ```
-~/.local/share/openprx/memory/
+~/.local/share/prx/memory/
   ├── facts.md          # 抽出された重要なファクト
   ├── preferences.md    # ユーザーの好み
   ├── projects/
@@ -31,7 +31,7 @@ Markdown バックエンドは、ディスク上の構造化された Markdown �
 backend = "markdown"
 
 [memory.markdown]
-directory = "~/.local/share/openprx/memory"
+directory = "~/.local/share/prx/memory"
 max_file_size_kb = 512
 auto_archive_days = 30
 ```

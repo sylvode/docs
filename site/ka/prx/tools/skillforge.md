@@ -63,7 +63,7 @@ enabled = true
 # GitHub რეპოზიტორიები საძიებლად.
 # მხარს უჭერს ორგანიზაციის/მომხმარებლის შაბლონებსა და თემაზე დაფუძნებულ აღმოჩენას.
 search_topics = ["prx-skill", "mcp-server", "ai-tool"]
-search_orgs = ["openprx", "modelcontextprotocol"]
+search_orgs = ["prx", "modelcontextprotocol"]
 
 # GitHub API გამოძახებების სიხშირის შეზღუდვა.
 max_requests_per_hour = 30
@@ -153,7 +153,7 @@ pub struct SearchCriteria {
 ინტეგრატორი `Manifest`-ს გენერირებს, რომელიც აღწერს უნარის ინსტალაციისა და რეგისტრაციის წესს:
 
 ```toml
-# გენერირებული მანიფესტი: ~/.local/share/openprx/skills/web-scraper/manifest.toml
+# გენერირებული მანიფესტი: ~/.local/share/prx/skills/web-scraper/manifest.toml
 [skill]
 name = "web-scraper"
 version = "1.2.0"

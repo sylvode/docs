@@ -1,11 +1,11 @@
 ---
 title: prx config — 配置管理
-description: 管理 OpenPRX 配置，支持 JSON Schema 导出、配置文件拆分和合并。
+description: 管理 PRX 配置，支持 JSON Schema 导出、配置文件拆分和合并。
 ---
 
 # prx config
 
-管理 OpenPRX 配置文件。支持导出完整的 JSON Schema、将单一配置文件拆分为模块化片段，以及将片段合并回单一文件。
+管理 PRX 配置文件。支持导出完整的 JSON Schema、将单一配置文件拆分为模块化片段，以及将片段合并回单一文件。
 
 ## 用法
 
@@ -23,7 +23,7 @@ prx config <COMMAND>
 
 ## prx config schema
 
-输出 OpenPRX 配置文件的完整 JSON Schema。Schema 文档化了每个可用的配置键、类型和默认值。
+输出 PRX 配置文件的完整 JSON Schema。Schema 文档化了每个可用的配置键、类型和默认值。
 
 ```bash
 prx config schema
@@ -71,7 +71,7 @@ prx config split
 拆分后的目录结构示例：
 
 ```
-~/.openprx/
+~/.prx/
   config.toml          # 保留基础配置
   config.d/
     gateway.toml       # 网关配置
@@ -105,7 +105,7 @@ prx config merge
 
 ## 配置加载顺序
 
-OpenPRX 加载配置的优先级（从低到高）：
+PRX 加载配置的优先级（从低到高）：
 
 1. 内置默认值
 2. `config.toml` 主配置文件

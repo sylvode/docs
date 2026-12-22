@@ -23,7 +23,7 @@ enabled = true
 backend = "markdown"
 
 # Base directory for markdown backend
-path = "~/.local/share/openprx/memory"
+path = "~/.local/share/prx/memory"
 
 # Hygiene / retention
 hygiene_enabled = true

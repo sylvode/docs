@@ -33,7 +33,7 @@ description: نظرة عامة على محرك الشجرة السببية (CTE)
 
 ## البدء السريع
 
-أضف إلى ملف تكوين PRX (`~/.openprx/config.toml`):
+أضف إلى ملف تكوين PRX (`~/.prx/config.toml`):
 
 ```toml
 [causal_tree]

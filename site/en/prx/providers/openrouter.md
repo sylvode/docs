@@ -79,8 +79,8 @@ With a single OpenRouter API key, you can access models from OpenAI, Anthropic, 
 OpenRouter exposes an OpenAI-compatible Chat Completions API at `https://openrouter.ai/api/v1/chat/completions`. PRX sends requests with:
 
 - `Authorization: Bearer <key>` for authentication
-- `HTTP-Referer: https://github.com/theonlyhennygod/openprx` for app identification
-- `X-Title: OpenPRX` for app name attribution
+- `HTTP-Referer: https://github.com/theonlyhennygod/prx` for app identification
+- `X-Title: PRX` for app name attribution
 
 ### Native Tool Calling
 

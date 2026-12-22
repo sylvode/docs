@@ -22,7 +22,7 @@ description: 将 PRX 连接到 Apple iMessage
 
 ### 2. 编辑配置
 
-在 `~/.config/openprx/config.toml` 中添加：
+在 `~/.config/prx/config.toml` 中添加：
 
 ```toml
 [channels_config.imessage]

@@ -12,7 +12,7 @@ description: شغّل PRX في 5 دقائق. ثبّت، واضبط مزود ال
 ثبّت أحدث إصدار:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 تحقق من التثبيت:
@@ -40,7 +40,7 @@ prx onboard
 3. **اختيار نموذج افتراضي** -- يجلب المعالج النماذج المتاحة من مزودك
 4. **تعيين واجهة الذاكرة** -- Markdown (افتراضي)، SQLite، أو PostgreSQL
 
-بعد اكتمال المعالج، تُحفظ إعداداتك في `~/.config/openprx/openprx.toml`.
+بعد اكتمال المعالج، تُحفظ إعداداتك في `~/.config/prx/prx.toml`.
 
 ::: info إعداد سريع
 إذا كنت تعرف مزودك ونموذجك مسبقًا، تجاوز المعالج التفاعلي:
@@ -101,7 +101,7 @@ prx chat --provider ollama --model llama3.2
 
 ## الخطوة 5: ربط قناة
 
-يدعم PRX 19 قناة مراسلة. لربط واحدة، أضف إعداداتها إلى ملف `~/.config/openprx/openprx.toml`.
+يدعم PRX 19 قناة مراسلة. لربط واحدة، أضف إعداداتها إلى ملف `~/.config/prx/prx.toml`.
 
 على سبيل المثال، لربط بوت Telegram:
 
@@ -149,10 +149,10 @@ prx status
 PRX Status
 
 Version:     0.3.0
-Workspace:   /home/user/.local/share/openprx
-Config:      /home/user/.config/openprx/openprx.toml
+Workspace:   /home/user/.local/share/prx
+Config:      /home/user/.config/prx/prx.toml
 Provider:    anthropic (claude-sonnet-4-20250514)
-Memory:      markdown (/home/user/.local/share/openprx/memory)
+Memory:      markdown (/home/user/.local/share/prx/memory)
 Channels:    telegram (connected), cli (active)
 Gateway:     http://127.0.0.1:3120
 Uptime:      2h 15m

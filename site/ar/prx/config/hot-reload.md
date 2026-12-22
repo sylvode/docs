@@ -60,7 +60,7 @@ description: كيف يطبّق PRX تغييرات الإعدادات دون إع
 
 ```bash
 # إذا كان يعمل كخدمة systemd
-sudo systemctl restart openprx
+sudo systemctl restart prx
 
 # إذا كان يعمل في المقدمة
 # أوقفه بـ Ctrl+C، ثم شغّله مرة أخرى

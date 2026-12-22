@@ -11,17 +11,17 @@ PRX는 API 키, 설정 경로, 런타임 재정의를 위한 환경 변수를 �
 
 | 변수 | 기본값 | 설명 |
 |------|--------|------|
-| `OPENPRX_CONFIG_DIR` | `~/.openprx` | 설정 디렉터리를 재정의합니다. PRX는 이 디렉터리 내에서 `config.toml`과 `config.d/`를 찾습니다 |
-| `OPENPRX_WORKSPACE` | `~/.openprx/workspace` | 워크스페이스 디렉터리(메모리, 세션, 데이터)를 재정의합니다 |
+| `PRX_CONFIG_DIR` | `~/.prx` | 설정 디렉터리를 재정의합니다. PRX는 이 디렉터리 내에서 `config.toml`과 `config.d/`를 찾습니다 |
+| `PRX_WORKSPACE` | `~/.prx/workspace` | 워크스페이스 디렉터리(메모리, 세션, 데이터)를 재정의합니다 |
 
-`OPENPRX_CONFIG_DIR`이 설정된 경우 `OPENPRX_WORKSPACE`와 활성 워크스페이스 마커보다 우선합니다.
+`PRX_CONFIG_DIR`이 설정된 경우 `PRX_WORKSPACE`와 활성 워크스페이스 마커보다 우선합니다.
 
 설정 디렉터리 결정 순서:
 
-1. `OPENPRX_CONFIG_DIR` (최우선)
-2. `OPENPRX_WORKSPACE`
-3. 활성 워크스페이스 마커 (`~/.openprx/active_workspace.toml`)
-4. `~/.openprx/` (기본값)
+1. `PRX_CONFIG_DIR` (최우선)
+2. `PRX_WORKSPACE`
+3. 활성 워크스페이스 마커 (`~/.prx/active_workspace.toml`)
+4. `~/.prx/` (기본값)
 
 ## 프로바이더 API 키
 
@@ -99,10 +99,10 @@ PRX는 API 키, 설정 경로, 런타임 재정의를 위한 환경 변수를 �
 
 | 변수 | 설명 |
 |------|------|
-| `OPENPRX_VERSION` | 보고되는 버전 문자열 재정의 |
-| `OPENPRX_AUTOSTART_CHANNELS` | `"1"`로 설정하면 부팅 시 채널 리스너 자동 시작 |
-| `OPENPRX_EVOLUTION_CONFIG` | 진화 설정 경로 재정의 |
-| `OPENPRX_EVOLUTION_DEBUG_RAW` | 원시 진화 디버그 로깅 활성화 |
+| `PRX_VERSION` | 보고되는 버전 문자열 재정의 |
+| `PRX_AUTOSTART_CHANNELS` | `"1"`로 설정하면 부팅 시 채널 리스너 자동 시작 |
+| `PRX_EVOLUTION_CONFIG` | 진화 설정 경로 재정의 |
+| `PRX_EVOLUTION_DEBUG_RAW` | 원시 진화 디버그 로깅 활성화 |
 
 ## 설정 내 변수 치환
 
@@ -123,7 +123,7 @@ default_model = "anthropic/claude-sonnet-4-6"
 `envsubst` 또는 유사한 도구를 사용하여 템플릿에서 `config.toml`을 생성합니다:
 
 ```bash
-envsubst < config.toml.template > ~/.openprx/config.toml
+envsubst < config.toml.template > ~/.prx/config.toml
 ```
 
 ### 3. 시크릿이 포함된 분할 설정 사용
@@ -132,7 +132,7 @@ envsubst < config.toml.template > ~/.openprx/config.toml
 
 ```bash
 # 시크릿 프래그먼트 생성
-cat > ~/.openprx/config.d/secrets.toml << EOF
+cat > ~/.prx/config.d/secrets.toml << EOF
 api_key = "$ANTHROPIC_API_KEY"
 
 [channels_config.telegram]
@@ -150,8 +150,8 @@ PRX는 `.env` 파일을 자동으로 로드하지 않습니다. `.env` 파일 �
 
 ```ini
 [Service]
-EnvironmentFile=/opt/openprx/.env
-ExecStart=/usr/local/bin/openprx
+EnvironmentFile=/opt/prx/.env
+ExecStart=/usr/local/bin/prx
 ```
 
 ### 셸 래퍼 사용
@@ -161,9 +161,9 @@ PRX 시작 전에 `.env` 파일을 소싱합니다:
 ```bash
 #!/bin/bash
 set -a
-source /opt/openprx/.env
+source /opt/prx/.env
 set +a
-exec openprx
+exec prx
 ```
 
 ### direnv 사용
@@ -182,4 +182,4 @@ export TELEGRAM_BOT_TOKEN="123456:ABC-DEF..."
 - PRX의 `[secrets]` 하위 시스템은 `config.toml`의 민감한 필드를 ChaCha20-Poly1305로 암호화합니다. `[secrets] encrypt = true`로 활성화합니다 (기본적으로 활성화).
 - PRX와 함께 제공되는 `.dockerignore`는 컨테이너 빌드에서 `.env` 및 `.env.*` 파일을 제외합니다.
 - 감사 로그는 API 키와 토큰을 자동으로 수정합니다.
-- `OPENPRX_CONFIG_DIR`을 사용하여 공유 디렉터리를 가리킬 때 적절한 파일 권한(`chmod 600 config.toml`)을 확인하세요.
+- `PRX_CONFIG_DIR`을 사용하여 공유 디렉터리를 가리킬 때 적절한 파일 권한(`chmod 600 config.toml`)을 확인하세요.

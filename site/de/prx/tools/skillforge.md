@@ -63,7 +63,7 @@ enabled = true
 # Zu durchsuchende GitHub-Repositories.
 # Unterstutzt Org/Benutzer-Muster und themenbasierte Entdeckung.
 search_topics = ["prx-skill", "mcp-server", "ai-tool"]
-search_orgs = ["openprx", "modelcontextprotocol"]
+search_orgs = ["prx", "modelcontextprotocol"]
 
 # Ratenbegrenzung fur GitHub-API-Aufrufe.
 max_requests_per_hour = 30
@@ -153,7 +153,7 @@ Skills, die die Bewertungsschwelle bestehen, treten in die Integrationsstufe ein
 Der Integrator generiert ein `Manifest`, das beschreibt, wie der Skill installiert und registriert wird:
 
 ```toml
-# Generiertes Manifest: ~/.local/share/openprx/skills/web-scraper/manifest.toml
+# Generiertes Manifest: ~/.local/share/prx/skills/web-scraper/manifest.toml
 [skill]
 name = "web-scraper"
 version = "1.2.0"

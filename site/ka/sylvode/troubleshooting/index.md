@@ -181,6 +181,6 @@ API მოთხოვნები ჩავარდება. ბრაუზ�
 
 თუ თქვენი პრობლემა აქ არ არის აღწერილი:
 
-1. ცნობილი პრობლემებისთვის შეამოწმეთ [GitHub issues](https://github.com/openprx/sylvode/issues).
+1. ცნობილი პრობლემებისთვის შეამოწმეთ [GitHub issues](https://github.com/sylvode/sylvode/issues).
 2. გადახედეთ API-ს, worker-ისა და MCP სერვერის ჟურნალებს (`docker compose logs`).
 3. გახსენით ახალი issue თქვენი შეცდომის გამონატანით, გარემოთი და რეპროდუცირების ნაბიჯებით.

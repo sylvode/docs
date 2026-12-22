@@ -23,7 +23,7 @@ description: 将 PRX 连接到 Telegram 机器人渠道
 
 ### 2. 编辑配置
 
-在 `~/.config/openprx/config.toml` 中添加：
+在 `~/.config/prx/config.toml` 中添加：
 
 ```toml
 [channels_config.telegram]
@@ -38,7 +38,7 @@ mention_only = false
 也可以通过环境变量设置 Token：
 
 ```bash
-export OPENPRX_TELEGRAM_BOT_TOKEN="123456789:ABCdefGHI..."
+export PRX_TELEGRAM_BOT_TOKEN="123456789:ABCdefGHI..."
 ```
 
 ### 3. 验证

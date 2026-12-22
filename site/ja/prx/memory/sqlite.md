@@ -31,7 +31,7 @@ SQLite バックエンドは以下のコアテーブルを使用します:
 backend = "sqlite"
 
 [memory.sqlite]
-path = "~/.local/share/openprx/memory.db"
+path = "~/.local/share/prx/memory.db"
 journal_mode = "wal"
 busy_timeout_ms = 5000
 ```

@@ -1,8 +1,8 @@
-# OpenPRX Documentation
+# Sylvode Documentation
 
-Official documentation for the [OpenPRX](https://github.com/openprx) ecosystem.
+Official documentation for the [Sylvode](https://github.com/sylvode) ecosystem.
 
-**Live site:** [docs.openprx.dev](https://docs.openprx.dev) · **Community:** [community.openprx.dev](https://community.openprx.dev)
+**Live site:** [docs.sylvode.org](https://docs.sylvode.org) · **Community:** [community.sylvode.org](https://community.sylvode.org)
 
 ## Products
 
@@ -11,9 +11,9 @@ Official documentation for the [OpenPRX](https://github.com/openprx) ecosystem.
 | PRX | `/prx/` | In progress |
 | Sylvode | `/sylvode/` | Available (10 languages) |
 | Sylvode Webhook | `/sylvode-webhook/` | Available (10 languages) |
-| PRX-SD | `/prx-sd/` | Planned |
-| PRX-WAF | `/prx-waf/` | Planned |
-| Fenfa | `/fenfa/` | Planned |
+| SD | `/sd/` | Planned |
+| WAF | `/waf/` | Planned |
+| Dist | `/dist/` | Planned |
 
 ## Development
 

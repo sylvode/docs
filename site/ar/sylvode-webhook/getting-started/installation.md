@@ -16,18 +16,18 @@
 - `macos-amd64`
 - `macos-arm64`
 
-يحتوي كل أرشيف على الملفين التنفيذيين `sylvode-webhook` و`openpr-webhook` كليهما. ويُنشر الأرشيف نفسه أيضًا باسم `openpr-webhook-<platform>.tar.gz` مع ملف `.sha256` خاص به. نزّل من [صفحة الإصدارات](https://github.com/openprx/openpr-webhook/releases).
+يحتوي كل أرشيف على الملفين التنفيذيين `sylvode-webhook` و`openpr-webhook` كليهما. ويُنشر الأرشيف نفسه أيضًا باسم `openpr-webhook-<platform>.tar.gz` مع ملف `.sha256` خاص به. نزّل من [صفحة الإصدارات](https://github.com/sylvode/sylvode/releases).
 
 ## صورة الحاوية
 
 ```bash
 docker run -v ./config.toml:/etc/sylvode-webhook/config.toml:ro -p 9090:9090 \
-  ghcr.io/openprx/sylvode-webhook:latest
+  ghcr.io/sylvode/sylvode-webhook:latest
 ```
 
-تشغّل الصورة `/app/sylvode-webhook /etc/sylvode-webhook/config.toml` بمستخدم غير جذري وتكشف المنفذ `9090`؛ يجب أن يستخدم عنوان `listen` في إعداداتك ذلك المنفذ وأن يرتبط بـ `0.0.0.0` حتى يكون قابلًا للوصول من خارج الحاوية. تحتوي الصورة أيضًا على `/app/openpr-webhook`، وتُنشر تحت الاسم القديم `ghcr.io/openprx/openpr-webhook` بالبصمة نفسها. لا يوجد `ENTRYPOINT`، لذا يستبدل `command` في compose أمر البدء بالكامل.
+تشغّل الصورة `/app/sylvode-webhook /etc/sylvode-webhook/config.toml` بمستخدم غير جذري وتكشف المنفذ `9090`؛ يجب أن يستخدم عنوان `listen` في إعداداتك ذلك المنفذ وأن يرتبط بـ `0.0.0.0` حتى يكون قابلًا للوصول من خارج الحاوية. تحتوي الصورة أيضًا على `/app/openpr-webhook`، وتُنشر تحت الاسم القديم `ghcr.io/sylvode/openpr-webhook` بالبصمة نفسها. لا يوجد `ENTRYPOINT`، لذا يستبدل `command` في compose أمر البدء بالكامل.
 
-يتضمن ملف `docker-compose.yml` في مستودع Sylvode هذه الخدمة باسم `webhook` ضمن الملف الشخصي الاختياري `connectors` في compose. تستخدم الصورة `${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/openprx/sylvode-webhook:latest}`، وتشغّل `/app/sylvode-webhook /etc/sylvode-webhook/config.toml`، وتركّب الملف الذي يحدده `SYLVODE_WEBHOOK_CONFIG` (الافتراضي `./config/sylvode-webhook.example.toml`) للقراءة فقط على `/etc/sylvode-webhook/config.toml`، وتُنشر على `${SYLVODE_BIND_HOST:-127.0.0.1}:${SYLVODE_WEBHOOK_PORT:-9090}`:
+يتضمن ملف `docker-compose.yml` في مستودع Sylvode هذه الخدمة باسم `webhook` ضمن الملف الشخصي الاختياري `connectors` في compose. تستخدم الصورة `${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/sylvode/sylvode-webhook:latest}`، وتشغّل `/app/sylvode-webhook /etc/sylvode-webhook/config.toml`، وتركّب الملف الذي يحدده `SYLVODE_WEBHOOK_CONFIG` (الافتراضي `./config/sylvode-webhook.example.toml`) للقراءة فقط على `/etc/sylvode-webhook/config.toml`، وتُنشر على `${SYLVODE_BIND_HOST:-127.0.0.1}:${SYLVODE_WEBHOOK_PORT:-9090}`:
 
 ```bash
 docker compose --profile connectors up -d webhook
@@ -40,7 +40,7 @@ docker compose --profile connectors up -d webhook
 استنسخ المستودع وابنِه بنمط release:
 
 ```bash
-git clone https://github.com/openprx/openpr-webhook.git
+git clone https://github.com/sylvode/sylvode.git
 cd openpr-webhook
 cargo build --release
 ```

@@ -1,6 +1,6 @@
 # Sylvode Webhook
 
-Sylvode Webhook არის webhook-ების მიმღები და აგენტებზე დისპეჩერი [Sylvode](https://github.com/openprx/sylvode)-ისთვის. ის იღებს webhook მიწოდებებს Sylvode-ს განთავსებიდან, ინარჩუნებს მხოლოდ ბოტისადმი მიმართულებს და თითოეულ მათგანს დასამუშავებლად ერთ კონფიგურირებულ აგენტზე მიმართავს.
+Sylvode Webhook არის webhook-ების მიმღები და აგენტებზე დისპეჩერი [Sylvode](https://github.com/sylvode/sylvode)-ისთვის. ის იღებს webhook მიწოდებებს Sylvode-ს განთავსებიდან, ინარჩუნებს მხოლოდ ბოტისადმი მიმართულებს და თითოეულ მათგანს დასამუშავებლად ერთ კონფიგურირებულ აგენტზე მიმართავს.
 
 > Sylvode Webhook-ს სახელი Sylvode-თან ერთად გადაერქვა. ძველი შესრულებადი ფაილის, იმიჯისა და ხელმოწერის header-ის სახელები მთელი 1.x-ის განმავლობაში მუშაობს; იხილეთ [მიგრაციის სახელმძღვანელო](/ka/sylvode/getting-started/migrating-from-openpr).
 
@@ -29,7 +29,7 @@ Sylvode API
 +-------------------+
     |          |          |          |          |
     v          v          v          v          v
- openclaw   openprx    webhook    custom     cli agent
+ openclaw   sylvode    webhook    custom     cli agent
  (command)  (Signal    (HTTP      (command)  (codex /
             API or     forward)              claude-code /
             command)                         opencode)
@@ -39,7 +39,7 @@ Sylvode API
 
 - **HMAC-SHA256 ხელმოწერის შემოწმება** შემომავალ webhook-ებზე; როტაციისთვის შესაძლებელია რამდენიმე საიდუმლოს კონფიგურირება
 - **ბოტის ამოცანების ფილტრაცია** -- ბოტისადმი არამიმართული მოვლენები დადასტურებულია და უგულებელყოფილი
-- **აგენტის 5 ტიპი** -- `openclaw`, `openprx`, `webhook`, `custom`, `cli`
+- **აგენტის 5 ტიპი** -- `openclaw`, `sylvode`, `webhook`, `custom`, `cli`
 - **მარშრუტის შეზღუდვები** -- აგენტის შეზღუდვა მითითებული ბოტების სახელებით ან id-ებით, ბოტის აგენტის ტიპებით, პროექტის ტიპებით, ტრიგერის სახეებით, მოვლენებით ან ფორმის გასაღებებით
 - **შეტყობინებების შაბლონები** ჩანაცვლების ველებით შეტყობინებებზე დაფუძნებული აგენტებისთვის
 - **მდგომარეობის callback-ები** -- CLI აგენტებს შეუძლიათ Sylvode-ს შეატყობინონ ამოცანის დაწყება და შედეგი და დააყენონ issue-ის მდგომარეობა, Sylvode-ს MCP სერვერის ან ჩვეულებრივი HTTP endpoint-ის მეშვეობით
@@ -53,7 +53,7 @@ Sylvode API
 | ტიპი | დანიშნულება | მექანიზმი |
 |------|---------|-----------|
 | `openclaw` | შეტყობინებების გაგზავნა OpenClaw CLI-ით (მაგალითად Signal ან Telegram) | ქვეპროცესი |
-| `openprx` | შეტყობინებების გაგზავნა OpenPRX Signal API დემონით ან CLI ბრძანებით | HTTP API / ქვეპროცესი |
+| `sylvode` | შეტყობინებების გაგზავნა Sylvode Signal API დემონით ან CLI ბრძანებით | HTTP API / ქვეპროცესი |
 | `webhook` | მოვლენის მონაცემების გადაგზავნა HTTP endpoint-ზე, სურვილისამებრ ხელმოწერით | HTTP POST |
 | `custom` | ბრძანების გაშვება, სადაც დამუშავებული შეტყობინება ბოლო არგუმენტია | ქვეპროცესი |
 | `cli` | AI კოდირების აგენტის (`codex`, `claude-code`, `opencode`) გაშვება issue-ზე | ქვეპროცესი, ფონურ რეჟიმში |
@@ -70,6 +70,6 @@ Sylvode API
 
 ## რეპოზიტორია
 
-წყაროს კოდი: [github.com/openprx/openpr-webhook](https://github.com/openprx/openpr-webhook)
+წყაროს კოდი: [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
 
 ლიცენზია: MIT OR Apache-2.0

@@ -60,7 +60,7 @@ PRX იყენებს სამდონიან მექანიზმ�
 
 ```bash
 # თუ systemd სერვისის სახით გაშვებულია
-sudo systemctl restart openprx
+sudo systemctl restart prx
 
 # თუ წინა პლანზე გაშვებულია
 # შეაჩერეთ Ctrl+C-ით, შემდეგ ხელახლა გაუშვით

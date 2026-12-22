@@ -14,7 +14,7 @@ description: تخزين ذاكرة قائم على الملفات باستخدا
 ## بنية الملفات
 
 ```
-~/.local/share/openprx/memory/
+~/.local/share/prx/memory/
   ├── facts.md          # Extracted key facts
   ├── preferences.md    # User preferences
   ├── projects/
@@ -31,7 +31,7 @@ description: تخزين ذاكرة قائم على الملفات باستخدا
 backend = "markdown"
 
 [memory.markdown]
-directory = "~/.local/share/openprx/memory"
+directory = "~/.local/share/prx/memory"
 max_file_size_kb = 512
 auto_archive_days = 30
 ```

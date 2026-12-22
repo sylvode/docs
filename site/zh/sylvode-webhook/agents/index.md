@@ -7,7 +7,7 @@
 | 类型 | 应用场景 | 是否需要特性标志 |
 |------|----------|-----------------|
 | `openclaw` | 通过 OpenClaw CLI 发送通知（例如 Signal 或 Telegram） | 否 |
-| `openprx` | 通过 OpenPRX Signal API 守护进程或 CLI 发送消息 | 否 |
+| `sylvode` | 通过 Sylvode Signal API 守护进程或 CLI 发送消息 | 否 |
 | `webhook` | 将事件转发到 HTTP 端点 | 否 |
 | `custom` | 运行一条命令，渲染后的消息作为其最后一个参数 | 否 |
 | `cli` | 运行 AI 编码代理（`codex`、`claude-code`、`opencode`） | 是（`cli_enabled`） |
@@ -20,14 +20,14 @@
 [[agents]]
 id = "unique-id"              # Matched exactly against the bot key
 name = "Human-Readable Name"  # Matched against the bot key ignoring ASCII case; also used in logs
-agent_type = "openclaw"       # One of: openclaw, openprx, webhook, custom, cli
-message_template = "..."      # Optional: message format for openclaw, openprx and custom
+agent_type = "openclaw"       # One of: openclaw, sylvode, webhook, custom, cli
+message_template = "..."      # Optional: message format for openclaw, sylvode and custom
 ```
 
 然后根据 `agent_type` 提供对应类型的配置块：
 
 - `[agents.openclaw]` -- openclaw 代理
-- `[agents.openprx]` -- openprx 代理
+- `[agents.sylvode]` -- sylvode 代理
 - `[agents.webhook]` -- webhook 代理
 - `[agents.custom]` -- custom 代理
 - `[agents.cli]` -- cli 代理
@@ -38,7 +38,7 @@ message_template = "..."      # Optional: message format for openclaw, openprx a
 
 ## 消息模板 {#message-templates}
 
-`message_template` 用于 `openclaw`、`openprx` 和 `custom` 代理。`webhook` 代理直接转发负载本身，会忽略该字段；`cli` 代理则改用 `prompt_template`（参见[执行器参考](executors.md#cli)）。
+`message_template` 用于 `openclaw`、`sylvode` 和 `custom` 代理。`webhook` 代理直接转发负载本身，会忽略该字段；`cli` 代理则改用 `prompt_template`（参见[执行器参考](executors.md#cli)）。
 
 占位符会被替换为负载中的值，取第一个含非空值的来源；下表中，每一行先列出 Sylvode Webhook 投递中的主要来源：
 

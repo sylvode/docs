@@ -133,7 +133,7 @@ Compose-ის ფაილი MCP სერვერს უშვებს `--t
 | `SYLVODE_RUNTIME_BASE` | `debian:bookworm-slim`; `scripts/start.sh` მას Debian-ის ჰოსტს უსადაგებს | `Dockerfile.prebuilt`-ის გაშვების საბაზო იმიჯი; უნდა შეიცავდეს glibc-ს, სულ მცირე ჰოსტისაზე არანაკლებ ახალს |
 | `SYLVODE_FRONTEND_DOCKERFILE` | `Dockerfile` | `Dockerfile.prebuilt` აწყობის ნაცვლად უკვე არსებულ `frontend/build`-ს ემსახურება |
 | `SYLVODE_APP_CONFIG_PATH`, `SYLVODE_MCP_CONFIG_PATH` | `./config/sylvode.compose.toml`, `./config/sylvode.compose.mcp.toml` | დასამონტაჟებელი კონფიგურაციის ფაილები; მათ `scripts/start.sh` აყენებს |
-| `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` | `9090`, `ghcr.io/openprx/sylvode-webhook:latest`, `./config/sylvode-webhook.example.toml` | `connectors` პროფილის არასავალდებულო `webhook` სერვისი; ეს იმიჯის სახელი არსებობს 0.3.3-ის შემდეგ Sylvode Webhook-ის პირველი რელიზიდან, იხილეთ [Docker-ით განთავსება](../deployment/docker#webhook) |
+| `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` | `9090`, `ghcr.io/sylvode/sylvode-webhook:latest`, `./config/sylvode-webhook.example.toml` | `connectors` პროფილის არასავალდებულო `webhook` სერვისი; ეს იმიჯის სახელი არსებობს 0.3.3-ის შემდეგ Sylvode Webhook-ის პირველი რელიზიდან, იხილეთ [Docker-ით განთავსება](../deployment/docker#webhook) |
 | `SYLVODE_COMPOSE_STAGED` | `0` | `1` აიძულებს `scripts/start.sh`-ს სერვისები სათითაოდ გაუშვას (podman-compose-ისთვის) |
 
 ძველ სახელებს `OPENPR_*` და `MCP_SERVER_PORT` `scripts/start.sh` ჯერ კიდევ კითხულობს, მოძველების გაფრთხილებით; იხილეთ [OpenPR-დან მიგრაცია](../getting-started/migrating-from-openpr).

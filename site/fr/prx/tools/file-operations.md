@@ -144,7 +144,7 @@ L'outil resout les liens symboliques et normalise `..` composants avant de verif
 
 When `memory.acl_enabled = true` dans la configuration, the `file_read` tool applique additional restrictions:
 
-- **Memory files blocked**: `file_read` refuses to read markdown files stocke dans the memory directory (typically `~/.local/share/openprx/memory/`). Cela empeche l'agent from bypassing memory access control by reading the raw storage files.
+- **Memory files blocked**: `file_read` refuses to read markdown files stocke dans the memory directory (typically `~/.local/share/prx/memory/`). Cela empeche l'agent from bypassing memory access control by reading the raw storage files.
 - **Memory recall disabled**: L'outil `memory_recall` est entierement retire du registre d'outils when ACL est active.
 - **Targeted access only**: L'agent must use `memory_get` or `memory_search` with proper ACL checks to access memory content.
 

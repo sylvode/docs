@@ -1,6 +1,6 @@
 ---
 title: prx auth — 认证管理
-description: 管理 OpenPRX 提供商的 OAuth 和 Token 认证配置文件。
+description: 管理 PRX 提供商的 OAuth 和 Token 认证配置文件。
 ---
 
 # prx auth

@@ -20,7 +20,7 @@ description: Configure OpenAI Codex (GitHub Copilot OAuth2 flow) as your LLM pro
 prx auth login --provider openai-codex
 ```
 
-This initiates the GitHub OAuth device flow and stores tokens in `~/.openprx/`.
+This initiates the GitHub OAuth device flow and stores tokens in `~/.prx/`.
 
 ### 2. Configure
 
@@ -54,7 +54,7 @@ prx doctor models
 |-------|------|---------|-------------|
 | `model` | string | `gpt-5.3-codex` | Default Codex model to use |
 
-No API key is needed in the config. Authentication is handled through the OAuth flow stored in `~/.openprx/`.
+No API key is needed in the config. Authentication is handled through the OAuth flow stored in `~/.prx/`.
 
 ## Features
 
@@ -88,7 +88,7 @@ Tool definitions are sent in the Responses API format with `type: "function"`, `
 PRX manages the full OAuth2 lifecycle:
 
 1. **Login**: `prx auth login --provider openai-codex` initiates the device code flow
-2. **Token storage**: Tokens are stored encrypted in `~/.openprx/`
+2. **Token storage**: Tokens are stored encrypted in `~/.prx/`
 3. **Auto-refresh**: Expired access tokens are automatically refreshed using the stored refresh token
 4. **Codex CLI import**: If you have an existing Codex CLI installation, PRX can import its tokens automatically
 

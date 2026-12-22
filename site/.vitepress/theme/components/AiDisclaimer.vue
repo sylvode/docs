@@ -51,7 +51,7 @@ const t = computed(() => i18n[lang.value] || i18n['en-US'])
 
 const editUrl = computed(() => {
   const path = page.value.relativePath
-  return `https://github.com/openprx/docs/edit/main/site/${path}`
+  return `https://github.com/sylvode/docs/edit/main/site/${path}`
 })
 </script>
 
@@ -74,9 +74,9 @@ const editUrl = computed(() => {
   gap: 12px;
   padding: 10px 16px;
   margin-bottom: 16px;
-  border-left: 2px solid var(--vp-c-brand-1, #6366F1);
+  border-left: 2px solid var(--vp-c-brand-1, #1f6b45);
   border-radius: 6px;
-  background: rgba(99, 102, 241, 0.06);
+  background: var(--vp-c-brand-soft, #e3efe7);
   font-size: 13px;
   line-height: 1.5;
   color: var(--vp-c-text-2);
@@ -84,7 +84,7 @@ const editUrl = computed(() => {
 }
 
 .dark .ai-disclaimer {
-  background: rgba(99, 102, 241, 0.10);
+  background: var(--vp-c-brand-soft, #18291f);
 }
 
 .ai-disclaimer-text {
@@ -96,7 +96,7 @@ const editUrl = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--vp-c-brand-1, #6366F1);
+  color: var(--vp-c-brand-1, #1f6b45);
   text-decoration: none;
   white-space: nowrap;
   font-weight: 500;

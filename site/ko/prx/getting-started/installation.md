@@ -28,7 +28,7 @@ PRX를 설치하기 전에 시스템이 다음 요구 사항을 충족하는지 
 가장 빠른 시작 방법입니다. 스크립트가 OS와 아키텍처를 감지하고, 최신 릴리스 바이너리를 다운로드하여 `PATH`에 배치합니다.
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 스크립트는 기본적으로 `prx`를 `~/.local/bin/`에 설치합니다. 이 디렉터리가 `PATH`에 포함되어 있는지 확인하세요:
@@ -40,13 +40,13 @@ export PATH="$HOME/.local/bin:$PATH"
 특정 버전을 설치하려면:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash -s -- --version 0.3.0
+curl -fsSL https://sylvode.org/install.sh | bash -s -- --version 0.3.0
 ```
 
 사용자 지정 디렉터리에 설치하려면:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash -s -- --prefix /usr/local
+curl -fsSL https://sylvode.org/install.sh | bash -s -- --prefix /usr/local
 ```
 
 ## 방법 2: Cargo 설치
@@ -54,7 +54,7 @@ curl -fsSL https://openprx.dev/install.sh | bash -s -- --prefix /usr/local
 Rust 툴체인이 설치되어 있다면 crates.io에서 직접 PRX를 설치할 수 있습니다:
 
 ```bash
-cargo install openprx
+cargo install prx
 ```
 
 이 명령은 기본 기능으로 릴리스 바이너리를 빌드하여 `~/.cargo/bin/prx`에 배치합니다.
@@ -62,7 +62,7 @@ cargo install openprx
 모든 선택적 기능(Matrix E2EE, WhatsApp Web 등)을 포함하여 설치하려면:
 
 ```bash
-cargo install openprx --all-features
+cargo install prx --all-features
 ```
 
 ::: info 기능 플래그
@@ -81,7 +81,7 @@ PRX는 선택적 채널 지원을 위해 Cargo 기능 플래그를 사용합니�
 
 ```bash
 # 저장소 클론
-git clone https://github.com/openprx/prx.git
+git clone https://github.com/sylvode/prx.git
 cd prx
 
 # 릴리스 바이너리 빌드
@@ -121,7 +121,7 @@ cargo build
 로컬 설치 없이 컨테이너로 PRX를 실행합니다:
 
 ```bash
-docker pull ghcr.io/openprx/prx:latest
+docker pull ghcr.io/sylvode/prx:latest
 ```
 
 설정 디렉터리를 마운트하여 실행:
@@ -129,9 +129,9 @@ docker pull ghcr.io/openprx/prx:latest
 ```bash
 docker run -d \
   --name prx \
-  -v ~/.config/openprx:/home/prx/.config/openprx \
+  -v ~/.config/prx:/home/prx/.config/prx \
   -p 3120:3120 \
-  ghcr.io/openprx/prx:latest \
+  ghcr.io/sylvode/prx:latest \
   daemon
 ```
 
@@ -141,13 +141,13 @@ docker run -d \
 # docker-compose.yml
 services:
   prx:
-    image: ghcr.io/openprx/prx:latest
+    image: ghcr.io/sylvode/prx:latest
     restart: unless-stopped
     ports:
       - "3120:3120"
     volumes:
-      - ./config:/home/prx/.config/openprx
-      - ./data:/home/prx/.local/share/openprx
+      - ./config:/home/prx/.config/prx
+      - ./data:/home/prx/.local/share/prx
     command: daemon
 ```
 
@@ -218,7 +218,7 @@ wsl --install -d Ubuntu
 그런 다음 WSL2 내에서:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 ::: warning
@@ -234,11 +234,11 @@ PRX를 제거하려면:
 rm ~/.local/bin/prx
 
 # Cargo로 설치한 경우
-cargo uninstall openprx
+cargo uninstall prx
 
 # 설정 및 데이터 제거 (선택 사항)
-rm -rf ~/.config/openprx
-rm -rf ~/.local/share/openprx
+rm -rf ~/.config/prx
+rm -rf ~/.local/share/prx
 ```
 
 ## 다음 단계

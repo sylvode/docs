@@ -194,7 +194,7 @@ tunnel_reconnect_backoff_max_secs = 120  # Max backoff
 2. **구독하지 않음.** 웹훅이 해당 이벤트를 구독해야 하며, 구독할 수 있는 이벤트는 다음뿐입니다: `issue.created`, `issue.updated`, `issue.assigned`, `issue.deleted`, `issue.state_changed`, `comment.created`, `comment.updated`, `comment.deleted`, `label.added`, `label.removed`, `sprint.started`, `sprint.completed`, `ai.task_completed`, `ai.task_failed`.
 3. **전달 실패.** 전달은 재시도하지 않습니다. Sylvode는 각 전달을 응답 상태 및 오류와 함께 기록하며, `GET /api/v1/workspaces/{workspace_id}/webhooks/{webhook_id}/deliveries`로 조회할 수 있습니다.
 
-### OpenClaw/OpenPRX/Custom 에이전트 실행 오류
+### OpenClaw/Sylvode/Custom 에이전트 실행 오류
 
 **증상:** 결과에 `exec_error: ...`, `error: ...` 또는 `custom_error: ...`가 포함됩니다.
 
@@ -203,7 +203,7 @@ tunnel_reconnect_backoff_max_secs = 120  # Max backoff
 1. **바이너리를 찾을 수 없음.** `command`가 존재하고 실행 가능한지 확인하세요. `command`는 단일 실행 파일이어야 합니다. `openclaw message send`처럼 공백이 들어간 값은 하나의 파일 이름으로 조회되어 실패합니다.
 2. **권한 거부.** sylvode-webhook 프로세스에 실행 권한이 있어야 합니다.
 3. **타임아웃.** 이 명령들은 `runtime.http_timeout_secs`와 60초 중 더 큰 값이 지나면 중지됩니다.
-4. **0이 아닌 종료 코드.** `openclaw`와 `openprx`의 결과는 `error: <stderr>`입니다. `custom` 에이전트는 종료 코드와 관계없이 stdout을 반환합니다.
+4. **0이 아닌 종료 코드.** `openclaw`와 `sylvode`의 결과는 `error: <stderr>`입니다. `custom` 에이전트는 종료 코드와 관계없이 stdout을 반환합니다.
 
 **디버그:**
 

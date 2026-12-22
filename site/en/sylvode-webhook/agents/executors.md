@@ -37,9 +37,9 @@ target = "+1234567890"                 # Passed as --target
 
 ---
 
-## openprx
+## sylvode
 
-Sends messages via the OpenPRX messaging infrastructure. Supports two modes: HTTP API (Signal daemon) or CLI command. When `signal_api` is set it is used and `command` is ignored.
+Sends messages via the Sylvode messaging infrastructure. Supports two modes: HTTP API (Signal daemon) or CLI command. When `signal_api` is set it is used and `command` is ignored.
 
 **Mode 1: Signal API**
 
@@ -47,12 +47,12 @@ Sends a JSON POST to a Signal daemon HTTP API:
 
 ```toml
 [[agents]]
-id = "my-openprx"
-name = "OpenPRX Signal"
-agent_type = "openprx"
+id = "my-sylvode"
+name = "Sylvode Signal"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
+[agents.sylvode]
 signal_api = "http://127.0.0.1:8686"  # Signal daemon HTTP API base URL
 account = "+1234567890"                 # Sender account, part of the URL path
 target = "+0987654321"                  # Recipient phone number or UUID
@@ -77,8 +77,8 @@ A trailing `/` on `signal_api` is removed; a missing `account` leaves that path 
 Used when `signal_api` is not set. Runs `{command} --channel {channel} --target {target} --message {message}`, with the same timeout rule as `openclaw`:
 
 ```toml
-[agents.openprx]
-command = "/usr/local/bin/openprx-send"
+[agents.sylvode]
+command = "/usr/local/bin/sylvode-send"
 channel = "signal"
 target = "+0987654321"
 ```
@@ -93,7 +93,7 @@ target = "+0987654321"
 | `channel` | No | Value of `--channel` in CLI mode (default: `signal`) |
 | `command` | No | Executable used when `signal_api` is not set |
 
-If neither `signal_api` nor `command` is set, the dispatch result is `openprx config needs either signal_api or command`.
+If neither `signal_api` nor `command` is set, the dispatch result is `sylvode config needs either signal_api or command`.
 
 **Result:** `ok` on success; `error: <status> <body>` for a non-2xx API response, `error: <reason>` for a failed request or a non-zero exit code; `exec_error: <reason>` when the command could not be started or timed out.
 
@@ -358,7 +358,7 @@ You can replace the default with `mcp_instructions`; in it, `{issue_id}`, `{proj
 
 **MCP setup:**
 
-The Sylvode MCP server reads its API URL, bot token and workspace from the `[mcp]` section of its own configuration file (`api_url`, `bot_token`, `workspace_id`, `transport`, `bind_addr`), not from environment variables. Point the agent's MCP client at it with an absolute path; see `config/sylvode.example.toml` in the [Sylvode repository](https://github.com/openprx/sylvode).
+The Sylvode MCP server reads its API URL, bot token and workspace from the `[mcp]` section of its own configuration file (`api_url`, `bot_token`, `workspace_id`, `transport`, `bind_addr`), not from environment variables. Point the agent's MCP client at it with an absolute path; see `config/sylvode.example.toml` in the [Sylvode repository](https://github.com/sylvode/sylvode).
 
 For **Codex**, add to `~/.codex/config.toml`:
 

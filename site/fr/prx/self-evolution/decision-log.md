@@ -55,14 +55,14 @@ Each decision is stored comme un structured record:
 [self_evolution.decision_log]
 enabled = true
 storage = "file"                # "file" or "database"
-path = "~/.local/share/openprx/decisions/"
+path = "~/.local/share/prx/decisions/"
 format = "jsonl"                # "jsonl" or "json" (pretty-printed)
 retention_days = 180            # auto-delete entries older than 180 days
 max_entries = 10000             # maximum entries before rotation
 
 [self_evolution.decision_log.database]
 backend = "sqlite"
-path = "~/.local/share/openprx/decisions.db"
+path = "~/.local/share/prx/decisions.db"
 ```
 
 ## Configuration Reference
@@ -71,7 +71,7 @@ path = "~/.local/share/openprx/decisions.db"
 |-------|------|---------|-------------|
 | `enabled` | `bool` | `true` | Enable or disable decision logging |
 | `storage` | `String` | `"file"` | Storage backend: `"file"` or `"database"` |
-| `path` | `String` | `"~/.local/share/openprx/decisions/"` | Directory for log files (file mode) |
+| `path` | `String` | `"~/.local/share/prx/decisions/"` | Directory for log files (file mode) |
 | `format` | `String` | `"jsonl"` | File format: `"jsonl"` (compact) or `"json"` (human-readable) |
 | `retention_days` | `u64` | `180` | Auto-delete entries older than N days. 0 = keep forever |
 | `max_entries` | `usize` | `10000` | Maximum entries per file before rotation |

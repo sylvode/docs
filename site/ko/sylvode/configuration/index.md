@@ -133,7 +133,7 @@ compose 파일은 MCP 서버를 `--transport http --bind-addr 0.0.0.0:8090`으�
 | `SYLVODE_RUNTIME_BASE` | `debian:bookworm-slim`. `scripts/start.sh`가 Debian 호스트에 맞춤 | `Dockerfile.prebuilt`의 런타임 베이스 이미지. 호스트보다 오래되지 않은 glibc를 포함해야 함 |
 | `SYLVODE_FRONTEND_DOCKERFILE` | `Dockerfile` | `Dockerfile.prebuilt`는 빌드하지 않고 기존 `frontend/build`를 제공 |
 | `SYLVODE_APP_CONFIG_PATH`, `SYLVODE_MCP_CONFIG_PATH` | `./config/sylvode.compose.toml`, `./config/sylvode.compose.mcp.toml` | 마운트할 설정 파일. `scripts/start.sh`가 설정 |
-| `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` | `9090`, `ghcr.io/openprx/sylvode-webhook:latest`, `./config/sylvode-webhook.example.toml` | `connectors` 프로필의 선택적 `webhook` 서비스. 이 이미지 이름은 0.3.3 이후 첫 Sylvode Webhook 릴리스부터 존재합니다. [Docker 배포](../deployment/docker#webhook)를 참조하세요 |
+| `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` | `9090`, `ghcr.io/sylvode/sylvode-webhook:latest`, `./config/sylvode-webhook.example.toml` | `connectors` 프로필의 선택적 `webhook` 서비스. 이 이미지 이름은 0.3.3 이후 첫 Sylvode Webhook 릴리스부터 존재합니다. [Docker 배포](../deployment/docker#webhook)를 참조하세요 |
 | `SYLVODE_COMPOSE_STAGED` | `0` | `1`이면 `scripts/start.sh`가 서비스를 하나씩 시작(podman-compose용) |
 
 레거시 `OPENPR_*` 및 `MCP_SERVER_PORT` 이름도 `scripts/start.sh`가 여전히 읽으며 지원 중단 경고를 출력합니다. [OpenPR에서 마이그레이션](../getting-started/migrating-from-openpr)을 참조하세요.

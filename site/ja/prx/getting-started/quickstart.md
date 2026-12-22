@@ -12,7 +12,7 @@ description: 5 分で PRX を起動します。インストール、LLM プロ�
 最新リリースをインストールします：
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 インストールを確認します：
@@ -40,7 +40,7 @@ prx onboard
 3. **デフォルトモデルの選択** -- ウィザードがプロバイダーから利用可能なモデルを取得します
 4. **メモリバックエンドの設定** -- Markdown（デフォルト）、SQLite、または PostgreSQL
 
-ウィザード完了後、設定は `~/.config/openprx/openprx.toml` に保存されます。
+ウィザード完了後、設定は `~/.config/prx/prx.toml` に保存されます。
 
 ::: info クイックセットアップ
 プロバイダーとモデルが分かっている場合、対話型ウィザードをスキップできます：
@@ -101,7 +101,7 @@ prx chat --provider ollama --model llama3.2
 
 ## ステップ 5: チャネルの接続
 
-PRX は 19 のメッセージングチャネルをサポートしています。接続するには、`~/.config/openprx/openprx.toml` ファイルにチャネルの設定を追加します。
+PRX は 19 のメッセージングチャネルをサポートしています。接続するには、`~/.config/prx/prx.toml` ファイルにチャネルの設定を追加します。
 
 例えば、Telegram ボットを接続する場合：
 
@@ -149,10 +149,10 @@ prx status
 PRX Status
 
 Version:     0.3.0
-Workspace:   /home/user/.local/share/openprx
-Config:      /home/user/.config/openprx/openprx.toml
+Workspace:   /home/user/.local/share/prx
+Config:      /home/user/.config/prx/prx.toml
 Provider:    anthropic (claude-sonnet-4-20250514)
-Memory:      markdown (/home/user/.local/share/openprx/memory)
+Memory:      markdown (/home/user/.local/share/prx/memory)
 Channels:    telegram (connected), cli (active)
 Gateway:     http://127.0.0.1:3120
 Uptime:      2h 15m

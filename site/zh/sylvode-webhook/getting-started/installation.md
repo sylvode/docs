@@ -16,18 +16,18 @@ Sylvode Webhook 以发布归档包、容器镜像和源码三种形式提供。�
 - `macos-amd64`
 - `macos-arm64`
 
-每个归档包都同时包含 `sylvode-webhook` 和 `openpr-webhook` 两个可执行文件。同一归档包还会以 `openpr-webhook-<platform>.tar.gz` 的名称发布，并带有各自的 `.sha256`。请从[发布页面](https://github.com/openprx/openpr-webhook/releases)下载。
+每个归档包都同时包含 `sylvode-webhook` 和 `openpr-webhook` 两个可执行文件。同一归档包还会以 `openpr-webhook-<platform>.tar.gz` 的名称发布，并带有各自的 `.sha256`。请从[发布页面](https://github.com/sylvode/sylvode/releases)下载。
 
 ## 容器镜像
 
 ```bash
 docker run -v ./config.toml:/etc/sylvode-webhook/config.toml:ro -p 9090:9090 \
-  ghcr.io/openprx/sylvode-webhook:latest
+  ghcr.io/sylvode/sylvode-webhook:latest
 ```
 
-镜像以非 root 用户运行 `/app/sylvode-webhook /etc/sylvode-webhook/config.toml`，并暴露端口 `9090`；配置中的 `listen` 地址必须使用该端口并绑定 `0.0.0.0`，才能从容器外部访问。镜像中还包含 `/app/openpr-webhook`，并以旧名称 `ghcr.io/openprx/openpr-webhook` 发布，digest 相同。镜像没有设置 `ENTRYPOINT`，因此 compose 中的 `command` 会替换整个启动命令。
+镜像以非 root 用户运行 `/app/sylvode-webhook /etc/sylvode-webhook/config.toml`，并暴露端口 `9090`；配置中的 `listen` 地址必须使用该端口并绑定 `0.0.0.0`，才能从容器外部访问。镜像中还包含 `/app/openpr-webhook`，并以旧名称 `ghcr.io/sylvode/openpr-webhook` 发布，digest 相同。镜像没有设置 `ENTRYPOINT`，因此 compose 中的 `command` 会替换整个启动命令。
 
-Sylvode 仓库的 `docker-compose.yml` 将本服务以 `webhook` 的名称收录在可选的 compose profile `connectors` 下。它使用镜像 `${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/openprx/sylvode-webhook:latest}`，运行 `/app/sylvode-webhook /etc/sylvode-webhook/config.toml`，把由 `SYLVODE_WEBHOOK_CONFIG` 指定的文件（默认为 `./config/sylvode-webhook.example.toml`）以只读方式挂载到 `/etc/sylvode-webhook/config.toml`，并发布在 `${SYLVODE_BIND_HOST:-127.0.0.1}:${SYLVODE_WEBHOOK_PORT:-9090}` 上：
+Sylvode 仓库的 `docker-compose.yml` 将本服务以 `webhook` 的名称收录在可选的 compose profile `connectors` 下。它使用镜像 `${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/sylvode/sylvode-webhook:latest}`，运行 `/app/sylvode-webhook /etc/sylvode-webhook/config.toml`，把由 `SYLVODE_WEBHOOK_CONFIG` 指定的文件（默认为 `./config/sylvode-webhook.example.toml`）以只读方式挂载到 `/etc/sylvode-webhook/config.toml`，并发布在 `${SYLVODE_BIND_HOST:-127.0.0.1}:${SYLVODE_WEBHOOK_PORT:-9090}` 上：
 
 ```bash
 docker compose --profile connectors up -d webhook
@@ -40,7 +40,7 @@ docker compose --profile connectors up -d webhook
 克隆仓库并以 release 模式构建：
 
 ```bash
-git clone https://github.com/openprx/openpr-webhook.git
+git clone https://github.com/sylvode/sylvode.git
 cd openpr-webhook
 cargo build --release
 ```

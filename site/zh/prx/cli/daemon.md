@@ -1,11 +1,11 @@
 ---
 title: prx daemon — 守护进程
-description: 启动 OpenPRX 完整守护进程，包含网关服务器、所有消息渠道、心跳监控和定时调度。
+description: 启动 PRX 完整守护进程，包含网关服务器、所有消息渠道、心跳监控和定时调度。
 ---
 
 # prx daemon
 
-启动 OpenPRX 长运行守护进程。这是生产环境和持久运行推荐的启动方式，会同时启动以下组件：
+启动 PRX 长运行守护进程。这是生产环境和持久运行推荐的启动方式，会同时启动以下组件：
 
 - **Gateway 网关** — Axum HTTP/WebSocket 服务器，接收 webhook 和 WebSocket 连接
 - **Channels 渠道** — 所有已配置的消息渠道（Telegram/Discord/Slack 等）
@@ -54,7 +54,7 @@ prx daemon --host 0.0.0.0 -p 8080
 ### 后台运行（配合 nohup）
 
 ```bash
-nohup prx daemon > /var/log/openprx.log 2>&1 &
+nohup prx daemon > /var/log/prx.log 2>&1 &
 ```
 
 推荐使用 `prx service install` 注册为系统服务，而非手动后台运行。

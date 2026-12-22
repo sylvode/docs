@@ -1,11 +1,11 @@
 ---
 title: prx service — 系统服务管理
-description: 将 OpenPRX 守护进程注册为 OS 系统服务，实现开机自启和崩溃自动重启。
+description: 将 PRX 守护进程注册为 OS 系统服务，实现开机自启和崩溃自动重启。
 ---
 
 # prx service
 
-管理 OS 系统服务的生命周期。将 OpenPRX 守护进程注册为 systemd（Linux）、launchd（macOS）或 OpenRC（Alpine/Gentoo）用户服务，实现开机自启动和崩溃自动重启。
+管理 OS 系统服务的生命周期。将 PRX 守护进程注册为 systemd（Linux）、launchd（macOS）或 OpenRC（Alpine/Gentoo）用户服务，实现开机自启动和崩溃自动重启。
 
 ## 用法
 
@@ -41,7 +41,7 @@ prx service install
 ### 各平台行为
 
 **Linux (systemd)**：
-- 生成 `~/.config/systemd/user/openprx.service` 用户服务文件
+- 生成 `~/.config/systemd/user/prx.service` 用户服务文件
 - 启用 `loginctl enable-linger` 确保用户登出后服务继续运行
 - 配置 `Restart=always` 实现崩溃自动重启
 
@@ -49,7 +49,7 @@ prx service install
 - 生成适用于 OpenRC 的 init 脚本
 
 **macOS (launchd)**：
-- 生成 `~/Library/LaunchAgents/dev.openprx.daemon.plist` 文件
+- 生成 `~/Library/LaunchAgents/dev.prx.daemon.plist` 文件
 - 配置 `KeepAlive` 实现自动重启
 
 ## prx service start

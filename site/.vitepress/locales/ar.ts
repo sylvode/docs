@@ -260,106 +260,106 @@ const prxSidebar: DefaultTheme.SidebarItem[] = [
   },
 ]
 
-const prxSdSidebar: DefaultTheme.SidebarItem[] = [
+const sdSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'البدء السريع', collapsed: false, items: [
-    { text: 'نظرة عامة', link: '/ar/prx-sd/' },
-    { text: 'التثبيت', link: '/ar/prx-sd/getting-started/installation' },
-    { text: 'بداية سريعة', link: '/ar/prx-sd/getting-started/quickstart' },
+    { text: 'نظرة عامة', link: '/ar/sd/' },
+    { text: 'التثبيت', link: '/ar/sd/getting-started/installation' },
+    { text: 'بداية سريعة', link: '/ar/sd/getting-started/quickstart' },
   ] },
   { text: 'الفحص', collapsed: false, items: [
-    { text: 'فحص الملفات والمجلدات', link: '/ar/prx-sd/scanning/file-scan' },
-    { text: 'فحص الذاكرة', link: '/ar/prx-sd/scanning/memory-scan' },
-    { text: 'كشف Rootkit', link: '/ar/prx-sd/scanning/rootkit' },
-    { text: 'فحص اجهزة USB', link: '/ar/prx-sd/scanning/usb-scan' },
+    { text: 'فحص الملفات والمجلدات', link: '/ar/sd/scanning/file-scan' },
+    { text: 'فحص الذاكرة', link: '/ar/sd/scanning/memory-scan' },
+    { text: 'كشف Rootkit', link: '/ar/sd/scanning/rootkit' },
+    { text: 'فحص اجهزة USB', link: '/ar/sd/scanning/usb-scan' },
   ] },
   { text: 'محرك الكشف', collapsed: true, items: [
-    { text: 'نظرة عامة', link: '/ar/prx-sd/detection/' },
-    { text: 'مطابقة الهاش', link: '/ar/prx-sd/detection/hash-matching' },
-    { text: 'قواعد YARA', link: '/ar/prx-sd/detection/yara-rules' },
-    { text: 'التحليل الاستكشافي', link: '/ar/prx-sd/detection/heuristics' },
-    { text: 'انواع الملفات المدعومة', link: '/ar/prx-sd/detection/file-types' },
+    { text: 'نظرة عامة', link: '/ar/sd/detection/' },
+    { text: 'مطابقة الهاش', link: '/ar/sd/detection/hash-matching' },
+    { text: 'قواعد YARA', link: '/ar/sd/detection/yara-rules' },
+    { text: 'التحليل الاستكشافي', link: '/ar/sd/detection/heuristics' },
+    { text: 'انواع الملفات المدعومة', link: '/ar/sd/detection/file-types' },
   ] },
   { text: 'الحماية الفورية', collapsed: true, items: [
-    { text: 'مراقبة الملفات', link: '/ar/prx-sd/realtime/monitor' },
-    { text: 'الخدمة الخلفية', link: '/ar/prx-sd/realtime/daemon' },
-    { text: 'الحماية من برامج الفدية', link: '/ar/prx-sd/realtime/ransomware' },
+    { text: 'مراقبة الملفات', link: '/ar/sd/realtime/monitor' },
+    { text: 'الخدمة الخلفية', link: '/ar/sd/realtime/daemon' },
+    { text: 'الحماية من برامج الفدية', link: '/ar/sd/realtime/ransomware' },
   ] },
   { text: 'استخبارات التهديدات', collapsed: true, items: [
-    { text: 'نظرة عامة', link: '/ar/prx-sd/signatures/' },
-    { text: 'تحديث التوقيعات', link: '/ar/prx-sd/signatures/update' },
-    { text: 'مصادر الاستخبارات', link: '/ar/prx-sd/signatures/sources' },
-    { text: 'استيراد الهاشات', link: '/ar/prx-sd/signatures/import' },
-    { text: 'قواعد YARA مخصصة', link: '/ar/prx-sd/signatures/custom-rules' },
+    { text: 'نظرة عامة', link: '/ar/sd/signatures/' },
+    { text: 'تحديث التوقيعات', link: '/ar/sd/signatures/update' },
+    { text: 'مصادر الاستخبارات', link: '/ar/sd/signatures/sources' },
+    { text: 'استيراد الهاشات', link: '/ar/sd/signatures/import' },
+    { text: 'قواعد YARA مخصصة', link: '/ar/sd/signatures/custom-rules' },
   ] },
   { text: 'الحجر الصحي', collapsed: true, items: [
-    { text: 'ادارة الحجر الصحي', link: '/ar/prx-sd/quarantine/' },
+    { text: 'ادارة الحجر الصحي', link: '/ar/sd/quarantine/' },
   ] },
   { text: 'الاستجابة للتهديدات', collapsed: true, items: [
-    { text: 'الاصلاح التلقائي', link: '/ar/prx-sd/remediation/' },
+    { text: 'الاصلاح التلقائي', link: '/ar/sd/remediation/' },
   ] },
   { text: 'التنبيهات والجدولة', collapsed: true, items: [
-    { text: 'تنبيهات Webhook', link: '/ar/prx-sd/alerts/webhook' },
-    { text: 'تنبيهات البريد', link: '/ar/prx-sd/alerts/email' },
-    { text: 'الفحوصات المجدولة', link: '/ar/prx-sd/alerts/schedule' },
+    { text: 'تنبيهات Webhook', link: '/ar/sd/alerts/webhook' },
+    { text: 'تنبيهات البريد', link: '/ar/sd/alerts/email' },
+    { text: 'الفحوصات المجدولة', link: '/ar/sd/alerts/schedule' },
   ] },
   { text: 'حماية الشبكة', collapsed: true, items: [
-    { text: 'حظر الاعلانات والبرمجيات الخبيثة', link: '/ar/prx-sd/network/adblock' },
-    { text: 'وكيل DNS', link: '/ar/prx-sd/network/dns-proxy' },
+    { text: 'حظر الاعلانات والبرمجيات الخبيثة', link: '/ar/sd/network/adblock' },
+    { text: 'وكيل DNS', link: '/ar/sd/network/dns-proxy' },
   ] },
   { text: 'الاعدادات', collapsed: true, items: [
-    { text: 'نظرة عامة', link: '/ar/prx-sd/configuration/' },
-    { text: 'المرجع الكامل', link: '/ar/prx-sd/configuration/reference' },
+    { text: 'نظرة عامة', link: '/ar/sd/configuration/' },
+    { text: 'المرجع الكامل', link: '/ar/sd/configuration/reference' },
   ] },
   { text: 'مرجع CLI', collapsed: true, items: [
-    { text: 'قائمة الاوامر', link: '/ar/prx-sd/cli/' },
+    { text: 'قائمة الاوامر', link: '/ar/sd/cli/' },
   ] },
   { text: 'الاضافات (WASM)', collapsed: true, items: [
-    { text: 'تطوير الاضافات', link: '/ar/prx-sd/plugins/' },
+    { text: 'تطوير الاضافات', link: '/ar/sd/plugins/' },
   ] },
   { text: 'تطبيق سطح المكتب', collapsed: true, items: [
-    { text: 'Tauri GUI', link: '/ar/prx-sd/gui/' },
+    { text: 'Tauri GUI', link: '/ar/sd/gui/' },
   ] },
   { text: 'استكشاف الاخطاء', collapsed: true, items: [
-    { text: 'الاسئلة الشائعة', link: '/ar/prx-sd/troubleshooting/' },
+    { text: 'الاسئلة الشائعة', link: '/ar/sd/troubleshooting/' },
   ] },
 ]
 
-const prxWafSidebar: DefaultTheme.SidebarItem[] = [
+const wafSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'البدء السريع', collapsed: false, items: [
-    { text: 'نظرة عامة', link: '/ar/prx-waf/' },
-    { text: 'التثبيت', link: '/ar/prx-waf/getting-started/installation' },
-    { text: 'بداية سريعة', link: '/ar/prx-waf/getting-started/quickstart' },
+    { text: 'نظرة عامة', link: '/ar/waf/' },
+    { text: 'التثبيت', link: '/ar/waf/getting-started/installation' },
+    { text: 'بداية سريعة', link: '/ar/waf/getting-started/quickstart' },
   ] },
   { text: 'محرك القواعد', collapsed: false, items: [
-    { text: 'نظرة عامة', link: '/ar/prx-waf/rules/' },
-    { text: 'صياغة YAML', link: '/ar/prx-waf/rules/yaml-syntax' },
-    { text: 'القواعد المدمجة', link: '/ar/prx-waf/rules/builtin-rules' },
-    { text: 'قواعد مخصصة', link: '/ar/prx-waf/rules/custom-rules' },
+    { text: 'نظرة عامة', link: '/ar/waf/rules/' },
+    { text: 'صياغة YAML', link: '/ar/waf/rules/yaml-syntax' },
+    { text: 'القواعد المدمجة', link: '/ar/waf/rules/builtin-rules' },
+    { text: 'قواعد مخصصة', link: '/ar/waf/rules/custom-rules' },
   ] },
   { text: 'البوابة', collapsed: true, items: [
-    { text: 'نظرة عامة', link: '/ar/prx-waf/gateway/' },
-    { text: 'الوكيل العكسي', link: '/ar/prx-waf/gateway/reverse-proxy' },
-    { text: 'SSL / TLS', link: '/ar/prx-waf/gateway/ssl-tls' },
+    { text: 'نظرة عامة', link: '/ar/waf/gateway/' },
+    { text: 'الوكيل العكسي', link: '/ar/waf/gateway/reverse-proxy' },
+    { text: 'SSL / TLS', link: '/ar/waf/gateway/ssl-tls' },
   ] },
   { text: 'المجموعة', collapsed: true, items: [
-    { text: 'نظرة عامة', link: '/ar/prx-waf/cluster/' },
-    { text: 'النشر', link: '/ar/prx-waf/cluster/deployment' },
+    { text: 'نظرة عامة', link: '/ar/waf/cluster/' },
+    { text: 'النشر', link: '/ar/waf/cluster/deployment' },
   ] },
   { text: 'CrowdSec', collapsed: true, items: [
-    { text: 'التكامل', link: '/ar/prx-waf/crowdsec/' },
+    { text: 'التكامل', link: '/ar/waf/crowdsec/' },
   ] },
   { text: 'واجهة الادارة', collapsed: true, items: [
-    { text: 'لوحة التحكم', link: '/ar/prx-waf/admin-ui/' },
+    { text: 'لوحة التحكم', link: '/ar/waf/admin-ui/' },
   ] },
   { text: 'الاعدادات', collapsed: true, items: [
-    { text: 'نظرة عامة', link: '/ar/prx-waf/configuration/' },
-    { text: 'المرجع الكامل', link: '/ar/prx-waf/configuration/reference' },
+    { text: 'نظرة عامة', link: '/ar/waf/configuration/' },
+    { text: 'المرجع الكامل', link: '/ar/waf/configuration/reference' },
   ] },
   { text: 'مرجع CLI', collapsed: true, items: [
-    { text: 'قائمة الاوامر', link: '/ar/prx-waf/cli/' },
+    { text: 'قائمة الاوامر', link: '/ar/waf/cli/' },
   ] },
   { text: 'استكشاف الاخطاء', collapsed: true, items: [
-    { text: 'الاسئلة الشائعة', link: '/ar/prx-waf/troubleshooting/' },
+    { text: 'الاسئلة الشائعة', link: '/ar/waf/troubleshooting/' },
   ] },
 ]
 
@@ -431,129 +431,128 @@ const sylvodeWebhookSidebar: DefaultTheme.SidebarItem[] = [
   ] },
 ]
 
-const prxMemorySidebar: DefaultTheme.SidebarItem[] = [
+const memorySidebar: DefaultTheme.SidebarItem[] = [
   { text: 'البدء السريع', collapsed: false, items: [
-    { text: 'نظرة عامة', link: '/ar/prx-memory/' },
-    { text: 'التثبيت', link: '/ar/prx-memory/getting-started/installation' },
-    { text: 'بداية سريعة', link: '/ar/prx-memory/getting-started/quickstart' },
+    { text: 'نظرة عامة', link: '/ar/memory/' },
+    { text: 'التثبيت', link: '/ar/memory/getting-started/installation' },
+    { text: 'بداية سريعة', link: '/ar/memory/getting-started/quickstart' },
   ] },
   { text: 'تضمين المتجهات', collapsed: false, items: [
-    { text: 'نظرة عامة', link: '/ar/prx-memory/embedding/' },
-    { text: 'النماذج', link: '/ar/prx-memory/embedding/models' },
-    { text: 'المعالجة الدفعية', link: '/ar/prx-memory/embedding/batch-processing' },
+    { text: 'نظرة عامة', link: '/ar/memory/embedding/' },
+    { text: 'النماذج', link: '/ar/memory/embedding/models' },
+    { text: 'المعالجة الدفعية', link: '/ar/memory/embedding/batch-processing' },
   ] },
   { text: 'اعادة الترتيب', collapsed: true, items: [
-    { text: 'نظرة عامة', link: '/ar/prx-memory/reranking/' },
-    { text: 'النماذج', link: '/ar/prx-memory/reranking/models' },
+    { text: 'نظرة عامة', link: '/ar/memory/reranking/' },
+    { text: 'النماذج', link: '/ar/memory/reranking/models' },
   ] },
   { text: 'التخزين', collapsed: true, items: [
-    { text: 'نظرة عامة', link: '/ar/prx-memory/storage/' },
-    { text: 'SQLite', link: '/ar/prx-memory/storage/sqlite' },
-    { text: 'البحث المتجهي', link: '/ar/prx-memory/storage/vector-search' },
+    { text: 'نظرة عامة', link: '/ar/memory/storage/' },
+    { text: 'SQLite', link: '/ar/memory/storage/sqlite' },
+    { text: 'البحث المتجهي', link: '/ar/memory/storage/vector-search' },
   ] },
   { text: 'بروتوكول MCP', collapsed: true, items: [
-    { text: 'التكامل', link: '/ar/prx-memory/mcp/' },
+    { text: 'التكامل', link: '/ar/memory/mcp/' },
   ] },
   { text: 'مرجع API', collapsed: true, items: [
-    { text: 'Rust API', link: '/ar/prx-memory/api/' },
+    { text: 'Rust API', link: '/ar/memory/api/' },
   ] },
   { text: 'الاعدادات', collapsed: true, items: [
-    { text: 'المرجع', link: '/ar/prx-memory/configuration/' },
+    { text: 'المرجع', link: '/ar/memory/configuration/' },
   ] },
   { text: 'استكشاف الاخطاء', collapsed: true, items: [
-    { text: 'الاسئلة الشائعة', link: '/ar/prx-memory/troubleshooting/' },
+    { text: 'الاسئلة الشائعة', link: '/ar/memory/troubleshooting/' },
   ] },
 ]
 
-const prxEmailSidebar: DefaultTheme.SidebarItem[] = [
+const emailSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'البدء السريع', collapsed: false, items: [
-    { text: 'نظرة عامة', link: '/ar/prx-email/' },
-    { text: 'التثبيت', link: '/ar/prx-email/getting-started/installation' },
-    { text: 'بداية سريعة', link: '/ar/prx-email/getting-started/quickstart' },
+    { text: 'نظرة عامة', link: '/ar/email/' },
+    { text: 'التثبيت', link: '/ar/email/getting-started/installation' },
+    { text: 'بداية سريعة', link: '/ar/email/getting-started/quickstart' },
   ] },
   { text: 'حسابات البريد', collapsed: false, items: [
-    { text: 'نظرة عامة', link: '/ar/prx-email/accounts/' },
-    { text: 'IMAP', link: '/ar/prx-email/accounts/imap' },
-    { text: 'SMTP', link: '/ar/prx-email/accounts/smtp' },
-    { text: 'OAuth', link: '/ar/prx-email/accounts/oauth' },
+    { text: 'نظرة عامة', link: '/ar/email/accounts/' },
+    { text: 'IMAP', link: '/ar/email/accounts/imap' },
+    { text: 'SMTP', link: '/ar/email/accounts/smtp' },
+    { text: 'OAuth', link: '/ar/email/accounts/oauth' },
   ] },
   { text: 'التخزين', collapsed: true, items: [
-    { text: 'SQLite', link: '/ar/prx-email/storage/' },
+    { text: 'SQLite', link: '/ar/email/storage/' },
   ] },
   { text: 'الاضافات', collapsed: true, items: [
-    { text: 'اضافات WASM', link: '/ar/prx-email/plugins/' },
+    { text: 'اضافات WASM', link: '/ar/email/plugins/' },
   ] },
   { text: 'الاعدادات', collapsed: true, items: [
-    { text: 'المرجع', link: '/ar/prx-email/configuration/' },
+    { text: 'المرجع', link: '/ar/email/configuration/' },
   ] },
   { text: 'استكشاف الاخطاء', collapsed: true, items: [
-    { text: 'الاسئلة الشائعة', link: '/ar/prx-email/troubleshooting/' },
+    { text: 'الاسئلة الشائعة', link: '/ar/email/troubleshooting/' },
   ] },
 ]
 
-const fenfaSidebar: DefaultTheme.SidebarItem[] = [
+const distSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'البدء السريع', collapsed: false, items: [
-    { text: 'نظرة عامة', link: '/ar/fenfa/' },
-    { text: 'التثبيت', link: '/ar/fenfa/getting-started/installation' },
-    { text: 'بداية سريعة', link: '/ar/fenfa/getting-started/quickstart' },
+    { text: 'نظرة عامة', link: '/ar/dist/' },
+    { text: 'التثبيت', link: '/ar/dist/getting-started/installation' },
+    { text: 'بداية سريعة', link: '/ar/dist/getting-started/quickstart' },
   ] },
   { text: 'ادارة المنتجات', collapsed: false, items: [
-    { text: 'نظرة عامة', link: '/ar/fenfa/products/' },
-    { text: 'المتغيرات', link: '/ar/fenfa/products/variants' },
-    { text: 'الاصدارات', link: '/ar/fenfa/products/releases' },
+    { text: 'نظرة عامة', link: '/ar/dist/products/' },
+    { text: 'المتغيرات', link: '/ar/dist/products/variants' },
+    { text: 'الاصدارات', link: '/ar/dist/products/releases' },
   ] },
   { text: 'توزيع التطبيقات', collapsed: false, items: [
-    { text: 'نظرة عامة', link: '/ar/fenfa/distribution/' },
-    { text: 'iOS', link: '/ar/fenfa/distribution/ios' },
-    { text: 'Android', link: '/ar/fenfa/distribution/android' },
-    { text: 'سطح المكتب', link: '/ar/fenfa/distribution/desktop' },
+    { text: 'نظرة عامة', link: '/ar/dist/distribution/' },
+    { text: 'iOS', link: '/ar/dist/distribution/ios' },
+    { text: 'Android', link: '/ar/dist/distribution/android' },
+    { text: 'سطح المكتب', link: '/ar/dist/distribution/desktop' },
   ] },
   { text: 'API', collapsed: true, items: [
-    { text: 'نظرة عامة', link: '/ar/fenfa/api/' },
-    { text: 'API الرفع', link: '/ar/fenfa/api/upload' },
-    { text: 'API الادارة', link: '/ar/fenfa/api/admin' },
+    { text: 'نظرة عامة', link: '/ar/dist/api/' },
+    { text: 'API الرفع', link: '/ar/dist/api/upload' },
+    { text: 'API الادارة', link: '/ar/dist/api/admin' },
   ] },
   { text: 'النشر', collapsed: true, items: [
-    { text: 'Docker', link: '/ar/fenfa/deployment/docker' },
-    { text: 'الانتاج', link: '/ar/fenfa/deployment/production' },
+    { text: 'Docker', link: '/ar/dist/deployment/docker' },
+    { text: 'الانتاج', link: '/ar/dist/deployment/production' },
   ] },
   { text: 'الاعدادات', collapsed: true, items: [
-    { text: 'المرجع', link: '/ar/fenfa/configuration/' },
+    { text: 'المرجع', link: '/ar/dist/configuration/' },
   ] },
   { text: 'استكشاف الاخطاء', collapsed: true, items: [
-    { text: 'الاسئلة الشائعة', link: '/ar/fenfa/troubleshooting/' },
+    { text: 'الاسئلة الشائعة', link: '/ar/dist/troubleshooting/' },
   ] },
+]
+
+const tensvodeSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: 'Tensvode',
+    collapsed: false,
+    items: [
+      { text: 'Overview', link: '/ar/tensvode/' },
+      { text: 'التثبيت', link: '/ar/tensvode/installation' },
+      { text: 'واجهة الأوامر والخادم', link: '/ar/tensvode/cli-and-server' },
+    ],
+  },
 ]
 
 const nav: DefaultTheme.NavItem[] = [
-  { text: 'PRX', items: [
-    { text: 'البدء السريع', link: '/ar/prx/' },
-    { text: 'القنوات', link: '/ar/prx/channels/' },
-    { text: 'المزودون', link: '/ar/prx/providers/' },
-    { text: 'الادوات', link: '/ar/prx/tools/' },
-    { text: 'الاعدادات', link: '/ar/prx/config/' },
-  ] },
-  { text: 'PRX-SD', items: [
-    { text: 'البدء السريع', link: '/ar/prx-sd/' },
-    { text: 'الفحص', link: '/ar/prx-sd/scanning/file-scan' },
-    { text: 'محرك الكشف', link: '/ar/prx-sd/detection/' },
-    { text: 'استخبارات التهديدات', link: '/ar/prx-sd/signatures/' },
-    { text: 'الاعدادات', link: '/ar/prx-sd/configuration/' },
-  ] },
-  { text: 'PRX-WAF', items: [
-    { text: 'البدء السريع', link: '/ar/prx-waf/' },
-    { text: 'محرك القواعد', link: '/ar/prx-waf/rules/' },
-    { text: 'البوابة', link: '/ar/prx-waf/gateway/' },
-    { text: 'المجموعة', link: '/ar/prx-waf/cluster/' },
-    { text: 'الاعدادات', link: '/ar/prx-waf/configuration/' },
-  ] },
-  { text: 'المزيد', items: [
-    { text: 'Sylvode', link: '/ar/sylvode/' },
-    { text: 'Sylvode Webhook', link: '/ar/sylvode-webhook/' },
-    { text: 'PRX-Memory', link: '/ar/prx-memory/' },
-    { text: 'PRX-Email', link: '/ar/prx-email/' },
-    { text: 'Fenfa', link: '/ar/fenfa/' },
-  ] },
+  { text: 'Sylvode', link: '/ar/sylvode/' },
+  { text: 'PRX', link: '/ar/prx/' },
+  { text: 'WAF', link: '/ar/waf/' },
+  { text: 'SD', link: '/ar/sd/' },
+  { text: 'Tensvode', link: '/ar/tensvode/' },
+  { text: 'Dist', link: '/ar/dist/' },
+  {
+    text: 'المزيد',
+    items: [
+      { text: 'Memory', link: '/ar/memory/' },
+      { text: 'Email', link: '/ar/email/' },
+      { text: 'Sylvode Runner', link: '/ar/sylvode-webhook/' },
+      { text: 'sylvode.org', link: 'https://sylvode.org/' },
+    ],
+  },
 ]
 
 export const arConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
@@ -561,16 +560,17 @@ export const arConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
     nav,
     sidebar: {
       '/ar/prx/': prxSidebar,
-      '/ar/prx-sd/': prxSdSidebar,
-      '/ar/prx-waf/': prxWafSidebar,
+      '/ar/sd/': sdSidebar,
+      '/ar/waf/': wafSidebar,
       '/ar/sylvode/': sylvodeSidebar,
       '/ar/sylvode-webhook/': sylvodeWebhookSidebar,
-      '/ar/prx-memory/': prxMemorySidebar,
-      '/ar/prx-email/': prxEmailSidebar,
-      '/ar/fenfa/': fenfaSidebar,
+      '/ar/memory/': memorySidebar,
+      '/ar/email/': emailSidebar,
+      '/ar/tensvode/': tensvodeSidebar,
+      '/ar/dist/': distSidebar,
     },
     editLink: {
-      pattern: 'https://github.com/openprx/docs/edit/main/site/:path',
+      pattern: 'https://github.com/sylvode/docs/edit/main/site/:path',
       text: 'تحرير هذه الصفحة على GitHub',
     },
     lastUpdated: {

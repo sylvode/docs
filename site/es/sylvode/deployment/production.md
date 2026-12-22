@@ -30,7 +30,7 @@ El nginx del frontend sirve la interfaz web y redirige `/api` a la API, de modo 
 ## Paso 1: Generar y Revisar la Configuración
 
 ```bash
-git clone https://github.com/openprx/sylvode.git /opt/sylvode
+git clone https://github.com/sylvode/sylvode.git /opt/sylvode
 cd /opt/sylvode
 bash scripts/start.sh --check-config
 ```

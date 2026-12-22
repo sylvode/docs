@@ -18,7 +18,7 @@ PRX 为 API 密钥、令牌和凭证等敏感数据提供安全存储。密钥�
 
 ## 存储
 
-密钥存储在加密文件 `~/.local/share/openprx/secrets.enc` 中。加密密钥来源于：
+密钥存储在加密文件 `~/.local/share/prx/secrets.enc` 中。加密密钥来源于：
 
 1. 系统密钥环（首选，可用时）
 2. 主密码（交互式提示）
@@ -28,7 +28,7 @@ PRX 为 API 密钥、令牌和凭证等敏感数据提供安全存储。密钥�
 
 ```toml
 [security.secrets]
-store_path = "~/.local/share/openprx/secrets.enc"
+store_path = "~/.local/share/prx/secrets.enc"
 key_derivation = "argon2id"
 auto_rotate_days = 90
 ```

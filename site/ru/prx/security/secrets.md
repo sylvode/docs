@@ -18,7 +18,7 @@ PRX обеспечивает безопасное хранение конфид�
 
 ## Хранение
 
-Секреты хранятся в зашифрованном файле `~/.local/share/openprx/secrets.enc`. Ключ шифрования производится из:
+Секреты хранятся в зашифрованном файле `~/.local/share/prx/secrets.enc`. Ключ шифрования производится из:
 
 1. Системного хранилища ключей (предпочтительно, когда доступно)
 2. Мастер-пароля (интерактивный запрос)
@@ -28,7 +28,7 @@ PRX обеспечивает безопасное хранение конфид�
 
 ```toml
 [security.secrets]
-store_path = "~/.local/share/openprx/secrets.enc"
+store_path = "~/.local/share/prx/secrets.enc"
 key_derivation = "argon2id"
 auto_rotate_days = 90
 ```

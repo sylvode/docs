@@ -31,7 +31,7 @@ PRX 提供两种 WhatsApp Web 接入方式：
 
 ```toml
 [channels_config.whatsapp]
-session_path = "~/.config/openprx/whatsapp-session"
+session_path = "~/.config/prx/whatsapp-session"
 pair_phone = "15551234567"
 allowed_numbers = ["+1234567890"]
 dm_policy = "open"

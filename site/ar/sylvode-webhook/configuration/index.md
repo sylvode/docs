@@ -51,27 +51,27 @@ command = "/usr/local/bin/openclaw"
 channel = "signal"
 target = "+1234567890"
 
-# --- OpenPRX Agent (HTTP API mode) ---
+# --- Sylvode Agent (HTTP API mode) ---
 [[agents]]
-id = "openprx-signal"
-name = "OpenPRX Signal"
-agent_type = "openprx"
+id = "sylvode-signal"
+name = "Sylvode Signal"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
+[agents.sylvode]
 signal_api = "http://127.0.0.1:8686"
 account = "+1234567890"
 target = "+0987654321"
 
-# --- OpenPRX Agent (CLI mode) ---
+# --- Sylvode Agent (CLI mode) ---
 [[agents]]
-id = "openprx-cli"
-name = "OpenPRX CLI"
-agent_type = "openprx"
+id = "sylvode-cli"
+name = "Sylvode CLI"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
-command = "/usr/local/bin/openprx-send"  # A single executable, see the Executor Reference
+[agents.sylvode]
+command = "/usr/local/bin/sylvode-send"  # A single executable, see the Executor Reference
 channel = "signal"
 target = "+0987654321"
 
@@ -164,14 +164,14 @@ skip_callback_state = false               # Set true when the AI manages state v
 | `cli_enabled` | قيمة منطقية | `false` | تفعيل نوع الوكيل `cli`؛ وإلا فإنه يُعيد `cli disabled by feature flag or safe mode` |
 | `callback_enabled` | قيمة منطقية | `false` | تفعيل ردود نداء البدء والنتيجة لوكلاء `cli` |
 
-لا تخضع أنواع الوكلاء الأخرى (`openclaw` و`openprx` و`webhook` و`custom`) لأي علامة.
+لا تخضع أنواع الوكلاء الأخرى (`openclaw` و`sylvode` و`webhook` و`custom`) لأي علامة.
 
 ### `[runtime]`
 
 | الحقل | النوع | الافتراضي | الوصف |
 |-------|------|---------|-------------|
 | `cli_max_concurrency` | عدد صحيح | `1` | الحد الأقصى لعدد مهام `cli` التي يشغّلها النفق في وقت واحد (يُستخدم 1 على الأقل). لا تُقيَّد به المهام الواصلة عبر `POST /webhook`. |
-| `http_timeout_secs` | عدد صحيح | `15` | مهلة طلبات HTTP الصادرة (تمرير webhook وSignal API وردود النداء). تنتهي مهلة العمليات الفرعية لوكلاء `openclaw` و`openprx` و`custom` بعد هذه القيمة أو بعد 60 ثانية، أيهما أكبر. |
+| `http_timeout_secs` | عدد صحيح | `15` | مهلة طلبات HTTP الصادرة (تمرير webhook وSignal API وردود النداء). تنتهي مهلة العمليات الفرعية لوكلاء `openclaw` و`sylvode` و`custom` بعد هذه القيمة أو بعد 60 ثانية، أيهما أكبر. |
 | `tunnel_reconnect_backoff_max_secs` | عدد صحيح | `60` | الحد الأعلى للتراجع في إعادة اتصال النفق (لا يقل أبدًا عن `reconnect_secs`) |
 
 ### `[tunnel]`
@@ -211,7 +211,7 @@ HTTPS_PROXY = "http://proxy.internal:3128"
 - إرسال ردود النداء (يُعامَل `callback_enabled` على أنه `false`)
 - نفق WSS (يُعامَل `tunnel_enabled` على أنه `false`)
 
-تستمر أنواع الوكلاء الأخرى (`openclaw` و`openprx` و`webhook` و`custom`) في العمل. يقصر هذا الخدمة على سلوك webhook فقط دون تعديل ملف الإعدادات.
+تستمر أنواع الوكلاء الأخرى (`openclaw` و`sylvode` و`webhook` و`custom`) في العمل. يقصر هذا الخدمة على سلوك webhook فقط دون تعديل ملف الإعدادات.
 
 ```bash
 SYLVODE_WEBHOOK_SAFE_MODE=1 ./sylvode-webhook config.toml

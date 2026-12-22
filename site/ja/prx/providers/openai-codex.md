@@ -20,7 +20,7 @@ description: PRX で OpenAI Codex（GitHub Copilot OAuth2 フロー）を LLM �
 prx auth login --provider openai-codex
 ```
 
-GitHub OAuth デバイスフローを開始し、トークンを `~/.openprx/` に保存します。
+GitHub OAuth デバイスフローを開始し、トークンを `~/.prx/` に保存します。
 
 ### 2. 設定
 
@@ -54,7 +54,7 @@ prx doctor models
 |-------|------|---------|-------------|
 | `model` | string | `gpt-5.3-codex` | 使用するデフォルト Codex モデル |
 
-設定に API キーは不要です。認証は `~/.openprx/` に保存された OAuth フローで処理されます。
+設定に API キーは不要です。認証は `~/.prx/` に保存された OAuth フローで処理されます。
 
 ## 機能
 
@@ -88,7 +88,7 @@ PRX はモデルに基づいて推論エフォートを自動調整します:
 PRX は完全な OAuth2 ライフサイクルを管理します:
 
 1. **ログイン**: `prx auth login --provider openai-codex` でデバイスコードフローを開始
-2. **トークン保存**: トークンは暗号化されて `~/.openprx/` に保存
+2. **トークン保存**: トークンは暗号化されて `~/.prx/` に保存
 3. **自動更新**: 期限切れのアクセストークンは保存されたリフレッシュトークンを使用して自動更新
 4. **Codex CLI インポート**: 既存の Codex CLI インストールがある場合、PRX はそのトークンを自動的にインポート可能
 

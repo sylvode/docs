@@ -60,7 +60,7 @@ For these settings, you must restart the PRX daemon:
 
 ```bash
 # If running as a systemd service
-sudo systemctl restart openprx
+sudo systemctl restart prx
 
 # If running in foreground
 # Stop with Ctrl+C, then start again

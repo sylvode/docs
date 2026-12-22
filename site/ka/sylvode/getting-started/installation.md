@@ -27,7 +27,7 @@ Sylvode-ს დაყენება შესაძლებელია Docker
 დააკლონეთ რეპოზიტორია და გაუშვით გაშვების სკრიპტი:
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -92,7 +92,7 @@ Rootless Podman-ის პირობებში `scripts/start.sh` გაფ�
 ### Backend
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 cargo build --workspace --release
 ```

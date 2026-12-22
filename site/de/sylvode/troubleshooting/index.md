@@ -181,6 +181,6 @@ Die Suche verwendet einen Teilstringvergleich ohne Beachtung der Groß-/Kleinsch
 
 Wenn Ihr Problem hier nicht behandelt wird:
 
-1. Prüfen Sie die [GitHub-Issues](https://github.com/openprx/sylvode/issues) auf bekannte Probleme.
+1. Prüfen Sie die [GitHub-Issues](https://github.com/sylvode/sylvode/issues) auf bekannte Probleme.
 2. Sehen Sie sich die Logs von API, Worker und MCP-Server an (`docker compose logs`).
 3. Eröffnen Sie ein neues Issue mit Ihrer Fehlerausgabe, Ihrer Umgebung und den Schritten zur Reproduktion.

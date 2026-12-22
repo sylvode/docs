@@ -14,7 +14,7 @@ description: Файловое хранилище памяти на основе 
 ## Файловая структура
 
 ```
-~/.local/share/openprx/memory/
+~/.local/share/prx/memory/
   ├── facts.md          # Извлечённые ключевые факты
   ├── preferences.md    # Предпочтения пользователя
   ├── projects/
@@ -31,7 +31,7 @@ description: Файловое хранилище памяти на основе 
 backend = "markdown"
 
 [memory.markdown]
-directory = "~/.local/share/openprx/memory"
+directory = "~/.local/share/prx/memory"
 max_file_size_kb = 512
 auto_archive_days = 30
 ```

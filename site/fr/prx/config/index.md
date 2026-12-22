@@ -12,17 +12,17 @@ PRX utilise un systeme de configuration base sur TOML avec prise en charge du re
 Le fichier de configuration principal est :
 
 ```
-~/.openprx/config.toml
+~/.prx/config.toml
 ```
 
 PRX resout le repertoire de configuration dans l'ordre suivant :
 
-1. Variable d'environnement `OPENPRX_CONFIG_DIR` (si definie)
-2. Variable d'environnement `OPENPRX_WORKSPACE` (si definie)
-3. Marqueur d'espace de travail actif (`~/.openprx/active_workspace.toml`)
-4. `~/.openprx/` (par defaut)
+1. Variable d'environnement `PRX_CONFIG_DIR` (si definie)
+2. Variable d'environnement `PRX_WORKSPACE` (si definie)
+3. Marqueur d'espace de travail actif (`~/.prx/active_workspace.toml`)
+4. `~/.prx/` (par defaut)
 
-Le repertoire de l'espace de travail (ou sont stockes la memoire, les sessions et les donnees) est par defaut `~/.openprx/workspace/`.
+Le repertoire de l'espace de travail (ou sont stockes la memoire, les sessions et les donnees) est par defaut `~/.prx/workspace/`.
 
 ## Format TOML
 
@@ -86,7 +86,7 @@ Consultez la [Reference de la configuration](/fr/prx/config/reference) pour la d
 Pour les deploiements complexes, PRX prend en charge le decoupage de la configuration en fichiers fragments sous un repertoire `config.d/` a cote de `config.toml` :
 
 ```
-~/.openprx/
+~/.prx/
   config.toml          # Configuration principale (premier niveau + surcharges)
   config.d/
     channels.toml      # Section [channels_config]
@@ -128,7 +128,7 @@ prx config reload
 
 ### Edition directe
 
-Ouvrez `~/.openprx/config.toml` dans n'importe quel editeur de texte. Les modifications sont detectees automatiquement par le surveillant de fichiers et appliquees en 1 seconde (voir [Rechargement a chaud](/fr/prx/config/hot-reload)).
+Ouvrez `~/.prx/config.toml` dans n'importe quel editeur de texte. Les modifications sont detectees automatiquement par le surveillant de fichiers et appliquees en 1 seconde (voir [Rechargement a chaud](/fr/prx/config/hot-reload)).
 
 ### Export de schema
 

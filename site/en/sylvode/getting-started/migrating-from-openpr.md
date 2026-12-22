@@ -39,7 +39,7 @@ A warning never changes standard output or an exit code, and a failure to print 
 | `OPENPR_BIND_HOST`, `OPENPR_API_PORT`, `OPENPR_FRONTEND_PORT`, `MCP_SERVER_PORT`, `OPENPR_RUNTIME_BASE`, `OPENPR_FRONTEND_DOCKERFILE`, `OPENPR_WEBHOOK_PORT`, `OPENPR_WEBHOOK_IMAGE`, `OPENPR_WEBHOOK_CONFIG` (compose variables) | `SYLVODE_BIND_HOST`, `SYLVODE_API_PORT`, `SYLVODE_FRONTEND_PORT`, `SYLVODE_MCP_PORT`, `SYLVODE_RUNTIME_BASE`, `SYLVODE_FRONTEND_DOCKERFILE`, `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` |
 | `openpr://` MCP resource URIs | `sylvode://` |
 | `openpr-<target>` release archives | `sylvode-<target>` (the `openpr-<target>` archive contains the same binaries) |
-| Repository `https://github.com/openprx/openpr` | `https://github.com/openprx/sylvode`; GitHub redirects the old URL for clones, fetches and web links, so existing clones keep working. Run `git remote set-url origin https://github.com/openprx/sylvode.git` to point a clone at the new URL |
+| Repository `https://github.com/sylvode/openpr` | `https://github.com/sylvode/sylvode`; GitHub redirects the old URL for clones, fetches and web links, so existing clones keep working. Run `git remote set-url origin https://github.com/sylvode/sylvode.git` to point a clone at the new URL |
 
 The compose variables above are read only by `docker compose` and `scripts/start.sh`: `api`, `worker` and `mcp-server` read no environment variables at all and take every setting from the TOML configuration file. Application settings that older releases took from environment variables, such as the database URL, the JWT secret and the MCP server's API URL, bot token and workspace, are keys of that file now; see the [Configuration Reference](../configuration/).
 
@@ -51,7 +51,7 @@ The Flow commands (`features`, `objects`, `collections`, `records`, `collab`, `d
 |---|---|
 | Display name OpenPR Webhook | Sylvode Webhook |
 | Executable `openpr-webhook` | `sylvode-webhook` |
-| Image `ghcr.io/openprx/openpr-webhook` | `ghcr.io/openprx/sylvode-webhook` (same digest) |
+| Image `ghcr.io/sylvode/openpr-webhook` | `ghcr.io/sylvode/sylvode-webhook` (same digest) |
 | Archive `openpr-webhook-<platform>.tar.gz` | `sylvode-webhook-<platform>.tar.gz` |
 | Inbound signature header `X-OpenPR-Signature` | `X-Sylvode-Signature` (or `X-Webhook-Signature`) |
 | Environment variable `OPENPR_WEBHOOK_SAFE_MODE` | `SYLVODE_WEBHOOK_SAFE_MODE` |
@@ -80,7 +80,7 @@ These are stable identifiers. They are not renamed and there is no plan to remov
 - The compose service labels `api`, `worker`, `mcp-server` and `frontend`, and the compose network name `openpr-network`
 - The `mcp-server serve` service executable
 - `OPENPR_TEST_DATABASE_URL`, a development and CI variable
-- The webhook repository `https://github.com/openprx/openpr-webhook`
+- The webhook repository `https://github.com/sylvode/sylvode`
 
 ## Conflict rules
 

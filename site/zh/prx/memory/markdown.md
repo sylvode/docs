@@ -14,7 +14,7 @@ Markdown 后端将记忆以结构化的 Markdown 文件形式存储在磁盘上�
 ## 文件结构
 
 ```
-~/.local/share/openprx/memory/
+~/.local/share/prx/memory/
   ├── facts.md          # 提取的关键事实
   ├── preferences.md    # 用户偏好
   ├── projects/
@@ -31,7 +31,7 @@ Markdown 后端将记忆以结构化的 Markdown 文件形式存储在磁盘上�
 backend = "markdown"
 
 [memory.markdown]
-directory = "~/.local/share/openprx/memory"
+directory = "~/.local/share/prx/memory"
 max_file_size_kb = 512
 auto_archive_days = 30
 ```

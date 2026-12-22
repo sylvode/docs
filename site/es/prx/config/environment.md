@@ -11,17 +11,17 @@ PRX lee variables de entorno para claves API, rutas de configuracion y sobreescr
 
 | Variable | Por defecto | Descripcion |
 |----------|-------------|-------------|
-| `OPENPRX_CONFIG_DIR` | `~/.openprx` | Sobreescribir el directorio de configuracion. PRX busca `config.toml` y `config.d/` dentro de este directorio |
-| `OPENPRX_WORKSPACE` | `~/.openprx/workspace` | Sobreescribir el directorio del espacio de trabajo (memoria, sesiones, datos) |
+| `PRX_CONFIG_DIR` | `~/.prx` | Sobreescribir el directorio de configuracion. PRX busca `config.toml` y `config.d/` dentro de este directorio |
+| `PRX_WORKSPACE` | `~/.prx/workspace` | Sobreescribir el directorio del espacio de trabajo (memoria, sesiones, datos) |
 
-Cuando `OPENPRX_CONFIG_DIR` esta definida, tiene precedencia sobre `OPENPRX_WORKSPACE` y el marcador de espacio de trabajo activo.
+Cuando `PRX_CONFIG_DIR` esta definida, tiene precedencia sobre `PRX_WORKSPACE` y el marcador de espacio de trabajo activo.
 
 Orden de resolucion del directorio de configuracion:
 
-1. `OPENPRX_CONFIG_DIR` (maxima prioridad)
-2. `OPENPRX_WORKSPACE`
-3. Marcador de espacio de trabajo activo (`~/.openprx/active_workspace.toml`)
-4. `~/.openprx/` (por defecto)
+1. `PRX_CONFIG_DIR` (maxima prioridad)
+2. `PRX_WORKSPACE`
+3. Marcador de espacio de trabajo activo (`~/.prx/active_workspace.toml`)
+4. `~/.prx/` (por defecto)
 
 ## Claves API de proveedores
 
@@ -99,10 +99,10 @@ Algunos proveedores soportan autenticacion OAuth ademas de (o en lugar de) clave
 
 | Variable | Descripcion |
 |----------|-------------|
-| `OPENPRX_VERSION` | Sobreescribir la cadena de version reportada |
-| `OPENPRX_AUTOSTART_CHANNELS` | Establecer a `"1"` para auto-iniciar los listeners de canales al arrancar |
-| `OPENPRX_EVOLUTION_CONFIG` | Sobreescribir la ruta de configuracion de evolucion |
-| `OPENPRX_EVOLUTION_DEBUG_RAW` | Habilitar logging de depuracion crudo de evolucion |
+| `PRX_VERSION` | Sobreescribir la cadena de version reportada |
+| `PRX_AUTOSTART_CHANNELS` | Establecer a `"1"` para auto-iniciar los listeners de canales al arrancar |
+| `PRX_EVOLUTION_CONFIG` | Sobreescribir la ruta de configuracion de evolucion |
+| `PRX_EVOLUTION_DEBUG_RAW` | Habilitar logging de depuracion crudo de evolucion |
 
 ## Sustitucion de variables en la configuracion
 
@@ -123,7 +123,7 @@ default_model = "anthropic/claude-sonnet-4-6"
 Genera `config.toml` desde una plantilla usando `envsubst` o similar:
 
 ```bash
-envsubst < config.toml.template > ~/.openprx/config.toml
+envsubst < config.toml.template > ~/.prx/config.toml
 ```
 
 ### 3. Usar configuracion dividida con secretos
@@ -132,7 +132,7 @@ Mantiene los secretos en un archivo separado que se genera desde variables de en
 
 ```bash
 # Generar fragmento de secretos
-cat > ~/.openprx/config.d/secrets.toml << EOF
+cat > ~/.prx/config.d/secrets.toml << EOF
 api_key = "$ANTHROPIC_API_KEY"
 
 [channels_config.telegram]
@@ -150,8 +150,8 @@ Agrega `EnvironmentFile` a tu unidad de servicio:
 
 ```ini
 [Service]
-EnvironmentFile=/opt/openprx/.env
-ExecStart=/usr/local/bin/openprx
+EnvironmentFile=/opt/prx/.env
+ExecStart=/usr/local/bin/prx
 ```
 
 ### Con un wrapper de shell
@@ -161,9 +161,9 @@ Carga el archivo `.env` antes de iniciar PRX:
 ```bash
 #!/bin/bash
 set -a
-source /opt/openprx/.env
+source /opt/prx/.env
 set +a
-exec openprx
+exec prx
 ```
 
 ### Con direnv
@@ -182,4 +182,4 @@ export TELEGRAM_BOT_TOKEN="123456:ABC-DEF..."
 - El subsistema `[secrets]` de PRX cifra campos sensibles en `config.toml` con ChaCha20-Poly1305. Habilitalo con `[secrets] encrypt = true` (habilitado por defecto).
 - El `.dockerignore` que viene con PRX excluye archivos `.env` y `.env.*` de las compilaciones de contenedores.
 - Los logs de auditoria redactan automaticamente claves API y tokens.
-- Cuando uses `OPENPRX_CONFIG_DIR` para apuntar a un directorio compartido, asegura los permisos de archivo adecuados (`chmod 600 config.toml`).
+- Cuando uses `PRX_CONFIG_DIR` para apuntar a un directorio compartido, asegura los permisos de archivo adecuados (`chmod 600 config.toml`).

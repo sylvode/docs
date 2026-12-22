@@ -7,7 +7,7 @@ Los agentes son las unidades de despacho de Sylvode Webhook. Cada agente define 
 | Tipo | Caso de Uso | Requiere Feature Flag |
 |------|-------------|-----------------------|
 | `openclaw` | Enviar notificaciones a través de la CLI de OpenClaw (por ejemplo Signal o Telegram) | No |
-| `openprx` | Enviar mensajes a través de un daemon de la API de Signal de OpenPRX o de su CLI | No |
+| `sylvode` | Enviar mensajes a través de un daemon de la API de Signal de Sylvode o de su CLI | No |
 | `webhook` | Reenviar eventos a un endpoint HTTP | No |
 | `custom` | Ejecutar un comando con el mensaje renderizado como último argumento | No |
 | `cli` | Ejecutar agentes de programación con IA (`codex`, `claude-code`, `opencode`) | Sí (`cli_enabled`) |
@@ -20,14 +20,14 @@ Todo agente tiene estos campos comunes:
 [[agents]]
 id = "unique-id"              # Matched exactly against the bot key
 name = "Human-Readable Name"  # Matched against the bot key ignoring ASCII case; also used in logs
-agent_type = "openclaw"       # One of: openclaw, openprx, webhook, custom, cli
-message_template = "..."      # Optional: message format for openclaw, openprx and custom
+agent_type = "openclaw"       # One of: openclaw, sylvode, webhook, custom, cli
+message_template = "..."      # Optional: message format for openclaw, sylvode and custom
 ```
 
 Después, según el `agent_type`, proporcionas el bloque de configuración específico del tipo:
 
 - `[agents.openclaw]` para agentes openclaw
-- `[agents.openprx]` para agentes openprx
+- `[agents.sylvode]` para agentes sylvode
 - `[agents.webhook]` para agentes webhook
 - `[agents.custom]` para agentes custom
 - `[agents.cli]` para agentes cli
@@ -38,7 +38,7 @@ Un agente también puede tener una tabla `[agents.route]` opcional; consulta [Re
 
 ## Plantillas de Mensaje {#message-templates}
 
-`message_template` lo usan los agentes `openclaw`, `openprx` y `custom`. El agente `webhook` reenvía el propio payload y la ignora; el agente `cli` usa `prompt_template` en su lugar (consulta [Referencia de Executors](executors.md#cli)).
+`message_template` lo usan los agentes `openclaw`, `sylvode` y `custom`. El agente `webhook` reenvía el propio payload y la ignora; el agente `cli` usa `prompt_template` en su lugar (consulta [Referencia de Executors](executors.md#cli)).
 
 Los marcadores se sustituyen por valores del payload. Se usa la primera fuente que contiene un valor no vacío; la tabla indica primero la fuente principal para una entrega de webhook de Sylvode:
 

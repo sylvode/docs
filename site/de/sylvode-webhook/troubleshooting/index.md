@@ -194,7 +194,7 @@ tunnel_reconnect_backoff_max_secs = 120  # Max backoff
 2. **Nicht abonniert.** Der Webhook muss das Ereignis abonnieren, und nur diese Ereignisse lassen sich abonnieren: `issue.created`, `issue.updated`, `issue.assigned`, `issue.deleted`, `issue.state_changed`, `comment.created`, `comment.updated`, `comment.deleted`, `label.added`, `label.removed`, `sprint.started`, `sprint.completed`, `ai.task_completed`, `ai.task_failed`.
 3. **Fehlgeschlagene Zustellung.** Zustellungen werden nicht wiederholt. Sylvode zeichnet jede Zustellung mit Antwortstatus und Fehler auf; auflisten können Sie sie mit `GET /api/v1/workspaces/{workspace_id}/webhooks/{webhook_id}/deliveries`.
 
-### Ausführungsfehler bei OpenClaw-/OpenPRX-/Custom-Agenten
+### Ausführungsfehler bei OpenClaw-/Sylvode-/Custom-Agenten
 
 **Symptom:** Das Ergebnis enthält `exec_error: ...`, `error: ...` oder `custom_error: ...`.
 
@@ -203,7 +203,7 @@ tunnel_reconnect_backoff_max_secs = 120  # Max backoff
 1. **Binary nicht gefunden.** Prüfen Sie, ob `command` existiert und ausführbar ist. `command` muss eine einzelne ausführbare Datei sein; ein Wert mit Leerzeichen wie `openclaw message send` wird als ein Dateiname gesucht und schlägt fehl.
 2. **Zugriff verweigert.** Der sylvode-webhook-Prozess benötigt Ausführungsrechte.
 3. **Timeout.** Diese Befehle werden nach `runtime.http_timeout_secs` oder 60 Sekunden beendet, je nachdem, welcher Wert größer ist.
-4. **Exit-Code ungleich null.** Bei `openclaw` und `openprx` lautet das Ergebnis `error: <stderr>`. Ein `custom`-Agent liefert seine stdout-Ausgabe unabhängig vom Exit-Code.
+4. **Exit-Code ungleich null.** Bei `openclaw` und `sylvode` lautet das Ergebnis `error: <stderr>`. Ein `custom`-Agent liefert seine stdout-Ausgabe unabhängig vom Exit-Code.
 
 **Diagnose:**
 

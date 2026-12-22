@@ -194,7 +194,7 @@ tunnel_reconnect_backoff_max_secs = 120  # Max backoff
 2. **未订阅事件。** Webhook 必须订阅该事件，且只能订阅以下事件：`issue.created`、`issue.updated`、`issue.assigned`、`issue.deleted`、`issue.state_changed`、`comment.created`、`comment.updated`、`comment.deleted`、`label.added`、`label.removed`、`sprint.started`、`sprint.completed`、`ai.task_completed`、`ai.task_failed`。
 3. **投递失败。** 投递不会重试。Sylvode 会记录每次投递的响应状态和错误；可通过 `GET /api/v1/workspaces/{workspace_id}/webhooks/{webhook_id}/deliveries` 列出。
 
-### OpenClaw/OpenPRX/Custom 代理执行错误
+### OpenClaw/Sylvode/Custom 代理执行错误
 
 **现象：** 结果包含 `exec_error: ...`、`error: ...` 或 `custom_error: ...`。
 
@@ -203,7 +203,7 @@ tunnel_reconnect_backoff_max_secs = 120  # Max backoff
 1. **找不到二进制文件。** 确认 `command` 存在且可执行。`command` 必须是单个可执行文件；像 `openclaw message send` 这样带空格的值会被当作一个文件名查找，因而失败。
 2. **权限不足。** sylvode-webhook 进程必须拥有执行权限。
 3. **超时。** 这些命令会在 `runtime.http_timeout_secs` 与 60 秒中较大者到期后被终止。
-4. **非零退出码。** 对于 `openclaw` 和 `openprx`，结果为 `error: <stderr>`。`custom` 代理无论退出码如何都返回其 stdout。
+4. **非零退出码。** 对于 `openclaw` 和 `sylvode`，结果为 `error: <stderr>`。`custom` 代理无论退出码如何都返回其 stdout。
 
 **排查方法：**
 

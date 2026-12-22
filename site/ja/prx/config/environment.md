@@ -11,17 +11,17 @@ PRX は API キー、設定パス、ランタイムオーバーライドのた�
 
 | 変数 | デフォルト | 説明 |
 |----------|---------|-------------|
-| `OPENPRX_CONFIG_DIR` | `~/.openprx` | 設定ディレクトリをオーバーライド。PRX はこのディレクトリ内の `config.toml` と `config.d/` を参照 |
-| `OPENPRX_WORKSPACE` | `~/.openprx/workspace` | ワークスペースディレクトリ（メモリ、セッション、データ）をオーバーライド |
+| `PRX_CONFIG_DIR` | `~/.prx` | 設定ディレクトリをオーバーライド。PRX はこのディレクトリ内の `config.toml` と `config.d/` を参照 |
+| `PRX_WORKSPACE` | `~/.prx/workspace` | ワークスペースディレクトリ（メモリ、セッション、データ）をオーバーライド |
 
-`OPENPRX_CONFIG_DIR` が設定されている場合、`OPENPRX_WORKSPACE` とアクティブワークスペースマーカーより優先されます。
+`PRX_CONFIG_DIR` が設定されている場合、`PRX_WORKSPACE` とアクティブワークスペースマーカーより優先されます。
 
 設定ディレクトリの解決順序：
 
-1. `OPENPRX_CONFIG_DIR`（最高優先度）
-2. `OPENPRX_WORKSPACE`
-3. アクティブワークスペースマーカー（`~/.openprx/active_workspace.toml`）
-4. `~/.openprx/`（デフォルト）
+1. `PRX_CONFIG_DIR`（最高優先度）
+2. `PRX_WORKSPACE`
+3. アクティブワークスペースマーカー（`~/.prx/active_workspace.toml`）
+4. `~/.prx/`（デフォルト）
 
 ## プロバイダー API キー
 
@@ -99,10 +99,10 @@ PRX は API キー、設定パス、ランタイムオーバーライドのた�
 
 | 変数 | 説明 |
 |----------|-------------|
-| `OPENPRX_VERSION` | 報告されるバージョン文字列をオーバーライド |
-| `OPENPRX_AUTOSTART_CHANNELS` | `"1"` に設定すると起動時にチャネルリスナーを自動開始 |
-| `OPENPRX_EVOLUTION_CONFIG` | 進化設定パスをオーバーライド |
-| `OPENPRX_EVOLUTION_DEBUG_RAW` | 生の進化デバッグログを有効化 |
+| `PRX_VERSION` | 報告されるバージョン文字列をオーバーライド |
+| `PRX_AUTOSTART_CHANNELS` | `"1"` に設定すると起動時にチャネルリスナーを自動開始 |
+| `PRX_EVOLUTION_CONFIG` | 進化設定パスをオーバーライド |
+| `PRX_EVOLUTION_DEBUG_RAW` | 生の進化デバッグログを有効化 |
 
 ## 設定内の変数展開
 
@@ -123,7 +123,7 @@ default_model = "anthropic/claude-sonnet-4-6"
 `envsubst` などを使用してテンプレートから `config.toml` を生成：
 
 ```bash
-envsubst < config.toml.template > ~/.openprx/config.toml
+envsubst < config.toml.template > ~/.prx/config.toml
 ```
 
 ### 3. シークレット付き分割設定を使用
@@ -132,7 +132,7 @@ envsubst < config.toml.template > ~/.openprx/config.toml
 
 ```bash
 # シークレットフラグメントを生成
-cat > ~/.openprx/config.d/secrets.toml << EOF
+cat > ~/.prx/config.d/secrets.toml << EOF
 api_key = "$ANTHROPIC_API_KEY"
 
 [channels_config.telegram]
@@ -150,8 +150,8 @@ PRX は `.env` ファイルを自動的に読み込みません。`.env` ファ�
 
 ```ini
 [Service]
-EnvironmentFile=/opt/openprx/.env
-ExecStart=/usr/local/bin/openprx
+EnvironmentFile=/opt/prx/.env
+ExecStart=/usr/local/bin/prx
 ```
 
 ### シェルラッパーの場合
@@ -161,9 +161,9 @@ PRX 起動前に `.env` ファイルをソース：
 ```bash
 #!/bin/bash
 set -a
-source /opt/openprx/.env
+source /opt/prx/.env
 set +a
-exec openprx
+exec prx
 ```
 
 ### direnv の場合
@@ -182,4 +182,4 @@ export TELEGRAM_BOT_TOKEN="123456:ABC-DEF..."
 - PRX の `[secrets]` サブシステムは `config.toml` 内の機密フィールドを ChaCha20-Poly1305 で暗号化します。`[secrets] encrypt = true` で有効化します（デフォルトで有効）。
 - PRX に同梱される `.dockerignore` はコンテナビルドから `.env` と `.env.*` ファイルを除外します。
 - 監査ログは API キーとトークンを自動的に秘匿化します。
-- `OPENPRX_CONFIG_DIR` を共有ディレクトリに向ける場合、適切なファイルパーミッション（`chmod 600 config.toml`）を確認してください。
+- `PRX_CONFIG_DIR` を共有ディレクトリに向ける場合、適切なファイルパーミッション（`chmod 600 config.toml`）を確認してください。

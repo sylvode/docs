@@ -42,7 +42,7 @@ PRX prend en charge 19 canaux de messagerie couvrant les plateformes grand publi
 
 ## Schema de configuration commun
 
-Tous les canaux sont configures sous la section `[channels]` de `~/.config/openprx/openprx.toml`. Chaque canal possede sa propre sous-section avec des parametres specifiques a la plateforme.
+Tous les canaux sont configures sous la section `[channels]` de `~/.config/prx/prx.toml`. Chaque canal possede sa propre sous-section avec des parametres specifiques a la plateforme.
 
 ### Structure de base
 
@@ -215,7 +215,7 @@ draft_update_interval_ms = 1000   # How often to update the draft (ms)
 
 Les canaux PRX sont bases sur le trait `Channel`. Pour connecter un nouveau canal :
 
-1. Ajoutez la configuration du canal dans votre `openprx.toml`
+1. Ajoutez la configuration du canal dans votre `prx.toml`
 2. Redemarrez le daemon : `prx daemon`
 
 Alternativement, utilisez l'assistant interactif de canal :

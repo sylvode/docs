@@ -33,7 +33,7 @@ instantanea → expansion → ensayo → puntuacion → seleccion → retroalime
 
 ## Inicio rapido
 
-Agregue a su archivo de configuracion PRX (`~/.openprx/config.toml`):
+Agregue a su archivo de configuracion PRX (`~/.prx/config.toml`):
 
 ```toml
 [causal_tree]

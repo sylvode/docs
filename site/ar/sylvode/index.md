@@ -82,7 +82,7 @@ graph TB
 ## البدء السريع
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -118,15 +118,15 @@ bash scripts/start.sh
 
 | المستودع | الوصف |
 |------------|-------------|
-| [sylvode](https://github.com/openprx/sylvode) | المنصة الأساسية لـ Sylvode (هذا المشروع) |
-| [openpr-webhook](https://github.com/openprx/openpr-webhook) | [Sylvode Webhook](/ar/sylvode-webhook/)، مستقبِل يوزّع تسليمات webhook من Sylvode على الوكلاء |
-| [prx](https://github.com/openprx/prx) | إطار عمل لمساعدي الذكاء الاصطناعي |
-| [prx-memory](https://github.com/openprx/prx-memory) | ذاكرة MCP محلية أولًا لوكلاء البرمجة |
+| [sylvode](https://github.com/sylvode/sylvode) | المنصة الأساسية لـ Sylvode (هذا المشروع) |
+| [openpr-webhook](https://github.com/sylvode/sylvode) | [Sylvode Webhook](/ar/sylvode-webhook/)، مستقبِل يوزّع تسليمات webhook من Sylvode على الوكلاء |
+| [prx](https://github.com/sylvode/prx) | إطار عمل لمساعدي الذكاء الاصطناعي |
+| [memory](https://github.com/sylvode/memory) | ذاكرة MCP محلية أولًا لوكلاء البرمجة |
 
 ## معلومات المشروع
 
 - **الترخيص:** MIT OR Apache-2.0
 - **اللغة:** Rust (إصدار 2024)
-- **المستودع:** [github.com/openprx/sylvode](https://github.com/openprx/sylvode)
+- **المستودع:** [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
 - **سلسلة أدوات Rust:** مثبّتة على 1.97.1 بواسطة `rust-toolchain.toml`
 - **الواجهة الأمامية:** SvelteKit، مبنية باستخدام Bun

@@ -10,7 +10,7 @@ Sylvode მოყვება `docker-compose.yml`, რომელიც უშ
 ## სწრაფი დაწყება
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -154,7 +154,7 @@ docker compose --profile connectors up -d webhook
 webhook:
   profiles:
     - connectors
-  image: ${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/openprx/sylvode-webhook:latest}
+  image: ${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/sylvode/sylvode-webhook:latest}
   volumes:
     - ${SYLVODE_WEBHOOK_CONFIG:-./config/sylvode-webhook.example.toml}:/etc/sylvode-webhook/config.toml:ro
   command: ["/app/sylvode-webhook", "/etc/sylvode-webhook/config.toml"]
@@ -165,9 +165,9 @@ webhook:
 
 `SYLVODE_WEBHOOK_IMAGE` და `SYLVODE_WEBHOOK_CONFIG` ცვლის იმიჯსა და კონფიგურაციის ფაილს; `scripts/start.sh` ძველ `OPENPR_WEBHOOK_IMAGE`-სა და `OPENPR_WEBHOOK_CONFIG`-საც მათზე გადაიტანს, მოძველების გაფრთხილებით.
 
-იმიჯის სახელი `ghcr.io/openprx/sylvode-webhook` არსებობს მხოლოდ 0.3.3-ის შემდეგ Sylvode Webhook-ის პირველი რელიზიდან. თითოეული ასეთი რელიზი იმავე იმიჯს ძველი იმიჯის სახელითაც აქვეყნებს, იმავე დაიჯესტით, და იმიჯი შეიცავს როგორც `/app/sylvode-webhook`-ს, ისე ძველ შესრულებად ფაილს (იხილეთ [ინსტალაცია](/ka/sylvode-webhook/getting-started/installation)). სანამ ეს რელიზი გამოქვეყნდება, პროფილის ნაგულისხმევი მნიშვნელობებით გაშვება იმიჯის ჩამოტვირთვაზე ვერ ხერხდება. უფრო ადრეული რელიზის გასაშვებად `SYLVODE_WEBHOOK_IMAGE`-ში მიუთითეთ ძველი იმიჯის ფიქსირებული ტეგი და სერვისის `command` ჩაანაცვლეთ ძველი შესრულებადი ფაილით, რადგან 0.3.3-მდე იმიჯები `/app/sylvode-webhook`-ს არ შეიცავს; ორივე ძველი სახელი მოცემულია გვერდზე [OpenPR-დან მიგრაცია](../getting-started/migrating-from-openpr).
+იმიჯის სახელი `ghcr.io/sylvode/sylvode-webhook` არსებობს მხოლოდ 0.3.3-ის შემდეგ Sylvode Webhook-ის პირველი რელიზიდან. თითოეული ასეთი რელიზი იმავე იმიჯს ძველი იმიჯის სახელითაც აქვეყნებს, იმავე დაიჯესტით, და იმიჯი შეიცავს როგორც `/app/sylvode-webhook`-ს, ისე ძველ შესრულებად ფაილს (იხილეთ [ინსტალაცია](/ka/sylvode-webhook/getting-started/installation)). სანამ ეს რელიზი გამოქვეყნდება, პროფილის ნაგულისხმევი მნიშვნელობებით გაშვება იმიჯის ჩამოტვირთვაზე ვერ ხერხდება. უფრო ადრეული რელიზის გასაშვებად `SYLVODE_WEBHOOK_IMAGE`-ში მიუთითეთ ძველი იმიჯის ფიქსირებული ტეგი და სერვისის `command` ჩაანაცვლეთ ძველი შესრულებადი ფაილით, რადგან 0.3.3-მდე იმიჯები `/app/sylvode-webhook`-ს არ შეიცავს; ორივე ძველი სახელი მოცემულია გვერდზე [OpenPR-დან მიგრაცია](../getting-started/migrating-from-openpr).
 
-სერვისის გაშვებამდე შეცვალეთ კონფიგურაციის ფაილი. მისი `security.webhook_secrets` ჩანაწერი არის ჩანაცვლების ტექსტი `replace_with_webhook_secret` და უნდა შეიცვალოს Sylvode-ში შექმნილი webhook-გამოწერის `secret`-ით. Sylvode Webhook უარს ამბობს გაშვებაზე ცარიელი საიდუმლოთი ან საკუთარი მაგალითების ჩანაცვლების ტექსტებით, მაგრამ ამ ჩანაცვლების ტექსტს ვერ ცნობს: უცვლელად გაშვებული სერვისი იღებს მოთხოვნებს, რომლებიც საჯაროდ ცნობილი მნიშვნელობით არის ხელმოწერილი. მაგალითი უსმენს `0.0.0.0:9090`-ს `security.allow_unsigned = false`-ით, როგორც ამას კონტეინერი მოითხოვს; ამ მისამართზე, რომელიც loopback არ არის, `allow_unsigned = true`-ით სერვისი უარს ამბობს გაშვებაზე, თუ დამატებით არ არის დაყენებული `security.allow_unsigned_non_loopback = true`. უარყოფილი კონფიგურაცია სრულდება სტატუსით 1, `restart: unless-stopped` მას ისევ და ისევ უშვებს, შეცდომას კი `docker compose logs webhook` აჩვენებს. გაშვებისას ყველა უარი ჩამოთვლილია webhook-ის [განახლების შემოწმებებში](https://github.com/openprx/openpr-webhook#upgrade-checks).
+სერვისის გაშვებამდე შეცვალეთ კონფიგურაციის ფაილი. მისი `security.webhook_secrets` ჩანაწერი არის ჩანაცვლების ტექსტი `replace_with_webhook_secret` და უნდა შეიცვალოს Sylvode-ში შექმნილი webhook-გამოწერის `secret`-ით. Sylvode Webhook უარს ამბობს გაშვებაზე ცარიელი საიდუმლოთი ან საკუთარი მაგალითების ჩანაცვლების ტექსტებით, მაგრამ ამ ჩანაცვლების ტექსტს ვერ ცნობს: უცვლელად გაშვებული სერვისი იღებს მოთხოვნებს, რომლებიც საჯაროდ ცნობილი მნიშვნელობით არის ხელმოწერილი. მაგალითი უსმენს `0.0.0.0:9090`-ს `security.allow_unsigned = false`-ით, როგორც ამას კონტეინერი მოითხოვს; ამ მისამართზე, რომელიც loopback არ არის, `allow_unsigned = true`-ით სერვისი უარს ამბობს გაშვებაზე, თუ დამატებით არ არის დაყენებული `security.allow_unsigned_non_loopback = true`. უარყოფილი კონფიგურაცია სრულდება სტატუსით 1, `restart: unless-stopped` მას ისევ და ისევ უშვებს, შეცდომას კი `docker compose logs webhook` აჩვენებს. გაშვებისას ყველა უარი ჩამოთვლილია webhook-ის [განახლების შემოწმებებში](https://github.com/sylvode/sylvode#upgrade-checks).
 
 ## ტომები
 

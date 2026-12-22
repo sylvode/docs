@@ -28,7 +28,7 @@ PRX をインストールする前に、システムが以下の要件を満た�
 最も手軽に始められる方法です。スクリプトが OS とアーキテクチャを検出し、最新リリースのバイナリをダウンロードして `PATH` に配置します。
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 スクリプトはデフォルトで `prx` を `~/.local/bin/` にインストールします。このディレクトリが `PATH` に含まれていることを確認してください：
@@ -40,13 +40,13 @@ export PATH="$HOME/.local/bin:$PATH"
 特定のバージョンをインストールするには：
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash -s -- --version 0.3.0
+curl -fsSL https://sylvode.org/install.sh | bash -s -- --version 0.3.0
 ```
 
 カスタムディレクトリにインストールするには：
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash -s -- --prefix /usr/local
+curl -fsSL https://sylvode.org/install.sh | bash -s -- --prefix /usr/local
 ```
 
 ## 方法 2: Cargo インストール
@@ -54,7 +54,7 @@ curl -fsSL https://openprx.dev/install.sh | bash -s -- --prefix /usr/local
 Rust ツールチェーンがインストールされている場合、crates.io から直接 PRX をインストールできます：
 
 ```bash
-cargo install openprx
+cargo install prx
 ```
 
 これによりデフォルト機能でリリースバイナリがビルドされ、`~/.cargo/bin/prx` に配置されます。
@@ -62,7 +62,7 @@ cargo install openprx
 すべてのオプション機能（Matrix E2EE、WhatsApp Web など）を含めてインストールするには：
 
 ```bash
-cargo install openprx --all-features
+cargo install prx --all-features
 ```
 
 ::: info フィーチャーフラグ
@@ -81,7 +81,7 @@ PRX はオプションのチャネルサポートに Cargo フィーチャーフ
 
 ```bash
 # リポジトリをクローン
-git clone https://github.com/openprx/prx.git
+git clone https://github.com/sylvode/prx.git
 cd prx
 
 # リリースバイナリをビルド
@@ -121,7 +121,7 @@ cargo build
 ローカルインストール不要で PRX をコンテナとして実行できます：
 
 ```bash
-docker pull ghcr.io/openprx/prx:latest
+docker pull ghcr.io/sylvode/prx:latest
 ```
 
 設定ディレクトリをマウントして実行：
@@ -129,9 +129,9 @@ docker pull ghcr.io/openprx/prx:latest
 ```bash
 docker run -d \
   --name prx \
-  -v ~/.config/openprx:/home/prx/.config/openprx \
+  -v ~/.config/prx:/home/prx/.config/prx \
   -p 3120:3120 \
-  ghcr.io/openprx/prx:latest \
+  ghcr.io/sylvode/prx:latest \
   daemon
 ```
 
@@ -141,13 +141,13 @@ docker run -d \
 # docker-compose.yml
 services:
   prx:
-    image: ghcr.io/openprx/prx:latest
+    image: ghcr.io/sylvode/prx:latest
     restart: unless-stopped
     ports:
       - "3120:3120"
     volumes:
-      - ./config:/home/prx/.config/openprx
-      - ./data:/home/prx/.local/share/openprx
+      - ./config:/home/prx/.config/prx
+      - ./data:/home/prx/.local/share/prx
     command: daemon
 ```
 
@@ -218,7 +218,7 @@ wsl --install -d Ubuntu
 その後、WSL2 内で：
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 ::: warning
@@ -234,11 +234,11 @@ PRX を削除するには：
 rm ~/.local/bin/prx
 
 # Cargo でインストールした場合
-cargo uninstall openprx
+cargo uninstall prx
 
 # 設定とデータを削除（任意）
-rm -rf ~/.config/openprx
-rm -rf ~/.local/share/openprx
+rm -rf ~/.config/prx
+rm -rf ~/.local/share/prx
 ```
 
 ## 次のステップ

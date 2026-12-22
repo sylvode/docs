@@ -10,7 +10,7 @@ Sylvode incluye un `docker-compose.yml` que ejecuta PostgreSQL, la API, el worke
 ## Inicio Rápido
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -154,7 +154,7 @@ La definición del servicio en `docker-compose.yml`:
 webhook:
   profiles:
     - connectors
-  image: ${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/openprx/sylvode-webhook:latest}
+  image: ${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/sylvode/sylvode-webhook:latest}
   volumes:
     - ${SYLVODE_WEBHOOK_CONFIG:-./config/sylvode-webhook.example.toml}:/etc/sylvode-webhook/config.toml:ro
   command: ["/app/sylvode-webhook", "/etc/sylvode-webhook/config.toml"]
@@ -165,9 +165,9 @@ webhook:
 
 `SYLVODE_WEBHOOK_IMAGE` y `SYLVODE_WEBHOOK_CONFIG` sustituyen la imagen y el archivo de configuración; `scripts/start.sh` también traslada a ellas las variables heredadas `OPENPR_WEBHOOK_IMAGE` y `OPENPR_WEBHOOK_CONFIG`, con un aviso de obsolescencia.
 
-El nombre de imagen `ghcr.io/openprx/sylvode-webhook` solo existe a partir de la primera versión de Sylvode Webhook posterior a 0.3.3. Cada una de esas versiones publica además la imagen con el nombre de imagen heredado y el mismo digest, y la imagen contiene tanto `/app/sylvode-webhook` como el ejecutable heredado (consulta [Instalación](/es/sylvode-webhook/getting-started/installation)). Hasta que se publique esa versión, iniciar el perfil con los valores predeterminados falla al descargar la imagen. Para ejecutar una versión anterior, fija `SYLVODE_WEBHOOK_IMAGE` en una etiqueta concreta de la imagen heredada y sustituye el `command` del servicio por el ejecutable heredado, porque las imágenes hasta 0.3.3 no contienen `/app/sylvode-webhook`; ambos nombres heredados aparecen en [Migrar desde OpenPR](../getting-started/migrating-from-openpr).
+El nombre de imagen `ghcr.io/sylvode/sylvode-webhook` solo existe a partir de la primera versión de Sylvode Webhook posterior a 0.3.3. Cada una de esas versiones publica además la imagen con el nombre de imagen heredado y el mismo digest, y la imagen contiene tanto `/app/sylvode-webhook` como el ejecutable heredado (consulta [Instalación](/es/sylvode-webhook/getting-started/installation)). Hasta que se publique esa versión, iniciar el perfil con los valores predeterminados falla al descargar la imagen. Para ejecutar una versión anterior, fija `SYLVODE_WEBHOOK_IMAGE` en una etiqueta concreta de la imagen heredada y sustituye el `command` del servicio por el ejecutable heredado, porque las imágenes hasta 0.3.3 no contienen `/app/sylvode-webhook`; ambos nombres heredados aparecen en [Migrar desde OpenPR](../getting-started/migrating-from-openpr).
 
-Edita el archivo de configuración antes de iniciar el servicio. Su entrada `security.webhook_secrets` es el marcador `replace_with_webhook_secret` y debe sustituirse por el `secret` de la suscripción de webhook creada en Sylvode. Sylvode Webhook se niega a arrancar con un secreto vacío o con los marcadores de sus propios ejemplos, pero no reconoce este marcador: si se inicia sin cambios, el servicio acepta solicitudes firmadas con un valor conocido públicamente. El ejemplo escucha en `0.0.0.0:9090` con `security.allow_unsigned = false`, como necesita un contenedor; con `allow_unsigned = true` en esta dirección, que no es de loopback, el servicio se niega a arrancar salvo que también se fije `security.allow_unsigned_non_loopback = true`. Una configuración rechazada termina con el estado 1, `restart: unless-stopped` la vuelve a iniciar una y otra vez, y `docker compose logs webhook` muestra el error. Todos los rechazos de arranque aparecen en las [comprobaciones de actualización](https://github.com/openprx/openpr-webhook#upgrade-checks) del webhook.
+Edita el archivo de configuración antes de iniciar el servicio. Su entrada `security.webhook_secrets` es el marcador `replace_with_webhook_secret` y debe sustituirse por el `secret` de la suscripción de webhook creada en Sylvode. Sylvode Webhook se niega a arrancar con un secreto vacío o con los marcadores de sus propios ejemplos, pero no reconoce este marcador: si se inicia sin cambios, el servicio acepta solicitudes firmadas con un valor conocido públicamente. El ejemplo escucha en `0.0.0.0:9090` con `security.allow_unsigned = false`, como necesita un contenedor; con `allow_unsigned = true` en esta dirección, que no es de loopback, el servicio se niega a arrancar salvo que también se fije `security.allow_unsigned_non_loopback = true`. Una configuración rechazada termina con el estado 1, `restart: unless-stopped` la vuelve a iniciar una y otra vez, y `docker compose logs webhook` muestra el error. Todos los rechazos de arranque aparecen en las [comprobaciones de actualización](https://github.com/sylvode/sylvode#upgrade-checks) del webhook.
 
 ## Volúmenes
 

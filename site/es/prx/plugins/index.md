@@ -44,13 +44,13 @@ prx plugin disable my-plugin
 ```toml
 [plugins]
 enabled = true
-directory = "~/.local/share/openprx/plugins"
+directory = "~/.local/share/prx/plugins"
 max_memory_mb = 64
 max_execution_time_ms = 5000
 
 [[plugins.registry]]
 name = "my-plugin"
-path = "~/.local/share/openprx/plugins/my-plugin.wasm"
+path = "~/.local/share/prx/plugins/my-plugin.wasm"
 enabled = true
 ```
 

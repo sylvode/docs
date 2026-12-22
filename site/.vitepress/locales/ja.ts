@@ -260,197 +260,197 @@ const prxSidebar: DefaultTheme.SidebarItem[] = [
   },
 ]
 
-const prxSdSidebar: DefaultTheme.SidebarItem[] = [
+const sdSidebar: DefaultTheme.SidebarItem[] = [
   {
     text: 'はじめに',
     collapsed: false,
     items: [
-      { text: '概要', link: '/ja/prx-sd/' },
-      { text: 'インストール', link: '/ja/prx-sd/getting-started/installation' },
-      { text: 'クイックスタート', link: '/ja/prx-sd/getting-started/quickstart' },
+      { text: '概要', link: '/ja/sd/' },
+      { text: 'インストール', link: '/ja/sd/getting-started/installation' },
+      { text: 'クイックスタート', link: '/ja/sd/getting-started/quickstart' },
     ],
   },
   {
     text: 'スキャン',
     collapsed: false,
     items: [
-      { text: 'ファイル・ディレクトリスキャン', link: '/ja/prx-sd/scanning/file-scan' },
-      { text: 'メモリスキャン', link: '/ja/prx-sd/scanning/memory-scan' },
-      { text: 'Rootkit検出', link: '/ja/prx-sd/scanning/rootkit' },
-      { text: 'USBデバイススキャン', link: '/ja/prx-sd/scanning/usb-scan' },
+      { text: 'ファイル・ディレクトリスキャン', link: '/ja/sd/scanning/file-scan' },
+      { text: 'メモリスキャン', link: '/ja/sd/scanning/memory-scan' },
+      { text: 'Rootkit検出', link: '/ja/sd/scanning/rootkit' },
+      { text: 'USBデバイススキャン', link: '/ja/sd/scanning/usb-scan' },
     ],
   },
   {
     text: '検出エンジン',
     collapsed: true,
     items: [
-      { text: '概要', link: '/ja/prx-sd/detection/' },
-      { text: 'ハッシュマッチング', link: '/ja/prx-sd/detection/hash-matching' },
-      { text: 'YARAルール', link: '/ja/prx-sd/detection/yara-rules' },
-      { text: 'ヒューリスティック分析', link: '/ja/prx-sd/detection/heuristics' },
-      { text: '対応ファイル形式', link: '/ja/prx-sd/detection/file-types' },
+      { text: '概要', link: '/ja/sd/detection/' },
+      { text: 'ハッシュマッチング', link: '/ja/sd/detection/hash-matching' },
+      { text: 'YARAルール', link: '/ja/sd/detection/yara-rules' },
+      { text: 'ヒューリスティック分析', link: '/ja/sd/detection/heuristics' },
+      { text: '対応ファイル形式', link: '/ja/sd/detection/file-types' },
     ],
   },
   {
     text: 'リアルタイム保護',
     collapsed: true,
     items: [
-      { text: 'ファイル監視', link: '/ja/prx-sd/realtime/monitor' },
-      { text: 'デーモン', link: '/ja/prx-sd/realtime/daemon' },
-      { text: 'ランサムウェア対策', link: '/ja/prx-sd/realtime/ransomware' },
+      { text: 'ファイル監視', link: '/ja/sd/realtime/monitor' },
+      { text: 'デーモン', link: '/ja/sd/realtime/daemon' },
+      { text: 'ランサムウェア対策', link: '/ja/sd/realtime/ransomware' },
     ],
   },
   {
     text: '脅威インテリジェンス',
     collapsed: true,
     items: [
-      { text: '概要', link: '/ja/prx-sd/signatures/' },
-      { text: 'シグネチャ更新', link: '/ja/prx-sd/signatures/update' },
-      { text: 'インテリジェンスソース', link: '/ja/prx-sd/signatures/sources' },
-      { text: 'ハッシュインポート', link: '/ja/prx-sd/signatures/import' },
-      { text: 'カスタムYARAルール', link: '/ja/prx-sd/signatures/custom-rules' },
+      { text: '概要', link: '/ja/sd/signatures/' },
+      { text: 'シグネチャ更新', link: '/ja/sd/signatures/update' },
+      { text: 'インテリジェンスソース', link: '/ja/sd/signatures/sources' },
+      { text: 'ハッシュインポート', link: '/ja/sd/signatures/import' },
+      { text: 'カスタムYARAルール', link: '/ja/sd/signatures/custom-rules' },
     ],
   },
   {
     text: '隔離',
     collapsed: true,
     items: [
-      { text: '隔離管理', link: '/ja/prx-sd/quarantine/' },
+      { text: '隔離管理', link: '/ja/sd/quarantine/' },
     ],
   },
   {
     text: '脅威対応',
     collapsed: true,
     items: [
-      { text: '自動修復', link: '/ja/prx-sd/remediation/' },
+      { text: '自動修復', link: '/ja/sd/remediation/' },
     ],
   },
   {
     text: 'アラートとスケジューリング',
     collapsed: true,
     items: [
-      { text: 'Webhookアラート', link: '/ja/prx-sd/alerts/webhook' },
-      { text: 'メールアラート', link: '/ja/prx-sd/alerts/email' },
-      { text: 'スケジュールスキャン', link: '/ja/prx-sd/alerts/schedule' },
+      { text: 'Webhookアラート', link: '/ja/sd/alerts/webhook' },
+      { text: 'メールアラート', link: '/ja/sd/alerts/email' },
+      { text: 'スケジュールスキャン', link: '/ja/sd/alerts/schedule' },
     ],
   },
   {
     text: 'ネットワーク保護',
     collapsed: true,
     items: [
-      { text: '広告・マルウェアブロック', link: '/ja/prx-sd/network/adblock' },
-      { text: 'DNSプロキシ', link: '/ja/prx-sd/network/dns-proxy' },
+      { text: '広告・マルウェアブロック', link: '/ja/sd/network/adblock' },
+      { text: 'DNSプロキシ', link: '/ja/sd/network/dns-proxy' },
     ],
   },
   {
     text: '設定',
     collapsed: true,
     items: [
-      { text: '概要', link: '/ja/prx-sd/configuration/' },
-      { text: '完全リファレンス', link: '/ja/prx-sd/configuration/reference' },
+      { text: '概要', link: '/ja/sd/configuration/' },
+      { text: '完全リファレンス', link: '/ja/sd/configuration/reference' },
     ],
   },
   {
     text: 'CLIリファレンス',
     collapsed: true,
     items: [
-      { text: 'コマンド一覧', link: '/ja/prx-sd/cli/' },
+      { text: 'コマンド一覧', link: '/ja/sd/cli/' },
     ],
   },
   {
     text: 'プラグイン (WASM)',
     collapsed: true,
     items: [
-      { text: 'プラグイン開発', link: '/ja/prx-sd/plugins/' },
+      { text: 'プラグイン開発', link: '/ja/sd/plugins/' },
     ],
   },
   {
     text: 'デスクトップアプリ',
     collapsed: true,
     items: [
-      { text: 'Tauri GUI', link: '/ja/prx-sd/gui/' },
+      { text: 'Tauri GUI', link: '/ja/sd/gui/' },
     ],
   },
   {
     text: 'トラブルシューティング',
     collapsed: true,
     items: [
-      { text: 'よくある問題', link: '/ja/prx-sd/troubleshooting/' },
+      { text: 'よくある問題', link: '/ja/sd/troubleshooting/' },
     ],
   },
 ]
 
-const prxWafSidebar: DefaultTheme.SidebarItem[] = [
+const wafSidebar: DefaultTheme.SidebarItem[] = [
   {
     text: 'はじめに',
     collapsed: false,
     items: [
-      { text: '概要', link: '/ja/prx-waf/' },
-      { text: 'インストール', link: '/ja/prx-waf/getting-started/installation' },
-      { text: 'クイックスタート', link: '/ja/prx-waf/getting-started/quickstart' },
+      { text: '概要', link: '/ja/waf/' },
+      { text: 'インストール', link: '/ja/waf/getting-started/installation' },
+      { text: 'クイックスタート', link: '/ja/waf/getting-started/quickstart' },
     ],
   },
   {
     text: 'ルールエンジン',
     collapsed: false,
     items: [
-      { text: '概要', link: '/ja/prx-waf/rules/' },
-      { text: 'YAML構文', link: '/ja/prx-waf/rules/yaml-syntax' },
-      { text: '組み込みルール', link: '/ja/prx-waf/rules/builtin-rules' },
-      { text: 'カスタムルール', link: '/ja/prx-waf/rules/custom-rules' },
+      { text: '概要', link: '/ja/waf/rules/' },
+      { text: 'YAML構文', link: '/ja/waf/rules/yaml-syntax' },
+      { text: '組み込みルール', link: '/ja/waf/rules/builtin-rules' },
+      { text: 'カスタムルール', link: '/ja/waf/rules/custom-rules' },
     ],
   },
   {
     text: 'ゲートウェイ',
     collapsed: true,
     items: [
-      { text: '概要', link: '/ja/prx-waf/gateway/' },
-      { text: 'リバースプロキシ', link: '/ja/prx-waf/gateway/reverse-proxy' },
-      { text: 'SSL / TLS', link: '/ja/prx-waf/gateway/ssl-tls' },
+      { text: '概要', link: '/ja/waf/gateway/' },
+      { text: 'リバースプロキシ', link: '/ja/waf/gateway/reverse-proxy' },
+      { text: 'SSL / TLS', link: '/ja/waf/gateway/ssl-tls' },
     ],
   },
   {
     text: 'クラスター',
     collapsed: true,
     items: [
-      { text: '概要', link: '/ja/prx-waf/cluster/' },
-      { text: 'デプロイメント', link: '/ja/prx-waf/cluster/deployment' },
+      { text: '概要', link: '/ja/waf/cluster/' },
+      { text: 'デプロイメント', link: '/ja/waf/cluster/deployment' },
     ],
   },
   {
     text: 'CrowdSec',
     collapsed: true,
     items: [
-      { text: '統合', link: '/ja/prx-waf/crowdsec/' },
+      { text: '統合', link: '/ja/waf/crowdsec/' },
     ],
   },
   {
     text: '管理UI',
     collapsed: true,
     items: [
-      { text: 'ダッシュボード', link: '/ja/prx-waf/admin-ui/' },
+      { text: 'ダッシュボード', link: '/ja/waf/admin-ui/' },
     ],
   },
   {
     text: '設定',
     collapsed: true,
     items: [
-      { text: '概要', link: '/ja/prx-waf/configuration/' },
-      { text: '完全リファレンス', link: '/ja/prx-waf/configuration/reference' },
+      { text: '概要', link: '/ja/waf/configuration/' },
+      { text: '完全リファレンス', link: '/ja/waf/configuration/reference' },
     ],
   },
   {
     text: 'CLIリファレンス',
     collapsed: true,
     items: [
-      { text: 'コマンド一覧', link: '/ja/prx-waf/cli/' },
+      { text: 'コマンド一覧', link: '/ja/waf/cli/' },
     ],
   },
   {
     text: 'トラブルシューティング',
     collapsed: true,
     items: [
-      { text: 'よくある問題', link: '/ja/prx-waf/troubleshooting/' },
+      { text: 'よくある問題', link: '/ja/waf/troubleshooting/' },
     ],
   },
 ]
@@ -583,223 +583,210 @@ const sylvodeWebhookSidebar: DefaultTheme.SidebarItem[] = [
   },
 ]
 
-const prxMemorySidebar: DefaultTheme.SidebarItem[] = [
+const memorySidebar: DefaultTheme.SidebarItem[] = [
   {
     text: 'はじめに',
     collapsed: false,
     items: [
-      { text: '概要', link: '/ja/prx-memory/' },
-      { text: 'インストール', link: '/ja/prx-memory/getting-started/installation' },
-      { text: 'クイックスタート', link: '/ja/prx-memory/getting-started/quickstart' },
+      { text: '概要', link: '/ja/memory/' },
+      { text: 'インストール', link: '/ja/memory/getting-started/installation' },
+      { text: 'クイックスタート', link: '/ja/memory/getting-started/quickstart' },
     ],
   },
   {
     text: 'ベクトル埋め込み',
     collapsed: false,
     items: [
-      { text: '概要', link: '/ja/prx-memory/embedding/' },
-      { text: 'モデル', link: '/ja/prx-memory/embedding/models' },
-      { text: 'バッチ処理', link: '/ja/prx-memory/embedding/batch-processing' },
+      { text: '概要', link: '/ja/memory/embedding/' },
+      { text: 'モデル', link: '/ja/memory/embedding/models' },
+      { text: 'バッチ処理', link: '/ja/memory/embedding/batch-processing' },
     ],
   },
   {
     text: 'リランキング',
     collapsed: true,
     items: [
-      { text: '概要', link: '/ja/prx-memory/reranking/' },
-      { text: 'モデル', link: '/ja/prx-memory/reranking/models' },
+      { text: '概要', link: '/ja/memory/reranking/' },
+      { text: 'モデル', link: '/ja/memory/reranking/models' },
     ],
   },
   {
     text: 'ストレージ',
     collapsed: true,
     items: [
-      { text: '概要', link: '/ja/prx-memory/storage/' },
-      { text: 'SQLite', link: '/ja/prx-memory/storage/sqlite' },
-      { text: 'ベクトル検索', link: '/ja/prx-memory/storage/vector-search' },
+      { text: '概要', link: '/ja/memory/storage/' },
+      { text: 'SQLite', link: '/ja/memory/storage/sqlite' },
+      { text: 'ベクトル検索', link: '/ja/memory/storage/vector-search' },
     ],
   },
   {
     text: 'MCPプロトコル',
     collapsed: true,
     items: [
-      { text: '統合', link: '/ja/prx-memory/mcp/' },
+      { text: '統合', link: '/ja/memory/mcp/' },
     ],
   },
   {
     text: 'APIリファレンス',
     collapsed: true,
     items: [
-      { text: 'Rust API', link: '/ja/prx-memory/api/' },
+      { text: 'Rust API', link: '/ja/memory/api/' },
     ],
   },
   {
     text: '設定',
     collapsed: true,
     items: [
-      { text: 'リファレンス', link: '/ja/prx-memory/configuration/' },
+      { text: 'リファレンス', link: '/ja/memory/configuration/' },
     ],
   },
   {
     text: 'トラブルシューティング',
     collapsed: true,
     items: [
-      { text: 'よくある問題', link: '/ja/prx-memory/troubleshooting/' },
+      { text: 'よくある問題', link: '/ja/memory/troubleshooting/' },
     ],
   },
 ]
 
-const prxEmailSidebar: DefaultTheme.SidebarItem[] = [
+const emailSidebar: DefaultTheme.SidebarItem[] = [
   {
     text: 'はじめに',
     collapsed: false,
     items: [
-      { text: '概要', link: '/ja/prx-email/' },
-      { text: 'インストール', link: '/ja/prx-email/getting-started/installation' },
-      { text: 'クイックスタート', link: '/ja/prx-email/getting-started/quickstart' },
+      { text: '概要', link: '/ja/email/' },
+      { text: 'インストール', link: '/ja/email/getting-started/installation' },
+      { text: 'クイックスタート', link: '/ja/email/getting-started/quickstart' },
     ],
   },
   {
     text: 'メールアカウント',
     collapsed: false,
     items: [
-      { text: '概要', link: '/ja/prx-email/accounts/' },
-      { text: 'IMAP', link: '/ja/prx-email/accounts/imap' },
-      { text: 'SMTP', link: '/ja/prx-email/accounts/smtp' },
-      { text: 'OAuth', link: '/ja/prx-email/accounts/oauth' },
+      { text: '概要', link: '/ja/email/accounts/' },
+      { text: 'IMAP', link: '/ja/email/accounts/imap' },
+      { text: 'SMTP', link: '/ja/email/accounts/smtp' },
+      { text: 'OAuth', link: '/ja/email/accounts/oauth' },
     ],
   },
   {
     text: 'ストレージ',
     collapsed: true,
     items: [
-      { text: 'SQLite', link: '/ja/prx-email/storage/' },
+      { text: 'SQLite', link: '/ja/email/storage/' },
     ],
   },
   {
     text: 'プラグイン',
     collapsed: true,
     items: [
-      { text: 'WASMプラグイン', link: '/ja/prx-email/plugins/' },
+      { text: 'WASMプラグイン', link: '/ja/email/plugins/' },
     ],
   },
   {
     text: '設定',
     collapsed: true,
     items: [
-      { text: 'リファレンス', link: '/ja/prx-email/configuration/' },
+      { text: 'リファレンス', link: '/ja/email/configuration/' },
     ],
   },
   {
     text: 'トラブルシューティング',
     collapsed: true,
     items: [
-      { text: 'よくある問題', link: '/ja/prx-email/troubleshooting/' },
+      { text: 'よくある問題', link: '/ja/email/troubleshooting/' },
     ],
   },
 ]
 
-const fenfaSidebar: DefaultTheme.SidebarItem[] = [
+const distSidebar: DefaultTheme.SidebarItem[] = [
   {
     text: 'はじめに',
     collapsed: false,
     items: [
-      { text: '概要', link: '/ja/fenfa/' },
-      { text: 'インストール', link: '/ja/fenfa/getting-started/installation' },
-      { text: 'クイックスタート', link: '/ja/fenfa/getting-started/quickstart' },
+      { text: '概要', link: '/ja/dist/' },
+      { text: 'インストール', link: '/ja/dist/getting-started/installation' },
+      { text: 'クイックスタート', link: '/ja/dist/getting-started/quickstart' },
     ],
   },
   {
     text: 'プロダクト管理',
     collapsed: false,
     items: [
-      { text: '概要', link: '/ja/fenfa/products/' },
-      { text: 'バリアント', link: '/ja/fenfa/products/variants' },
-      { text: 'リリース', link: '/ja/fenfa/products/releases' },
+      { text: '概要', link: '/ja/dist/products/' },
+      { text: 'バリアント', link: '/ja/dist/products/variants' },
+      { text: 'リリース', link: '/ja/dist/products/releases' },
     ],
   },
   {
     text: 'アプリ配布',
     collapsed: false,
     items: [
-      { text: '概要', link: '/ja/fenfa/distribution/' },
-      { text: 'iOS', link: '/ja/fenfa/distribution/ios' },
-      { text: 'Android', link: '/ja/fenfa/distribution/android' },
-      { text: 'デスクトップ', link: '/ja/fenfa/distribution/desktop' },
+      { text: '概要', link: '/ja/dist/distribution/' },
+      { text: 'iOS', link: '/ja/dist/distribution/ios' },
+      { text: 'Android', link: '/ja/dist/distribution/android' },
+      { text: 'デスクトップ', link: '/ja/dist/distribution/desktop' },
     ],
   },
   {
     text: 'API',
     collapsed: true,
     items: [
-      { text: '概要', link: '/ja/fenfa/api/' },
-      { text: 'アップロードAPI', link: '/ja/fenfa/api/upload' },
-      { text: '管理API', link: '/ja/fenfa/api/admin' },
+      { text: '概要', link: '/ja/dist/api/' },
+      { text: 'アップロードAPI', link: '/ja/dist/api/upload' },
+      { text: '管理API', link: '/ja/dist/api/admin' },
     ],
   },
   {
     text: 'デプロイ',
     collapsed: true,
     items: [
-      { text: 'Docker', link: '/ja/fenfa/deployment/docker' },
-      { text: '本番環境', link: '/ja/fenfa/deployment/production' },
+      { text: 'Docker', link: '/ja/dist/deployment/docker' },
+      { text: '本番環境', link: '/ja/dist/deployment/production' },
     ],
   },
   {
     text: '設定',
     collapsed: true,
     items: [
-      { text: 'リファレンス', link: '/ja/fenfa/configuration/' },
+      { text: 'リファレンス', link: '/ja/dist/configuration/' },
     ],
   },
   {
     text: 'トラブルシューティング',
     collapsed: true,
     items: [
-      { text: 'よくある問題', link: '/ja/fenfa/troubleshooting/' },
+      { text: 'よくある問題', link: '/ja/dist/troubleshooting/' },
+    ],
+  },
+]
+
+const tensvodeSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: 'Tensvode',
+    collapsed: false,
+    items: [
+      { text: 'Overview', link: '/ja/tensvode/' },
+      { text: 'インストール', link: '/ja/tensvode/installation' },
+      { text: 'CLI とサーバー', link: '/ja/tensvode/cli-and-server' },
     ],
   },
 ]
 
 const nav: DefaultTheme.NavItem[] = [
-  {
-    text: 'PRX',
-    items: [
-      { text: 'はじめに', link: '/ja/prx/' },
-      { text: 'チャンネル', link: '/ja/prx/channels/' },
-      { text: 'プロバイダー', link: '/ja/prx/providers/' },
-      { text: 'ツール', link: '/ja/prx/tools/' },
-      { text: '設定', link: '/ja/prx/config/' },
-    ],
-  },
-  {
-    text: 'PRX-SD',
-    items: [
-      { text: 'はじめに', link: '/ja/prx-sd/' },
-      { text: 'スキャン', link: '/ja/prx-sd/scanning/file-scan' },
-      { text: '検出エンジン', link: '/ja/prx-sd/detection/' },
-      { text: '脅威インテリジェンス', link: '/ja/prx-sd/signatures/' },
-      { text: '設定', link: '/ja/prx-sd/configuration/' },
-    ],
-  },
-  {
-    text: 'PRX-WAF',
-    items: [
-      { text: 'はじめに', link: '/ja/prx-waf/' },
-      { text: 'ルールエンジン', link: '/ja/prx-waf/rules/' },
-      { text: 'ゲートウェイ', link: '/ja/prx-waf/gateway/' },
-      { text: 'クラスター', link: '/ja/prx-waf/cluster/' },
-      { text: '設定', link: '/ja/prx-waf/configuration/' },
-    ],
-  },
+  { text: 'Sylvode', link: '/ja/sylvode/' },
+  { text: 'PRX', link: '/ja/prx/' },
+  { text: 'WAF', link: '/ja/waf/' },
+  { text: 'SD', link: '/ja/sd/' },
+  { text: 'Tensvode', link: '/ja/tensvode/' },
+  { text: 'Dist', link: '/ja/dist/' },
   {
     text: 'その他',
     items: [
-      { text: 'Sylvode', link: '/ja/sylvode/' },
-      { text: 'Sylvode Webhook', link: '/ja/sylvode-webhook/' },
-      { text: 'PRX-Memory', link: '/ja/prx-memory/' },
-      { text: 'PRX-Email', link: '/ja/prx-email/' },
-      { text: 'Fenfa', link: '/ja/fenfa/' },
+      { text: 'Memory', link: '/ja/memory/' },
+      { text: 'Email', link: '/ja/email/' },
+      { text: 'Sylvode Runner', link: '/ja/sylvode-webhook/' },
+      { text: 'sylvode.org', link: 'https://sylvode.org/' },
     ],
   },
 ]
@@ -809,16 +796,17 @@ export const jaConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
     nav,
     sidebar: {
       '/ja/prx/': prxSidebar,
-      '/ja/prx-sd/': prxSdSidebar,
-      '/ja/prx-waf/': prxWafSidebar,
+      '/ja/sd/': sdSidebar,
+      '/ja/waf/': wafSidebar,
       '/ja/sylvode/': sylvodeSidebar,
       '/ja/sylvode-webhook/': sylvodeWebhookSidebar,
-      '/ja/prx-memory/': prxMemorySidebar,
-      '/ja/prx-email/': prxEmailSidebar,
-      '/ja/fenfa/': fenfaSidebar,
+      '/ja/memory/': memorySidebar,
+      '/ja/email/': emailSidebar,
+      '/ja/tensvode/': tensvodeSidebar,
+      '/ja/dist/': distSidebar,
     },
     editLink: {
-      pattern: 'https://github.com/openprx/docs/edit/main/site/:path',
+      pattern: 'https://github.com/sylvode/docs/edit/main/site/:path',
       text: 'GitHubでこのページを編集',
     },
     lastUpdated: {

@@ -5,13 +5,13 @@ description: PRX 所有配置项的完整参考文档，含字段类型、默认
 
 # 完整配置参考
 
-本页列出 `config.toml` 中所有可用配置项。配置文件路径默认为 `~/.openprx/config.toml`。
+本页列出 `config.toml` 中所有可用配置项。配置文件路径默认为 `~/.prx/config.toml`。
 
 ## 顶层字段 {#default}
 
 | 字段 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| `api_key` | `string?` | - | 所选提供商的 API Key。可被 `OPENPRX_API_KEY` 等环境变量覆盖 |
+| `api_key` | `string?` | - | 所选提供商的 API Key。可被 `PRX_API_KEY` 等环境变量覆盖 |
 | `api_url` | `string?` | - | 提供商 API 的 Base URL 覆盖（如远程 Ollama: `http://10.0.0.1:11434`） |
 | `default_provider` | `string?` | `"openrouter"` | 默认提供商 ID 或别名（`anthropic`、`openai`、`ollama`、`gemini` 等） |
 | `default_model` | `string?` | - | 默认模型名（如 `anthropic/claude-sonnet-4-6`） |
@@ -239,7 +239,7 @@ elo_rating = 900.0
 | 字段 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | `enabled` | `bool` | `true` | 启用审计日志 |
-| `log_path` | `string` | `"audit.log"` | 审计日志路径（相对于 openprx 目录） |
+| `log_path` | `string` | `"audit.log"` | 审计日志路径（相对于 prx 目录） |
 
 ```toml
 [security.sandbox]

@@ -11,17 +11,17 @@ PRX reads environment variables for API keys, configuration paths, and runtime o
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `OPENPRX_CONFIG_DIR` | `~/.openprx` | Override the configuration directory. PRX looks for `config.toml` and `config.d/` inside this directory |
-| `OPENPRX_WORKSPACE` | `~/.openprx/workspace` | Override the workspace directory (memory, sessions, data) |
+| `PRX_CONFIG_DIR` | `~/.prx` | Override the configuration directory. PRX looks for `config.toml` and `config.d/` inside this directory |
+| `PRX_WORKSPACE` | `~/.prx/workspace` | Override the workspace directory (memory, sessions, data) |
 
-When `OPENPRX_CONFIG_DIR` is set, it takes precedence over `OPENPRX_WORKSPACE` and the active workspace marker.
+When `PRX_CONFIG_DIR` is set, it takes precedence over `PRX_WORKSPACE` and the active workspace marker.
 
 Resolution order for the config directory:
 
-1. `OPENPRX_CONFIG_DIR` (highest priority)
-2. `OPENPRX_WORKSPACE`
-3. Active workspace marker (`~/.openprx/active_workspace.toml`)
-4. `~/.openprx/` (default)
+1. `PRX_CONFIG_DIR` (highest priority)
+2. `PRX_WORKSPACE`
+3. Active workspace marker (`~/.prx/active_workspace.toml`)
+4. `~/.prx/` (default)
 
 ## Provider API Keys
 
@@ -99,10 +99,10 @@ Some providers support OAuth authentication in addition to (or instead of) API k
 
 | Variable | Description |
 |----------|-------------|
-| `OPENPRX_VERSION` | Override the reported version string |
-| `OPENPRX_AUTOSTART_CHANNELS` | Set to `"1"` to auto-start channel listeners on boot |
-| `OPENPRX_EVOLUTION_CONFIG` | Override evolution configuration path |
-| `OPENPRX_EVOLUTION_DEBUG_RAW` | Enable raw evolution debug logging |
+| `PRX_VERSION` | Override the reported version string |
+| `PRX_AUTOSTART_CHANNELS` | Set to `"1"` to auto-start channel listeners on boot |
+| `PRX_EVOLUTION_CONFIG` | Override evolution configuration path |
+| `PRX_EVOLUTION_DEBUG_RAW` | Enable raw evolution debug logging |
 
 ## Variable Substitution in Config
 
@@ -123,7 +123,7 @@ default_model = "anthropic/claude-sonnet-4-6"
 Generate `config.toml` from a template using `envsubst` or similar:
 
 ```bash
-envsubst < config.toml.template > ~/.openprx/config.toml
+envsubst < config.toml.template > ~/.prx/config.toml
 ```
 
 ### 3. Use Split Config with Secrets
@@ -132,7 +132,7 @@ Keep secrets in a separate file that is generated from environment variables at 
 
 ```bash
 # Generate secrets fragment
-cat > ~/.openprx/config.d/secrets.toml << EOF
+cat > ~/.prx/config.d/secrets.toml << EOF
 api_key = "$ANTHROPIC_API_KEY"
 
 [channels_config.telegram]
@@ -150,8 +150,8 @@ Add `EnvironmentFile` to your service unit:
 
 ```ini
 [Service]
-EnvironmentFile=/opt/openprx/.env
-ExecStart=/usr/local/bin/openprx
+EnvironmentFile=/opt/prx/.env
+ExecStart=/usr/local/bin/prx
 ```
 
 ### With a shell wrapper
@@ -161,9 +161,9 @@ Source the `.env` file before starting PRX:
 ```bash
 #!/bin/bash
 set -a
-source /opt/openprx/.env
+source /opt/prx/.env
 set +a
-exec openprx
+exec prx
 ```
 
 ### With direnv
@@ -182,4 +182,4 @@ export TELEGRAM_BOT_TOKEN="123456:ABC-DEF..."
 - PRX's `[secrets]` subsystem encrypts sensitive fields in `config.toml` with ChaCha20-Poly1305. Enable it with `[secrets] encrypt = true` (enabled by default).
 - The `.dockerignore` shipped with PRX excludes `.env` and `.env.*` files from container builds.
 - Audit logs redact API keys and tokens automatically.
-- When using `OPENPRX_CONFIG_DIR` to point to a shared directory, ensure proper file permissions (`chmod 600 config.toml`).
+- When using `PRX_CONFIG_DIR` to point to a shared directory, ensure proper file permissions (`chmod 600 config.toml`).

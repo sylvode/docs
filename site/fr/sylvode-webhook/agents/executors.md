@@ -37,9 +37,9 @@ target = "+1234567890"                 # Passed as --target
 
 ---
 
-## openprx
+## sylvode
 
-Envoie des messages via l'infrastructure de messagerie OpenPRX. Deux modes sont pris en charge : API HTTP (démon Signal) ou commande CLI. Lorsque `signal_api` est défini, c'est lui qui est utilisé et `command` est ignoré.
+Envoie des messages via l'infrastructure de messagerie Sylvode. Deux modes sont pris en charge : API HTTP (démon Signal) ou commande CLI. Lorsque `signal_api` est défini, c'est lui qui est utilisé et `command` est ignoré.
 
 **Mode 1 : API Signal**
 
@@ -47,12 +47,12 @@ Envoie un POST JSON à l'API HTTP d'un démon Signal :
 
 ```toml
 [[agents]]
-id = "my-openprx"
-name = "OpenPRX Signal"
-agent_type = "openprx"
+id = "my-sylvode"
+name = "Sylvode Signal"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
+[agents.sylvode]
 signal_api = "http://127.0.0.1:8686"  # Signal daemon HTTP API base URL
 account = "+1234567890"                 # Sender account, part of the URL path
 target = "+0987654321"                  # Recipient phone number or UUID
@@ -77,8 +77,8 @@ Un `/` final dans `signal_api` est supprimé ; si `account` est absent, ce segme
 Utilisé lorsque `signal_api` n'est pas défini. Exécute `{command} --channel {channel} --target {target} --message {message}`, avec la même règle de délai d'expiration que `openclaw` :
 
 ```toml
-[agents.openprx]
-command = "/usr/local/bin/openprx-send"
+[agents.sylvode]
+command = "/usr/local/bin/sylvode-send"
 channel = "signal"
 target = "+0987654321"
 ```
@@ -93,7 +93,7 @@ target = "+0987654321"
 | `channel` | Non | Valeur de `--channel` en mode CLI (défaut : `signal`) |
 | `command` | Non | Exécutable utilisé lorsque `signal_api` n'est pas défini |
 
-Si ni `signal_api` ni `command` n'est défini, le résultat de la distribution est `openprx config needs either signal_api or command`.
+Si ni `signal_api` ni `command` n'est défini, le résultat de la distribution est `sylvode config needs either signal_api or command`.
 
 **Résultat :** `ok` en cas de succès ; `error: <status> <body>` pour une réponse de l'API hors 2xx, `error: <reason>` pour une requête échouée ou un code de sortie non nul ; `exec_error: <reason>` lorsque la commande n'a pas pu être lancée ou a expiré.
 
@@ -358,7 +358,7 @@ Vous pouvez remplacer la version par défaut par `mcp_instructions` ; dans ce te
 
 **Configuration MCP :**
 
-Le serveur MCP Sylvode lit son URL d'API, son jeton bot et son espace de travail dans la section `[mcp]` de son propre fichier de configuration (`api_url`, `bot_token`, `workspace_id`, `transport`, `bind_addr`), et non dans des variables d'environnement. Faites pointer le client MCP de l'agent vers ce fichier avec un chemin absolu ; voir `config/sylvode.example.toml` dans le [dépôt Sylvode](https://github.com/openprx/sylvode).
+Le serveur MCP Sylvode lit son URL d'API, son jeton bot et son espace de travail dans la section `[mcp]` de son propre fichier de configuration (`api_url`, `bot_token`, `workspace_id`, `transport`, `bind_addr`), et non dans des variables d'environnement. Faites pointer le client MCP de l'agent vers ce fichier avec un chemin absolu ; voir `config/sylvode.example.toml` dans le [dépôt Sylvode](https://github.com/sylvode/sylvode).
 
 Pour **Codex**, ajoutez à `~/.codex/config.toml` :
 

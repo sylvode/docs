@@ -23,7 +23,7 @@ description: 通过 LINQ Partner API 将 PRX 连接到自定义消息通道
 
 ### 2. 编辑配置
 
-在 `~/.config/openprx/config.toml` 中添加：
+在 `~/.config/prx/config.toml` 中添加：
 
 ```toml
 [channels_config.linq]

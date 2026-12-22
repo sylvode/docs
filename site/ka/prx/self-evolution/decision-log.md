@@ -55,14 +55,14 @@ description: გადაწყვეტილებების ჟურნა
 [self_evolution.decision_log]
 enabled = true
 storage = "file"                # "file" ან "database"
-path = "~/.local/share/openprx/decisions/"
+path = "~/.local/share/prx/decisions/"
 format = "jsonl"                # "jsonl" ან "json" (ფორმატირებული)
 retention_days = 180            # 180 დღეზე ძველი ჩანაწერების ავტო-წაშლა
 max_entries = 10000             # მაქსიმალური ჩანაწერები როტაციამდე
 
 [self_evolution.decision_log.database]
 backend = "sqlite"
-path = "~/.local/share/openprx/decisions.db"
+path = "~/.local/share/prx/decisions.db"
 ```
 
 ## კონფიგურაციის მითითება
@@ -71,7 +71,7 @@ path = "~/.local/share/openprx/decisions.db"
 |------|------|-------------|--------|
 | `enabled` | `bool` | `true` | გადაწყვეტილებების ჟურნალირების ჩართვა ან გამორთვა |
 | `storage` | `String` | `"file"` | შენახვის ბექენდი: `"file"` ან `"database"` |
-| `path` | `String` | `"~/.local/share/openprx/decisions/"` | ჟურნალის ფაილების დირექტორია (ფაილის რეჟიმი) |
+| `path` | `String` | `"~/.local/share/prx/decisions/"` | ჟურნალის ფაილების დირექტორია (ფაილის რეჟიმი) |
 | `format` | `String` | `"jsonl"` | ფაილის ფორმატი: `"jsonl"` (კომპაქტური) ან `"json"` (ადამიანისთვის წაკითხვადი) |
 | `retention_days` | `u64` | `180` | N დღეზე ძველი ჩანაწერების ავტო-წაშლა. 0 = სამუდამოდ შენახვა |
 | `max_entries` | `usize` | `10000` | მაქსიმალური ჩანაწერები ფაილზე როტაციამდე |

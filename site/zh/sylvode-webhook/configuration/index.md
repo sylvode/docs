@@ -51,27 +51,27 @@ command = "/usr/local/bin/openclaw"
 channel = "signal"
 target = "+1234567890"
 
-# --- OpenPRX Agent (HTTP API mode) ---
+# --- Sylvode Agent (HTTP API mode) ---
 [[agents]]
-id = "openprx-signal"
-name = "OpenPRX Signal"
-agent_type = "openprx"
+id = "sylvode-signal"
+name = "Sylvode Signal"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
+[agents.sylvode]
 signal_api = "http://127.0.0.1:8686"
 account = "+1234567890"
 target = "+0987654321"
 
-# --- OpenPRX Agent (CLI mode) ---
+# --- Sylvode Agent (CLI mode) ---
 [[agents]]
-id = "openprx-cli"
-name = "OpenPRX CLI"
-agent_type = "openprx"
+id = "sylvode-cli"
+name = "Sylvode CLI"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
-command = "/usr/local/bin/openprx-send"  # A single executable, see the Executor Reference
+[agents.sylvode]
+command = "/usr/local/bin/sylvode-send"  # A single executable, see the Executor Reference
 channel = "signal"
 target = "+0987654321"
 
@@ -164,14 +164,14 @@ skip_callback_state = false               # Set true when the AI manages state v
 | `cli_enabled` | Boolean | `false` | 启用 `cli` 代理类型；否则会返回 `cli disabled by feature flag or safe mode` |
 | `callback_enabled` | Boolean | `false` | 启用 `cli` 代理的开始回调和结果回调 |
 
-其他代理类型（`openclaw`、`openprx`、`webhook`、`custom`）不受任何标志控制。
+其他代理类型（`openclaw`、`sylvode`、`webhook`、`custom`）不受任何标志控制。
 
 ### `[runtime]`
 
 | 字段 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | `cli_max_concurrency` | Integer | `1` | 隧道同时运行的 `cli` 任务数上限（实际至少为 1）。通过 `POST /webhook` 到达的任务不受此限制。 |
-| `http_timeout_secs` | Integer | `15` | 出站 HTTP 请求的超时时间（Webhook 转发、Signal API、回调）。`openclaw`、`openprx` 和 `custom` 代理的子进程超时取该值与 60 秒中的较大者。 |
+| `http_timeout_secs` | Integer | `15` | 出站 HTTP 请求的超时时间（Webhook 转发、Signal API、回调）。`openclaw`、`sylvode` 和 `custom` 代理的子进程超时取该值与 60 秒中的较大者。 |
 | `tunnel_reconnect_backoff_max_secs` | Integer | `60` | 隧道重连退避的上限（不会低于 `reconnect_secs`） |
 
 ### `[tunnel]`
@@ -211,7 +211,7 @@ Sylvode MCP server 不读取环境变量；它的 API URL、bot token 和工作�
 - 回调发送（`callback_enabled` 视为 `false`）
 - WSS 隧道（`tunnel_enabled` 视为 `false`）
 
-其他代理类型（`openclaw`、`openprx`、`webhook`、`custom`）继续正常工作。这样无需修改配置文件，就能把服务锁定为仅 Webhook 的行为。
+其他代理类型（`openclaw`、`sylvode`、`webhook`、`custom`）继续正常工作。这样无需修改配置文件，就能把服务锁定为仅 Webhook 的行为。
 
 ```bash
 SYLVODE_WEBHOOK_SAFE_MODE=1 ./sylvode-webhook config.toml

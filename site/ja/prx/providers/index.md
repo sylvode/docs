@@ -26,7 +26,7 @@ PRX には 9 つの組み込みプロバイダー、サードパーティサー�
 
 ## クイック設定
 
-プロバイダーは `~/.config/openprx/config.toml`（または `~/.openprx/config.toml`）で設定します。最低限、デフォルトプロバイダーを設定し API キーを提供します:
+プロバイダーは `~/.config/prx/config.toml`（または `~/.prx/config.toml`）で設定します。最低限、デフォルトプロバイダーを設定し API キーを提供します:
 
 ```toml
 # デフォルトプロバイダーとモデルを選択

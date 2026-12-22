@@ -133,7 +133,7 @@ compose 文件以 `--transport http --bind-addr 0.0.0.0:8090` 运行 MCP 服务�
 | `SYLVODE_RUNTIME_BASE` | `debian:bookworm-slim`；`scripts/start.sh` 会让它与 Debian 宿主机匹配 | `Dockerfile.prebuilt` 的运行时基础镜像；其 glibc 版本必须不低于宿主机 |
 | `SYLVODE_FRONTEND_DOCKERFILE` | `Dockerfile` | `Dockerfile.prebuilt` 直接提供已有的 `frontend/build`，而不进行构建 |
 | `SYLVODE_APP_CONFIG_PATH`, `SYLVODE_MCP_CONFIG_PATH` | `./config/sylvode.compose.toml`, `./config/sylvode.compose.mcp.toml` | 要挂载的配置文件；由 `scripts/start.sh` 设置 |
-| `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` | `9090`, `ghcr.io/openprx/sylvode-webhook:latest`, `./config/sylvode-webhook.example.toml` | `connectors` profile 中可选的 `webhook` 服务；该镜像名从 0.3.3 之后的首个 Sylvode Webhook 版本起才存在，参见 [Docker 部署](../deployment/docker#webhook) |
+| `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` | `9090`, `ghcr.io/sylvode/sylvode-webhook:latest`, `./config/sylvode-webhook.example.toml` | `connectors` profile 中可选的 `webhook` 服务；该镜像名从 0.3.3 之后的首个 Sylvode Webhook 版本起才存在，参见 [Docker 部署](../deployment/docker#webhook) |
 | `SYLVODE_COMPOSE_STAGED` | `0` | 设为 `1` 时，`scripts/start.sh` 会逐个启动服务（适用于 podman-compose） |
 
 `scripts/start.sh` 仍会读取遗留的 `OPENPR_*` 和 `MCP_SERVER_PORT` 名称，并输出弃用警告；参见[从 OpenPR 迁移](../getting-started/migrating-from-openpr)。

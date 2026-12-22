@@ -1,6 +1,6 @@
 # Sylvode Webhook
 
-Sylvode Webhook 是 [Sylvode](https://github.com/openprx/sylvode) 的 Webhook 接收与代理分发服务。它接收 Sylvode 部署发来的 Webhook 投递，只保留发给机器人的那部分，并把每一条路由到一个已配置的代理（Agent）进行处理。
+Sylvode Webhook 是 [Sylvode](https://github.com/sylvode/sylvode) 的 Webhook 接收与代理分发服务。它接收 Sylvode 部署发来的 Webhook 投递，只保留发给机器人的那部分，并把每一条路由到一个已配置的代理（Agent）进行处理。
 
 > Sylvode Webhook 随 Sylvode 一同改名。旧的可执行文件名、镜像名和签名请求头名在整个 1.x 周期内继续可用，详见[迁移指南](/zh/sylvode/getting-started/migrating-from-openpr)。
 
@@ -29,7 +29,7 @@ Sylvode API
 +-------------------+
     |          |          |          |          |
     v          v          v          v          v
- openclaw   openprx    webhook    custom     cli agent
+ openclaw   sylvode    webhook    custom     cli agent
  (command)  (Signal    (HTTP      (command)  (codex /
             API or     forward)              claude-code /
             command)                         opencode)
@@ -39,7 +39,7 @@ Sylvode API
 
 - **HMAC-SHA256 签名验证** -- 校验入站 Webhook；可配置多个密钥以便轮换
 - **机器人任务过滤** -- 不是发给机器人的事件会被确认接收并忽略
-- **5 种代理类型** -- `openclaw`、`openprx`、`webhook`、`custom`、`cli`
+- **5 种代理类型** -- `openclaw`、`sylvode`、`webhook`、`custom`、`cli`
 - **路由约束** -- 可将代理限定于指定的机器人名称或 id、机器人代理类型、项目类型、触发类型、事件或表单键
 - **消息模板** -- 基于消息的代理支持占位符
 - **状态回调** -- CLI 代理可通过 Sylvode MCP 服务器或普通 HTTP 端点，将任务的开始与结果回报给 Sylvode，并设置工单状态
@@ -53,7 +53,7 @@ Sylvode API
 | 类型 | 用途 | 机制 |
 |------|------|------|
 | `openclaw` | 通过 OpenClaw CLI 发送通知（例如 Signal 或 Telegram） | 子进程 |
-| `openprx` | 通过 OpenPRX Signal API 守护进程或 CLI 命令发送消息 | HTTP API / 子进程 |
+| `sylvode` | 通过 Sylvode Signal API 守护进程或 CLI 命令发送消息 | HTTP API / 子进程 |
 | `webhook` | 将事件负载转发到 HTTP 端点，可选签名 | HTTP POST |
 | `custom` | 运行一条命令，渲染后的消息作为其最后一个参数 | 子进程 |
 | `cli` | 运行 AI 编码代理（`codex`、`claude-code`、`opencode`）处理工单 | 子进程，后台运行 |
@@ -70,6 +70,6 @@ Sylvode API
 
 ## 代码仓库
 
-源码地址: [github.com/openprx/openpr-webhook](https://github.com/openprx/openpr-webhook)
+源码地址: [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
 
 许可证: MIT OR Apache-2.0

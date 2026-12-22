@@ -20,7 +20,7 @@ description: Configurar OpenAI Codex (flujo OAuth2 de GitHub Copilot) como prove
 prx auth login --provider openai-codex
 ```
 
-Esto inicia el flujo de dispositivo OAuth de GitHub y almacena tokens en `~/.openprx/`.
+Esto inicia el flujo de dispositivo OAuth de GitHub y almacena tokens en `~/.prx/`.
 
 ### 2. Configurar
 
@@ -54,7 +54,7 @@ prx doctor models
 |-------|------|-------------|-------------|
 | `model` | string | `gpt-5.3-codex` | Modelo Codex por defecto a usar |
 
-No se necesita clave API en la configuracion. La autenticacion se maneja a traves del flujo OAuth almacenado en `~/.openprx/`.
+No se necesita clave API en la configuracion. La autenticacion se maneja a traves del flujo OAuth almacenado en `~/.prx/`.
 
 ## Caracteristicas
 
@@ -84,7 +84,7 @@ Sobreescribe con la variable de entorno `ZEROCLAW_CODEX_REASONING_EFFORT`.
 PRX gestiona el ciclo de vida completo de OAuth2:
 
 1. **Login**: `prx auth login --provider openai-codex` inicia el flujo de codigo de dispositivo
-2. **Almacenamiento de tokens**: Los tokens se almacenan cifrados en `~/.openprx/`
+2. **Almacenamiento de tokens**: Los tokens se almacenan cifrados en `~/.prx/`
 3. **Auto-renovacion**: Los tokens de acceso expirados se renuevan automaticamente usando el token de actualizacion almacenado
 4. **Importacion de Codex CLI**: Si tienes una instalacion existente de Codex CLI, PRX puede importar sus tokens automaticamente
 

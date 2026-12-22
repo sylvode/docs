@@ -27,7 +27,7 @@ allowed_domains = [
     "github.com",
     "stackoverflow.com",
     "docs.rs",
-    "*.openprx.dev",
+    "*.sylvode.org",
     "*.wikipedia.org"
 ]
 
@@ -72,7 +72,7 @@ sidecar_url = "http://localhost:8080"
   "tool": "browser",
   "arguments": {
     "action": "navigate",
-    "url": "https://github.com/openprx/prx"
+    "url": "https://github.com/sylvode/prx"
   }
 }
 ```

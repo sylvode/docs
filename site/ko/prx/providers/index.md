@@ -26,7 +26,7 @@ PRX는 9개의 내장 프로바이더, 서드파티 서비스를 위한 OpenAI �
 
 ## 빠른 설정
 
-프로바이더는 `~/.config/openprx/config.toml` (또는 `~/.openprx/config.toml`)에서 설정합니다. 최소한 기본 프로바이더를 설정하고 API 키를 제공합니다:
+프로바이더는 `~/.config/prx/config.toml` (또는 `~/.prx/config.toml`)에서 설정합니다. 최소한 기본 프로바이더를 설정하고 API 키를 제공합니다:
 
 ```toml
 # 기본 프로바이더 및 모델 선택

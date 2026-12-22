@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36">
-  <polygon points="18,1 33,9.5 33,26.5 18,35 3,26.5 3,9.5" fill="none" stroke="#6366f1" stroke-width="2"/>
-  <circle cx="18" cy="0" r="1.5" fill="#6366f1"/>
-  <circle cx="18" cy="36" r="1.5" fill="#6366f1"/>
-  <circle cx="1.5" cy="9" r="1.5" fill="#6366f1"/>
-  <circle cx="34.5" cy="9" r="1.5" fill="#6366f1"/>
-  <circle cx="1.5" cy="27" r="1.5" fill="#6366f1"/>
-  <circle cx="34.5" cy="27" r="1.5" fill="#6366f1"/>
-  <text x="18" y="22" text-anchor="middle" fill="#6366f1" font-family="'JetBrains Mono','SF Mono','Fira Code',monospace" font-weight="700" font-size="10" letter-spacing="0.5">PRX</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Sylvode</title><path fill="#161616" fill-rule="evenodd" d="M48.56 6.98L44.71 12.48A24.4 24.4 0 0 0 13.95 50.05A24.4 24.4 0 0 0 51.52 19.29L57.02 15.44A30 30 0 0 1 10.79 53.21A30 30 0 0 1 48.56 6.98ZM48.8 33.6A18.4 18.4 0 1 1 12 33.6A18.4 18.4 0 1 1 48.8 33.6ZM42.4 34.4A12.8 12.8 0 1 0 16.8 34.4A12.8 12.8 0 1 0 42.4 34.4Z"/><path fill="#1f6b45" d="M27.4 43.4L27.4 39.45A6.6 6.6 0 1 1 30.2 39.45L30.2 43.4Z"/></svg>

@@ -63,7 +63,7 @@ sync_interval_secs = 60
 也可以通过环境变量设置 API Key：
 
 ```bash
-export OPENPRX_LUCID_API_KEY="luc_xxxxxxxxxxxxxxxxxxxx"
+export PRX_LUCID_API_KEY="luc_xxxxxxxxxxxxxxxxxxxx"
 ```
 
 ## 配置参考

@@ -27,7 +27,7 @@ Sylvode 可以通过 `scripts/start.sh` 以 Docker Compose 方式安装，也可
 克隆仓库并运行启动脚本：
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -92,7 +92,7 @@ SYLVODE_COMPOSE_STAGED=1 bash scripts/start.sh
 ### 后端
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 cargo build --workspace --release
 ```

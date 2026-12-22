@@ -16,18 +16,18 @@ Sylvode Webhook은 릴리스 아카이브, 컨테이너 이미지, 소스 형태
 - `macos-amd64`
 - `macos-arm64`
 
-각 아카이브에는 `sylvode-webhook`과 `openpr-webhook` 실행 파일이 모두 들어 있습니다. 같은 아카이브가 `openpr-webhook-<platform>.tar.gz`라는 이름으로도 자체 `.sha256`과 함께 게시됩니다. [릴리스 페이지](https://github.com/openprx/openpr-webhook/releases)에서 내려받으세요.
+각 아카이브에는 `sylvode-webhook`과 `openpr-webhook` 실행 파일이 모두 들어 있습니다. 같은 아카이브가 `openpr-webhook-<platform>.tar.gz`라는 이름으로도 자체 `.sha256`과 함께 게시됩니다. [릴리스 페이지](https://github.com/sylvode/sylvode/releases)에서 내려받으세요.
 
 ## 컨테이너 이미지
 
 ```bash
 docker run -v ./config.toml:/etc/sylvode-webhook/config.toml:ro -p 9090:9090 \
-  ghcr.io/openprx/sylvode-webhook:latest
+  ghcr.io/sylvode/sylvode-webhook:latest
 ```
 
-이미지는 비 root 사용자로 `/app/sylvode-webhook /etc/sylvode-webhook/config.toml`을 실행하고 포트 `9090`을 노출합니다. 컨테이너 외부에서 접근할 수 있도록 설정 파일의 `listen` 주소는 이 포트를 사용하고 `0.0.0.0`에 바인딩해야 합니다. 이미지에는 `/app/openpr-webhook`도 들어 있으며, 같은 다이제스트로 레거시 이름 `ghcr.io/openprx/openpr-webhook` 아래에도 게시됩니다. `ENTRYPOINT`가 없으므로 compose의 `command`는 시작 명령 전체를 대체합니다.
+이미지는 비 root 사용자로 `/app/sylvode-webhook /etc/sylvode-webhook/config.toml`을 실행하고 포트 `9090`을 노출합니다. 컨테이너 외부에서 접근할 수 있도록 설정 파일의 `listen` 주소는 이 포트를 사용하고 `0.0.0.0`에 바인딩해야 합니다. 이미지에는 `/app/openpr-webhook`도 들어 있으며, 같은 다이제스트로 레거시 이름 `ghcr.io/sylvode/openpr-webhook` 아래에도 게시됩니다. `ENTRYPOINT`가 없으므로 compose의 `command`는 시작 명령 전체를 대체합니다.
 
-Sylvode 저장소의 `docker-compose.yml`에는 이 서비스가 선택적 compose 프로필 `connectors` 아래에 `webhook`으로 포함되어 있습니다. 이미지 `${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/openprx/sylvode-webhook:latest}`를 사용하고, `/app/sylvode-webhook /etc/sylvode-webhook/config.toml`을 실행하며, `SYLVODE_WEBHOOK_CONFIG`로 지정한 파일(기본값 `./config/sylvode-webhook.example.toml`)을 `/etc/sylvode-webhook/config.toml`에 읽기 전용으로 마운트하고, `${SYLVODE_BIND_HOST:-127.0.0.1}:${SYLVODE_WEBHOOK_PORT:-9090}`에 게시됩니다.
+Sylvode 저장소의 `docker-compose.yml`에는 이 서비스가 선택적 compose 프로필 `connectors` 아래에 `webhook`으로 포함되어 있습니다. 이미지 `${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/sylvode/sylvode-webhook:latest}`를 사용하고, `/app/sylvode-webhook /etc/sylvode-webhook/config.toml`을 실행하며, `SYLVODE_WEBHOOK_CONFIG`로 지정한 파일(기본값 `./config/sylvode-webhook.example.toml`)을 `/etc/sylvode-webhook/config.toml`에 읽기 전용으로 마운트하고, `${SYLVODE_BIND_HOST:-127.0.0.1}:${SYLVODE_WEBHOOK_PORT:-9090}`에 게시됩니다.
 
 ```bash
 docker compose --profile connectors up -d webhook
@@ -40,7 +40,7 @@ docker compose --profile connectors up -d webhook
 저장소를 복제하고 릴리스 모드로 빌드합니다.
 
 ```bash
-git clone https://github.com/openprx/openpr-webhook.git
+git clone https://github.com/sylvode/sylvode.git
 cd openpr-webhook
 cargo build --release
 ```

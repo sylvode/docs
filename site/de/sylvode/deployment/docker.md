@@ -10,7 +10,7 @@ Sylvode liefert eine `docker-compose.yml` mit, die PostgreSQL, die API, den Work
 ## Schnellstart
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -154,7 +154,7 @@ Die Dienstdefinition in `docker-compose.yml`:
 webhook:
   profiles:
     - connectors
-  image: ${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/openprx/sylvode-webhook:latest}
+  image: ${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/sylvode/sylvode-webhook:latest}
   volumes:
     - ${SYLVODE_WEBHOOK_CONFIG:-./config/sylvode-webhook.example.toml}:/etc/sylvode-webhook/config.toml:ro
   command: ["/app/sylvode-webhook", "/etc/sylvode-webhook/config.toml"]
@@ -165,9 +165,9 @@ webhook:
 
 `SYLVODE_WEBHOOK_IMAGE` und `SYLVODE_WEBHOOK_CONFIG` überschreiben das Image und die Konfigurationsdatei; `scripts/start.sh` überträgt außerdem die alten Variablen `OPENPR_WEBHOOK_IMAGE` und `OPENPR_WEBHOOK_CONFIG` auf sie, mit Veraltungswarnung.
 
-Den Image-Namen `ghcr.io/openprx/sylvode-webhook` gibt es erst ab dem ersten Sylvode-Webhook-Release nach 0.3.3. Jedes dieser Releases veröffentlicht das Image zusätzlich unter dem alten Image-Namen mit demselben Digest, und das Image enthält sowohl `/app/sylvode-webhook` als auch die alte ausführbare Datei (siehe [Installation](/de/sylvode-webhook/getting-started/installation)). Solange dieses Release nicht veröffentlicht ist, schlägt das Starten des Profils mit den Standardwerten beim Beziehen des Images fehl. Um ein früheres Release zu betreiben, setzen Sie `SYLVODE_WEBHOOK_IMAGE` auf ein fest angegebenes Tag des alten Images und überschreiben Sie das `command` des Dienstes mit der alten ausführbaren Datei, denn Images bis 0.3.3 enthalten kein `/app/sylvode-webhook`; beide alten Namen stehen in [Migration von OpenPR](../getting-started/migrating-from-openpr).
+Den Image-Namen `ghcr.io/sylvode/sylvode-webhook` gibt es erst ab dem ersten Sylvode-Webhook-Release nach 0.3.3. Jedes dieser Releases veröffentlicht das Image zusätzlich unter dem alten Image-Namen mit demselben Digest, und das Image enthält sowohl `/app/sylvode-webhook` als auch die alte ausführbare Datei (siehe [Installation](/de/sylvode-webhook/getting-started/installation)). Solange dieses Release nicht veröffentlicht ist, schlägt das Starten des Profils mit den Standardwerten beim Beziehen des Images fehl. Um ein früheres Release zu betreiben, setzen Sie `SYLVODE_WEBHOOK_IMAGE` auf ein fest angegebenes Tag des alten Images und überschreiben Sie das `command` des Dienstes mit der alten ausführbaren Datei, denn Images bis 0.3.3 enthalten kein `/app/sylvode-webhook`; beide alten Namen stehen in [Migration von OpenPR](../getting-started/migrating-from-openpr).
 
-Bearbeiten Sie die Konfigurationsdatei, bevor Sie den Dienst starten. Ihr Eintrag `security.webhook_secrets` ist der Platzhalter `replace_with_webhook_secret` und muss durch das `secret` des in Sylvode angelegten Webhook-Abonnements ersetzt werden. Sylvode Webhook verweigert den Start mit einem leeren Secret oder mit den Platzhaltern seiner eigenen Beispiele, erkennt diesen Platzhalter aber nicht: Unverändert gestartet nimmt der Dienst Anfragen an, die mit einem öffentlich bekannten Wert signiert sind. Das Beispiel lauscht auf `0.0.0.0:9090` mit `security.allow_unsigned = false`, wie es ein Container braucht; mit `allow_unsigned = true` auf dieser Adresse, die kein Loopback ist, verweigert der Dienst den Start, sofern nicht zusätzlich `security.allow_unsigned_non_loopback = true` gesetzt ist. Eine abgewiesene Konfiguration endet mit Status 1, `restart: unless-stopped` startet sie immer wieder, und `docker compose logs webhook` zeigt den Fehler. Alle Startverweigerungen stehen in den [Upgrade-Prüfungen](https://github.com/openprx/openpr-webhook#upgrade-checks) des Webhooks.
+Bearbeiten Sie die Konfigurationsdatei, bevor Sie den Dienst starten. Ihr Eintrag `security.webhook_secrets` ist der Platzhalter `replace_with_webhook_secret` und muss durch das `secret` des in Sylvode angelegten Webhook-Abonnements ersetzt werden. Sylvode Webhook verweigert den Start mit einem leeren Secret oder mit den Platzhaltern seiner eigenen Beispiele, erkennt diesen Platzhalter aber nicht: Unverändert gestartet nimmt der Dienst Anfragen an, die mit einem öffentlich bekannten Wert signiert sind. Das Beispiel lauscht auf `0.0.0.0:9090` mit `security.allow_unsigned = false`, wie es ein Container braucht; mit `allow_unsigned = true` auf dieser Adresse, die kein Loopback ist, verweigert der Dienst den Start, sofern nicht zusätzlich `security.allow_unsigned_non_loopback = true` gesetzt ist. Eine abgewiesene Konfiguration endet mit Status 1, `restart: unless-stopped` startet sie immer wieder, und `docker compose logs webhook` zeigt den Fehler. Alle Startverweigerungen stehen in den [Upgrade-Prüfungen](https://github.com/sylvode/sylvode#upgrade-checks) des Webhooks.
 
 ## Volumes
 

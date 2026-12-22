@@ -42,7 +42,7 @@ PRX unterstützt 19 Messaging-Kanäle, die Verbraucherplattformen, Unternehmensw
 
 ## Allgemeines Konfigurationsmuster
 
-Alle Kanäle werden unter dem Abschnitt `[channels]` der Datei `~/.config/openprx/openprx.toml` konfiguriert. Jeder Kanal hat seinen eigenen Unterabschnitt mit plattformspezifischen Einstellungen.
+Alle Kanäle werden unter dem Abschnitt `[channels]` der Datei `~/.config/prx/prx.toml` konfiguriert. Jeder Kanal hat seinen eigenen Unterabschnitt mit plattformspezifischen Einstellungen.
 
 ### Grundstruktur
 
@@ -215,7 +215,7 @@ draft_update_interval_ms = 1000   # Wie oft der Entwurf aktualisiert wird (ms)
 
 PRX-Kanäle basieren auf dem `Channel`-Trait. Um einen neuen Kanal zu verbinden:
 
-1. Fügen Sie die Kanalkonfiguration zu Ihrer `openprx.toml` hinzu
+1. Fügen Sie die Kanalkonfiguration zu Ihrer `prx.toml` hinzu
 2. Starten Sie den Daemon neu: `prx daemon`
 
 Alternativ verwenden Sie den interaktiven Kanalassistenten:

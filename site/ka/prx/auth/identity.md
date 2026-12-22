@@ -62,7 +62,7 @@ max_workspaces = 100
 [identity.profiles]
 # მომხმარებლის პროფილების შენახვის ბექენდი: "memory" | "sqlite" | "postgres"
 backend = "sqlite"
-path = "~/.local/share/openprx/identities.db"
+path = "~/.local/share/prx/identities.db"
 ```
 
 ### სამუშაო სივრცის კონფიგურაცია

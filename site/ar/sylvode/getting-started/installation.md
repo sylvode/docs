@@ -27,7 +27,7 @@ description: ثبّت Sylvode باستخدام Docker Compose (scripts/start.sh)
 استنسخ المستودع وشغّل سكربت البدء:
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -92,7 +92,7 @@ SYLVODE_COMPOSE_STAGED=1 bash scripts/start.sh
 ### الخلفية
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 cargo build --workspace --release
 ```

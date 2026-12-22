@@ -63,7 +63,7 @@ enabled = true
 # GitHub-репозитории для поиска.
 # Поддерживает паттерны org/user и обнаружение по темам.
 search_topics = ["prx-skill", "mcp-server", "ai-tool"]
-search_orgs = ["openprx", "modelcontextprotocol"]
+search_orgs = ["prx", "modelcontextprotocol"]
 
 # Ограничение частоты для вызовов GitHub API.
 max_requests_per_hour = 30
@@ -153,7 +153,7 @@ pub struct SearchCriteria {
 Интегратор генерирует `Manifest`, описывающий, как установить и зарегистрировать навык:
 
 ```toml
-# Сгенерированный манифест: ~/.local/share/openprx/skills/web-scraper/manifest.toml
+# Сгенерированный манифест: ~/.local/share/prx/skills/web-scraper/manifest.toml
 [skill]
 name = "web-scraper"
 version = "1.2.0"

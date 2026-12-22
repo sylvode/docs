@@ -1,6 +1,6 @@
 # Sylvode Webhook
 
-Sylvode Webhook مستقبِل webhook وموزّع وكلاء لـ [Sylvode](https://github.com/openprx/sylvode). يستقبل تسليمات webhook من نشر Sylvode، ولا يحتفظ إلا بالتسليمات الموجّهة إلى بوت، ويوجّه كلًّا منها إلى وكيل واحد مُهيّأ لمعالجتها.
+Sylvode Webhook مستقبِل webhook وموزّع وكلاء لـ [Sylvode](https://github.com/sylvode/sylvode). يستقبل تسليمات webhook من نشر Sylvode، ولا يحتفظ إلا بالتسليمات الموجّهة إلى بوت، ويوجّه كلًّا منها إلى وكيل واحد مُهيّأ لمعالجتها.
 
 > أُعيدت تسمية Sylvode Webhook مع Sylvode. تبقى الأسماء القديمة للملف التنفيذي والصورة وترويسة التوقيع عاملة طوال 1.x؛ راجع [دليل الترحيل](/ar/sylvode/getting-started/migrating-from-openpr).
 
@@ -29,7 +29,7 @@ Sylvode API
 +-------------------+
     |          |          |          |          |
     v          v          v          v          v
- openclaw   openprx    webhook    custom     cli agent
+ openclaw   sylvode    webhook    custom     cli agent
  (command)  (Signal    (HTTP      (command)  (codex /
             API or     forward)              claude-code /
             command)                         opencode)
@@ -39,7 +39,7 @@ Sylvode API
 
 - **التحقق من توقيع HMAC-SHA256** على webhooks الواردة؛ ويمكن تهيئة عدة أسرار من أجل التدوير
 - **ترشيح مهام البوت** -- تُؤكَّد الأحداث غير الموجّهة إلى بوت ثم تُتجاهل
-- **5 أنواع من الوكلاء** -- `openclaw` و`openprx` و`webhook` و`custom` و`cli`
+- **5 أنواع من الوكلاء** -- `openclaw` و`sylvode` و`webhook` و`custom` و`cli`
 - **قيود التوجيه** -- تقييد وكيل بأسماء أو معرّفات بوت محددة، أو بأنواع وكلاء البوت، أو بأنواع المشاريع، أو بأنواع المشغّلات، أو بالأحداث، أو بمفاتيح النماذج
 - **قوالب الرسائل** مع عناصر نائبة للوكلاء القائمين على الرسائل
 - **ردود نداء الحالة** -- يستطيع وكلاء CLI الإبلاغ عن بدء المهمة ونتيجتها إلى Sylvode وتعيين حالة المهمة، عبر خادم MCP في Sylvode أو عبر نقطة نهاية HTTP بسيطة
@@ -53,7 +53,7 @@ Sylvode API
 | النوع | الغرض | الآلية |
 |------|---------|-----------|
 | `openclaw` | إرسال الإشعارات عبر OpenClaw CLI (مثل Signal أو Telegram) | عملية فرعية |
-| `openprx` | إرسال الرسائل عبر خدمة OpenPRX Signal API أو أمر CLI | HTTP API / عملية فرعية |
+| `sylvode` | إرسال الرسائل عبر خدمة Sylvode Signal API أو أمر CLI | HTTP API / عملية فرعية |
 | `webhook` | تمرير حمولة الحدث إلى نقطة نهاية HTTP، مع توقيع اختياري | HTTP POST |
 | `custom` | تشغيل أمر مع تمرير الرسالة المُصيَّرة كآخر وسيط له | عملية فرعية |
 | `cli` | تشغيل وكيل برمجة بالذكاء الاصطناعي (`codex`، `claude-code`، `opencode`) على المهمة | عملية فرعية، في الخلفية |
@@ -70,6 +70,6 @@ Sylvode API
 
 ## المستودع
 
-الشيفرة المصدرية: [github.com/openprx/openpr-webhook](https://github.com/openprx/openpr-webhook)
+الشيفرة المصدرية: [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
 
 الترخيص: MIT OR Apache-2.0

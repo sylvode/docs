@@ -133,7 +133,7 @@ allow_private = false
 | `SYLVODE_RUNTIME_BASE` | `debian:bookworm-slim`؛ ويطابقه `scripts/start.sh` مع مضيف Debian | صورة التشغيل الأساسية لـ `Dockerfile.prebuilt`؛ يجب أن تتضمن glibc لا يقل حداثة عن الموجود على المضيف |
 | `SYLVODE_FRONTEND_DOCKERFILE` | `Dockerfile` | يقدّم `Dockerfile.prebuilt` مجلد `frontend/build` موجودًا مسبقًا بدلًا من البناء |
 | `SYLVODE_APP_CONFIG_PATH`، `SYLVODE_MCP_CONFIG_PATH` | `./config/sylvode.compose.toml`، `./config/sylvode.compose.mcp.toml` | ملفات الإعدادات المراد تركيبها؛ يعيّنها `scripts/start.sh` |
-| `SYLVODE_WEBHOOK_PORT`، `SYLVODE_WEBHOOK_IMAGE`، `SYLVODE_WEBHOOK_CONFIG` | `9090`، `ghcr.io/openprx/sylvode-webhook:latest`، `./config/sylvode-webhook.example.toml` | الخدمة الاختيارية `webhook` ضمن الملف الشخصي `connectors`؛ لا يوجد اسم الصورة هذا إلا بدءًا من أول إصدار من Sylvode Webhook بعد 0.3.3، راجع [النشر باستخدام Docker](../deployment/docker#webhook) |
+| `SYLVODE_WEBHOOK_PORT`، `SYLVODE_WEBHOOK_IMAGE`، `SYLVODE_WEBHOOK_CONFIG` | `9090`، `ghcr.io/sylvode/sylvode-webhook:latest`، `./config/sylvode-webhook.example.toml` | الخدمة الاختيارية `webhook` ضمن الملف الشخصي `connectors`؛ لا يوجد اسم الصورة هذا إلا بدءًا من أول إصدار من Sylvode Webhook بعد 0.3.3، راجع [النشر باستخدام Docker](../deployment/docker#webhook) |
 | `SYLVODE_COMPOSE_STAGED` | `0` | القيمة `1` تجعل `scripts/start.sh` يشغّل الخدمات واحدة تلو الأخرى (لـ podman-compose) |
 
 لا يزال `scripts/start.sh` يقرأ الأسماء القديمة `OPENPR_*` و`MCP_SERVER_PORT`، مع تحذير إهمال؛ راجع [الترحيل من OpenPR](../getting-started/migrating-from-openpr).

@@ -1,6 +1,6 @@
 # Sylvode Webhook
 
-Sylvode Webhook — это приёмник webhook и диспетчер агентов для [Sylvode](https://github.com/openprx/sylvode). Он принимает webhook-доставки от развёртывания Sylvode, оставляет только адресованные боту и направляет каждую из них одному настроенному агенту для обработки.
+Sylvode Webhook — это приёмник webhook и диспетчер агентов для [Sylvode](https://github.com/sylvode/sylvode). Он принимает webhook-доставки от развёртывания Sylvode, оставляет только адресованные боту и направляет каждую из них одному настроенному агенту для обработки.
 
 > Sylvode Webhook был переименован вместе с Sylvode. Старые имена исполняемого файла, образа и заголовка подписи продолжают работать на протяжении всей линейки 1.x; см. [руководство по миграции](/ru/sylvode/getting-started/migrating-from-openpr).
 
@@ -29,7 +29,7 @@ Sylvode API
 +-------------------+
     |          |          |          |          |
     v          v          v          v          v
- openclaw   openprx    webhook    custom     cli agent
+ openclaw   sylvode    webhook    custom     cli agent
  (command)  (Signal    (HTTP      (command)  (codex /
             API or     forward)              claude-code /
             command)                         opencode)
@@ -39,7 +39,7 @@ Sylvode API
 
 - **Проверка подписи HMAC-SHA256** для входящих webhook; для ротации можно настроить несколько секретов
 - **Фильтрация задач для ботов** -- события, не адресованные боту, подтверждаются и игнорируются
-- **5 типов агентов** -- `openclaw`, `openprx`, `webhook`, `custom`, `cli`
+- **5 типов агентов** -- `openclaw`, `sylvode`, `webhook`, `custom`, `cli`
 - **Ограничения маршрутизации** -- привязка агента к заданным именам или id ботов, типам агентов ботов, типам проектов, видам триггеров, событиям или ключам форм
 - **Шаблоны сообщений** с плейсхолдерами для агентов, отправляющих сообщения
 - **Обратные вызовы состояния** -- CLI-агенты могут сообщать Sylvode о начале и результате задачи и устанавливать состояние задачи через MCP-сервер Sylvode или простой HTTP-эндпоинт
@@ -53,7 +53,7 @@ Sylvode API
 | Тип | Назначение | Механизм |
 |-----|------------|----------|
 | `openclaw` | Отправка уведомлений через OpenClaw CLI (например, в Signal или Telegram) | Подпроцесс |
-| `openprx` | Отправка сообщений через демон OpenPRX Signal API или команду CLI | HTTP API / подпроцесс |
+| `sylvode` | Отправка сообщений через демон Sylvode Signal API или команду CLI | HTTP API / подпроцесс |
 | `webhook` | Пересылка полезной нагрузки события на HTTP-эндпоинт, при необходимости с подписью | HTTP POST |
 | `custom` | Запуск команды с отрисованным сообщением в качестве последнего аргумента | Подпроцесс |
 | `cli` | Запуск AI-агента для программирования (`codex`, `claude-code`, `opencode`) над задачей | Подпроцесс в фоне |
@@ -70,6 +70,6 @@ Sylvode API
 
 ## Репозиторий
 
-Исходный код: [github.com/openprx/openpr-webhook](https://github.com/openprx/openpr-webhook)
+Исходный код: [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
 
 Лицензия: MIT OR Apache-2.0

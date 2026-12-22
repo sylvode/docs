@@ -7,7 +7,7 @@ Agents are the dispatch units of Sylvode Webhook. Each agent defines how to hand
 | Type | Use Case | Requires Feature Flag |
 |------|----------|----------------------|
 | `openclaw` | Send notifications through the OpenClaw CLI (for example Signal or Telegram) | No |
-| `openprx` | Send messages through an OpenPRX Signal API daemon or CLI | No |
+| `sylvode` | Send messages through an Sylvode Signal API daemon or CLI | No |
 | `webhook` | Forward events to an HTTP endpoint | No |
 | `custom` | Run a command with the rendered message as its last argument | No |
 | `cli` | Run AI coding agents (`codex`, `claude-code`, `opencode`) | Yes (`cli_enabled`) |
@@ -20,14 +20,14 @@ Every agent has these common fields:
 [[agents]]
 id = "unique-id"              # Matched exactly against the bot key
 name = "Human-Readable Name"  # Matched against the bot key ignoring ASCII case; also used in logs
-agent_type = "openclaw"       # One of: openclaw, openprx, webhook, custom, cli
-message_template = "..."      # Optional: message format for openclaw, openprx and custom
+agent_type = "openclaw"       # One of: openclaw, sylvode, webhook, custom, cli
+message_template = "..."      # Optional: message format for openclaw, sylvode and custom
 ```
 
 Then, depending on `agent_type`, you provide the type-specific configuration block:
 
 - `[agents.openclaw]` for openclaw agents
-- `[agents.openprx]` for openprx agents
+- `[agents.sylvode]` for sylvode agents
 - `[agents.webhook]` for webhook agents
 - `[agents.custom]` for custom agents
 - `[agents.cli]` for cli agents
@@ -38,7 +38,7 @@ An agent can also have an optional `[agents.route]` table; see [Route Constraint
 
 ## Message Templates {#message-templates}
 
-`message_template` is used by the `openclaw`, `openprx` and `custom` agents. The `webhook` agent forwards the payload itself and ignores it; the `cli` agent uses `prompt_template` instead (see [Executor Reference](executors.md#cli)).
+`message_template` is used by the `openclaw`, `sylvode` and `custom` agents. The `webhook` agent forwards the payload itself and ignores it; the `cli` agent uses `prompt_template` instead (see [Executor Reference](executors.md#cli)).
 
 Placeholders are replaced with values from the payload. The first source that holds a non-empty value is used; the table lists the main source for a Sylvode webhook delivery first:
 

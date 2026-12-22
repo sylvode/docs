@@ -51,7 +51,7 @@ Fetch data from a REST API:
   "name": "http_request",
   "arguments": {
     "method": "GET",
-    "url": "https://api.github.com/repos/openprx/prx/releases/latest",
+    "url": "https://api.github.com/repos/sylvode/prx/releases/latest",
     "headers": {
       "Accept": "application/vnd.github+json",
       "Authorization": "Bearer ghp_xxxxxxxxxxxx"

@@ -74,13 +74,13 @@ El proveedor Copilot implementa el mismo flujo OAuth device-code usado por la ex
 1. **Solicitud de codigo de dispositivo**: PRX solicita un codigo de dispositivo a GitHub
 2. **Autorizacion del usuario**: Visitas `github.com/login/device` e ingresas el codigo
 3. **Intercambio de token**: El token OAuth de GitHub se intercambia por una clave API de Copilot de corta duracion
-4. **Cache automatico**: Los tokens se almacenan en `~/.config/openprx/copilot/` con permisos de archivo seguros (0600)
+4. **Cache automatico**: Los tokens se almacenan en `~/.config/prx/copilot/` con permisos de archivo seguros (0600)
 5. **Auto-renovacion**: Las claves API de Copilot expiradas se re-intercambian automaticamente sin re-autenticacion
 
 ### Almacenamiento seguro de tokens
 
 Los tokens se almacenan con seguridad estricta:
-- Directorio: `~/.config/openprx/copilot/` con permisos 0700
+- Directorio: `~/.config/prx/copilot/` con permisos 0700
 - Archivos: `access-token` y `api-key.json` con permisos 0600
 - En plataformas no Unix, se usa la creacion estandar de archivos
 

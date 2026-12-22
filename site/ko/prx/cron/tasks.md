@@ -16,7 +16,7 @@ PRX는 일상적인 유지보수를 처리하는 여러 내장 cron 작업을 �
 | `log-rotation` | 매일 0:00 | 오래된 로그 파일 순환 및 압축 |
 | `cache-cleanup` | 매시간 | 만료된 캐시 항목 제거 |
 | `metrics-export` | 5분마다 | 설정된 백엔드로 메트릭 내보내기 |
-| `signature-update` | 6시간마다 | 위협 시그니처 업데이트 (PRX-SD 통합이 활성화된 경우) |
+| `signature-update` | 6시간마다 | 위협 시그니처 업데이트 (SD 통합이 활성화된 경우) |
 
 ## 설정
 

@@ -18,7 +18,7 @@ PRX は API キー、トークン、認証情報などの機密データのセ�
 
 ## ストレージ
 
-シークレットは `~/.local/share/openprx/secrets.enc` の暗号化ファイルに保存されます。暗号化キーは以下から導出されます:
+シークレットは `~/.local/share/prx/secrets.enc` の暗号化ファイルに保存されます。暗号化キーは以下から導出されます:
 
 1. システムキーリング（利用可能な場合に推奨）
 2. マスターパスワード（インタラクティブプロンプト）
@@ -28,7 +28,7 @@ PRX は API キー、トークン、認証情報などの機密データのセ�
 
 ```toml
 [security.secrets]
-store_path = "~/.local/share/openprx/secrets.enc"
+store_path = "~/.local/share/prx/secrets.enc"
 key_derivation = "argon2id"
 auto_rotate_days = 90
 ```

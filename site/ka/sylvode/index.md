@@ -82,7 +82,7 @@ graph TB
 ## სწრაფი დაწყება
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -118,15 +118,15 @@ bash scripts/start.sh
 
 | რეპოზიტორია | აღწერა |
 |------------|-------------|
-| [sylvode](https://github.com/openprx/sylvode) | Sylvode-ს ძირითადი პლატფორმა (ეს პროექტი) |
-| [openpr-webhook](https://github.com/openprx/openpr-webhook) | [Sylvode Webhook](/ka/sylvode-webhook/), მიმღები, რომელიც Sylvode-ს webhook მიწოდებებს აგენტებზე ანაწილებს |
-| [prx](https://github.com/openprx/prx) | AI ასისტენტის ფრეიმვორკი |
-| [prx-memory](https://github.com/openprx/prx-memory) | ლოკალურზე ორიენტირებული MCP მეხსიერება კოდირების აგენტებისთვის |
+| [sylvode](https://github.com/sylvode/sylvode) | Sylvode-ს ძირითადი პლატფორმა (ეს პროექტი) |
+| [openpr-webhook](https://github.com/sylvode/sylvode) | [Sylvode Webhook](/ka/sylvode-webhook/), მიმღები, რომელიც Sylvode-ს webhook მიწოდებებს აგენტებზე ანაწილებს |
+| [prx](https://github.com/sylvode/prx) | AI ასისტენტის ფრეიმვორკი |
+| [memory](https://github.com/sylvode/memory) | ლოკალურზე ორიენტირებული MCP მეხსიერება კოდირების აგენტებისთვის |
 
 ## ინფორმაცია პროექტზე
 
 - **ლიცენზია:** MIT OR Apache-2.0
 - **ენა:** Rust (edition 2024)
-- **რეპოზიტორია:** [github.com/openprx/sylvode](https://github.com/openprx/sylvode)
+- **რეპოზიტორია:** [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
 - **Rust toolchain:** `rust-toolchain.toml`-ით დაფიქსირებულია 1.97.1-ზე
 - **Frontend:** SvelteKit, აწყობილი Bun-ით

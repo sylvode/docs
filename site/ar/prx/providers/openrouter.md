@@ -79,8 +79,8 @@ prx doctor models
 يوفّر OpenRouter واجهة Chat Completions API متوافقة مع OpenAI على `https://openrouter.ai/api/v1/chat/completions`. يرسل PRX الطلبات مع:
 
 - `Authorization: Bearer <key>` للمصادقة
-- `HTTP-Referer: https://github.com/theonlyhennygod/openprx` لتعريف التطبيق
-- `X-Title: OpenPRX` لإسناد اسم التطبيق
+- `HTTP-Referer: https://github.com/theonlyhennygod/prx` لتعريف التطبيق
+- `X-Title: PRX` لإسناد اسم التطبيق
 
 ### الاستدعاء الأصلي للأدوات
 

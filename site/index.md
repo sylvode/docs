@@ -1,6 +1,6 @@
 ---
 layout: page
-title: OpenPRX — Open Infrastructure for the AI Era
+title: Sylvode Docs — Infrastructure a Team Runs, Reads and Controls
 ---
 
 <script setup>

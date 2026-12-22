@@ -17,7 +17,7 @@ PRX tambien incluye herramientas relacionadas con vision (`screenshot`, `image`,
 [browser]
 enabled = true
 backend = "agent_browser"       # "agent_browser" | "rust_native" | "computer_use"
-allowed_domains = ["github.com", "docs.rs", "*.openprx.dev", "stackoverflow.com"]
+allowed_domains = ["github.com", "docs.rs", "*.sylvode.org", "stackoverflow.com"]
 session_name = "default"        # Sesion de navegador con nombre para estado persistente
 ```
 
@@ -34,7 +34,7 @@ session_name = "default"        # Sesion de navegador con nombre para estado per
 La lista `allowed_domains` controla a que dominios puede acceder el navegador. La coincidencia de dominios soporta:
 
 - **Coincidencia exacta**: `"github.com"` coincide solo con `github.com`
-- **Comodin de subdominio**: `"*.openprx.dev"` coincide con `docs.openprx.dev`, `api.openprx.dev`, etc.
+- **Comodin de subdominio**: `"*.sylvode.org"` coincide con `docs.sylvode.org`, `api.sylvode.org`, etc.
 - **Sin comodin**: Una lista vacia bloquea toda la navegacion del navegador
 
 ```toml
@@ -45,7 +45,7 @@ allowed_domains = [
   "docs.rs",
   "crates.io",
   "stackoverflow.com",
-  "*.openprx.dev"
+  "*.sylvode.org"
 ]
 ```
 
@@ -62,7 +62,7 @@ La herramienta principal `browser` soporta multiples acciones para flujos de tra
   "name": "browser",
   "arguments": {
     "action": "navigate",
-    "url": "https://github.com/openprx/prx"
+    "url": "https://github.com/sylvode/prx"
   }
 }
 ```

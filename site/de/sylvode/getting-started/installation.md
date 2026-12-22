@@ -27,7 +27,7 @@ Sylvode lässt sich mit Docker Compose über `scripts/start.sh`, mit Podman oder
 Klonen Sie das Repository und führen Sie das Startskript aus:
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -92,7 +92,7 @@ Unter rootless Podman warnt `scripts/start.sh`, wenn `./uploads` im Container ni
 ### Backend
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 cargo build --workspace --release
 ```

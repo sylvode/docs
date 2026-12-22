@@ -51,27 +51,27 @@ command = "/usr/local/bin/openclaw"
 channel = "signal"
 target = "+1234567890"
 
-# --- OpenPRX Agent (HTTP API mode) ---
+# --- Sylvode Agent (HTTP API mode) ---
 [[agents]]
-id = "openprx-signal"
-name = "OpenPRX Signal"
-agent_type = "openprx"
+id = "sylvode-signal"
+name = "Sylvode Signal"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
+[agents.sylvode]
 signal_api = "http://127.0.0.1:8686"
 account = "+1234567890"
 target = "+0987654321"
 
-# --- OpenPRX Agent (CLI mode) ---
+# --- Sylvode Agent (CLI mode) ---
 [[agents]]
-id = "openprx-cli"
-name = "OpenPRX CLI"
-agent_type = "openprx"
+id = "sylvode-cli"
+name = "Sylvode CLI"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
-command = "/usr/local/bin/openprx-send"  # A single executable, see the Executor Reference
+[agents.sylvode]
+command = "/usr/local/bin/sylvode-send"  # A single executable, see the Executor Reference
 channel = "signal"
 target = "+0987654321"
 
@@ -164,14 +164,14 @@ skip_callback_state = false               # Set true when the AI manages state v
 | `cli_enabled` | Boolean | `false` | `cli` エージェントタイプを有効化。無効の場合は `cli disabled by feature flag or safe mode` を返します |
 | `callback_enabled` | Boolean | `false` | `cli` エージェントの開始コールバックと結果コールバックを有効化 |
 
-その他のエージェントタイプ（`openclaw`、`openprx`、`webhook`、`custom`）はどのフラグによっても制限されません。
+その他のエージェントタイプ（`openclaw`、`sylvode`、`webhook`、`custom`）はどのフラグによっても制限されません。
 
 ### `[runtime]`
 
 | フィールド | タイプ | デフォルト | 説明 |
 |-------|------|---------|-------------|
 | `cli_max_concurrency` | Integer | `1` | トンネルが同時に実行する `cli` タスクの最大数（最低でも 1 が使われます）。`POST /webhook` 経由で届いたタスクはこの制限を受けません。 |
-| `http_timeout_secs` | Integer | `15` | アウトバウンド HTTP リクエスト（Webhook 転送、Signal API、コールバック）のタイムアウト。`openclaw`、`openprx`、`custom` エージェントのサブプロセスは、この値と 60 秒のうち大きい方でタイムアウトします。 |
+| `http_timeout_secs` | Integer | `15` | アウトバウンド HTTP リクエスト（Webhook 転送、Signal API、コールバック）のタイムアウト。`openclaw`、`sylvode`、`custom` エージェントのサブプロセスは、この値と 60 秒のうち大きい方でタイムアウトします。 |
 | `tunnel_reconnect_backoff_max_secs` | Integer | `60` | トンネル再接続バックオフの上限（`reconnect_secs` を下回ることはありません） |
 
 ### `[tunnel]`
@@ -211,7 +211,7 @@ Sylvode MCP サーバーは環境変数を読み取りません。API URL、ボ�
 - コールバックの送信（`callback_enabled` が `false` として扱われる）
 - WSS トンネル（`tunnel_enabled` が `false` として扱われる）
 
-その他のエージェントタイプ（`openclaw`、`openprx`、`webhook`、`custom`）は引き続き動作します。これにより、設定ファイルを編集せずにサービスを Webhook のみの動作に制限できます。
+その他のエージェントタイプ（`openclaw`、`sylvode`、`webhook`、`custom`）は引き続き動作します。これにより、設定ファイルを編集せずにサービスを Webhook のみの動作に制限できます。
 
 ```bash
 SYLVODE_WEBHOOK_SAFE_MODE=1 ./sylvode-webhook config.toml

@@ -33,7 +33,7 @@ description: PRX მიზეზობრივი ხის ძრავის 
 
 ## სწრაფი დაწყება
 
-დაამატეთ PRX კონფიგურაციის ფაილში (`~/.openprx/config.toml`):
+დაამატეთ PRX კონფიგურაციის ფაილში (`~/.prx/config.toml`):
 
 ```toml
 [causal_tree]

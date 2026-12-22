@@ -51,27 +51,27 @@ command = "/usr/local/bin/openclaw"
 channel = "signal"
 target = "+1234567890"
 
-# --- OpenPRX Agent (HTTP API mode) ---
+# --- Sylvode Agent (HTTP API mode) ---
 [[agents]]
-id = "openprx-signal"
-name = "OpenPRX Signal"
-agent_type = "openprx"
+id = "sylvode-signal"
+name = "Sylvode Signal"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
+[agents.sylvode]
 signal_api = "http://127.0.0.1:8686"
 account = "+1234567890"
 target = "+0987654321"
 
-# --- OpenPRX Agent (CLI mode) ---
+# --- Sylvode Agent (CLI mode) ---
 [[agents]]
-id = "openprx-cli"
-name = "OpenPRX CLI"
-agent_type = "openprx"
+id = "sylvode-cli"
+name = "Sylvode CLI"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
-command = "/usr/local/bin/openprx-send"  # A single executable, see the Executor Reference
+[agents.sylvode]
+command = "/usr/local/bin/sylvode-send"  # A single executable, see the Executor Reference
 channel = "signal"
 target = "+0987654321"
 
@@ -164,14 +164,14 @@ Tous les flags de fonctionnalité valent `false` par défaut : les chemins les p
 | `cli_enabled` | Booléen | `false` | Active le type d'agent `cli` ; sinon, celui-ci renvoie `cli disabled by feature flag or safe mode` |
 | `callback_enabled` | Booléen | `false` | Active les callbacks de démarrage et de résultat des agents `cli` |
 
-Les autres types d'agents (`openclaw`, `openprx`, `webhook`, `custom`) ne dépendent d'aucun flag.
+Les autres types d'agents (`openclaw`, `sylvode`, `webhook`, `custom`) ne dépendent d'aucun flag.
 
 ### `[runtime]`
 
 | Champ | Type | Défaut | Description |
 |-------|------|---------|-------------|
 | `cli_max_concurrency` | Entier | `1` | Nombre maximum de tâches `cli` que le tunnel exécute simultanément (au moins 1 est utilisé). Les tâches arrivant par `POST /webhook` ne sont pas limitées par ce paramètre. |
-| `http_timeout_secs` | Entier | `15` | Délai d'expiration des requêtes HTTP sortantes (transfert webhook, API Signal, callbacks). Les sous-processus des agents `openclaw`, `openprx` et `custom` expirent après cette valeur ou après 60 secondes, selon la plus grande des deux. |
+| `http_timeout_secs` | Entier | `15` | Délai d'expiration des requêtes HTTP sortantes (transfert webhook, API Signal, callbacks). Les sous-processus des agents `openclaw`, `sylvode` et `custom` expirent après cette valeur ou après 60 secondes, selon la plus grande des deux. |
 | `tunnel_reconnect_backoff_max_secs` | Entier | `60` | Limite supérieure du backoff de reconnexion du tunnel (jamais inférieure à `reconnect_secs`) |
 
 ### `[tunnel]`
@@ -211,7 +211,7 @@ Définir `SYLVODE_WEBHOOK_SAFE_MODE=1` désactive :
 - L'envoi des callbacks (`callback_enabled` traité comme `false`)
 - Le tunnel WSS (`tunnel_enabled` traité comme `false`)
 
-Les autres types d'agents (`openclaw`, `openprx`, `webhook`, `custom`) continuent de fonctionner. Le service est ainsi limité à un comportement purement webhook, sans modifier le fichier de configuration.
+Les autres types d'agents (`openclaw`, `sylvode`, `webhook`, `custom`) continuent de fonctionner. Le service est ainsi limité à un comportement purement webhook, sans modifier le fichier de configuration.
 
 ```bash
 SYLVODE_WEBHOOK_SAFE_MODE=1 ./sylvode-webhook config.toml

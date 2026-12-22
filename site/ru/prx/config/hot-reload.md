@@ -60,7 +60,7 @@ PRX использует трёхуровневый механизм для об
 
 ```bash
 # Если запущен как systemd-сервис
-sudo systemctl restart openprx
+sudo systemctl restart prx
 
 # Если запущен на переднем плане
 # Остановите через Ctrl+C, затем запустите снова

@@ -66,7 +66,7 @@ prx doctor
 ## დახმარების მიღება
 
 - იხილეთ [დიაგნოსტიკის](./diagnostics) გვერდი დეტალური დიაგნოსტიკის პროცედურებისთვის
-- გახსენით ხარვეზი GitHub-ზე: `https://github.com/openprx/prx/issues`
+- გახსენით ხარვეზი GitHub-ზე: `https://github.com/sylvode/prx/issues`
 - შეუერთდით კომუნიტის Discord-ს რეალურ დროში დახმარებისთვის
 
 ## დაკავშირებული გვერდები

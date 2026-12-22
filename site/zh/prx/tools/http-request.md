@@ -64,7 +64,7 @@ Authorization = "Bearer sk-xxxxxxxxxxxx"
   "tool": "http_request",
   "arguments": {
     "method": "GET",
-    "url": "https://api.github.com/repos/openprx/prx",
+    "url": "https://api.github.com/repos/sylvode/prx",
     "headers": {
       "Accept": "application/vnd.github.v3+json"
     }
@@ -106,7 +106,7 @@ Authorization = "Bearer sk-xxxxxxxxxxxx"
 用户: 查看 PRX 仓库的最新 release
 
 Agent:
-1. [调用 http_request: GET https://api.github.com/repos/openprx/prx/releases/latest]
+1. [调用 http_request: GET https://api.github.com/repos/sylvode/prx/releases/latest]
 2. 解析响应 JSON
 3. 最新版本是 v1.2.0，发布于 2024-01-10...
 ```
@@ -133,7 +133,7 @@ Agent:
     "content-type": "application/json",
     "x-ratelimit-remaining": "59"
   },
-  "body": "{\"name\": \"prx\", \"full_name\": \"openprx/prx\", ...}",
+  "body": "{\"name\": \"prx\", \"full_name\": \"sylvode/prx\", ...}",
   "elapsed_ms": 245
 }
 ```

@@ -36,7 +36,7 @@ max_recall_items = 20
 recall_relevance_threshold = 0.3
 
 [memory.sqlite]
-path = "~/.local/share/openprx/memory.db"
+path = "~/.local/share/prx/memory.db"
 
 [memory.postgres]
 url = "postgresql://user:pass@localhost/prx"

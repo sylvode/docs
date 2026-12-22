@@ -74,13 +74,13 @@ The Copilot provider implements the same OAuth device-code flow used by VS Code'
 1. **Device code request**: PRX requests a device code from GitHub
 2. **User authorization**: You visit `github.com/login/device` and enter the code
 3. **Token exchange**: The GitHub OAuth token is exchanged for a short-lived Copilot API key
-4. **Automatic caching**: Tokens are cached to `~/.config/openprx/copilot/` with secure file permissions (0600)
+4. **Automatic caching**: Tokens are cached to `~/.config/prx/copilot/` with secure file permissions (0600)
 5. **Auto-refresh**: Expired Copilot API keys are automatically re-exchanged without re-authentication
 
 ### Secure Token Storage
 
 Tokens are stored with strict security:
-- Directory: `~/.config/openprx/copilot/` with 0700 permissions
+- Directory: `~/.config/prx/copilot/` with 0700 permissions
 - Files: `access-token` and `api-key.json` with 0600 permissions
 - On non-Unix platforms, standard file creation is used
 

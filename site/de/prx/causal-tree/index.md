@@ -33,7 +33,7 @@ Snapshot → Expansion → Probe → Bewertung → Auswahl → Feedback
 
 ## Schnellstart
 
-Fugen Sie Ihrer PRX-Konfigurationsdatei (`~/.openprx/config.toml`) hinzu:
+Fugen Sie Ihrer PRX-Konfigurationsdatei (`~/.prx/config.toml`) hinzu:
 
 ```toml
 [causal_tree]

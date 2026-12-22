@@ -7,7 +7,7 @@
 | ტიპი | გამოყენების შემთხვევა | სჭირდება ფუნქციის ალამი |
 |------|----------|----------------------|
 | `openclaw` | შეტყობინებების გაგზავნა OpenClaw CLI-ით (მაგალითად Signal ან Telegram) | არა |
-| `openprx` | შეტყობინებების გაგზავნა OpenPRX Signal API დემონით ან CLI-ით | არა |
+| `sylvode` | შეტყობინებების გაგზავნა Sylvode Signal API დემონით ან CLI-ით | არა |
 | `webhook` | მოვლენების გადაგზავნა HTTP endpoint-ზე | არა |
 | `custom` | ბრძანების გაშვება, სადაც დამუშავებული შეტყობინება ბოლო არგუმენტია | არა |
 | `cli` | AI კოდირების აგენტების გაშვება (`codex`, `claude-code`, `opencode`) | დიახ (`cli_enabled`) |
@@ -20,14 +20,14 @@
 [[agents]]
 id = "unique-id"              # Matched exactly against the bot key
 name = "Human-Readable Name"  # Matched against the bot key ignoring ASCII case; also used in logs
-agent_type = "openclaw"       # One of: openclaw, openprx, webhook, custom, cli
-message_template = "..."      # Optional: message format for openclaw, openprx and custom
+agent_type = "openclaw"       # One of: openclaw, sylvode, webhook, custom, cli
+message_template = "..."      # Optional: message format for openclaw, sylvode and custom
 ```
 
 შემდეგ, `agent_type`-ის მიხედვით, მიუთითებთ ტიპისთვის სპეციფიკურ კონფიგურაციის ბლოკს:
 
 - `[agents.openclaw]` openclaw აგენტებისთვის
-- `[agents.openprx]` openprx აგენტებისთვის
+- `[agents.sylvode]` sylvode აგენტებისთვის
 - `[agents.webhook]` webhook აგენტებისთვის
 - `[agents.custom]` custom აგენტებისთვის
 - `[agents.cli]` cli აგენტებისთვის
@@ -38,7 +38,7 @@ message_template = "..."      # Optional: message format for openclaw, openprx a
 
 ## შეტყობინებების შაბლონები {#message-templates}
 
-`message_template`-ს იყენებენ `openclaw`, `openprx` და `custom` აგენტები. `webhook` აგენტი თავად მონაცემებს გადაგზავნის და მას უგულებელყოფს; `cli` აგენტი ნაცვლად ამისა `prompt_template`-ს იყენებს (იხილეთ [შემსრულებლების ცნობარი](executors.md#cli)).
+`message_template`-ს იყენებენ `openclaw`, `sylvode` და `custom` აგენტები. `webhook` აგენტი თავად მონაცემებს გადაგზავნის და მას უგულებელყოფს; `cli` აგენტი ნაცვლად ამისა `prompt_template`-ს იყენებს (იხილეთ [შემსრულებლების ცნობარი](executors.md#cli)).
 
 ჩანაცვლების ველები მონაცემებიდან აღებული მნიშვნელობებით იცვლება. გამოიყენება პირველი წყარო, რომელიც არაცარიელ მნიშვნელობას შეიცავს; ცხრილში Sylvode-ს webhook მიწოდების ძირითადი წყარო პირველადაა მოცემული:
 

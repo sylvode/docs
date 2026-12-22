@@ -108,10 +108,10 @@ graph TB
 
 ```bash
 # 一键安装（推荐）
-curl -fsSL https://get.openprx.dev | bash
+curl -fsSL https://get.sylvode.org | bash
 
 # 或通过 cargo 安装
-cargo install openprx
+cargo install prx
 
 # 验证
 prx --version
@@ -147,5 +147,5 @@ prx onboard
 - **语言**: Rust (2024 edition)
 - **代码量**: 177,000+ 行
 - **许可证**: MIT + Apache-2.0 双许可
-- **仓库**: [github.com/openprx/prx](https://github.com/openprx/prx)
-- **组织**: [OpenPRX](https://github.com/openprx)
+- **仓库**: [github.com/sylvode/prx](https://github.com/sylvode/prx)
+- **组织**: [PRX](https://github.com/sylvode)

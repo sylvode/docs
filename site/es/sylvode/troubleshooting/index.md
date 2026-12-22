@@ -181,6 +181,6 @@ La búsqueda usa coincidencia de subcadenas sin distinguir mayúsculas (`ILIKE`)
 
 Si tu problema no aparece aquí:
 
-1. Consulta las [incidencias de GitHub](https://github.com/openprx/sylvode/issues) para ver problemas conocidos.
+1. Consulta las [incidencias de GitHub](https://github.com/sylvode/sylvode/issues) para ver problemas conocidos.
 2. Revisa los logs de la API, el worker y el servidor MCP (`docker compose logs`).
 3. Abre una nueva incidencia con la salida del error, tu entorno y los pasos para reproducirlo.

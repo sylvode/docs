@@ -60,7 +60,7 @@ Para estos ajustes, debes reiniciar el demonio PRX:
 
 ```bash
 # Si se ejecuta como servicio systemd
-sudo systemctl restart openprx
+sudo systemctl restart prx
 
 # Si se ejecuta en primer plano
 # Detener con Ctrl+C, luego iniciar de nuevo

@@ -28,7 +28,7 @@ PRX-ის ინსტალაციამდე დარწმუნდი�
 დაწყების ყველაზე სწრაფი გზა. სკრიპტი ამოიცნობს თქვენს ოპერაციულ სისტემას და არქიტექტურას, ჩამოტვირთავს უახლესი რელიზის ბინარს და განათავსებს თქვენს `PATH`-ში.
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 სკრიპტი ნაგულისხმევად აინსტალირებს `prx`-ს `~/.local/bin/` დირექტორიაში. დარწმუნდით, რომ ეს დირექტორია თქვენს `PATH`-შია:
@@ -40,13 +40,13 @@ export PATH="$HOME/.local/bin:$PATH"
 კონკრეტული ვერსიის ინსტალაციისთვის:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash -s -- --version 0.3.0
+curl -fsSL https://sylvode.org/install.sh | bash -s -- --version 0.3.0
 ```
 
 მორგებულ დირექტორიაში ინსტალაციისთვის:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash -s -- --prefix /usr/local
+curl -fsSL https://sylvode.org/install.sh | bash -s -- --prefix /usr/local
 ```
 
 ## მეთოდი 2: Cargo ინსტალაცია
@@ -54,7 +54,7 @@ curl -fsSL https://openprx.dev/install.sh | bash -s -- --prefix /usr/local
 თუ Rust-ის ინსტრუმენტარიუმი დაინსტალირებული გაქვთ, შეგიძლიათ PRX-ის ინსტალაცია პირდაპირ crates.io-დან:
 
 ```bash
-cargo install openprx
+cargo install prx
 ```
 
 ეს აგებს რელიზის ბინარს ნაგულისხმევი ფუნქციებით და განათავსებს `~/.cargo/bin/prx`-ში.
@@ -62,7 +62,7 @@ cargo install openprx
 ყველა არასავალდებულო ფუნქციის ჩართვით ინსტალაციისთვის (Matrix E2EE, WhatsApp Web და ა.შ.):
 
 ```bash
-cargo install openprx --all-features
+cargo install prx --all-features
 ```
 
 ::: info ფუნქციების ფლაგები
@@ -81,7 +81,7 @@ PRX იყენებს Cargo-ს ფუნქციების ფლაგ�
 
 ```bash
 # კლონირება რეპოზიტორიიდან
-git clone https://github.com/openprx/prx.git
+git clone https://github.com/sylvode/prx.git
 cd prx
 
 # რელიზის ბინარის აგება
@@ -121,7 +121,7 @@ Debug აგებები მნიშვნელოვნად ნელი
 გაუშვით PRX კონტეინერის სახით ლოკალური ინსტალაციის გარეშე:
 
 ```bash
-docker pull ghcr.io/openprx/prx:latest
+docker pull ghcr.io/sylvode/prx:latest
 ```
 
 გაშვება მიმაგრებული კონფიგურაციის დირექტორიით:
@@ -129,9 +129,9 @@ docker pull ghcr.io/openprx/prx:latest
 ```bash
 docker run -d \
   --name prx \
-  -v ~/.config/openprx:/home/prx/.config/openprx \
+  -v ~/.config/prx:/home/prx/.config/prx \
   -p 3120:3120 \
-  ghcr.io/openprx/prx:latest \
+  ghcr.io/sylvode/prx:latest \
   daemon
 ```
 
@@ -141,13 +141,13 @@ docker run -d \
 # docker-compose.yml
 services:
   prx:
-    image: ghcr.io/openprx/prx:latest
+    image: ghcr.io/sylvode/prx:latest
     restart: unless-stopped
     ports:
       - "3120:3120"
     volumes:
-      - ./config:/home/prx/.config/openprx
-      - ./data:/home/prx/.local/share/openprx
+      - ./config:/home/prx/.config/prx
+      - ./data:/home/prx/.local/share/prx
     command: daemon
 ```
 
@@ -218,7 +218,7 @@ wsl --install -d Ubuntu
 შემდეგ WSL2-ის შიგნით:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 ::: warning
@@ -234,11 +234,11 @@ PRX-ის წასაშლელად:
 rm ~/.local/bin/prx
 
 # თუ დაინსტალირებულია Cargo-ით
-cargo uninstall openprx
+cargo uninstall prx
 
 # კონფიგურაციისა და მონაცემების წაშლა (არასავალდებულო)
-rm -rf ~/.config/openprx
-rm -rf ~/.local/share/openprx
+rm -rf ~/.config/prx
+rm -rf ~/.local/share/prx
 ```
 
 ## შემდეგი ნაბიჯები

@@ -1,11 +1,11 @@
 ---
 title: prx onboard — 安装引导向导
-description: 初始化 OpenPRX 工作区和配置，提供快速设置、交互式向导和渠道修复三种模式。
+description: 初始化 PRX 工作区和配置，提供快速设置、交互式向导和渠道修复三种模式。
 ---
 
 # prx onboard
 
-初始化 OpenPRX 工作区和配置。首次安装后运行此命令完成基础设置。提供三种模式：
+初始化 PRX 工作区和配置。首次安装后运行此命令完成基础设置。提供三种模式：
 
 - **快速设置**（默认） — 传入 API Key 等参数，自动生成配置文件
 - **交互式向导** (`--interactive`) — 逐步引导完成全部配置
@@ -73,15 +73,15 @@ prx onboard --channels-only
 
 ## 自动启动渠道
 
-设置环境变量 `OPENPRX_AUTOSTART_CHANNELS=1` 后，onboard 完成时会自动启动所有已配置的渠道，无需再手动运行 `prx channel start`。
+设置环境变量 `PRX_AUTOSTART_CHANNELS=1` 后，onboard 完成时会自动启动所有已配置的渠道，无需再手动运行 `prx channel start`。
 
 ```bash
-OPENPRX_AUTOSTART_CHANNELS=1 prx onboard --api-key sk-xxxx
+PRX_AUTOSTART_CHANNELS=1 prx onboard --api-key sk-xxxx
 ```
 
 ## 配置文件位置
 
-onboard 完成后，配置文件默认写入 `~/.openprx/config.toml`。可通过全局选项 `--config-dir` 或环境变量 `OPENPRX_CONFIG_DIR` 修改。
+onboard 完成后，配置文件默认写入 `~/.prx/config.toml`。可通过全局选项 `--config-dir` 或环境变量 `PRX_CONFIG_DIR` 修改。
 
 ## 相关链接
 

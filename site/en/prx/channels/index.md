@@ -42,7 +42,7 @@ PRX supports 19 messaging channels spanning consumer platforms, enterprise tools
 
 ## Common Configuration Pattern
 
-All channels are configured under the `[channels]` section of `~/.config/openprx/openprx.toml`. Each channel has its own subsection with platform-specific settings.
+All channels are configured under the `[channels]` section of `~/.config/prx/prx.toml`. Each channel has its own subsection with platform-specific settings.
 
 ### Basic Structure
 
@@ -215,7 +215,7 @@ draft_update_interval_ms = 1000   # How often to update the draft (ms)
 
 PRX channels are based on the `Channel` trait. To connect a new channel:
 
-1. Add the channel configuration to your `openprx.toml`
+1. Add the channel configuration to your `prx.toml`
 2. Restart the daemon: `prx daemon`
 
 Alternatively, use the interactive channel wizard:

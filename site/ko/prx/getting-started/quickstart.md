@@ -12,7 +12,7 @@ description: 5분 만에 PRX를 실행합니다. 설치하고, LLM 프로바이�
 최신 릴리스를 설치합니다:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 설치를 확인합니다:
@@ -40,7 +40,7 @@ prx onboard
 3. **기본 모델 선택** -- 마법사가 프로바이더에서 사용 가능한 모델을 가져옵니다
 4. **메모리 백엔드 설정** -- Markdown (기본), SQLite 또는 PostgreSQL
 
-마법사가 완료되면 설정이 `~/.config/openprx/openprx.toml`에 저장됩니다.
+마법사가 완료되면 설정이 `~/.config/prx/prx.toml`에 저장됩니다.
 
 ::: info 빠른 설정
 프로바이더와 모델을 이미 알고 있다면 대화형 마법사를 건너뛸 수 있습니다:
@@ -101,7 +101,7 @@ prx chat --provider ollama --model llama3.2
 
 ## 5단계: 채널 연결
 
-PRX는 19개 메시징 채널을 지원합니다. 채널을 연결하려면 `~/.config/openprx/openprx.toml` 파일에 구성을 추가하세요.
+PRX는 19개 메시징 채널을 지원합니다. 채널을 연결하려면 `~/.config/prx/prx.toml` 파일에 구성을 추가하세요.
 
 예를 들어 Telegram 봇을 연결하려면:
 
@@ -149,10 +149,10 @@ prx status
 PRX Status
 
 Version:     0.3.0
-Workspace:   /home/user/.local/share/openprx
-Config:      /home/user/.config/openprx/openprx.toml
+Workspace:   /home/user/.local/share/prx
+Config:      /home/user/.config/prx/prx.toml
 Provider:    anthropic (claude-sonnet-4-20250514)
-Memory:      markdown (/home/user/.local/share/openprx/memory)
+Memory:      markdown (/home/user/.local/share/prx/memory)
 Channels:    telegram (connected), cli (active)
 Gateway:     http://127.0.0.1:3120
 Uptime:      2h 15m

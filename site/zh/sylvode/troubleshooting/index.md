@@ -181,6 +181,6 @@ API 请求失败了。在浏览器控制台（F12）中查看失败的 `/api` �
 
 如果你的问题未在此列出：
 
-1. 查看 [GitHub Issues](https://github.com/openprx/sylvode/issues) 了解已知问题。
+1. 查看 [GitHub Issues](https://github.com/sylvode/sylvode/issues) 了解已知问题。
 2. 查看 API、worker 和 MCP 服务器的日志（`docker compose logs`）。
 3. 提交新 Issue，附上错误输出、环境信息和复现步骤。

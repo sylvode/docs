@@ -260,197 +260,197 @@ const prxSidebar: DefaultTheme.SidebarItem[] = [
   },
 ]
 
-const prxSdSidebar: DefaultTheme.SidebarItem[] = [
+const sdSidebar: DefaultTheme.SidebarItem[] = [
   {
     text: '快速入门',
     collapsed: false,
     items: [
-      { text: '概述', link: '/zh/prx-sd/' },
-      { text: '安装', link: '/zh/prx-sd/getting-started/installation' },
-      { text: '快速开始', link: '/zh/prx-sd/getting-started/quickstart' },
+      { text: '概述', link: '/zh/sd/' },
+      { text: '安装', link: '/zh/sd/getting-started/installation' },
+      { text: '快速开始', link: '/zh/sd/getting-started/quickstart' },
     ],
   },
   {
     text: '扫描',
     collapsed: false,
     items: [
-      { text: '文件与目录扫描', link: '/zh/prx-sd/scanning/file-scan' },
-      { text: '进程内存扫描', link: '/zh/prx-sd/scanning/memory-scan' },
-      { text: 'Rootkit 检测', link: '/zh/prx-sd/scanning/rootkit' },
-      { text: 'USB 设备扫描', link: '/zh/prx-sd/scanning/usb-scan' },
+      { text: '文件与目录扫描', link: '/zh/sd/scanning/file-scan' },
+      { text: '进程内存扫描', link: '/zh/sd/scanning/memory-scan' },
+      { text: 'Rootkit 检测', link: '/zh/sd/scanning/rootkit' },
+      { text: 'USB 设备扫描', link: '/zh/sd/scanning/usb-scan' },
     ],
   },
   {
     text: '检测引擎',
     collapsed: true,
     items: [
-      { text: '概述', link: '/zh/prx-sd/detection/' },
-      { text: '哈希匹配', link: '/zh/prx-sd/detection/hash-matching' },
-      { text: 'YARA 规则', link: '/zh/prx-sd/detection/yara-rules' },
-      { text: '启发式分析', link: '/zh/prx-sd/detection/heuristics' },
-      { text: '支持的文件类型', link: '/zh/prx-sd/detection/file-types' },
+      { text: '概述', link: '/zh/sd/detection/' },
+      { text: '哈希匹配', link: '/zh/sd/detection/hash-matching' },
+      { text: 'YARA 规则', link: '/zh/sd/detection/yara-rules' },
+      { text: '启发式分析', link: '/zh/sd/detection/heuristics' },
+      { text: '支持的文件类型', link: '/zh/sd/detection/file-types' },
     ],
   },
   {
     text: '实时防护',
     collapsed: true,
     items: [
-      { text: '文件监控', link: '/zh/prx-sd/realtime/monitor' },
-      { text: '守护进程', link: '/zh/prx-sd/realtime/daemon' },
-      { text: '勒索软件防护', link: '/zh/prx-sd/realtime/ransomware' },
+      { text: '文件监控', link: '/zh/sd/realtime/monitor' },
+      { text: '守护进程', link: '/zh/sd/realtime/daemon' },
+      { text: '勒索软件防护', link: '/zh/sd/realtime/ransomware' },
     ],
   },
   {
     text: '威胁情报',
     collapsed: true,
     items: [
-      { text: '概述', link: '/zh/prx-sd/signatures/' },
-      { text: '更新签名库', link: '/zh/prx-sd/signatures/update' },
-      { text: '情报源', link: '/zh/prx-sd/signatures/sources' },
-      { text: '导入哈希', link: '/zh/prx-sd/signatures/import' },
-      { text: '自定义 YARA 规则', link: '/zh/prx-sd/signatures/custom-rules' },
+      { text: '概述', link: '/zh/sd/signatures/' },
+      { text: '更新签名库', link: '/zh/sd/signatures/update' },
+      { text: '情报源', link: '/zh/sd/signatures/sources' },
+      { text: '导入哈希', link: '/zh/sd/signatures/import' },
+      { text: '自定义 YARA 规则', link: '/zh/sd/signatures/custom-rules' },
     ],
   },
   {
     text: '隔离区',
     collapsed: true,
     items: [
-      { text: '隔离管理', link: '/zh/prx-sd/quarantine/' },
+      { text: '隔离管理', link: '/zh/sd/quarantine/' },
     ],
   },
   {
     text: '威胁响应',
     collapsed: true,
     items: [
-      { text: '自动修复', link: '/zh/prx-sd/remediation/' },
+      { text: '自动修复', link: '/zh/sd/remediation/' },
     ],
   },
   {
     text: '告警与调度',
     collapsed: true,
     items: [
-      { text: 'Webhook 告警', link: '/zh/prx-sd/alerts/webhook' },
-      { text: '邮件告警', link: '/zh/prx-sd/alerts/email' },
-      { text: '定时扫描', link: '/zh/prx-sd/alerts/schedule' },
+      { text: 'Webhook 告警', link: '/zh/sd/alerts/webhook' },
+      { text: '邮件告警', link: '/zh/sd/alerts/email' },
+      { text: '定时扫描', link: '/zh/sd/alerts/schedule' },
     ],
   },
   {
     text: '网络防护',
     collapsed: true,
     items: [
-      { text: '广告与恶意域名拦截', link: '/zh/prx-sd/network/adblock' },
-      { text: 'DNS 代理', link: '/zh/prx-sd/network/dns-proxy' },
+      { text: '广告与恶意域名拦截', link: '/zh/sd/network/adblock' },
+      { text: 'DNS 代理', link: '/zh/sd/network/dns-proxy' },
     ],
   },
   {
     text: '配置',
     collapsed: true,
     items: [
-      { text: '概述', link: '/zh/prx-sd/configuration/' },
-      { text: '完整参考', link: '/zh/prx-sd/configuration/reference' },
+      { text: '概述', link: '/zh/sd/configuration/' },
+      { text: '完整参考', link: '/zh/sd/configuration/reference' },
     ],
   },
   {
     text: 'CLI 命令参考',
     collapsed: true,
     items: [
-      { text: '命令总览', link: '/zh/prx-sd/cli/' },
+      { text: '命令总览', link: '/zh/sd/cli/' },
     ],
   },
   {
     text: '插件 (WASM)',
     collapsed: true,
     items: [
-      { text: '插件开发', link: '/zh/prx-sd/plugins/' },
+      { text: '插件开发', link: '/zh/sd/plugins/' },
     ],
   },
   {
     text: '桌面应用',
     collapsed: true,
     items: [
-      { text: 'Tauri GUI', link: '/zh/prx-sd/gui/' },
+      { text: 'Tauri GUI', link: '/zh/sd/gui/' },
     ],
   },
   {
     text: '故障排除',
     collapsed: true,
     items: [
-      { text: '常见问题', link: '/zh/prx-sd/troubleshooting/' },
+      { text: '常见问题', link: '/zh/sd/troubleshooting/' },
     ],
   },
 ]
 
-const prxWafSidebar: DefaultTheme.SidebarItem[] = [
+const wafSidebar: DefaultTheme.SidebarItem[] = [
   {
     text: '快速入门',
     collapsed: false,
     items: [
-      { text: '概述', link: '/zh/prx-waf/' },
-      { text: '安装', link: '/zh/prx-waf/getting-started/installation' },
-      { text: '快速开始', link: '/zh/prx-waf/getting-started/quickstart' },
+      { text: '概述', link: '/zh/waf/' },
+      { text: '安装', link: '/zh/waf/getting-started/installation' },
+      { text: '快速开始', link: '/zh/waf/getting-started/quickstart' },
     ],
   },
   {
     text: '规则引擎',
     collapsed: false,
     items: [
-      { text: '概述', link: '/zh/prx-waf/rules/' },
-      { text: 'YAML 语法', link: '/zh/prx-waf/rules/yaml-syntax' },
-      { text: '内置规则', link: '/zh/prx-waf/rules/builtin-rules' },
-      { text: '自定义规则', link: '/zh/prx-waf/rules/custom-rules' },
+      { text: '概述', link: '/zh/waf/rules/' },
+      { text: 'YAML 语法', link: '/zh/waf/rules/yaml-syntax' },
+      { text: '内置规则', link: '/zh/waf/rules/builtin-rules' },
+      { text: '自定义规则', link: '/zh/waf/rules/custom-rules' },
     ],
   },
   {
     text: '网关',
     collapsed: true,
     items: [
-      { text: '概述', link: '/zh/prx-waf/gateway/' },
-      { text: '反向代理', link: '/zh/prx-waf/gateway/reverse-proxy' },
-      { text: 'SSL / TLS', link: '/zh/prx-waf/gateway/ssl-tls' },
+      { text: '概述', link: '/zh/waf/gateway/' },
+      { text: '反向代理', link: '/zh/waf/gateway/reverse-proxy' },
+      { text: 'SSL / TLS', link: '/zh/waf/gateway/ssl-tls' },
     ],
   },
   {
     text: '集群',
     collapsed: true,
     items: [
-      { text: '概述', link: '/zh/prx-waf/cluster/' },
-      { text: '部署', link: '/zh/prx-waf/cluster/deployment' },
+      { text: '概述', link: '/zh/waf/cluster/' },
+      { text: '部署', link: '/zh/waf/cluster/deployment' },
     ],
   },
   {
     text: 'CrowdSec',
     collapsed: true,
     items: [
-      { text: '集成', link: '/zh/prx-waf/crowdsec/' },
+      { text: '集成', link: '/zh/waf/crowdsec/' },
     ],
   },
   {
     text: '管理界面',
     collapsed: true,
     items: [
-      { text: '仪表盘', link: '/zh/prx-waf/admin-ui/' },
+      { text: '仪表盘', link: '/zh/waf/admin-ui/' },
     ],
   },
   {
     text: '配置',
     collapsed: true,
     items: [
-      { text: '概述', link: '/zh/prx-waf/configuration/' },
-      { text: '完整参考', link: '/zh/prx-waf/configuration/reference' },
+      { text: '概述', link: '/zh/waf/configuration/' },
+      { text: '完整参考', link: '/zh/waf/configuration/reference' },
     ],
   },
   {
     text: 'CLI 命令参考',
     collapsed: true,
     items: [
-      { text: '命令总览', link: '/zh/prx-waf/cli/' },
+      { text: '命令总览', link: '/zh/waf/cli/' },
     ],
   },
   {
     text: '故障排除',
     collapsed: true,
     items: [
-      { text: '常见问题', link: '/zh/prx-waf/troubleshooting/' },
+      { text: '常见问题', link: '/zh/waf/troubleshooting/' },
     ],
   },
 ]
@@ -583,223 +583,210 @@ const sylvodeWebhookSidebar: DefaultTheme.SidebarItem[] = [
   },
 ]
 
-const prxMemorySidebar: DefaultTheme.SidebarItem[] = [
+const memorySidebar: DefaultTheme.SidebarItem[] = [
   {
     text: '快速入门',
     collapsed: false,
     items: [
-      { text: '概述', link: '/zh/prx-memory/' },
-      { text: '安装', link: '/zh/prx-memory/getting-started/installation' },
-      { text: '快速开始', link: '/zh/prx-memory/getting-started/quickstart' },
+      { text: '概述', link: '/zh/memory/' },
+      { text: '安装', link: '/zh/memory/getting-started/installation' },
+      { text: '快速开始', link: '/zh/memory/getting-started/quickstart' },
     ],
   },
   {
     text: '向量嵌入',
     collapsed: false,
     items: [
-      { text: '概述', link: '/zh/prx-memory/embedding/' },
-      { text: '模型', link: '/zh/prx-memory/embedding/models' },
-      { text: '批处理', link: '/zh/prx-memory/embedding/batch-processing' },
+      { text: '概述', link: '/zh/memory/embedding/' },
+      { text: '模型', link: '/zh/memory/embedding/models' },
+      { text: '批处理', link: '/zh/memory/embedding/batch-processing' },
     ],
   },
   {
     text: '重排序',
     collapsed: true,
     items: [
-      { text: '概述', link: '/zh/prx-memory/reranking/' },
-      { text: '模型', link: '/zh/prx-memory/reranking/models' },
+      { text: '概述', link: '/zh/memory/reranking/' },
+      { text: '模型', link: '/zh/memory/reranking/models' },
     ],
   },
   {
     text: '存储',
     collapsed: true,
     items: [
-      { text: '概述', link: '/zh/prx-memory/storage/' },
-      { text: 'SQLite', link: '/zh/prx-memory/storage/sqlite' },
-      { text: '向量搜索', link: '/zh/prx-memory/storage/vector-search' },
+      { text: '概述', link: '/zh/memory/storage/' },
+      { text: 'SQLite', link: '/zh/memory/storage/sqlite' },
+      { text: '向量搜索', link: '/zh/memory/storage/vector-search' },
     ],
   },
   {
     text: 'MCP 协议',
     collapsed: true,
     items: [
-      { text: '集成', link: '/zh/prx-memory/mcp/' },
+      { text: '集成', link: '/zh/memory/mcp/' },
     ],
   },
   {
     text: 'API 参考',
     collapsed: true,
     items: [
-      { text: 'Rust API', link: '/zh/prx-memory/api/' },
+      { text: 'Rust API', link: '/zh/memory/api/' },
     ],
   },
   {
     text: '配置',
     collapsed: true,
     items: [
-      { text: '参考', link: '/zh/prx-memory/configuration/' },
+      { text: '参考', link: '/zh/memory/configuration/' },
     ],
   },
   {
     text: '故障排除',
     collapsed: true,
     items: [
-      { text: '常见问题', link: '/zh/prx-memory/troubleshooting/' },
+      { text: '常见问题', link: '/zh/memory/troubleshooting/' },
     ],
   },
 ]
 
-const prxEmailSidebar: DefaultTheme.SidebarItem[] = [
+const emailSidebar: DefaultTheme.SidebarItem[] = [
   {
     text: '快速入门',
     collapsed: false,
     items: [
-      { text: '概述', link: '/zh/prx-email/' },
-      { text: '安装', link: '/zh/prx-email/getting-started/installation' },
-      { text: '快速开始', link: '/zh/prx-email/getting-started/quickstart' },
+      { text: '概述', link: '/zh/email/' },
+      { text: '安装', link: '/zh/email/getting-started/installation' },
+      { text: '快速开始', link: '/zh/email/getting-started/quickstart' },
     ],
   },
   {
     text: '邮箱账户',
     collapsed: false,
     items: [
-      { text: '概述', link: '/zh/prx-email/accounts/' },
-      { text: 'IMAP', link: '/zh/prx-email/accounts/imap' },
-      { text: 'SMTP', link: '/zh/prx-email/accounts/smtp' },
-      { text: 'OAuth', link: '/zh/prx-email/accounts/oauth' },
+      { text: '概述', link: '/zh/email/accounts/' },
+      { text: 'IMAP', link: '/zh/email/accounts/imap' },
+      { text: 'SMTP', link: '/zh/email/accounts/smtp' },
+      { text: 'OAuth', link: '/zh/email/accounts/oauth' },
     ],
   },
   {
     text: '存储',
     collapsed: true,
     items: [
-      { text: 'SQLite', link: '/zh/prx-email/storage/' },
+      { text: 'SQLite', link: '/zh/email/storage/' },
     ],
   },
   {
     text: '插件',
     collapsed: true,
     items: [
-      { text: 'WASM 插件', link: '/zh/prx-email/plugins/' },
+      { text: 'WASM 插件', link: '/zh/email/plugins/' },
     ],
   },
   {
     text: '配置',
     collapsed: true,
     items: [
-      { text: '参考', link: '/zh/prx-email/configuration/' },
+      { text: '参考', link: '/zh/email/configuration/' },
     ],
   },
   {
     text: '故障排除',
     collapsed: true,
     items: [
-      { text: '常见问题', link: '/zh/prx-email/troubleshooting/' },
+      { text: '常见问题', link: '/zh/email/troubleshooting/' },
     ],
   },
 ]
 
-const fenfaSidebar: DefaultTheme.SidebarItem[] = [
+const distSidebar: DefaultTheme.SidebarItem[] = [
   {
     text: '快速入门',
     collapsed: false,
     items: [
-      { text: '概述', link: '/zh/fenfa/' },
-      { text: '安装', link: '/zh/fenfa/getting-started/installation' },
-      { text: '快速开始', link: '/zh/fenfa/getting-started/quickstart' },
+      { text: '概述', link: '/zh/dist/' },
+      { text: '安装', link: '/zh/dist/getting-started/installation' },
+      { text: '快速开始', link: '/zh/dist/getting-started/quickstart' },
     ],
   },
   {
     text: '产品管理',
     collapsed: false,
     items: [
-      { text: '概述', link: '/zh/fenfa/products/' },
-      { text: '变体', link: '/zh/fenfa/products/variants' },
-      { text: '版本发布', link: '/zh/fenfa/products/releases' },
+      { text: '概述', link: '/zh/dist/products/' },
+      { text: '变体', link: '/zh/dist/products/variants' },
+      { text: '版本发布', link: '/zh/dist/products/releases' },
     ],
   },
   {
     text: '应用分发',
     collapsed: false,
     items: [
-      { text: '概述', link: '/zh/fenfa/distribution/' },
-      { text: 'iOS', link: '/zh/fenfa/distribution/ios' },
-      { text: 'Android', link: '/zh/fenfa/distribution/android' },
-      { text: '桌面端', link: '/zh/fenfa/distribution/desktop' },
+      { text: '概述', link: '/zh/dist/distribution/' },
+      { text: 'iOS', link: '/zh/dist/distribution/ios' },
+      { text: 'Android', link: '/zh/dist/distribution/android' },
+      { text: '桌面端', link: '/zh/dist/distribution/desktop' },
     ],
   },
   {
     text: 'API',
     collapsed: true,
     items: [
-      { text: '概述', link: '/zh/fenfa/api/' },
-      { text: '上传 API', link: '/zh/fenfa/api/upload' },
-      { text: '管理 API', link: '/zh/fenfa/api/admin' },
+      { text: '概述', link: '/zh/dist/api/' },
+      { text: '上传 API', link: '/zh/dist/api/upload' },
+      { text: '管理 API', link: '/zh/dist/api/admin' },
     ],
   },
   {
     text: '部署',
     collapsed: true,
     items: [
-      { text: 'Docker', link: '/zh/fenfa/deployment/docker' },
-      { text: '生产环境', link: '/zh/fenfa/deployment/production' },
+      { text: 'Docker', link: '/zh/dist/deployment/docker' },
+      { text: '生产环境', link: '/zh/dist/deployment/production' },
     ],
   },
   {
     text: '配置',
     collapsed: true,
     items: [
-      { text: '参考', link: '/zh/fenfa/configuration/' },
+      { text: '参考', link: '/zh/dist/configuration/' },
     ],
   },
   {
     text: '故障排除',
     collapsed: true,
     items: [
-      { text: '常见问题', link: '/zh/fenfa/troubleshooting/' },
+      { text: '常见问题', link: '/zh/dist/troubleshooting/' },
+    ],
+  },
+]
+
+const tensvodeSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: 'Tensvode',
+    collapsed: false,
+    items: [
+      { text: 'Overview', link: '/zh/tensvode/' },
+      { text: '安装指南', link: '/zh/tensvode/installation' },
+      { text: 'CLI 与服务端', link: '/zh/tensvode/cli-and-server' },
     ],
   },
 ]
 
 const nav: DefaultTheme.NavItem[] = [
-  {
-    text: 'PRX',
-    items: [
-      { text: '快速入门', link: '/zh/prx/' },
-      { text: '消息渠道', link: '/zh/prx/channels/' },
-      { text: 'LLM 提供商', link: '/zh/prx/providers/' },
-      { text: '工具', link: '/zh/prx/tools/' },
-      { text: '配置', link: '/zh/prx/config/' },
-    ],
-  },
-  {
-    text: 'PRX-SD',
-    items: [
-      { text: '快速入门', link: '/zh/prx-sd/' },
-      { text: '扫描', link: '/zh/prx-sd/scanning/file-scan' },
-      { text: '检测引擎', link: '/zh/prx-sd/detection/' },
-      { text: '威胁情报', link: '/zh/prx-sd/signatures/' },
-      { text: '配置', link: '/zh/prx-sd/configuration/' },
-    ],
-  },
-  {
-    text: 'PRX-WAF',
-    items: [
-      { text: '快速入门', link: '/zh/prx-waf/' },
-      { text: '规则引擎', link: '/zh/prx-waf/rules/' },
-      { text: '网关', link: '/zh/prx-waf/gateway/' },
-      { text: '集群', link: '/zh/prx-waf/cluster/' },
-      { text: '配置', link: '/zh/prx-waf/configuration/' },
-    ],
-  },
+  { text: 'Sylvode', link: '/zh/sylvode/' },
+  { text: 'PRX', link: '/zh/prx/' },
+  { text: 'WAF', link: '/zh/waf/' },
+  { text: 'SD', link: '/zh/sd/' },
+  { text: 'Tensvode', link: '/zh/tensvode/' },
+  { text: 'Dist', link: '/zh/dist/' },
   {
     text: '更多',
     items: [
-      { text: 'Sylvode', link: '/zh/sylvode/' },
-      { text: 'Sylvode Webhook', link: '/zh/sylvode-webhook/' },
-      { text: 'PRX-Memory', link: '/zh/prx-memory/' },
-      { text: 'PRX-Email', link: '/zh/prx-email/' },
-      { text: 'Fenfa', link: '/zh/fenfa/' },
+      { text: 'Memory', link: '/zh/memory/' },
+      { text: 'Email', link: '/zh/email/' },
+      { text: 'Sylvode Runner', link: '/zh/sylvode-webhook/' },
+      { text: 'sylvode.org', link: 'https://sylvode.org/zh/' },
     ],
   },
 ]
@@ -809,16 +796,17 @@ export const zhConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
     nav,
     sidebar: {
       '/zh/prx/': prxSidebar,
-      '/zh/prx-sd/': prxSdSidebar,
-      '/zh/prx-waf/': prxWafSidebar,
+      '/zh/sd/': sdSidebar,
+      '/zh/waf/': wafSidebar,
       '/zh/sylvode/': sylvodeSidebar,
       '/zh/sylvode-webhook/': sylvodeWebhookSidebar,
-      '/zh/prx-memory/': prxMemorySidebar,
-      '/zh/prx-email/': prxEmailSidebar,
-      '/zh/fenfa/': fenfaSidebar,
+      '/zh/memory/': memorySidebar,
+      '/zh/email/': emailSidebar,
+      '/zh/tensvode/': tensvodeSidebar,
+      '/zh/dist/': distSidebar,
     },
     editLink: {
-      pattern: 'https://github.com/openprx/docs/edit/main/site/:path',
+      pattern: 'https://github.com/sylvode/docs/edit/main/site/:path',
       text: '在 GitHub 上编辑此页',
     },
     lastUpdated: {

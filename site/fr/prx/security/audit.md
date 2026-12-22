@@ -72,7 +72,7 @@ min_severity = "info"           # minimum severity to log: "info", "warning", "c
 
 [security.audit.file]
 enabled = true
-path = "~/.local/share/openprx/audit.log"
+path = "~/.local/share/prx/audit.log"
 format = "jsonl"                # "jsonl" or "csv"
 max_size_mb = 100               # rotate when file exceeds this size
 max_files = 10                  # keep up to 10 rotated files
@@ -81,7 +81,7 @@ compress_rotated = true         # gzip rotated files
 [security.audit.database]
 enabled = false
 backend = "sqlite"              # "sqlite" or "postgres"
-path = "~/.local/share/openprx/audit.db"
+path = "~/.local/share/prx/audit.db"
 retention_days = 90             # auto-delete events older than 90 days
 ```
 
@@ -92,7 +92,7 @@ retention_days = 90             # auto-delete events older than 90 days
 | `enabled` | `bool` | `true` | Enable or disable journalisation d'audit globally |
 | `min_severity` | `String` | `"info"` | Minimum severity level to record |
 | `file.enabled` | `bool` | `true` | Write audit events vers un log file |
-| `file.path` | `String` | `"~/.local/share/openprx/audit.log"` | Path vers le journal d'audit file |
+| `file.path` | `String` | `"~/.local/share/prx/audit.log"` | Path vers le journal d'audit file |
 | `file.format` | `String` | `"jsonl"` | Log format: `"jsonl"` (one JSON object per line) or `"csv"` |
 | `file.max_size_mb` | `u64` | `100` | Maximum file size before rotation (MB) |
 | `file.max_files` | `u32` | `10` | Number of rotated files to retain |

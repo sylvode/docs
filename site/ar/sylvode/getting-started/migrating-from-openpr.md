@@ -39,7 +39,7 @@ description: كان اسم Sylvode سابقًا OpenPR. تسرد هذه الصف
 | `OPENPR_BIND_HOST`، `OPENPR_API_PORT`، `OPENPR_FRONTEND_PORT`، `MCP_SERVER_PORT`، `OPENPR_RUNTIME_BASE`، `OPENPR_FRONTEND_DOCKERFILE`، `OPENPR_WEBHOOK_PORT`، `OPENPR_WEBHOOK_IMAGE`، `OPENPR_WEBHOOK_CONFIG` (متغيرات compose) | `SYLVODE_BIND_HOST`، `SYLVODE_API_PORT`، `SYLVODE_FRONTEND_PORT`، `SYLVODE_MCP_PORT`، `SYLVODE_RUNTIME_BASE`، `SYLVODE_FRONTEND_DOCKERFILE`، `SYLVODE_WEBHOOK_PORT`، `SYLVODE_WEBHOOK_IMAGE`، `SYLVODE_WEBHOOK_CONFIG` |
 | معرّفات URI لموارد MCP بالصيغة `openpr://` | `sylvode://` |
 | أرشيفات الإصدارات `openpr-<target>` | `sylvode-<target>` (يحتوي الأرشيف `openpr-<target>` على الملفات التنفيذية نفسها) |
-| المستودع `https://github.com/openprx/openpr` | `https://github.com/openprx/sylvode`؛ يعيد GitHub توجيه العنوان القديم لعمليات الاستنساخ والجلب وروابط الويب، لذا تظل النسخ المستنسخة الحالية تعمل. شغّل `git remote set-url origin https://github.com/openprx/sylvode.git` لتوجيه النسخة المستنسخة إلى العنوان الجديد |
+| المستودع `https://github.com/sylvode/openpr` | `https://github.com/sylvode/sylvode`؛ يعيد GitHub توجيه العنوان القديم لعمليات الاستنساخ والجلب وروابط الويب، لذا تظل النسخ المستنسخة الحالية تعمل. شغّل `git remote set-url origin https://github.com/sylvode/sylvode.git` لتوجيه النسخة المستنسخة إلى العنوان الجديد |
 
 لا يقرأ متغيرات compose أعلاه إلا `docker compose` و`scripts/start.sh`: لا تقرأ `api` و`worker` و`mcp-server` أي متغيرات بيئة على الإطلاق، وتأخذ كل إعداد من ملف إعدادات TOML. الإعدادات التطبيقية التي كانت الإصدارات الأقدم تأخذها من متغيرات البيئة، مثل عنوان URL لقاعدة البيانات وسر JWT وعنوان API الخاص بخادم MCP ورمز البوت ومساحة العمل، أصبحت الآن مفاتيح في ذلك الملف؛ راجع [مرجع الإعدادات](../configuration/).
 
@@ -51,7 +51,7 @@ description: كان اسم Sylvode سابقًا OpenPR. تسرد هذه الصف
 |---|---|
 | اسم العرض OpenPR Webhook | Sylvode Webhook |
 | الملف التنفيذي `openpr-webhook` | `sylvode-webhook` |
-| الصورة `ghcr.io/openprx/openpr-webhook` | `ghcr.io/openprx/sylvode-webhook` (البصمة نفسها) |
+| الصورة `ghcr.io/sylvode/openpr-webhook` | `ghcr.io/sylvode/sylvode-webhook` (البصمة نفسها) |
 | الأرشيف `openpr-webhook-<platform>.tar.gz` | `sylvode-webhook-<platform>.tar.gz` |
 | ترويسة التوقيع الواردة `X-OpenPR-Signature` | `X-Sylvode-Signature` (أو `X-Webhook-Signature`) |
 | متغير البيئة `OPENPR_WEBHOOK_SAFE_MODE` | `SYLVODE_WEBHOOK_SAFE_MODE` |
@@ -80,7 +80,7 @@ description: كان اسم Sylvode سابقًا OpenPR. تسرد هذه الصف
 - تسميات خدمات compose `api` و`worker` و`mcp-server` و`frontend`، واسم شبكة compose `openpr-network`
 - الملف التنفيذي للخدمة `mcp-server serve`
 - `OPENPR_TEST_DATABASE_URL`، وهو متغير للتطوير وCI
-- مستودع webhook `https://github.com/openprx/openpr-webhook`
+- مستودع webhook `https://github.com/sylvode/sylvode`
 
 ## قواعد التعارض
 

@@ -28,7 +28,7 @@ PRX поставляется в виде единого статически с�
 Самый быстрый способ начать. Скрипт определяет вашу ОС и архитектуру, загружает последний релизный бинарник и размещает его в вашем `PATH`.
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 По умолчанию скрипт устанавливает `prx` в `~/.local/bin/`. Убедитесь, что этот каталог включён в ваш `PATH`:
@@ -40,13 +40,13 @@ export PATH="$HOME/.local/bin:$PATH"
 Установка конкретной версии:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash -s -- --version 0.3.0
+curl -fsSL https://sylvode.org/install.sh | bash -s -- --version 0.3.0
 ```
 
 Установка в пользовательский каталог:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash -s -- --prefix /usr/local
+curl -fsSL https://sylvode.org/install.sh | bash -s -- --prefix /usr/local
 ```
 
 ## Способ 2: Установка через Cargo
@@ -54,7 +54,7 @@ curl -fsSL https://openprx.dev/install.sh | bash -s -- --prefix /usr/local
 Если у вас установлен набор инструментов Rust, вы можете установить PRX напрямую из crates.io:
 
 ```bash
-cargo install openprx
+cargo install prx
 ```
 
 Это собирает релизный бинарник с параметрами по умолчанию и размещает его в `~/.cargo/bin/prx`.
@@ -62,7 +62,7 @@ cargo install openprx
 Установка со всеми дополнительными возможностями (шифрование Matrix E2EE, WhatsApp Web и т.д.):
 
 ```bash
-cargo install openprx --all-features
+cargo install prx --all-features
 ```
 
 ::: info Флаги функций
@@ -81,7 +81,7 @@ PRX использует флаги функций Cargo для дополнит
 
 ```bash
 # Клонирование репозитория
-git clone https://github.com/openprx/prx.git
+git clone https://github.com/sylvode/prx.git
 cd prx
 
 # Сборка релизного бинарника
@@ -121,7 +121,7 @@ cargo build
 Запуск PRX в контейнере без локальной установки:
 
 ```bash
-docker pull ghcr.io/openprx/prx:latest
+docker pull ghcr.io/sylvode/prx:latest
 ```
 
 Запуск с подключённым каталогом конфигурации:
@@ -129,9 +129,9 @@ docker pull ghcr.io/openprx/prx:latest
 ```bash
 docker run -d \
   --name prx \
-  -v ~/.config/openprx:/home/prx/.config/openprx \
+  -v ~/.config/prx:/home/prx/.config/prx \
   -p 3120:3120 \
-  ghcr.io/openprx/prx:latest \
+  ghcr.io/sylvode/prx:latest \
   daemon
 ```
 
@@ -141,13 +141,13 @@ docker run -d \
 # docker-compose.yml
 services:
   prx:
-    image: ghcr.io/openprx/prx:latest
+    image: ghcr.io/sylvode/prx:latest
     restart: unless-stopped
     ports:
       - "3120:3120"
     volumes:
-      - ./config:/home/prx/.config/openprx
-      - ./data:/home/prx/.local/share/openprx
+      - ./config:/home/prx/.config/prx
+      - ./data:/home/prx/.local/share/prx
     command: daemon
 ```
 
@@ -218,7 +218,7 @@ wsl --install -d Ubuntu
 Затем внутри WSL2:
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 ::: warning
@@ -234,11 +234,11 @@ curl -fsSL https://openprx.dev/install.sh | bash
 rm ~/.local/bin/prx
 
 # Если установлен через Cargo
-cargo uninstall openprx
+cargo uninstall prx
 
 # Удаление конфигурации и данных (необязательно)
-rm -rf ~/.config/openprx
-rm -rf ~/.local/share/openprx
+rm -rf ~/.config/prx
+rm -rf ~/.local/share/prx
 ```
 
 ## Следующие шаги

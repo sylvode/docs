@@ -1,6 +1,6 @@
 # Sylvode Webhook
 
-Sylvode Webhook は [Sylvode](https://github.com/openprx/sylvode) 向けの Webhook レシーバー兼エージェントディスパッチャーです。Sylvode のデプロイから Webhook 配信を受け取り、ボット宛てのものだけを残して、それぞれを設定済みのエージェント 1 つにルーティングして処理させます。
+Sylvode Webhook は [Sylvode](https://github.com/sylvode/sylvode) 向けの Webhook レシーバー兼エージェントディスパッチャーです。Sylvode のデプロイから Webhook 配信を受け取り、ボット宛てのものだけを残して、それぞれを設定済みのエージェント 1 つにルーティングして処理させます。
 
 > Sylvode Webhook は Sylvode とともに名称が変わりました。旧来の実行ファイル名、イメージ名、署名ヘッダー名は 1.x 系列の間は引き続き動作します。詳しくは[移行ガイド](/ja/sylvode/getting-started/migrating-from-openpr)を参照してください。
 
@@ -29,7 +29,7 @@ Sylvode API
 +-------------------+
     |          |          |          |          |
     v          v          v          v          v
- openclaw   openprx    webhook    custom     cli agent
+ openclaw   sylvode    webhook    custom     cli agent
  (command)  (Signal    (HTTP      (command)  (codex /
             API or     forward)              claude-code /
             command)                         opencode)
@@ -39,7 +39,7 @@ Sylvode API
 
 - 受信 Webhook に対する **HMAC-SHA256 署名検証**。ローテーション用に複数のシークレットを設定できます
 - **ボットタスクフィルタリング** -- ボット宛てでないイベントは受領を返したうえで無視します
-- **5 種類のエージェントタイプ** -- `openclaw`、`openprx`、`webhook`、`custom`、`cli`
+- **5 種類のエージェントタイプ** -- `openclaw`、`sylvode`、`webhook`、`custom`、`cli`
 - **ルート制約** -- エージェントを、指定したボット名または ID、ボットのエージェントタイプ、プロジェクトタイプ、トリガー種別、イベント、フォームキーに限定できます
 - メッセージ系エージェント向けの、プレースホルダー付き**メッセージテンプレート**
 - **状態コールバック** -- CLI エージェントは、Sylvode MCP サーバーまたは通常の HTTP エンドポイントを通じて、タスクの開始と結果を Sylvode に報告し、イシューの状態を設定できます
@@ -53,7 +53,7 @@ Sylvode API
 | タイプ | 目的 | 仕組み |
 |------|---------|-----------|
 | `openclaw` | OpenClaw CLI を通じて通知を送信（Signal や Telegram など） | サブプロセス |
-| `openprx` | OpenPRX Signal API デーモンまたは CLI コマンドでメッセージを送信 | HTTP API / サブプロセス |
+| `sylvode` | Sylvode Signal API デーモンまたは CLI コマンドでメッセージを送信 | HTTP API / サブプロセス |
 | `webhook` | イベントペイロードを HTTP エンドポイントに転送（署名は任意） | HTTP POST |
 | `custom` | レンダリングしたメッセージを最後の引数としてコマンドを実行 | サブプロセス |
 | `cli` | イシューに対して AI コーディングエージェント（`codex`、`claude-code`、`opencode`）を実行 | サブプロセス（バックグラウンド） |
@@ -70,6 +70,6 @@ Sylvode API
 
 ## リポジトリ
 
-ソースコード：[github.com/openprx/openpr-webhook](https://github.com/openprx/openpr-webhook)
+ソースコード：[github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
 
 ライセンス：MIT OR Apache-2.0

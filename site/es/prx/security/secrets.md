@@ -18,7 +18,7 @@ El sistema de secretos:
 
 ## Almacenamiento
 
-Los secretos se almacenan en un archivo cifrado en `~/.local/share/openprx/secrets.enc`. La clave de cifrado se deriva de:
+Los secretos se almacenan en un archivo cifrado en `~/.local/share/prx/secrets.enc`. La clave de cifrado se deriva de:
 
 1. Llavero del sistema (preferido, cuando esta disponible)
 2. Contrasena maestra (prompt interactivo)
@@ -28,7 +28,7 @@ Los secretos se almacenan en un archivo cifrado en `~/.local/share/openprx/secre
 
 ```toml
 [security.secrets]
-store_path = "~/.local/share/openprx/secrets.enc"
+store_path = "~/.local/share/prx/secrets.enc"
 key_derivation = "argon2id"
 auto_rotate_days = 90
 ```

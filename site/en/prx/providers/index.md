@@ -26,7 +26,7 @@ PRX ships with 9 built-in providers, an OpenAI-compatible endpoint for third-par
 
 ## Quick Configuration
 
-Providers are configured in `~/.config/openprx/config.toml` (or `~/.openprx/config.toml`). At minimum, set the default provider and supply an API key:
+Providers are configured in `~/.config/prx/config.toml` (or `~/.prx/config.toml`). At minimum, set the default provider and supply an API key:
 
 ```toml
 # Select the default provider and model

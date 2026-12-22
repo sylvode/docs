@@ -1,11 +1,11 @@
 ---
 title: prx evolution — 自进化操作
-description: 管理 OpenPRX 三层自进化系统，包括状态查看、历史记录、配置检查和手动触发。
+description: 管理 PRX 三层自进化系统，包括状态查看、历史记录、配置检查和手动触发。
 ---
 
 # prx evolution
 
-自进化仪表盘和操作入口。OpenPRX 的三层自进化系统包括：
+自进化仪表盘和操作入口。PRX 的三层自进化系统包括：
 
 - **L1 记忆进化** — 自动整理、归纳和优化长期记忆
 - **L2 提示词进化** — 根据对话效果自动调优系统提示词
@@ -117,7 +117,7 @@ prx evolution config
 
 配置文件查找顺序：
 
-1. 环境变量 `OPENPRX_EVOLUTION_CONFIG` 指定的路径
+1. 环境变量 `PRX_EVOLUTION_CONFIG` 指定的路径
 2. `<workspace>/evolution_config.toml`
 3. `./evolution_config.toml`
 4. `./config/evolution_config.toml`

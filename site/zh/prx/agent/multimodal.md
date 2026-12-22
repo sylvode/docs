@@ -166,7 +166,7 @@ PRX 自动根据目标 Channel 的能力约束处理媒体：
 [agent.multimodal]
 enabled = true
 detect_method = "magic"
-cache_dir = "~/.cache/openprx/media"
+cache_dir = "~/.cache/prx/media"
 cache_ttl_hours = 24
 
 [agent.multimodal.image]

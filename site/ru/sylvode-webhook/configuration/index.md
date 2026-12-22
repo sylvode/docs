@@ -51,27 +51,27 @@ command = "/usr/local/bin/openclaw"
 channel = "signal"
 target = "+1234567890"
 
-# --- OpenPRX Agent (HTTP API mode) ---
+# --- Sylvode Agent (HTTP API mode) ---
 [[agents]]
-id = "openprx-signal"
-name = "OpenPRX Signal"
-agent_type = "openprx"
+id = "sylvode-signal"
+name = "Sylvode Signal"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
+[agents.sylvode]
 signal_api = "http://127.0.0.1:8686"
 account = "+1234567890"
 target = "+0987654321"
 
-# --- OpenPRX Agent (CLI mode) ---
+# --- Sylvode Agent (CLI mode) ---
 [[agents]]
-id = "openprx-cli"
-name = "OpenPRX CLI"
-agent_type = "openprx"
+id = "sylvode-cli"
+name = "Sylvode CLI"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
-command = "/usr/local/bin/openprx-send"  # A single executable, see the Executor Reference
+[agents.sylvode]
+command = "/usr/local/bin/sylvode-send"  # A single executable, see the Executor Reference
 channel = "signal"
 target = "+0987654321"
 
@@ -164,14 +164,14 @@ skip_callback_state = false               # Set true when the AI manages state v
 | `cli_enabled` | Boolean | `false` | Включить тип агента `cli`; иначе он возвращает `cli disabled by feature flag or safe mode` |
 | `callback_enabled` | Boolean | `false` | Включить обратные вызовы о начале и результате для агентов `cli` |
 
-Остальные типы агентов (`openclaw`, `openprx`, `webhook`, `custom`) не зависят ни от каких флагов.
+Остальные типы агентов (`openclaw`, `sylvode`, `webhook`, `custom`) не зависят ни от каких флагов.
 
 ### `[runtime]`
 
 | Поле | Тип | По умолчанию | Описание |
 |------|-----|--------------|----------|
 | `cli_max_concurrency` | Integer | `1` | Максимальное число задач `cli`, которые туннель выполняет одновременно (используется не менее 1). На задачи, поступающие через `POST /webhook`, это ограничение не распространяется. |
-| `http_timeout_secs` | Integer | `15` | Тайм-аут исходящих HTTP-запросов (пересылка webhook, Signal API, обратные вызовы). Подпроцессы агентов `openclaw`, `openprx` и `custom` прерываются по тайм-ауту через это значение или через 60 секунд — в зависимости от того, что больше. |
+| `http_timeout_secs` | Integer | `15` | Тайм-аут исходящих HTTP-запросов (пересылка webhook, Signal API, обратные вызовы). Подпроцессы агентов `openclaw`, `sylvode` и `custom` прерываются по тайм-ауту через это значение или через 60 секунд — в зависимости от того, что больше. |
 | `tunnel_reconnect_backoff_max_secs` | Integer | `60` | Верхний предел отсрочки переподключения туннеля (никогда не меньше `reconnect_secs`) |
 
 ### `[tunnel]`
@@ -211,7 +211,7 @@ MCP-сервер Sylvode не читает переменные окружени
 - Отправку обратных вызовов (`callback_enabled` считается равным `false`)
 - WSS-туннель (`tunnel_enabled` считается равным `false`)
 
-Остальные типы агентов (`openclaw`, `openprx`, `webhook`, `custom`) продолжают работать. Так сервис ограничивается только работой с webhook без редактирования файла конфигурации.
+Остальные типы агентов (`openclaw`, `sylvode`, `webhook`, `custom`) продолжают работать. Так сервис ограничивается только работой с webhook без редактирования файла конфигурации.
 
 ```bash
 SYLVODE_WEBHOOK_SAFE_MODE=1 ./sylvode-webhook config.toml

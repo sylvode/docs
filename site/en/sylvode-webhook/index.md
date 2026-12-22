@@ -1,6 +1,6 @@
 # Sylvode Webhook
 
-Sylvode Webhook is a webhook receiver and agent dispatcher for [Sylvode](https://github.com/openprx/sylvode). It receives webhook deliveries from a Sylvode deployment, keeps only the ones addressed to a bot, and routes each of them to one configured agent for processing.
+Sylvode Webhook is a webhook receiver and agent dispatcher for [Sylvode](https://github.com/sylvode/sylvode). It receives webhook deliveries from a Sylvode deployment, keeps only the ones addressed to a bot, and routes each of them to one configured agent for processing.
 
 > Sylvode Webhook was renamed together with Sylvode. The old executable, image and signature header names keep working throughout 1.x; see the [migration guide](/en/sylvode/getting-started/migrating-from-openpr).
 
@@ -29,7 +29,7 @@ Sylvode API
 +-------------------+
     |          |          |          |          |
     v          v          v          v          v
- openclaw   openprx    webhook    custom     cli agent
+ openclaw   sylvode    webhook    custom     cli agent
  (command)  (Signal    (HTTP      (command)  (codex /
             API or     forward)              claude-code /
             command)                         opencode)
@@ -39,7 +39,7 @@ Sylvode API
 
 - **HMAC-SHA256 signature verification** on incoming webhooks; several secrets can be configured for rotation
 - **Bot-task filtering** -- events not addressed to a bot are acknowledged and ignored
-- **5 agent types** -- `openclaw`, `openprx`, `webhook`, `custom`, `cli`
+- **5 agent types** -- `openclaw`, `sylvode`, `webhook`, `custom`, `cli`
 - **Route constraints** -- restrict an agent to given bot names or ids, bot agent types, project types, trigger kinds, events or form keys
 - **Message templates** with placeholders for the message-based agents
 - **State callbacks** -- CLI agents can report a task's start and outcome back to Sylvode and set the issue state, through the Sylvode MCP server or a plain HTTP endpoint
@@ -53,7 +53,7 @@ Sylvode API
 | Type | Purpose | Mechanism |
 |------|---------|-----------|
 | `openclaw` | Send notifications through the OpenClaw CLI (for example Signal or Telegram) | Subprocess |
-| `openprx` | Send messages through an OpenPRX Signal API daemon or a CLI command | HTTP API / subprocess |
+| `sylvode` | Send messages through an Sylvode Signal API daemon or a CLI command | HTTP API / subprocess |
 | `webhook` | Forward the event payload to an HTTP endpoint, optionally signed | HTTP POST |
 | `custom` | Run a command with the rendered message as its last argument | Subprocess |
 | `cli` | Run an AI coding agent (`codex`, `claude-code`, `opencode`) on the issue | Subprocess, in the background |
@@ -70,6 +70,6 @@ Sylvode API
 
 ## Repository
 
-Source code: [github.com/openprx/openpr-webhook](https://github.com/openprx/openpr-webhook)
+Source code: [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
 
 License: MIT OR Apache-2.0

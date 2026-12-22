@@ -18,7 +18,7 @@ PRX უზრუნველყოფს მგრძნობიარე მ�
 
 ## შენახვა
 
-საიდუმლოებები დაშიფრულ ფაილში ინახება `~/.local/share/openprx/secrets.enc` ბილიკზე. დაშიფვრის გასაღები მიიღება:
+საიდუმლოებები დაშიფრულ ფაილში ინახება `~/.local/share/prx/secrets.enc` ბილიკზე. დაშიფვრის გასაღები მიიღება:
 
 1. სისტემის გასაღებთა რგოლიდან (სასურველი, ხელმისაწვდომობისას)
 2. სამთავრო პაროლიდან (ინტერაქტიული მოთხოვნა)
@@ -28,7 +28,7 @@ PRX უზრუნველყოფს მგრძნობიარე მ�
 
 ```toml
 [security.secrets]
-store_path = "~/.local/share/openprx/secrets.enc"
+store_path = "~/.local/share/prx/secrets.enc"
 key_derivation = "argon2id"
 auto_rotate_days = 90
 ```

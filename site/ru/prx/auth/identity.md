@@ -62,7 +62,7 @@ max_workspaces = 100
 [identity.profiles]
 # Бэкенд хранения профилей пользователей: "memory" | "sqlite" | "postgres"
 backend = "sqlite"
-path = "~/.local/share/openprx/identities.db"
+path = "~/.local/share/prx/identities.db"
 ```
 
 ### Конфигурация рабочего пространства

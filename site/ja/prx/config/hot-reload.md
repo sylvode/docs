@@ -60,7 +60,7 @@ PRX はライブ設定更新に 3 層のメカニズムを使用しています�
 
 ```bash
 # systemd サービスとして実行している場合
-sudo systemctl restart openprx
+sudo systemctl restart prx
 
 # フォアグラウンドで実行している場合
 # Ctrl+C で停止し、再度起動

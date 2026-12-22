@@ -10,7 +10,7 @@ Sylvode поставляется с `docker-compose.yml`, который зап�
 ## Быстрый старт
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -154,7 +154,7 @@ docker compose --profile connectors up -d webhook
 webhook:
   profiles:
     - connectors
-  image: ${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/openprx/sylvode-webhook:latest}
+  image: ${SYLVODE_WEBHOOK_IMAGE:-ghcr.io/sylvode/sylvode-webhook:latest}
   volumes:
     - ${SYLVODE_WEBHOOK_CONFIG:-./config/sylvode-webhook.example.toml}:/etc/sylvode-webhook/config.toml:ro
   command: ["/app/sylvode-webhook", "/etc/sylvode-webhook/config.toml"]
@@ -165,9 +165,9 @@ webhook:
 
 `SYLVODE_WEBHOOK_IMAGE` и `SYLVODE_WEBHOOK_CONFIG` переопределяют образ и файл конфигурации; `scripts/start.sh` также переносит на них устаревшие `OPENPR_WEBHOOK_IMAGE` и `OPENPR_WEBHOOK_CONFIG` с предупреждением об устаревании.
 
-Имя образа `ghcr.io/openprx/sylvode-webhook` существует только начиная с первого выпуска Sylvode Webhook после 0.3.3. Каждый из этих выпусков публикует образ и под устаревшим именем образа с тем же дайджестом, а образ содержит и `/app/sylvode-webhook`, и устаревший исполняемый файл (см. [Установка](/ru/sylvode-webhook/getting-started/installation)). Пока этот выпуск не опубликован, запуск профиля со значениями по умолчанию завершается ошибкой загрузки образа. Чтобы запустить более ранний выпуск, задайте в `SYLVODE_WEBHOOK_IMAGE` зафиксированный тег устаревшего образа и переопределите `command` сервиса устаревшим исполняемым файлом, потому что образы до 0.3.3 включительно не содержат `/app/sylvode-webhook`; оба устаревших имени приведены в разделе [Миграция с OpenPR](../getting-started/migrating-from-openpr).
+Имя образа `ghcr.io/sylvode/sylvode-webhook` существует только начиная с первого выпуска Sylvode Webhook после 0.3.3. Каждый из этих выпусков публикует образ и под устаревшим именем образа с тем же дайджестом, а образ содержит и `/app/sylvode-webhook`, и устаревший исполняемый файл (см. [Установка](/ru/sylvode-webhook/getting-started/installation)). Пока этот выпуск не опубликован, запуск профиля со значениями по умолчанию завершается ошибкой загрузки образа. Чтобы запустить более ранний выпуск, задайте в `SYLVODE_WEBHOOK_IMAGE` зафиксированный тег устаревшего образа и переопределите `command` сервиса устаревшим исполняемым файлом, потому что образы до 0.3.3 включительно не содержат `/app/sylvode-webhook`; оба устаревших имени приведены в разделе [Миграция с OpenPR](../getting-started/migrating-from-openpr).
 
-Отредактируйте файл конфигурации до запуска сервиса. Его запись `security.webhook_secrets` содержит заглушку `replace_with_webhook_secret`, которую нужно заменить на `secret` подписки на вебхук, созданной в Sylvode. Sylvode Webhook отказывается запускаться с пустым секретом или с заглушками из собственных примеров, но эту заглушку не распознаёт: запущенный без изменений сервис принимает запросы, подписанные общеизвестным значением. Пример слушает `0.0.0.0:9090` с `security.allow_unsigned = false`, как требуется в контейнере; при `allow_unsigned = true` на этом адресе, который не является loopback, сервис отказывается запускаться, если не задано также `security.allow_unsigned_non_loopback = true`. Отклонённая конфигурация завершается с кодом 1, `restart: unless-stopped` перезапускает её снова и снова, а ошибку показывает `docker compose logs webhook`. Все отказы при запуске перечислены в разделе [Проверки при обновлении](https://github.com/openprx/openpr-webhook#upgrade-checks) вебхука.
+Отредактируйте файл конфигурации до запуска сервиса. Его запись `security.webhook_secrets` содержит заглушку `replace_with_webhook_secret`, которую нужно заменить на `secret` подписки на вебхук, созданной в Sylvode. Sylvode Webhook отказывается запускаться с пустым секретом или с заглушками из собственных примеров, но эту заглушку не распознаёт: запущенный без изменений сервис принимает запросы, подписанные общеизвестным значением. Пример слушает `0.0.0.0:9090` с `security.allow_unsigned = false`, как требуется в контейнере; при `allow_unsigned = true` на этом адресе, который не является loopback, сервис отказывается запускаться, если не задано также `security.allow_unsigned_non_loopback = true`. Отклонённая конфигурация завершается с кодом 1, `restart: unless-stopped` перезапускает её снова и снова, а ошибку показывает `docker compose logs webhook`. Все отказы при запуске перечислены в разделе [Проверки при обновлении](https://github.com/sylvode/sylvode#upgrade-checks) вебхука.
 
 ## Тома
 

@@ -55,14 +55,14 @@ description: "تسجيل القرارات أثناء دورات التطور ا�
 [self_evolution.decision_log]
 enabled = true
 storage = "file"                # "file" or "database"
-path = "~/.local/share/openprx/decisions/"
+path = "~/.local/share/prx/decisions/"
 format = "jsonl"                # "jsonl" or "json" (pretty-printed)
 retention_days = 180            # auto-delete entries older than 180 days
 max_entries = 10000             # maximum entries before rotation
 
 [self_evolution.decision_log.database]
 backend = "sqlite"
-path = "~/.local/share/openprx/decisions.db"
+path = "~/.local/share/prx/decisions.db"
 ```
 
 ## مرجع الإعداد
@@ -71,7 +71,7 @@ path = "~/.local/share/openprx/decisions.db"
 |-------|------|-----------|-------|
 | `enabled` | `bool` | `true` | تفعيل أو تعطيل تسجيل القرارات |
 | `storage` | `String` | `"file"` | واجهة التخزين الخلفية: `"file"` أو `"database"` |
-| `path` | `String` | `"~/.local/share/openprx/decisions/"` | الدليل الخاص بملفات السجل (وضع الملف) |
+| `path` | `String` | `"~/.local/share/prx/decisions/"` | الدليل الخاص بملفات السجل (وضع الملف) |
 | `format` | `String` | `"jsonl"` | تنسيق الملف: `"jsonl"` (مضغوط) أو `"json"` (مقروء بشريًا) |
 | `retention_days` | `u64` | `180` | حذف تلقائي للإدخالات الأقدم من N يومًا. 0 = الاحتفاظ دائمًا |
 | `max_entries` | `usize` | `10000` | أقصى عدد إدخالات لكل ملف قبل التدوير |

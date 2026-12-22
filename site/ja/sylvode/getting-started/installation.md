@@ -27,7 +27,7 @@ Sylvodeは、`scripts/start.sh` を使ったDocker Compose、Podman、または�
 リポジトリをクローンして起動スクリプトを実行します：
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 bash scripts/start.sh
 ```
@@ -92,7 +92,7 @@ rootless Podmanでは、コンテナ内で `./uploads` がuid 1000の所有に�
 ### バックエンド
 
 ```bash
-git clone https://github.com/openprx/sylvode.git
+git clone https://github.com/sylvode/sylvode.git
 cd sylvode
 cargo build --workspace --release
 ```

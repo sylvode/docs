@@ -37,9 +37,9 @@ target = "+1234567890"                 # Passed as --target
 
 ---
 
-## openprx
+## sylvode
 
-OpenPRX 메시징 인프라를 통해 메시지를 전송합니다. HTTP API(Signal 데몬)와 CLI 명령의 두 가지 모드를 지원합니다. `signal_api`가 설정되어 있으면 이를 사용하고 `command`는 무시합니다.
+Sylvode 메시징 인프라를 통해 메시지를 전송합니다. HTTP API(Signal 데몬)와 CLI 명령의 두 가지 모드를 지원합니다. `signal_api`가 설정되어 있으면 이를 사용하고 `command`는 무시합니다.
 
 **모드 1: Signal API**
 
@@ -47,12 +47,12 @@ Signal 데몬 HTTP API로 JSON POST를 전송합니다:
 
 ```toml
 [[agents]]
-id = "my-openprx"
-name = "OpenPRX Signal"
-agent_type = "openprx"
+id = "my-sylvode"
+name = "Sylvode Signal"
+agent_type = "sylvode"
 message_template = "[{project}] {event}: {key} {title}"
 
-[agents.openprx]
+[agents.sylvode]
 signal_api = "http://127.0.0.1:8686"  # Signal daemon HTTP API base URL
 account = "+1234567890"                 # Sender account, part of the URL path
 target = "+0987654321"                  # Recipient phone number or UUID
@@ -77,8 +77,8 @@ Content-Type: application/json
 `signal_api`가 설정되지 않은 경우에 사용됩니다. `openclaw`와 같은 타임아웃 규칙으로 `{command} --channel {channel} --target {target} --message {message}`를 실행합니다:
 
 ```toml
-[agents.openprx]
-command = "/usr/local/bin/openprx-send"
+[agents.sylvode]
+command = "/usr/local/bin/sylvode-send"
 channel = "signal"
 target = "+0987654321"
 ```
@@ -93,7 +93,7 @@ target = "+0987654321"
 | `channel` | 아니오 | CLI 모드에서 `--channel`의 값 (기본값: `signal`) |
 | `command` | 아니오 | `signal_api`가 설정되지 않은 경우 사용하는 실행 파일 |
 
-`signal_api`와 `command`가 모두 설정되지 않으면 디스패치 결과는 `openprx config needs either signal_api or command`입니다.
+`signal_api`와 `command`가 모두 설정되지 않으면 디스패치 결과는 `sylvode config needs either signal_api or command`입니다.
 
 **결과:** 성공 시 `ok`, API 응답이 2xx가 아니면 `error: <status> <body>`, 요청이 실패하거나 종료 코드가 0이 아니면 `error: <reason>`, 명령을 시작할 수 없거나 타임아웃되면 `exec_error: <reason>`입니다.
 
@@ -358,7 +358,7 @@ After completing your work:
 
 **MCP 설정:**
 
-Sylvode MCP 서버는 API URL, 봇 토큰, 워크스페이스를 환경 변수가 아니라 자체 설정 파일의 `[mcp]` 섹션(`api_url`, `bot_token`, `workspace_id`, `transport`, `bind_addr`)에서 읽습니다. 에이전트의 MCP 클라이언트가 절대 경로로 이를 가리키도록 설정하세요. [Sylvode 저장소](https://github.com/openprx/sylvode)의 `config/sylvode.example.toml`을 참고하세요.
+Sylvode MCP 서버는 API URL, 봇 토큰, 워크스페이스를 환경 변수가 아니라 자체 설정 파일의 `[mcp]` 섹션(`api_url`, `bot_token`, `workspace_id`, `transport`, `bind_addr`)에서 읽습니다. 에이전트의 MCP 클라이언트가 절대 경로로 이를 가리키도록 설정하세요. [Sylvode 저장소](https://github.com/sylvode/sylvode)의 `config/sylvode.example.toml`을 참고하세요.
 
 **Codex**의 경우 `~/.codex/config.toml`에 추가합니다:
 

@@ -17,7 +17,7 @@ PRX также включает инструменты для работы со 
 [browser]
 enabled = true
 backend = "agent_browser"       # "agent_browser" | "rust_native" | "computer_use"
-allowed_domains = ["github.com", "docs.rs", "*.openprx.dev", "stackoverflow.com"]
+allowed_domains = ["github.com", "docs.rs", "*.sylvode.org", "stackoverflow.com"]
 session_name = "default"        # Именованная сессия браузера для сохранения состояния
 ```
 
@@ -34,7 +34,7 @@ session_name = "default"        # Именованная сессия брауз
 Список `allowed_domains` контролирует, к каким доменам может обращаться браузер. Сопоставление доменов поддерживает:
 
 - **Точное совпадение**: `"github.com"` совпадает только с `github.com`
-- **Поддомен с подстановкой**: `"*.openprx.dev"` совпадает с `docs.openprx.dev`, `api.openprx.dev` и т.д.
+- **Поддомен с подстановкой**: `"*.sylvode.org"` совпадает с `docs.sylvode.org`, `api.sylvode.org` и т.д.
 - **Без подстановки**: Пустой список блокирует всю навигацию браузера
 
 ```toml
@@ -45,7 +45,7 @@ allowed_domains = [
   "docs.rs",
   "crates.io",
   "stackoverflow.com",
-  "*.openprx.dev"
+  "*.sylvode.org"
 ]
 ```
 
@@ -62,7 +62,7 @@ allowed_domains = [
   "name": "browser",
   "arguments": {
     "action": "navigate",
-    "url": "https://github.com/openprx/prx"
+    "url": "https://github.com/sylvode/prx"
   }
 }
 ```

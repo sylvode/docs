@@ -39,7 +39,7 @@ Un avertissement ne modifie jamais la sortie standard ni le code de sortie, et l
 | `OPENPR_BIND_HOST`, `OPENPR_API_PORT`, `OPENPR_FRONTEND_PORT`, `MCP_SERVER_PORT`, `OPENPR_RUNTIME_BASE`, `OPENPR_FRONTEND_DOCKERFILE`, `OPENPR_WEBHOOK_PORT`, `OPENPR_WEBHOOK_IMAGE`, `OPENPR_WEBHOOK_CONFIG` (variables compose) | `SYLVODE_BIND_HOST`, `SYLVODE_API_PORT`, `SYLVODE_FRONTEND_PORT`, `SYLVODE_MCP_PORT`, `SYLVODE_RUNTIME_BASE`, `SYLVODE_FRONTEND_DOCKERFILE`, `SYLVODE_WEBHOOK_PORT`, `SYLVODE_WEBHOOK_IMAGE`, `SYLVODE_WEBHOOK_CONFIG` |
 | URI de ressources MCP `openpr://` | `sylvode://` |
 | Archives de version `openpr-<target>` | `sylvode-<target>` (l'archive `openpr-<target>` contient les mêmes binaires) |
-| Dépôt `https://github.com/openprx/openpr` | `https://github.com/openprx/sylvode` ; GitHub redirige l'ancienne URL pour les clones, les fetch et les liens web, donc les clones existants continuent de fonctionner. Exécutez `git remote set-url origin https://github.com/openprx/sylvode.git` pour faire pointer un clone vers la nouvelle URL |
+| Dépôt `https://github.com/sylvode/openpr` | `https://github.com/sylvode/sylvode` ; GitHub redirige l'ancienne URL pour les clones, les fetch et les liens web, donc les clones existants continuent de fonctionner. Exécutez `git remote set-url origin https://github.com/sylvode/sylvode.git` pour faire pointer un clone vers la nouvelle URL |
 
 Les variables compose ci-dessus ne sont lues que par `docker compose` et `scripts/start.sh` : `api`, `worker` et `mcp-server` ne lisent aucune variable d'environnement et tirent tous leurs réglages du fichier de configuration TOML. Les réglages applicatifs que les anciennes versions lisaient dans des variables d'environnement, comme l'URL de la base de données, le secret JWT, ainsi que l'URL de l'API, le jeton bot et l'espace de travail du serveur MCP, sont désormais des clés de ce fichier ; voir la [Référence de configuration](../configuration/).
 
@@ -51,7 +51,7 @@ Les commandes Flow (`features`, `objects`, `collections`, `records`, `collab`, `
 |---|---|
 | Nom d'affichage OpenPR Webhook | Sylvode Webhook |
 | Exécutable `openpr-webhook` | `sylvode-webhook` |
-| Image `ghcr.io/openprx/openpr-webhook` | `ghcr.io/openprx/sylvode-webhook` (même digest) |
+| Image `ghcr.io/sylvode/openpr-webhook` | `ghcr.io/sylvode/sylvode-webhook` (même digest) |
 | Archive `openpr-webhook-<platform>.tar.gz` | `sylvode-webhook-<platform>.tar.gz` |
 | En-tête de signature entrant `X-OpenPR-Signature` | `X-Sylvode-Signature` (ou `X-Webhook-Signature`) |
 | Variable d'environnement `OPENPR_WEBHOOK_SAFE_MODE` | `SYLVODE_WEBHOOK_SAFE_MODE` |
@@ -80,7 +80,7 @@ Ce sont des identifiants stables. Ils ne sont pas renommés et leur suppression 
 - Les libellés de services compose `api`, `worker`, `mcp-server` et `frontend`, et le nom du réseau compose `openpr-network`
 - L'exécutable de service `mcp-server serve`
 - `OPENPR_TEST_DATABASE_URL`, une variable de développement et de CI
-- Le dépôt du webhook `https://github.com/openprx/openpr-webhook`
+- Le dépôt du webhook `https://github.com/sylvode/sylvode`
 
 ## Règles de conflit
 

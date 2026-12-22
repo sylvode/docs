@@ -17,7 +17,7 @@ PRX には、ビジュアルタスク用のブラウザツールを補完する�
 [browser]
 enabled = true
 backend = "agent_browser"       # "agent_browser" | "rust_native" | "computer_use"
-allowed_domains = ["github.com", "docs.rs", "*.openprx.dev", "stackoverflow.com"]
+allowed_domains = ["github.com", "docs.rs", "*.sylvode.org", "stackoverflow.com"]
 session_name = "default"        # 永続状態のための名前付きブラウザセッション
 ```
 
@@ -34,7 +34,7 @@ session_name = "default"        # 永続状態のための名前付きブラウ�
 `allowed_domains` リストはブラウザがアクセスできるドメインを制御します。ドメインマッチングは以下をサポート:
 
 - **完全一致**: `"github.com"` は `github.com` のみにマッチ
-- **サブドメインワイルドカード**: `"*.openprx.dev"` は `docs.openprx.dev`、`api.openprx.dev` などにマッチ
+- **サブドメインワイルドカード**: `"*.sylvode.org"` は `docs.sylvode.org`、`api.sylvode.org` などにマッチ
 - **ワイルドカードなし**: 空のリストはすべてのブラウザナビゲーションをブロック
 
 ```toml
@@ -45,7 +45,7 @@ allowed_domains = [
   "docs.rs",
   "crates.io",
   "stackoverflow.com",
-  "*.openprx.dev"
+  "*.sylvode.org"
 ]
 ```
 
@@ -62,7 +62,7 @@ allowed_domains = [
   "name": "browser",
   "arguments": {
     "action": "navigate",
-    "url": "https://github.com/openprx/prx"
+    "url": "https://github.com/sylvode/prx"
   }
 }
 ```

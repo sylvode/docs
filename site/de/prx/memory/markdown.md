@@ -14,7 +14,7 @@ Erinnerungen werden als Markdown-Dateien in einem konfigurierbaren Verzeichnis o
 ## Dateistruktur
 
 ```
-~/.local/share/openprx/memory/
+~/.local/share/prx/memory/
   ├── facts.md          # Extrahierte Schlusselfakten
   ├── preferences.md    # Benutzerpraferenzen
   ├── projects/
@@ -31,7 +31,7 @@ Erinnerungen werden als Markdown-Dateien in einem konfigurierbaren Verzeichnis o
 backend = "markdown"
 
 [memory.markdown]
-directory = "~/.local/share/openprx/memory"
+directory = "~/.local/share/prx/memory"
 max_file_size_kb = 512
 auto_archive_days = 30
 ```

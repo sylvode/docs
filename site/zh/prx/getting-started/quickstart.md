@@ -17,14 +17,14 @@ description: 5 分钟从安装到与 PRX 进行第一次对话，覆盖安装、
 ## 步骤 1: 安装 PRX
 
 ```bash
-curl -fsSL https://get.openprx.dev | bash
+curl -fsSL https://get.sylvode.org | bash
 ```
 
 安装完成后验证：
 
 ```bash
 prx --version
-# openprx 0.3.0
+# prx 0.3.0
 ```
 
 ::: tip 其他安装方式
@@ -57,7 +57,7 @@ prx onboard --quick --provider anthropic --model claude-sonnet-4-6
 prx onboard --quick --provider ollama --model llama3
 ```
 
-完成后，配置文件会写入 `~/.config/openprx/openprx.toml`。
+完成后，配置文件会写入 `~/.config/prx/prx.toml`。
 
 ::: details 最小配置文件示例
 ```toml
@@ -140,7 +140,7 @@ CLI 对话验证成功后，你可以接入真正的消息平台。以 Telegram 
 
 ### 5.2 配置渠道
 
-编辑 `~/.config/openprx/openprx.toml`，添加 Telegram 渠道配置：
+编辑 `~/.config/prx/prx.toml`，添加 Telegram 渠道配置：
 
 ```toml
 [channels.telegram]

@@ -16,7 +16,7 @@ PRX enthalt mehrere integrierte Cron-Aufgaben, die routinemassige Wartung handha
 | `log-rotation` | Taglich um 0:00 | Alte Log-Dateien rotieren und komprimieren |
 | `cache-cleanup` | Stundlich | Abgelaufene Cache-Eintrage entfernen |
 | `metrics-export` | Alle 5m | Metriken in konfigurierte Backends exportieren |
-| `signature-update` | Alle 6h | Bedrohungssignaturen aktualisieren (wenn PRX-SD-Integration aktiviert) |
+| `signature-update` | Alle 6h | Bedrohungssignaturen aktualisieren (wenn SD-Integration aktiviert) |
 
 ## Konfiguration
 

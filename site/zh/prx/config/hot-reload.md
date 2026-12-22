@@ -148,7 +148,7 @@ PRX 使用 `ArcSwap` 进行无锁原子配置更新。重载过程中：
 重载完成后，PRX 会报告所有检测到的变更：
 
 ```
-Config reloaded from `/home/user/.openprx/config.toml`.
+Config reloaded from `/home/user/.prx/config.toml`.
 
 Changes applied:
   - temperature: 0.70 -> 0.30
@@ -159,7 +159,7 @@ Changes applied:
 如果没有检测到可热重载的变更，会提示：
 
 ```
-Config reloaded from `/home/user/.openprx/config.toml` -- no hot-reloadable changes detected.
+Config reloaded from `/home/user/.prx/config.toml` -- no hot-reloadable changes detected.
 ```
 
 ### 错误处理
@@ -176,7 +176,7 @@ Config reloaded from `/home/user/.openprx/config.toml` -- no hot-reloadable chan
 
 ```bash
 # 编辑配置
-sed -i 's/default_temperature = 0.7/default_temperature = 0.3/' ~/.openprx/config.toml
+sed -i 's/default_temperature = 0.7/default_temperature = 0.3/' ~/.prx/config.toml
 
 # 热重载
 prx config reload

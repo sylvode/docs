@@ -128,13 +128,13 @@ graph TB
 ## სწრაფი ინსტალაცია
 
 ```bash
-curl -fsSL https://openprx.dev/install.sh | bash
+curl -fsSL https://sylvode.org/install.sh | bash
 ```
 
 ან დააინსტალირეთ Cargo-ს მეშვეობით:
 
 ```bash
-cargo install openprx
+cargo install prx
 ```
 
 შემდეგ გაუშვით ონბორდინგის ოსტატი:
@@ -165,5 +165,5 @@ prx onboard
 
 - **ლიცენზია:** MIT OR Apache-2.0
 - **ენა:** Rust (2024 გამოცემა)
-- **რეპოზიტორია:** [github.com/openprx/prx](https://github.com/openprx/prx)
+- **რეპოზიტორია:** [github.com/sylvode/prx](https://github.com/sylvode/prx)
 - **მინიმალური Rust:** 1.92.0
