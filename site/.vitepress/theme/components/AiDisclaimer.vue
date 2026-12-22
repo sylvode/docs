@@ -50,7 +50,7 @@ const i18n: Record<string, { text: string; link: string }> = {
 const t = computed(() => i18n[lang.value] || i18n['en-US'])
 
 const editUrl = computed(() => {
-  const path = page.value.relativePath
+  const path = page.value.filePath || page.value.relativePath
   return `https://github.com/sylvode/docs/edit/main/site/${path}`
 })
 </script>
