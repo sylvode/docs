@@ -12,7 +12,7 @@ description: مرجع كامل لواجهة سطر أوامر prx.
 
 | الراية | اختصار | القيمة الافتراضية | الوصف |
 |--------|--------|-------------------|-------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | مسار ملف الإعدادات |
+| `--config-dir` | | `~/.openprx` | مسار ملف الإعدادات |
 | `--log-level` | `-l` | `info` | مستوى تفصيل السجل: `trace`، `debug`، `info`، `warn`، `error` |
 | `--no-color` | | `false` | تعطيل المخرجات الملونة |
 | `--quiet` | `-q` | `false` | إخفاء المخرجات غير الأساسية |
@@ -23,11 +23,11 @@ description: مرجع كامل لواجهة سطر أوامر prx.
 
 | الأمر | الوصف |
 |-------|-------|
-| [`prx agent`](#agent) | تفاعل مع النموذج اللغوي لدورة واحدة (متوافق مع الأنابيب) |
+| [`prx chat`](#agent) | تفاعل مع النموذج اللغوي لدورة واحدة (متوافق مع الأنابيب) |
 | [`prx chat`](#chat) | محادثة طرفية غنية مع بث الاستجابات والسجل |
 | [`prx daemon`](#daemon) | تشغيل بيئة PRX الكاملة (بوابة + قنوات + مهام دورية + تطور) |
 | [`prx gateway`](#gateway) | خادم بوابة HTTP/WebSocket مستقل |
-| [`prx onboard`](#onboard) | معالج الإعداد التفاعلي |
+| [`prx init`](#onboard) | معالج الإعداد التفاعلي |
 | [`prx channel`](#channel) | إدارة القنوات (عرض، إضافة، إزالة، تشغيل، فحص) |
 | [`prx cron`](#cron) | إدارة المهام الدورية (عرض، إضافة، إزالة، إيقاف، استئناف) |
 | [`prx evolution`](#evolution) | عمليات التطور الذاتي (الحالة، السجل، الإعدادات، التشغيل) |
@@ -45,13 +45,13 @@ description: مرجع كامل لواجهة سطر أوامر prx.
 
 ```bash
 # الإعداد لأول مرة
-prx onboard
+prx init
 
 # بدء محادثة تفاعلية
 prx chat
 
 # استعلام لدورة واحدة (قابل للبرمجة)
-echo "Summarize this file" | prx agent -f report.pdf
+echo "Summarize this file" | prx chat -f report.pdf
 
 # تشغيل الخادم مع جميع الخدمات
 prx daemon
@@ -81,7 +81,7 @@ prx completions fish > ~/.config/fish/completions/prx.fish
 
 | المتغير | الوصف |
 |---------|-------|
-| `PRX_CONFIG` | مسار ملف الإعدادات (مثل `--config`) |
+| `OPENPRX_CONFIG_DIR` | مسار ملف الإعدادات (مثل `--config`) |
 | `PRX_LOG` | مستوى السجل (مثل `--log-level`) |
 | `PRX_DATA_DIR` | مجلد البيانات (افتراضي: `~/.local/share/prx`) |
 | `ANTHROPIC_API_KEY` | مفتاح API لمزود Anthropic |
@@ -96,14 +96,14 @@ prx completions fish > ~/.config/fish/completions/prx.fish
 
 ---
 
-## prx onboard {#onboard}
+## prx init {#onboard}
 
 شغّل معالج الإعداد لضبط PRX للاستخدام الأول. يرشدك المعالج عبر اختيار المزود وإعداد مفتاح API وضبط القنوات والتفضيلات الأساسية.
 
 ### الاستخدام
 
 ```bash
-prx onboard [OPTIONS]
+prx init [OPTIONS]
 ```
 
 ### الخيارات
@@ -112,7 +112,7 @@ prx onboard [OPTIONS]
 |--------|--------|-------------------|-------|
 | `--quick` | `-q` | `false` | الوضع السريع -- أسئلة قليلة، إعدادات افتراضية معقولة |
 | `--provider` | `-P` | | اختيار مسبق للمزود (تجاوز خطوة اختيار المزود) |
-| `--config` | `-c` | `~/.config/prx/config.toml` | مسار ملف الإعدادات الناتج |
+| `--config-dir` | | `~/.openprx` | مسار ملف الإعدادات الناتج |
 | `--force` | `-f` | `false` | الكتابة فوق ملف الإعدادات الحالي |
 | `--non-interactive` | | `false` | الوضع غير التفاعلي (يتطلب `--provider` ومتغيرات البيئة للمفاتيح) |
 
@@ -132,20 +132,20 @@ prx onboard [OPTIONS]
 
 ```bash
 # المعالج التفاعلي الكامل
-prx onboard
+prx init
 
 # إعداد سريع مع Anthropic
-prx onboard --quick --provider anthropic
+prx init --provider anthropic
 
 # غير تفاعلي (مفتاح API من متغير البيئة)
 export ANTHROPIC_API_KEY="sk-ant-..."
-prx onboard --non-interactive --provider anthropic
+prx init --provider anthropic
 
 # كتابة الإعدادات في مسار مخصص
-prx onboard --config /etc/prx/config.toml
+prx init --config-dir /etc/prx
 
 # إعادة تشغيل المعالج (الكتابة فوق الإعدادات الحالية)
-prx onboard --force
+prx init --force
 ```
 
 ### الوضع السريع
@@ -160,7 +160,7 @@ prx onboard --force
 هذه أسرع طريقة للحصول على إعدادات عاملة:
 
 ```bash
-prx onboard --quick --provider ollama
+prx init --provider ollama
 ```
 
 ### ما بعد الإعداد
@@ -190,14 +190,14 @@ prx daemon
 
 ---
 
-## prx agent {#agent}
+## prx chat {#agent}
 
 تنفيذ تفاعل لدورة واحدة مع النموذج اللغوي. يعالج الوكيل مطالبة واحدة ويعيد الاستجابة ويخرج. مصمم للبرمجة والأنابيب والتكامل مع أدوات أخرى.
 
 ### الاستخدام
 
 ```bash
-prx agent [OPTIONS] [PROMPT]
+prx chat [OPTIONS] [PROMPT]
 ```
 
 إذا لم تُحدد `PROMPT`، يُقرأ الإدخال من stdin.
@@ -221,22 +221,22 @@ prx agent [OPTIONS] [PROMPT]
 
 ```bash
 # سؤال بسيط
-prx agent "What is the capital of France?"
+prx chat "What is the capital of France?"
 
 # تمرير محتوى للتحليل عبر الأنبوب
-cat error.log | prx agent "Summarize these errors"
+cat error.log | prx chat "Summarize these errors"
 
 # إرفاق ملف
-prx agent -f report.pdf "Summarize the key findings"
+prx chat -f report.pdf "Summarize the key findings"
 
 # استخدام نموذج محدد
-prx agent -P anthropic -m claude-sonnet-4-20250514 "Explain quantum entanglement"
+prx chat -P anthropic -m claude-sonnet-4-20250514 "Explain quantum entanglement"
 
 # مخرج JSON للبرمجة
-prx agent --json "List 5 programming languages" | jq '.content'
+prx chat --json "List 5 programming languages" | jq '.content'
 
 # التسلسل مع أوامر أخرى
-git diff HEAD~1 | prx agent "Write a commit message for this diff"
+git diff HEAD~1 | prx chat "Write a commit message for this diff"
 ```
 
 ### الإدخال القياسي مقابل الوسيط
@@ -245,13 +245,13 @@ git diff HEAD~1 | prx agent "Write a commit message for this diff"
 
 ```bash
 # وسيط فقط
-prx agent "Hello"
+prx chat "Hello"
 
 # stdin فقط
-echo "Hello" | prx agent
+echo "Hello" | prx chat
 
 # كلاهما: stdin كسياق، الوسيط كتعليمات
-cat data.csv | prx agent "Find anomalies in this dataset"
+cat data.csv | prx chat "Find anomalies in this dataset"
 ```
 
 ### مرفقات الملفات
@@ -259,7 +259,7 @@ cat data.csv | prx agent "Find anomalies in this dataset"
 تضيف الراية `--file` محتوى الملف إلى سياق المطالبة. يمكن إرفاق ملفات متعددة:
 
 ```bash
-prx agent -f src/main.rs -f src/lib.rs "Review this code for bugs"
+prx chat -f src/main.rs -f src/lib.rs "Review this code for bugs"
 ```
 
 تشمل أنواع الملفات المدعومة الملفات النصية وPDF والصور (للنماذج التي تدعم الرؤية) وتنسيقات المستندات الشائعة.
@@ -397,7 +397,7 @@ prx chat --provider openai
 
 ### ذو صلة
 
-- [prx agent](#agent) -- وضع الدورة الواحدة غير التفاعلي
+- [prx chat](#agent) -- وضع الدورة الواحدة غير التفاعلي
 - [نظرة عامة على المزودين](/ar/prx/providers/) -- مزودو النماذج اللغوية المدعومون
 - [نظرة عامة على الذاكرة](/ar/prx/memory/) -- كيف تعمل الذاكرة في المحادثات
 - [نظرة عامة على الأدوات](/ar/prx/tools/) -- الأدوات المتاحة أثناء المحادثة
@@ -418,7 +418,7 @@ prx daemon [OPTIONS]
 
 | الراية | اختصار | القيمة الافتراضية | الوصف |
 |--------|--------|-------------------|-------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | مسار ملف الإعدادات |
+| `--config-dir` | | `~/.openprx` | مسار ملف الإعدادات |
 | `--port` | `-p` | `3120` | منفذ الاستماع للبوابة |
 | `--host` | `-H` | `127.0.0.1` | عنوان الربط للبوابة |
 | `--log-level` | `-l` | `info` | مستوى تفصيل السجل: `trace`، `debug`، `info`، `warn`، `error` |
@@ -454,7 +454,7 @@ prx daemon --log-level debug
 prx daemon --no-evolution
 
 # استخدام ملف إعدادات مخصص
-prx daemon --config /etc/prx/production.toml
+prx daemon --config-dir /etc/prx
 ```
 
 ### الإشارات
@@ -487,7 +487,7 @@ Wants=network-online.target
 
 [Service]
 Type=notify
-ExecStart=/usr/local/bin/prx daemon --config /etc/prx/config.toml
+ExecStart=/usr/local/bin/prx daemon --config-dir /etc/prx
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
@@ -567,7 +567,7 @@ prx gateway [OPTIONS]
 
 | الراية | اختصار | القيمة الافتراضية | الوصف |
 |--------|--------|-------------------|-------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | مسار ملف الإعدادات |
+| `--config-dir` | | `~/.openprx` | مسار ملف الإعدادات |
 | `--port` | `-p` | `3120` | منفذ الاستماع |
 | `--host` | `-H` | `127.0.0.1` | عنوان الربط |
 | `--log-level` | `-l` | `info` | مستوى تفصيل السجل: `trace`، `debug`، `info`، `warn`، `error` |
@@ -582,12 +582,12 @@ prx gateway [OPTIONS]
 | المسار | الطريقة | الوصف |
 |--------|---------|-------|
 | `/health` | GET | فحص السلامة (يعيد `200 OK`) |
-| `/api/v1/chat` | POST | إرسال رسالة محادثة |
-| `/api/v1/chat/stream` | POST | إرسال رسالة محادثة (بث SSE) |
-| `/api/v1/sessions` | GET, POST | إدارة الجلسات |
-| `/api/v1/sessions/:id` | GET, DELETE | عمليات الجلسة الفردية |
-| `/api/v1/tools` | GET | عرض الأدوات المتاحة |
-| `/api/v1/memory` | GET, POST | عمليات الذاكرة |
+| `/api/chat` | POST | إرسال رسالة محادثة |
+| `/api/chat/stream` | POST | إرسال رسالة محادثة (بث SSE) |
+| `/api/sessions` | GET, POST | إدارة الجلسات |
+| `/api/sessions/:id` | GET, DELETE | عمليات الجلسة الفردية |
+| `/api/tools` | GET | عرض الأدوات المتاحة |
+| `/api/memory` | GET, POST | عمليات الذاكرة |
 | `/ws` | WS | نقطة نهاية WebSocket للاتصال الفوري |
 | `/webhooks/:channel` | POST | مستقبل webhook الوارد للقنوات |
 
@@ -1227,7 +1227,7 @@ prx config get <KEY> [OPTIONS]
 
 | الراية | اختصار | القيمة الافتراضية | الوصف |
 |--------|--------|-------------------|-------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | مسار ملف الإعدادات |
+| `--config-dir` | | `~/.openprx` | مسار ملف الإعدادات |
 | `--json` | `-j` | `false` | إخراج القيمة بتنسيق JSON |
 
 ```bash
@@ -1251,7 +1251,7 @@ prx config set <KEY> <VALUE> [OPTIONS]
 
 | الراية | اختصار | القيمة الافتراضية | الوصف |
 |--------|--------|-------------------|-------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | مسار ملف الإعدادات |
+| `--config-dir` | | `~/.openprx` | مسار ملف الإعدادات |
 
 ```bash
 # تغيير المزود الافتراضي
@@ -1285,7 +1285,7 @@ prx config schema [OPTIONS]
 prx config schema
 
 # حفظ المخطط لتكامل المحرر
-prx config schema --output ~/.config/prx/schema.json
+prx config schema --output ~/.openprx/schema.json
 ```
 
 #### `prx config split`
@@ -1298,14 +1298,14 @@ prx config split [OPTIONS]
 
 | الراية | اختصار | القيمة الافتراضية | الوصف |
 |--------|--------|-------------------|-------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | ملف الإعدادات المصدر |
-| `--output-dir` | `-o` | `~/.config/prx/config.d/` | مجلد المخرج |
+| `--config-dir` | | `~/.openprx` | ملف الإعدادات المصدر |
+| `--output-dir` | `-o` | `~/.openprx/config.d/` | مجلد المخرج |
 
 ```bash
 prx config split
 
 # النتيجة:
-# ~/.config/prx/config.d/
+# ~/.openprx/config.d/
 #   providers.toml
 #   channels.toml
 #   cron.toml
@@ -1325,8 +1325,8 @@ prx config merge [OPTIONS]
 
 | الراية | اختصار | القيمة الافتراضية | الوصف |
 |--------|--------|-------------------|-------|
-| `--input-dir` | `-i` | `~/.config/prx/config.d/` | المجلد المصدر |
-| `--output` | `-o` | `~/.config/prx/config.toml` | ملف المخرج |
+| `--input-dir` | `-i` | `~/.openprx/config.d/` | المجلد المصدر |
+| `--output` | `-o` | `~/.openprx/config.toml` | ملف المخرج |
 | `--force` | `-f` | `false` | الكتابة فوق ملف المخرج الحالي |
 
 ```bash
@@ -1343,14 +1343,14 @@ prx config get .  # طباعة الإعدادات بالكامل
 prx config set providers.anthropic.api_key "sk-ant-..."
 
 # توليد المخطط لـ VS Code
-prx config schema --output ~/.config/prx/schema.json
+prx config schema --output ~/.openprx/schema.json
 # ثم في settings.json الخاص بـ VS Code:
 # "json.schemas": [{"fileMatch": ["**/prx/config.toml"], "url": "./schema.json"}]
 
 # نسخ احتياطي وتقسيم للتحكم بالإصدارات
-cp ~/.config/prx/config.toml ~/.config/prx/config.toml.bak
+cp ~/.openprx/config.toml ~/.openprx/config.toml.bak
 prx config split
-cd ~/.config/prx/config.d && git init && git add . && git commit -m "initial config"
+cd ~/.openprx/config.d && git init && git add . && git commit -m "initial config"
 ```
 
 ### ذو صلة
@@ -1376,7 +1376,7 @@ prx doctor [SUBCOMMAND] [OPTIONS]
 
 | الراية | اختصار | القيمة الافتراضية | الوصف |
 |--------|--------|-------------------|-------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | مسار ملف الإعدادات |
+| `--config-dir` | | `~/.openprx` | مسار ملف الإعدادات |
 | `--json` | `-j` | `false` | المخرج بتنسيق JSON |
 | `--verbose` | `-v` | `false` | عرض مخرجات الفحص التفصيلية |
 | `--fix` | | `false` | محاولة الإصلاح التلقائي للمشاكل الشائعة |
@@ -1521,7 +1521,7 @@ prx service install [OPTIONS]
 
 | الراية | اختصار | القيمة الافتراضية | الوصف |
 |--------|--------|-------------------|-------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | مسار ملف الإعدادات للخدمة |
+| `--config-dir` | | `~/.openprx` | مسار ملف الإعدادات للخدمة |
 | `--user` | `-u` | المستخدم الحالي | المستخدم الذي تعمل الخدمة باسمه |
 | `--group` | `-g` | المجموعة الحالية | المجموعة التي تعمل الخدمة باسمها |
 | `--bin-path` | | يُكتشف تلقائيًا | مسار ملف `prx` التنفيذي |
@@ -1536,7 +1536,7 @@ sudo prx service install --user prx --group prx --enable
 prx service install --user-service --enable
 
 # التثبيت بمسار إعدادات مخصص
-sudo prx service install --config /etc/prx/config.toml --user prx
+sudo prx service install --config-dir /etc/prx --user prx
 ```
 
 يقوم أمر التثبيت بـ:
@@ -1616,7 +1616,7 @@ Wants=network-online.target
 
 [Service]
 Type=notify
-ExecStart=/usr/local/bin/prx daemon --config /etc/prx/config.toml
+ExecStart=/usr/local/bin/prx daemon --config-dir /etc/prx
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
@@ -1640,7 +1640,7 @@ WantedBy=multi-user.target
 
 name="PRX AI Agent Daemon"
 command="/usr/local/bin/prx"
-command_args="daemon --config /etc/prx/config.toml"
+command_args="daemon --config-dir /etc/prx"
 command_user="prx:prx"
 pidfile="/run/prx.pid"
 start_stop_daemon_args="--background --make-pidfile"

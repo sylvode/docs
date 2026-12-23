@@ -4,7 +4,7 @@ description: "Memoryはコーディングエージェント向けのローカル
 ---
 # Memory
 
-**Memory** はコーディングエージェント向けに設計されたローカルファースト型セマンティックメモリエンジンです。埋め込みベースの検索、リランキング、ガバナンス制御、測定可能な進化機能を単一のMCP互換コンポーネントに統合しています。Memoryはスタンドアロンデーモンとしてシップされており（`memoryd`）、stdioまたはHTTPで通信します。Codex、Claude Code、OpenClaw、Sylvode、その他のMCPクライアントと互換性があります。
+**Memory** はコーディングエージェント向けに設計されたローカルファースト型セマンティックメモリエンジンです。埋め込みベースの検索、リランキング、ガバナンス制御、測定可能な進化機能を単一のMCP互換コンポーネントに統合しています。Memoryはスタンドアロンデーモンとしてシップされており（`prx-memoryd`）、stdioまたはHTTPで通信します。Codex、Claude Code、OpenClaw、Sylvode、その他のMCPクライアントと互換性があります。
 
 Memoryは生のログではなく**再利用可能なエンジニアリング知識**に焦点を当てています。タグ、スコープ、重要度スコアを持つ構造化メモリを保存し、語彙検索、ベクトル類似度、オプションのリランキングを組み合わせて検索します。すべてが品質・安全制約によりガバナンスされます。
 
@@ -84,17 +84,17 @@ graph TB
 メモリデーモンをビルドして実行します：
 
 ```bash
-cargo build -p memory-mcp --bin memoryd
+cargo build -p prx-memory-mcp --bin prx-memoryd
 
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 またはCargoでインストールします：
 
 ```bash
-cargo install memory-mcp
+cargo install --git https://github.com/sylvode/memory.git prx-memory-mcp --bin prx-memoryd
 ```
 
 詳細なメソッドと設定オプションについては[インストールガイド](/ja/memory/getting-started/installation)を参照してください。
@@ -103,13 +103,13 @@ cargo install memory-mcp
 
 | クレート | 説明 |
 |---------|------|
-| `memory-core` | コアスコアリングと進化のドメインプリミティブ |
-| `memory-embed` | 埋め込みプロバイダの抽象化とアダプタ |
-| `memory-rerank` | リランクプロバイダの抽象化とアダプタ |
-| `memory-ai` | 埋め込みとリランクの統一プロバイダ抽象化 |
-| `memory-skill` | 組み込みガバナンススキルペイロード |
-| `memory-storage` | ローカル永続ストレージエンジン（JSON、SQLite、LanceDB） |
-| `memory-mcp` | stdioおよびHTTPトランスポートを持つMCPサーバーサーフェス |
+| `prx-memory-core` | コアスコアリングと進化のドメインプリミティブ |
+| `prx-memory-embed` | 埋め込みプロバイダの抽象化とアダプタ |
+| `prx-memory-rerank` | リランクプロバイダの抽象化とアダプタ |
+| `prx-memory-ai` | 埋め込みとリランクの統一プロバイダ抽象化 |
+| `prx-memory-skill` | 組み込みガバナンススキルペイロード |
+| `prx-memory-storage` | ローカル永続ストレージエンジン（JSON、SQLite、LanceDB） |
+| `prx-memory-mcp` | stdioおよびHTTPトランスポートを持つMCPサーバーサーフェス |
 
 ## ドキュメントセクション
 

@@ -41,12 +41,12 @@ PRX მხარს უჭერს 19 შეტყობინებები�
 
 ## კონფიგურაციის საერთო შაბლონი
 
-ყველა არხი კონფიგურირებულია `~/.config/prx/prx.toml` ფაილის `[channels]` სექციაში. თითოეულ არხს აქვს საკუთარი ქვესექცია პლატფორმისთვის სპეციფიკური პარამეტრებით.
+ყველა არხი კონფიგურირებულია `~/.openprx/config.toml` ფაილის `[channels_config]` სექციაში. თითოეულ არხს აქვს საკუთარი ქვესექცია პლატფორმისთვის სპეციფიკური პარამეტრებით.
 
 ### ძირითადი სტრუქტურა
 
 ```toml
-[channels]
+[channels_config]
 # ჩაშენებული CLI არხის ჩართვა (ნაგულისხმევი: true)
 cli = true
 
@@ -54,14 +54,14 @@ cli = true
 message_timeout_secs = 300
 
 # ── Telegram ──────────────────────────────────────────────
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "123456789:ABCdefGHIjklMNOpqrsTUVwxyz"
 allowed_users = ["alice", "bob"]
 stream_mode = "edit"            # "edit" | "append" | "none"
 mention_only = false
 
 # ── Discord ───────────────────────────────────────────────
-[channels.discord]
+[channels_config.discord]
 bot_token = "MTIzNDU2Nzg5.XXXXXX.XXXXXXXXXX"
 guild_id = "1234567890"         # არასავალდებულო: შეზღუდვა ერთ სერვერზე
 allowed_users = []              # ცარიელი = ყველა ნებადართული
@@ -69,7 +69,7 @@ listen_to_bots = false
 mention_only = false
 
 # ── Slack ─────────────────────────────────────────────────
-[channels.slack]
+[channels_config.slack]
 bot_token = "xoxb-..."
 app_token = "xapp-..."
 allowed_users = []
@@ -81,7 +81,7 @@ mention_only = true
 **Lark / Feishu:**
 
 ```toml
-[channels.lark]
+[channels_config.lark]
 app_id = "cli_xxxxxxxxxxxx"
 app_secret = "xxxxxxxxxxxxxxxxxxxxxxxx"
 allowed_users = []
@@ -93,7 +93,7 @@ mention_only = false
 **Signal:**
 
 ```toml
-[channels.signal]
+[channels_config.signal]
 phone_number = "+1234567890"
 signal_cli_path = "/usr/local/bin/signal-cli"
 allowed_users = ["+1987654321"]
@@ -102,7 +102,7 @@ allowed_users = ["+1987654321"]
 **Matrix (E2EE-ით):**
 
 ```toml
-[channels.matrix]
+[channels_config.matrix]
 homeserver_url = "https://matrix.org"
 username = "@prx-bot:matrix.org"
 password = "secure-password"
@@ -112,7 +112,7 @@ allowed_users = ["@alice:matrix.org"]
 **Email (IMAP/SMTP):**
 
 ```toml
-[channels.email]
+[channels_config.email]
 imap_host = "imap.gmail.com"
 imap_port = 993
 smtp_host = "smtp.gmail.com"
@@ -125,7 +125,7 @@ allowed_from = ["alice@example.com"]
 **DingTalk:**
 
 ```toml
-[channels.dingtalk]
+[channels_config.dingtalk]
 app_key = "dingxxxxxxxxxxxxxxxx"
 app_secret = "xxxxxxxxxxxxxxxxxxxxxxxx"
 robot_code = "dingxxxxxxxxx"
@@ -150,14 +150,14 @@ PRX უზრუნველყოფს დეტალურ კონტრ�
 პირადი შეტყობინებების პოლიტიკა არხების კონფიგურაციის ზედა დონეზე დგინდება:
 
 ```toml
-[channels]
+[channels_config]
 dm_policy = "allowlist"         # "pairing" | "allowlist" | "open" | "disabled"
 ```
 
 თითოეული არხის `allowed_users` მასივი არის ამ არხის ნებადართული სია:
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 allowed_users = ["alice", "bob"]  # მხოლოდ ეს მომხმარებლები შეძლებენ პირად შეტყობინებებს
 ```
@@ -175,10 +175,10 @@ allowed_users = ["alice", "bob"]  # მხოლოდ ეს მომხმა
 | `disabled` | ყველა ჯგუფური შეტყობინება იგნორირდება. |
 
 ```toml
-[channels]
+[channels_config]
 group_policy = "allowlist"
 
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 # ჯგუფების ნებადართული სია კონფიგურირდება თითოეული არხისთვის
 ```
@@ -188,7 +188,7 @@ bot_token = "..."
 უმეტეს არხებს აქვს `mention_only` ფლაგი. ჩართვისას აგენტი პასუხობს მხოლოდ იმ შეტყობინებებს, რომლებიც მას ცალსახად ახსენებს (@-მოხსენიება, პასუხი ან პლატფორმისთვის სპეციფიკური ტრიგერი). ეს სასარგებლოა ჯგუფურ ჩატებში, რათა აგენტი ყველა შეტყობინებას არ პასუხობდეს.
 
 ```toml
-[channels.discord]
+[channels_config.discord]
 bot_token = "..."
 mention_only = true   # პასუხობს მხოლოდ @-მოხსენიებისას
 ```
@@ -204,7 +204,7 @@ mention_only = true   # პასუხობს მხოლოდ @-მოხ�
 | `none` | ელოდება სრულ პასუხს გაგზავნამდე |
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 stream_mode = "edit"
 draft_update_interval_ms = 1000   # რამდენ ხნეში ერთხელ განახლდეს შავი ვერსია (მილიწამებში)

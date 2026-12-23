@@ -4,7 +4,7 @@ description: 通过 Cargo 从源码安装 Memory，或构建用于 stdio 和 HTT
 ---
 # 安装
 
-Memory 以 Rust 工作区形式分发。主要产出物是来自 `memory-mcp` crate 的 `memoryd` 守护进程二进制文件。
+Memory 以 Rust 工作区形式分发。主要产出物是来自 `prx-memory-mcp` crate 的 `prx-memoryd` 守护进程二进制文件。
 
 ::: tip 推荐方式
 从源码构建可以获得最新功能，并允许你启用 LanceDB 等可选后端。
@@ -27,13 +27,13 @@ Memory 以 Rust 工作区形式分发。主要产出物是来自 `memory-mcp` cr
 ```bash
 git clone https://github.com/sylvode/memory.git
 cd memory
-cargo build --release -p memory-mcp --bin memoryd
+cargo build --release -p prx-memory-mcp --bin prx-memoryd
 ```
 
-二进制文件位于 `target/release/memoryd`。将其复制到 PATH 中：
+二进制文件位于 `target/release/prx-memoryd`。将其复制到 PATH 中：
 
 ```bash
-sudo cp target/release/memoryd /usr/local/bin/memoryd
+sudo cp target/release/prx-memoryd /usr/local/bin/prx-memoryd
 ```
 
 ### 构建选项
@@ -45,7 +45,7 @@ sudo cp target/release/memoryd /usr/local/bin/memoryd
 启用 LanceDB 支持的构建：
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ::: warning 构建依赖
@@ -64,10 +64,10 @@ xcode-select --install
 如果已安装 Rust，可以直接安装：
 
 ```bash
-cargo install memory-mcp
+cargo install --git https://github.com/sylvode/memory.git prx-memory-mcp --bin prx-memoryd
 ```
 
-这将从源码编译并将 `memoryd` 二进制文件放入 `~/.cargo/bin/`。
+这将从源码编译并将 `prx-memoryd` 二进制文件放入 `~/.cargo/bin/`。
 
 ## 方式三：作为库使用
 
@@ -75,10 +75,10 @@ cargo install memory-mcp
 
 ```toml
 [dependencies]
-memory-core = "0.1"
-memory-embed = "0.1"
-memory-rerank = "0.1"
-memory-storage = "0.1"
+prx-memory-core = "0.1"
+prx-memory-embed = "0.1"
+prx-memory-rerank = "0.1"
+prx-memory-storage = "0.1"
 ```
 
 ## 验证安装
@@ -86,7 +86,7 @@ memory-storage = "0.1"
 构建完成后，验证二进制文件可以运行：
 
 ```bash
-memoryd --help
+prx-memoryd --help
 ```
 
 测试基本的 stdio 会话：
@@ -94,7 +94,7 @@ memoryd --help
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 测试 HTTP 会话：
@@ -103,7 +103,7 @@ memoryd
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 检查健康端点：
@@ -134,9 +134,9 @@ cargo check --all-targets --all-features
 
 ```bash
 # 删除二进制文件
-sudo rm /usr/local/bin/memoryd
+sudo rm /usr/local/bin/prx-memoryd
 # 或如果通过 Cargo 安装
-cargo uninstall memory-mcp
+cargo uninstall prx-memory-mcp
 
 # 删除数据文件
 rm -rf ./data/memory-db.json
@@ -159,7 +159,7 @@ rm -rf ./data/memory-db.json
 ```bash
 git clone https://github.com/sylvode/memory.git
 cd memory
-cargo build -p memory-mcp --bin memoryd
+cargo build -p prx-memory-mcp --bin prx-memoryd
 ```
 
 ### 2. 启动服务器
@@ -171,7 +171,7 @@ cargo build -p memory-mcp --bin memoryd
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 #### 选项 B：HTTP 传输
@@ -182,7 +182,7 @@ PRX_MEMORY_DB=./data/memory-db.json \
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 验证服务器正在运行：
@@ -199,7 +199,7 @@ curl -sS http://127.0.0.1:8787/health
 {
   "mcpServers": {
     "prx_memory": {
-      "command": "/path/to/memory/target/release/memoryd",
+      "command": "/path/to/memory/target/release/prx-memoryd",
       "env": {
         "PRX_MEMORYD_TRANSPORT": "stdio",
         "PRX_MEMORY_BACKEND": "json",
@@ -266,7 +266,7 @@ PRX_EMBED_API_KEY=your_jina_api_key \
 PRX_EMBED_MODEL=jina-embeddings-v3 \
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 启用嵌入后，召回查询除了词法匹配外还使用向量相似度，显著提高自然语言查询的检索质量。
@@ -284,7 +284,7 @@ PRX_RERANK_API_KEY=your_cohere_key \
 PRX_RERANK_MODEL=rerank-v3.5 \
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 ### 可用的 MCP 工具

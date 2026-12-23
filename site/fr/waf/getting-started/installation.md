@@ -16,7 +16,7 @@ WAF prend en charge trois méthodes d'installation. Choisissez celle qui convien
 |-------------|---------|-------|
 | Système d'exploitation | Linux (x86_64, aarch64), macOS (12+) | Windows via WSL2 |
 | PostgreSQL | 16+ | Inclus dans Docker Compose |
-| Rust (compilation depuis sources uniquement) | 1.82.0 | Non nécessaire pour l'installation Docker |
+| Rust (compilation depuis sources uniquement) | 1.95 | Non nécessaire pour l'installation Docker |
 | Node.js (compilation de l'interface d'administration uniquement) | 18+ | Non nécessaire pour l'installation Docker |
 | Docker | 20.10+ | Ou Podman 3.0+ |
 | Espace disque | 500 Mo | ~100 Mo binaire + ~400 Mo données PostgreSQL |
@@ -81,10 +81,10 @@ cd waf
 cargo build --release
 ```
 
-Le binaire se trouve à `target/release/waf`. Copiez-le dans votre PATH :
+Le binaire se trouve à `target/release/prx-waf`. Copiez-le dans votre PATH :
 
 ```bash
-sudo cp target/release/waf /usr/local/bin/waf
+sudo cp target/release/prx-waf /usr/local/bin/prx-waf
 ```
 
 ::: warning Dépendances de compilation
@@ -108,16 +108,16 @@ createdb prx_waf
 createuser prx_waf
 
 # Exécuter les migrations
-./target/release/waf -c configs/default.toml migrate
+./target/release/prx-waf -c configs/default.toml migrate
 
 # Créer l'utilisateur admin par défaut (admin/admin)
-./target/release/waf -c configs/default.toml seed-admin
+./target/release/prx-waf -c configs/default.toml seed-admin
 ```
 
 ### Démarrer le serveur
 
 ```bash
-./target/release/waf -c configs/default.toml run
+./target/release/prx-waf -c configs/default.toml run
 ```
 
 Cela démarre le proxy inverse sur les ports 80/443 et l'API d'administration sur le port 9527.
@@ -158,7 +158,7 @@ Les fichiers compilés sont intégrés dans le binaire Rust au moment de la comp
 Pour les déploiements de production sur métal nu, créez un service systemd :
 
 ```ini
-# /etc/systemd/system/waf.service
+# /etc/systemd/system/prx-waf.service
 [Unit]
 Description=WAF Web Application Firewall
 After=network.target postgresql.service
@@ -166,7 +166,7 @@ After=network.target postgresql.service
 [Service]
 Type=simple
 User=waf
-ExecStart=/usr/local/bin/waf -c /etc/waf/config.toml run
+ExecStart=/usr/local/bin/prx-waf -c /etc/waf/config.toml run
 Restart=always
 RestartSec=5
 
@@ -175,8 +175,8 @@ WantedBy=multi-user.target
 ```
 
 ```bash
-sudo systemctl enable --now waf
-sudo systemctl status waf
+sudo systemctl enable --now prx-waf
+sudo systemctl status prx-waf
 ```
 
 ## Vérifier l'installation

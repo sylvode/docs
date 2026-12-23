@@ -25,7 +25,7 @@ PRX には 9 つの組み込みプロバイダー、サードパーティサー�
 
 ## クイック設定
 
-プロバイダーは `~/.config/prx/config.toml`（または `~/.prx/config.toml`）で設定します。最低限、デフォルトプロバイダーを設定し API キーを提供します:
+プロバイダーは `~/.openprx/config.toml`（または `~/.openprx/config.toml`）で設定します。最低限、デフォルトプロバイダーを設定し API キーを提供します:
 
 ```toml
 # デフォルトプロバイダーとモデルを選択
@@ -491,7 +491,7 @@ PRX が認証情報を見つけられませんでした。対処法:
 1. `GEMINI_API_KEY` 環境変数を設定
 2. `gemini` CLI を実行して認証（トークンは自動的に再利用されます）
 3. [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey) から API キーを取得
-4. `prx onboard` を実行してインタラクティブに設定
+4. `prx init` を実行してインタラクティブに設定
 
 #### 「400 Bad Request: API key not valid」（Gemini CLI 使用時）
 
@@ -950,7 +950,7 @@ OpenRouter は PRX のデフォルトプロバイダーです。設定で `provi
 
 #### 「OpenRouter API key not set」
 
-`OPENROUTER_API_KEY` 環境変数を設定するか、`config.toml` の `[providers.openrouter]` に `api_key` を追加してください。`prx onboard` を実行してインタラクティブにセットアップすることもできます。
+`OPENROUTER_API_KEY` 環境変数を設定するか、`config.toml` の `[providers.openrouter]` に `api_key` を追加してください。`prx init` を実行してインタラクティブにセットアップすることもできます。
 
 #### 402 Payment Required
 

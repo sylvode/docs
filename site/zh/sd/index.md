@@ -4,7 +4,7 @@ description: SD 是一款使用 Rust 编写的开源杀毒引擎。采用多层�
 ---
 # SD
 
-**SD** 是一款高性能的开源杀毒引擎，使用 Rust 编写。它将基于哈希的签名匹配、38,800+ YARA 规则、文件类型感知的启发式分析以及可选的 ML 推理整合到一条多层检测流水线中。SD 提供命令行工具 (`sd`)、系统守护进程（用于实时防护）以及 Tauri + Vue 3 桌面 GUI 三种使用方式。
+**SD**（`v0.3.0`）是一款高性能的开源杀毒引擎，使用 Rust 编写。它将基于哈希的签名匹配、38,800+ YARA 规则、文件类型感知的启发式分析、静态 AI 模型检查（`sd model scan`）与默认系统防护（`sd trust`）整合到一条多层检测流水线中。SD 提供命令行工具（`sd`）、实时防护系统守护进程以及交互式终端界面（`sd tui`）。
 
 SD 专为安全工程师、系统管理员和应急响应人员设计，为他们提供一款快速、透明且可扩展的恶意软件检测引擎——能够扫描数百万文件、实时监控目录、检测 Rootkit 并对接外部威胁情报源——而无需依赖不透明的商业黑盒产品。
 
@@ -21,9 +21,13 @@ SD 专为安全工程师、系统管理员和应急响应人员设计，为他�
 
 <div class="vp-features">
 
-- **多层检测流水线** —— 哈希匹配、YARA-X 规则、启发式分析、可选 ML 推理和可选 VirusTotal 集成依次执行，最大化检测率。
+- **多层检测流水线** —— 哈希匹配、YARA-X 规则、启发式分析、可选 VirusTotal 查询与可选 ONNX ML 推理（`prx-sd-heuristic` 库特性 `onnx`）依次执行，最大化检测率。
 
-- **实时防护** —— `sd monitor` 守护进程使用 inotify（Linux）/ FSEvents（macOS）监控目录，并在文件创建或修改时立即扫描。
+- **实时防护与信任索引** —— `sd monitor`（`--backend auto|notify|ebpf|fanotify`）、`sd daemon` 与默认系统防护（`sd trust`、`sd recover`、`sd agent`、`sd shell-hook`）跨 Linux、macOS 和 Windows 监控目录并守护执行安全。
+
+- **静态 AI 模型检查** —— `sd model scan` 在不执行模型代码的前提下静态检查 GGUF、SafeTensors、ONNX、PyTorch、Keras/TF 模型文件或仓库，输出 `sd.model-report/1` JSON 报告。
+
+- **终端交互界面（`sd tui`）** —— 内置交互式终端 UI，用于文件扫描、监控状态查看、隔离区管理与策略检查。
 
 - **勒索软件防御** —— 专用 YARA 规则和启发式检测可识别勒索软件家族，包括 WannaCry、LockBit、Conti、REvil、BlackCat 等。
 
@@ -72,14 +76,31 @@ graph TB
 
 ## 快速安装
 
+在 Linux 上通过 `sudo bash` 运行可开启默认系统防护（`/etc/prx-sd`）；非 root 使用 `bash` 运行则仅安装扫描器到 `~/.local/bin`：
+
 ```bash
+# Linux 系统级安装并开启默认防护（加 --no-protection 可默认关闭）
+curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | sudo bash
+
+# 非 root 仅安装扫描器（~/.local/bin）
 curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash
 ```
 
-或通过 Cargo 安装：
+```bash
+# macOS / Linux（Homebrew）
+brew install sylvode/tap/sd
+
+# Windows（Scoop）
+scoop bucket add sylvode https://github.com/sylvode/scoop-bucket
+scoop install sd
+```
+
+或从源码构建（注意：crates.io 上的 `sd` 是无关的 `chmln/sd` 工具，并非 Sylvode SD）：
 
 ```bash
-cargo install sd
+git clone https://github.com/sylvode/sd.git
+cd sd
+cargo build --release
 ```
 
 然后更新签名数据库：
@@ -88,7 +109,7 @@ cargo install sd
 sd update
 ```
 
-完整安装方法（包括 Docker 和源码构建）请参阅[安装指南](/zh/sd/getting-started/installation)。
+完整安装方法（包括 Docker 和启用 `--features ebpf` 的源码构建）请参阅[安装指南](/zh/sd/getting-started/installation)。
 
 ## 文档目录
 
@@ -108,8 +129,9 @@ sd update
 
 ## 项目信息
 
+- **版本：** `v0.3.0`
 - **许可证：** MIT OR Apache-2.0
 - **语言：** Rust（2024 edition）
 - **仓库：** [github.com/sylvode/sd](https://github.com/sylvode/sd)
-- **最低 Rust 版本：** 1.85.0
-- **GUI：** Tauri 2 + Vue 3
+- **最低 Rust 版本：** 1.98
+- **交互界面：** 终端界面（`sd tui`）

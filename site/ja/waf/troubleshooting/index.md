@@ -38,7 +38,7 @@ database_url = "postgresql://prx_waf:prx_waf@127.0.0.1:5432/prx_waf"
 4. **データベースが存在するがテーブルがない場合はマイグレーションを実行：**
 
 ```bash
-waf -c configs/default.toml migrate
+prx-waf -c configs/default.toml migrate
 ```
 
 ## ルールが読み込まれない
@@ -50,7 +50,7 @@ waf -c configs/default.toml migrate
 1. **ルール統計を確認：**
 
 ```bash
-waf rules stats
+prx-waf rules stats
 ```
 
 出力が0ルールを示す場合、ルールディレクトリが空または誤設定されている可能性があります。
@@ -101,7 +101,7 @@ reload_debounce_ms = 500
 2. **手動でリロードをトリガー：**
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 3. **SIGHUPを送信：**
@@ -136,7 +136,7 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:9527/api/security-events
 2. **特定のルールを無効化：**
 
 ```bash
-waf rules disable CRS-942100
+prx-waf rules disable CRS-942100
 ```
 
 3. **パラノイアレベルを下げる。** パラノイア2以上で実行している場合、1に削減を試みます：
@@ -150,7 +150,7 @@ waf rules disable CRS-942100
 ルールファイルを編集して`action: "block"`を`action: "log"`に変更し、リロード：
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 5. **信頼されたソースのIPアローリストを追加：**
@@ -225,7 +225,7 @@ seeds = ["node-a:16851"]   # Must resolve to the main node
 5. **デバッグログでログを確認：**
 
 ```bash
-waf -c config.toml run 2>&1 | grep -i "cluster\|quic\|peer"
+prx-waf -c config.toml run 2>&1 | grep -i "cluster\|quic\|peer"
 ```
 
 ## メモリ使用量が多い
@@ -270,7 +270,7 @@ ps aux | grep waf
 1. **LAPI接続をテスト：**
 
 ```bash
-waf crowdsec test
+prx-waf crowdsec test
 ```
 
 2. **APIキーを確認：**

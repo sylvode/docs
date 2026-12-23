@@ -62,7 +62,7 @@ allowed_methods = ["GET", "POST", "PUT", "DELETE"]
 
 ### Базовый URL
 
-По умолчанию API доступен по адресу `http://127.0.0.1:3120/api/v1`.
+По умолчанию API доступен по адресу `http://127.0.0.1:3120/api`.
 
 ### Эндпоинты
 
@@ -95,7 +95,7 @@ allowed_methods = ["GET", "POST", "PUT", "DELETE"]
 API-запросы требуют bearer-токен:
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/sessions
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/sessions
 ```
 
 ### Связанные страницы

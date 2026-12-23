@@ -17,7 +17,7 @@ Das **Installationsskript** ist der schnellste Einstieg. Es erkennt Ihre Plattfo
 | Betriebssystem | Linux (x86_64, aarch64), macOS (12+), Windows (WSL2) | Natives Windows wird nicht unterstützt |
 | Festplattenplatz | 200 MB | ~50 MB Binärdatei + ~150 MB Signaturdatenbank |
 | RAM | 512 MB | 2 GB+ empfohlen für große Verzeichnis-Scans |
-| Rust (nur Quellcode-Build) | 1.85.0 | Nicht benötigt für Skript- oder Docker-Installation |
+| Rust (nur Quellcode-Build) | 1.98 | Nicht benötigt für Skript- oder Docker-Installation |
 | Git (nur Quellcode-Build) | 2.30+ | Zum Klonen des Repositorys |
 | Docker (nur Docker) | 20.10+ | Oder Podman 3.0+ |
 
@@ -32,7 +32,7 @@ curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash
 Um eine bestimmte Version zu installieren:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version 0.5.0
+curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version v0.3.0
 ```
 
 Das Skript unterstützt folgende Umgebungsvariablen:
@@ -48,7 +48,15 @@ Das Skript unterstützt folgende Umgebungsvariablen:
 Wenn Sie Rust installiert haben, können Sie direkt von crates.io installieren:
 
 ```bash
-cargo install sd
+# Homebrew (macOS/Linux)
+brew install sylvode/tap/sd
+
+# Scoop (Windows)
+scoop bucket add sylvode https://github.com/sylvode/scoop-bucket
+scoop install sd
+
+# Or build from source (do not use crates.io `sd`)
+git clone https://github.com/sylvode/sd.git && cd sd && cargo build --release
 ```
 
 Dies kompiliert aus dem Quellcode und legt die Binärdatei `sd` in `~/.cargo/bin/` ab.
@@ -84,21 +92,21 @@ sudo cp target/release/sd /usr/local/bin/sd
 
 | Feature-Flag | Standard | Beschreibung |
 |-------------|----------|--------------|
-| `yara` | aktiviert | YARA-X-Regel-Engine |
-| `ml` | deaktiviert | ONNX-ML-Inferenz-Engine |
-| `gui` | deaktiviert | Tauri + Vue 3 Desktop-GUI |
-| `virustotal` | deaktiviert | VirusTotal-API-Integration |
+| *(default)* | enabled | YARA-X, hash/heuristic scan, `sd tui` terminal UI |
+| `ebpf` | optional (Linux) | eBPF kernel runtime monitoring (`--features ebpf`) |
 
 Mit ML-Inferenz-Unterstützung erstellen:
 
 ```bash
-cargo build --release --features ml
+cargo build --release --features ebpf
+# Note: ONNX ML is a library feature in prx-sd-heuristic (`onnx`), not a CLI flag.
 ```
 
 Desktop-GUI erstellen:
 
 ```bash
-cargo build --release --features gui
+# Terminal UI is built into the default `sd` binary:
+sd tui
 ```
 
 ## Methode 4: Docker
@@ -170,7 +178,7 @@ sd --version
 Erwartete Ausgabe:
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 Vollständigen Systemstatus einschließlich Signaturdatenbank prüfen:
@@ -189,7 +197,7 @@ Dies zeigt die installierte Version, Signaturanzahl, YARA-Regelanzahl und Datenb
 # Binärdatei entfernen
 sudo rm /usr/local/bin/sd
 # Oder wenn über Cargo installiert
-cargo uninstall sd
+rm -f ~/.local/bin/sd
 
 # Signaturdatenbank und Konfiguration entfernen
 rm -rf ~/.config/sd
@@ -236,7 +244,7 @@ sd --version
 Sie sollten folgende Ausgabe sehen:
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 ### Schritt 2: Signaturdatenbank aktualisieren

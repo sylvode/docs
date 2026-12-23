@@ -4,7 +4,7 @@ description: "تثبيت Memory من المصدر باستخدام Cargo، أو 
 ---
 # التثبيت
 
-يُوزَّع Memory كمساحة عمل Rust. المنتج الأساسي هو ثنائي الخادم `memoryd` من حزمة `memory-mcp`.
+يُوزَّع Memory كمساحة عمل Rust. المنتج الأساسي هو ثنائي الخادم `prx-memoryd` من حزمة `prx-memory-mcp`.
 
 ::: tip موصى به
 البناء من المصدر يمنحك أحدث الميزات ويتيح لك تفعيل واجهات التخزين الاختيارية مثل LanceDB.
@@ -27,13 +27,13 @@ description: "تثبيت Memory من المصدر باستخدام Cargo، أو 
 ```bash
 git clone https://github.com/sylvode/memory.git
 cd memory
-cargo build --release -p memory-mcp --bin memoryd
+cargo build --release -p prx-memory-mcp --bin prx-memoryd
 ```
 
-الثنائي موجود في `target/release/memoryd`. انسخه إلى PATH:
+الثنائي موجود في `target/release/prx-memoryd`. انسخه إلى PATH:
 
 ```bash
-sudo cp target/release/memoryd /usr/local/bin/memoryd
+sudo cp target/release/prx-memoryd /usr/local/bin/prx-memoryd
 ```
 
 ### خيارات البناء
@@ -45,7 +45,7 @@ sudo cp target/release/memoryd /usr/local/bin/memoryd
 للبناء مع دعم LanceDB:
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ::: warning اعتماديات البناء
@@ -64,10 +64,10 @@ xcode-select --install
 إذا كان Rust مثبتاً، يمكنك التثبيت مباشرةً:
 
 ```bash
-cargo install memory-mcp
+cargo install --git https://github.com/sylvode/memory.git prx-memory-mcp --bin prx-memoryd
 ```
 
-يجمع هذا من المصدر ويضع ثنائي `memoryd` في `~/.cargo/bin/`.
+يجمع هذا من المصدر ويضع ثنائي `prx-memoryd` في `~/.cargo/bin/`.
 
 ## الطريقة 3: الاستخدام كمكتبة
 
@@ -75,10 +75,10 @@ cargo install memory-mcp
 
 ```toml
 [dependencies]
-memory-core = "0.1"
-memory-embed = "0.1"
-memory-rerank = "0.1"
-memory-storage = "0.1"
+prx-memory-core = "0.1"
+prx-memory-embed = "0.1"
+prx-memory-rerank = "0.1"
+prx-memory-storage = "0.1"
 ```
 
 ## التحقق من التثبيت
@@ -86,7 +86,7 @@ memory-storage = "0.1"
 بعد البناء، تحقق من تشغيل الثنائي:
 
 ```bash
-memoryd --help
+prx-memoryd --help
 ```
 
 اختبر جلسة stdio أساسية:
@@ -94,7 +94,7 @@ memoryd --help
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 اختبر جلسة HTTP:
@@ -103,7 +103,7 @@ memoryd
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 افحص نقطة نهاية الصحة:
@@ -134,9 +134,9 @@ cargo check --all-targets --all-features
 
 ```bash
 # Remove the binary
-sudo rm /usr/local/bin/memoryd
+sudo rm /usr/local/bin/prx-memoryd
 # Or if installed via Cargo
-cargo uninstall memory-mcp
+cargo uninstall prx-memory-mcp
 
 # Remove data files
 rm -rf ./data/memory-db.json
@@ -159,7 +159,7 @@ rm -rf ./data/memory-db.json
 ```bash
 git clone https://github.com/sylvode/memory.git
 cd memory
-cargo build -p memory-mcp --bin memoryd
+cargo build -p prx-memory-mcp --bin prx-memoryd
 ```
 
 ### 2. بدء تشغيل الخادم
@@ -171,7 +171,7 @@ cargo build -p memory-mcp --bin memoryd
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 #### الخيار ب: نقل HTTP
@@ -182,7 +182,7 @@ PRX_MEMORY_DB=./data/memory-db.json \
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 تحقق من تشغيل الخادم:
@@ -199,7 +199,7 @@ curl -sS http://127.0.0.1:8787/health
 {
   "mcpServers": {
     "prx_memory": {
-      "command": "/path/to/memory/target/release/memoryd",
+      "command": "/path/to/memory/target/release/prx-memoryd",
       "env": {
         "PRX_MEMORYD_TRANSPORT": "stdio",
         "PRX_MEMORY_BACKEND": "json",
@@ -266,7 +266,7 @@ PRX_EMBED_API_KEY=your_jina_api_key \
 PRX_EMBED_MODEL=jina-embeddings-v3 \
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 مع تفعيل التضمين، تستخدم استعلامات الاسترجاع التشابه المتجهي بالإضافة إلى المطابقة المعجمية، مما يحسن جودة الاسترجاع بشكل كبير للاستعلامات باللغة الطبيعية.
@@ -284,7 +284,7 @@ PRX_RERANK_API_KEY=your_cohere_key \
 PRX_RERANK_MODEL=rerank-v3.5 \
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 ### أدوات MCP المتاحة

@@ -15,7 +15,7 @@ Sylvode 可以通过 `scripts/start.sh` 以 Docker Compose 方式安装，也可
 | 要求 | 用于 | 说明 |
 |-------------|------------|-------|
 | 带 `docker compose` 插件的 Docker，或 Podman | Compose 安装 | `scripts/start.sh` 调用 `docker compose` |
-| Rust 工具链 | Compose 安装与源码构建 | `scripts/start.sh` 在宿主机上运行 `cargo build --workspace --release`，`Dockerfile.prebuilt` 再把这些二进制复制进镜像。`rust-toolchain.toml` 将 Rust 固定为 1.97.1 |
+| Rust 工具链 | Compose 安装与源码构建 | `scripts/start.sh` 在宿主机上运行 `cargo build --workspace --release`，`Dockerfile.prebuilt` 再把这些二进制复制进镜像。`rust-toolchain.toml` 将 Rust 固定为 1.100.1 |
 | 带 `tomllib` 的 Python 3（3.11+） | Compose 安装 | `scripts/start.sh` 用它校验生成的文件 |
 | `curl` | Compose 安装 | 用于等待各服务开始响应 |
 | Bun | 前端源码构建 | Compose 的前端镜像在容器内用 Bun 构建 |
@@ -66,7 +66,7 @@ docker compose ps
 |--------|--------|
 | `--check-config` | 生成缺失的文件，校验配置文件和 `.env`，然后退出，不启动任何服务 |
 | `--pull` | 构建前先运行 `docker compose pull` |
-| `--no-build` | 跳过 `cargo build`，使用 `target/release` 中已有的二进制（`api`、`worker`、`mcp-server`） |
+| `--no-build` | 跳过 `cargo build`，使用 `target/release` 中已有的二进制（`api`、`collab-isolated-apply-worker`、`worker`、`mcp-server`） |
 
 ::: warning 首个账号
 Web 界面没有注册页面。首个账号需在数据库中尚无用户时通过 `POST /api/v1/auth/register` 创建，它会成为系统管理员。请在 API 对他人可达之前完成这一步；参见[快速上手](#quickstart)。
@@ -99,10 +99,14 @@ cargo build --workspace --release
 二进制文件位于 `target/release/`：
 
 - `api` -- REST API 服务器
+- `collab-isolated-apply-worker` -- Flow 协作写入辅助进程；**必须与 `api` 保持在同一目录下**
 - `worker` -- 后台 Worker
-- `mcp-server` -- MCP 服务器（同时也是旧版 CLI 名称）
+- `mcp-server` -- MCP 服务器（含 `doctor`、`service` 以及遗留 CLI 子命令）
 - `sylvode` -- 命令行工具
+- `sylvode-runner` -- 可选的 AI 代理任务执行器（同时发布为 `ghcr.io/sylvode/sylvode-runner:<version>` 和 `sylvode-runner-<platform>.tar.gz`）
 - `list-tools` -- 打印 MCP 工具注册表
+
+预构建发布归档（`sylvode-linux-amd64.tar.gz`、`sylvode-linux-arm64.tar.gz`）将 `api`、`collab-isolated-apply-worker`、`worker`、`mcp-server` 和 `sylvode` 打包在一起，确保 `collab-isolated-apply-worker` 位于 `api` 同级目录。
 
 ### 数据库
 

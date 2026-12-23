@@ -15,7 +15,7 @@ El transporte stdio se comunica sobre entrada/salida estándar, lo que lo hace i
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 ### HTTP
@@ -26,7 +26,7 @@ El transporte HTTP proporciona un servidor accesible por red con endpoints opera
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 Endpoints exclusivos de HTTP:
@@ -46,7 +46,7 @@ Añade Memory al archivo de configuración de tu cliente MCP:
 {
   "mcpServers": {
     "prx_memory": {
-      "command": "/path/to/memoryd",
+      "command": "/path/to/prx-memoryd",
       "env": {
         "PRX_MEMORYD_TRANSPORT": "stdio",
         "PRX_MEMORY_BACKEND": "json",
@@ -175,13 +175,13 @@ Memory está organizado como un workspace de Rust con siete crates. Cada crate p
 
 ### Descripción General de Crates
 
-#### memory-core
+#### prx-memory-core
 
 Primitivos de dominio central para puntuación, evolución y representación de entradas de memoria.
 
 ```toml
 [dependencies]
-memory-core = "0.1"
+prx-memory-core = "0.1"
 ```
 
 Tipos clave:
@@ -189,13 +189,13 @@ Tipos clave:
 - Primitivos de puntuación para clasificación de relevancia.
 - Tipos de evolución para pruebas de aceptación train/holdout.
 
-#### memory-embed
+#### prx-memory-embed
 
 Abstracción de proveedores de embedding y adaptadores.
 
 ```toml
 [dependencies]
-memory-embed = "0.1"
+prx-memory-embed = "0.1"
 ```
 
 Proporciona un trait async que todos los proveedores de embedding implementan:
@@ -213,13 +213,13 @@ Implementaciones integradas:
 - `JinaProvider` -- Embeddings de Jina AI
 - `GeminiProvider` -- Embeddings de Google Gemini
 
-#### memory-rerank
+#### prx-memory-rerank
 
 Abstracción de proveedores de reranking y adaptadores.
 
 ```toml
 [dependencies]
-memory-rerank = "0.1"
+prx-memory-rerank = "0.1"
 ```
 
 Proporciona un trait async para reranking:
@@ -241,39 +241,39 @@ Implementaciones integradas:
 - `CohereReranker`
 - `PineconeReranker`
 
-#### memory-ai
+#### prx-memory-ai
 
 Abstracción de proveedor unificada que compone embedding y reranking.
 
 ```toml
 [dependencies]
-memory-ai = "0.1"
+prx-memory-ai = "0.1"
 ```
 
 Este crate proporciona un único punto de entrada para configurar tanto los proveedores de embedding como de reranking desde variables de entorno.
 
-#### memory-skill
+#### prx-memory-skill
 
 Payloads de habilidades de gobernanza integrados para distribución de recursos MCP.
 
 ```toml
 [dependencies]
-memory-skill = "0.1"
+prx-memory-skill = "0.1"
 ```
 
 Proporciona definiciones de habilidades estáticas y plantillas de payload que son descubribles a través del protocolo de recursos MCP.
 
-#### memory-storage
+#### prx-memory-storage
 
 Motor de almacenamiento persistente local.
 
 ```toml
 [dependencies]
-memory-storage = "0.1"
+prx-memory-storage = "0.1"
 
 # With LanceDB support
 [dependencies]
-memory-storage = { version = "0.1", features = ["lancedb-backend"] }
+prx-memory-storage = { version = "0.1", features = ["lancedb-backend"] }
 ```
 
 Proporciona implementaciones de traits de almacenamiento para:
@@ -281,16 +281,16 @@ Proporciona implementaciones de traits de almacenamiento para:
 - SQLite con columnas vectoriales
 - LanceDB (opcional, detrás de indicador de característica)
 
-#### memory-mcp
+#### prx-memory-mcp
 
 Superficie del servidor MCP que combina todos los demás crates en un daemon ejecutable.
 
 ```toml
 [dependencies]
-memory-mcp = "0.1"
+prx-memory-mcp = "0.1"
 ```
 
-Este crate típicamente no se usa como dependencia de biblioteca -- proporciona el binario `memoryd`.
+Este crate típicamente no se usa como dependencia de biblioteca -- proporciona el binario `prx-memoryd`.
 
 ### Manejo de Errores
 

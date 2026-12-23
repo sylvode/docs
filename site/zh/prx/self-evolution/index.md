@@ -37,6 +37,16 @@ PRX 包含一个三层自进化系统，使 Agent 能够随时间自主改善其
 └───────────────────────────────────────┘
 ```
 
+## 回合结束自动蒸馏（`auto-distill`）与 `autopilot-tick`
+
+除 L1/L2/L3 自进化层外，PRX 还内置了回合级与守护进程级自动运维学习机制：
+
+- **回合结束 `auto-distill`**：每轮对话结束时，`maybe_distill_turn_outcome` 会检查本轮工具失败与恢复轨迹（在截断前先执行密钥脱敏，并基于原始规范用户消息生成幂等任务指纹），自动沉淀至：
+  - **统一运维经验层**（`<workspace>/self/evolve/lessons.json`，可通过 `prx evolution lessons {list,add,feedback,context}` 管理）
+  - **负结果台账**（`<workspace>/self/evolve/negative_results.jsonl`，可通过 `prx evolution negatives {list,add}` 查看）
+- **守护进程自动巡检（`prx evolution autopilot-tick`）**：扫描 `NegativeResultLedger` 中的高频失败聚类，运行严格绑定历史通过基线（`gate_passed == true`）的留出集 `benchmark-gate` 评测，按需在隔离 git worktree 中启动 `s8-loop` 提案验证（`--use-model --repo`），并将结果写入 `autopilot_last.json` 与 `autopilot_history.jsonl`。
+- **本地私有权重蒸馏**：经校验的 PRX 轨迹与 `auto-distill` 恢复记录可直接输入 [Tensvode `tv-train`](/zh/tensvode/cli-and-server) 执行本地 LoRA / 4-bit NF4 QLoRA 微调。
+
 ## 安全优先
 
 每个进化提案在执行前都会通过安全流水线。详见 [安全](/zh/prx/self-evolution/pipeline#safety) 了解回滚保护和完整性检查。

@@ -257,7 +257,7 @@ docker compose -f docker-compose.cluster.yml up -d
 
 ```bash
 # On each node
-waf -c /etc/waf/config.toml run
+prx-waf -c /etc/waf/config.toml run
 ```
 
 ### ნაბიჯი 5: Cluster-ის გადამოწმება

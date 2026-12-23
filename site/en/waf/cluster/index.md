@@ -257,7 +257,7 @@ Start nodes in order: database first, then main, then workers:
 
 ```bash
 # On each node
-waf -c /etc/waf/config.toml run
+prx-waf -c /etc/waf/config.toml run
 ```
 
 ### Step 5: Verify the Cluster

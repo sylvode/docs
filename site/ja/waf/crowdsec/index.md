@@ -174,7 +174,7 @@ api_key = "abc123def456..."
 
 ```bash
 # Using the CLI
-waf crowdsec test
+prx-waf crowdsec test
 
 # Or via the API
 curl http://localhost:9527/api/crowdsec/test -X POST \
@@ -216,7 +216,7 @@ pusher_password = "your-secure-password"
 ガイド付きセットアップのためにCLIウィザードを使用：
 
 ```bash
-waf crowdsec setup
+prx-waf crowdsec setup
 ```
 
 ウィザードはLAPI URL設定、APIキー入力、モード選択、接続テストの手順を案内します。
@@ -446,7 +446,7 @@ CrowdSec決定によってトリガーされた最近のセキュリティイベ
 ### ステータス
 
 ```bash
-waf crowdsec status
+prx-waf crowdsec status
 ```
 
 統合ステータス、LAPI接続状態、キャッシュサイズ、プッシャー統計を表示します。
@@ -476,7 +476,7 @@ CrowdSec Integration Status
 ### 決定のリスト
 
 ```bash
-waf crowdsec decisions
+prx-waf crowdsec decisions
 ```
 
 ローカルキャッシュ内のすべてのアクティブな決定のテーブルを印刷します。
@@ -484,7 +484,7 @@ waf crowdsec decisions
 ### 接続テスト
 
 ```bash
-waf crowdsec test
+prx-waf crowdsec test
 ```
 
 LAPIとAppSecエンドポイントへの接続チェックを実行し、レイテンシとバージョン情報をレポートします。
@@ -492,7 +492,7 @@ LAPIとAppSecエンドポイントへの接続チェックを実行し、レイ�
 ### セットアップウィザード
 
 ```bash
-waf crowdsec setup
+prx-waf crowdsec setup
 ```
 
 以下を案内するインタラクティブウィザード：
@@ -702,7 +702,7 @@ CrowdSec AppSec timeout after 500ms
 
 ### 空の決定キャッシュ
 
-`waf crowdsec decisions`がエントリを表示しない場合：
+`prx-waf crowdsec decisions`がエントリを表示しない場合：
 
 1. LAPIに決定があることを確認：`sudo cscli decisions list`
 2. シナリオフィルタリングを確認 -- `scenarios_containing`フィルターが制限的すぎる可能性があります

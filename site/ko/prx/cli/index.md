@@ -12,7 +12,7 @@ description: prx 명령줄 인터페이스의 전체 레퍼런스입니다.
 
 | 플래그 | 축약 | 기본값 | 설명 |
 |--------|------|--------|------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | 설정 파일 경로 |
+| `--config-dir` | | `~/.openprx` | 설정 파일 경로 |
 | `--log-level` | `-l` | `info` | 로그 상세도: `trace`, `debug`, `info`, `warn`, `error` |
 | `--no-color` | | `false` | 색상 출력 비활성화 |
 | `--quiet` | `-q` | `false` | 비필수 출력 억제 |
@@ -23,11 +23,11 @@ description: prx 명령줄 인터페이스의 전체 레퍼런스입니다.
 
 | 명령어 | 설명 |
 |--------|------|
-| [`prx agent`](#agent) | 단일 턴 LLM 상호작용 (파이프 친화적) |
+| [`prx chat`](#agent) | 단일 턴 LLM 상호작용 (파이프 친화적) |
 | [`prx chat`](#chat) | 스트리밍 및 기록을 포함한 풍부한 터미널 채팅 |
 | [`prx daemon`](#daemon) | 전체 PRX 런타임 시작 (게이트웨이 + 채널 + 크론 + 진화) |
 | [`prx gateway`](#gateway) | 독립형 HTTP/WebSocket 게이트웨이 서버 |
-| [`prx onboard`](#onboard) | 대화형 설정 마법사 |
+| [`prx init`](#onboard) | 대화형 설정 마법사 |
 | [`prx channel`](#channel) | 채널 관리 (목록, 추가, 제거, 시작, 진단) |
 | [`prx cron`](#cron) | 크론 작업 관리 (목록, 추가, 제거, 일시 중지, 재개) |
 | [`prx evolution`](#evolution) | 자기 진화 작업 (상태, 기록, 설정, 트리거) |
@@ -45,13 +45,13 @@ description: prx 명령줄 인터페이스의 전체 레퍼런스입니다.
 
 ```bash
 # 최초 설정
-prx onboard
+prx init
 
 # 대화형 채팅 시작
 prx chat
 
 # 단일 턴 질의 (스크립트 가능)
-echo "Summarize this file" | prx agent -f report.pdf
+echo "Summarize this file" | prx chat -f report.pdf
 
 # 모든 서비스와 함께 데몬 시작
 prx daemon
@@ -81,7 +81,7 @@ PRX는 다음 환경 변수를 인식합니다 (설정 파일 값을 재정의�
 
 | 변수 | 설명 |
 |------|------|
-| `PRX_CONFIG` | 설정 파일 경로 (`--config`과 동일) |
+| `OPENPRX_CONFIG_DIR` | 설정 파일 경로 (`--config`과 동일) |
 | `PRX_LOG` | 로그 수준 (`--log-level`과 동일) |
 | `PRX_DATA_DIR` | 데이터 디렉터리 (기본값: `~/.local/share/prx`) |
 | `ANTHROPIC_API_KEY` | Anthropic 프로바이더 API 키 |
@@ -96,14 +96,14 @@ PRX는 다음 환경 변수를 인식합니다 (설정 파일 값을 재정의�
 
 ---
 
-## prx onboard {#onboard}
+## prx init {#onboard}
 
 PRX를 처음 사용하기 위해 설정 마법사를 실행합니다. 마법사가 프로바이더 선택, API 키 설정, 채널 구성, 기본 설정을 안내합니다.
 
 ### 사용법
 
 ```bash
-prx onboard [OPTIONS]
+prx init [OPTIONS]
 ```
 
 ### 옵션
@@ -112,7 +112,7 @@ prx onboard [OPTIONS]
 |--------|------|--------|------|
 | `--quick` | `-q` | `false` | 빠른 모드 -- 최소 프롬프트, 합리적인 기본값 |
 | `--provider` | `-P` | | 프로바이더 사전 선택 (프로바이더 선택 단계 건너뛰기) |
-| `--config` | `-c` | `~/.config/prx/config.toml` | 설정 파일 출력 경로 |
+| `--config-dir` | | `~/.openprx` | 설정 파일 출력 경로 |
 | `--force` | `-f` | `false` | 기존 설정 파일 덮어쓰기 |
 | `--non-interactive` | | `false` | 비대화형 모드 (`--provider` 및 키용 환경 변수 필요) |
 
@@ -132,20 +132,20 @@ prx onboard [OPTIONS]
 
 ```bash
 # 전체 대화형 마법사
-prx onboard
+prx init
 
 # Anthropic으로 빠른 설정
-prx onboard --quick --provider anthropic
+prx init --provider anthropic
 
 # 비대화형 (환경에서 API 키 가져오기)
 export ANTHROPIC_API_KEY="sk-ant-..."
-prx onboard --non-interactive --provider anthropic
+prx init --provider anthropic
 
 # 사용자 지정 경로에 설정 작성
-prx onboard --config /etc/prx/config.toml
+prx init --config-dir /etc/prx
 
 # 마법사 다시 실행 (기존 설정 덮어쓰기)
-prx onboard --force
+prx init --force
 ```
 
 ### 빠른 모드
@@ -160,7 +160,7 @@ prx onboard --force
 작동하는 설정을 얻는 가장 빠른 방법입니다:
 
 ```bash
-prx onboard --quick --provider ollama
+prx init --provider ollama
 ```
 
 ### 설정 후
@@ -190,14 +190,14 @@ prx daemon
 
 ---
 
-## prx agent {#agent}
+## prx chat {#agent}
 
 단일 턴 LLM 상호작용을 실행합니다. 에이전트는 하나의 프롬프트를 처리하고, 응답을 반환한 후 종료합니다. 스크립팅, 파이핑, 다른 도구와의 통합을 위해 설계되었습니다.
 
 ### 사용법
 
 ```bash
-prx agent [OPTIONS] [PROMPT]
+prx chat [OPTIONS] [PROMPT]
 ```
 
 `PROMPT`를 생략하면 stdin에서 입력을 읽습니다.
@@ -221,22 +221,22 @@ prx agent [OPTIONS] [PROMPT]
 
 ```bash
 # 간단한 질문
-prx agent "What is the capital of France?"
+prx chat "What is the capital of France?"
 
 # 분석을 위한 파이프 콘텐츠
-cat error.log | prx agent "Summarize these errors"
+cat error.log | prx chat "Summarize these errors"
 
 # 파일 첨부
-prx agent -f report.pdf "Summarize the key findings"
+prx chat -f report.pdf "Summarize the key findings"
 
 # 특정 모델 사용
-prx agent -P anthropic -m claude-sonnet-4-20250514 "Explain quantum entanglement"
+prx chat -P anthropic -m claude-sonnet-4-20250514 "Explain quantum entanglement"
 
 # 스크립팅을 위한 JSON 출력
-prx agent --json "List 5 programming languages" | jq '.content'
+prx chat --json "List 5 programming languages" | jq '.content'
 
 # 다른 명령어와 체이닝
-git diff HEAD~1 | prx agent "Write a commit message for this diff"
+git diff HEAD~1 | prx chat "Write a commit message for this diff"
 ```
 
 ### Stdin 대 인수
@@ -245,13 +245,13 @@ git diff HEAD~1 | prx agent "Write a commit message for this diff"
 
 ```bash
 # 인수만
-prx agent "Hello"
+prx chat "Hello"
 
 # stdin만
-echo "Hello" | prx agent
+echo "Hello" | prx chat
 
 # 둘 다: stdin을 컨텍스트로, 인수를 지시사항으로
-cat data.csv | prx agent "Find anomalies in this dataset"
+cat data.csv | prx chat "Find anomalies in this dataset"
 ```
 
 ### 파일 첨부
@@ -259,7 +259,7 @@ cat data.csv | prx agent "Find anomalies in this dataset"
 `--file` 플래그는 프롬프트 컨텍스트에 파일 내용을 추가합니다. 여러 파일을 첨부할 수 있습니다:
 
 ```bash
-prx agent -f src/main.rs -f src/lib.rs "Review this code for bugs"
+prx chat -f src/main.rs -f src/lib.rs "Review this code for bugs"
 ```
 
 지원되는 파일 유형에는 텍스트 파일, PDF, 이미지(비전 지원 모델의 경우), 일반적인 문서 형식이 포함됩니다.
@@ -397,7 +397,7 @@ prx chat --provider openai
 
 ### 관련 문서
 
-- [prx agent](#agent) -- 비대화형 단일 턴 모드
+- [prx chat](#agent) -- 비대화형 단일 턴 모드
 - [프로바이더 개요](/ko/prx/providers/) -- 지원되는 LLM 프로바이더
 - [메모리 개요](/ko/prx/memory/) -- 대화에서 메모리가 작동하는 방식
 - [도구 개요](/ko/prx/tools/) -- 채팅 중 사용 가능한 도구
@@ -418,7 +418,7 @@ prx daemon [OPTIONS]
 
 | 플래그 | 축약 | 기본값 | 설명 |
 |--------|------|--------|------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | 설정 파일 경로 |
+| `--config-dir` | | `~/.openprx` | 설정 파일 경로 |
 | `--port` | `-p` | `3120` | 게이트웨이 수신 포트 |
 | `--host` | `-H` | `127.0.0.1` | 게이트웨이 바인드 주소 |
 | `--log-level` | `-l` | `info` | 로그 상세도: `trace`, `debug`, `info`, `warn`, `error` |
@@ -454,7 +454,7 @@ prx daemon --log-level debug
 prx daemon --no-evolution
 
 # 사용자 지정 설정 파일 사용
-prx daemon --config /etc/prx/production.toml
+prx daemon --config-dir /etc/prx
 ```
 
 ### 시그널
@@ -487,7 +487,7 @@ Wants=network-online.target
 
 [Service]
 Type=notify
-ExecStart=/usr/local/bin/prx daemon --config /etc/prx/config.toml
+ExecStart=/usr/local/bin/prx daemon --config-dir /etc/prx
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
@@ -567,7 +567,7 @@ prx gateway [OPTIONS]
 
 | 플래그 | 축약 | 기본값 | 설명 |
 |--------|------|--------|------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | 설정 파일 경로 |
+| `--config-dir` | | `~/.openprx` | 설정 파일 경로 |
 | `--port` | `-p` | `3120` | 수신 포트 |
 | `--host` | `-H` | `127.0.0.1` | 바인드 주소 |
 | `--log-level` | `-l` | `info` | 로그 상세도: `trace`, `debug`, `info`, `warn`, `error` |
@@ -582,12 +582,12 @@ prx gateway [OPTIONS]
 | 경로 | 메서드 | 설명 |
 |------|--------|------|
 | `/health` | GET | 상태 점검 (`200 OK` 반환) |
-| `/api/v1/chat` | POST | 채팅 메시지 전송 |
-| `/api/v1/chat/stream` | POST | 채팅 메시지 전송 (스트리밍 SSE) |
-| `/api/v1/sessions` | GET, POST | 세션 관리 |
-| `/api/v1/sessions/:id` | GET, DELETE | 개별 세션 작업 |
-| `/api/v1/tools` | GET | 사용 가능한 도구 목록 |
-| `/api/v1/memory` | GET, POST | 메모리 작업 |
+| `/api/chat` | POST | 채팅 메시지 전송 |
+| `/api/chat/stream` | POST | 채팅 메시지 전송 (스트리밍 SSE) |
+| `/api/sessions` | GET, POST | 세션 관리 |
+| `/api/sessions/:id` | GET, DELETE | 개별 세션 작업 |
+| `/api/tools` | GET | 사용 가능한 도구 목록 |
+| `/api/memory` | GET, POST | 메모리 작업 |
 | `/ws` | WS | 실시간 통신을 위한 WebSocket 엔드포인트 |
 | `/webhooks/:channel` | POST | 채널용 수신 웹훅 수신기 |
 
@@ -1227,7 +1227,7 @@ prx config get <KEY> [OPTIONS]
 
 | 플래그 | 축약 | 기본값 | 설명 |
 |--------|------|--------|------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | 설정 파일 경로 |
+| `--config-dir` | | `~/.openprx` | 설정 파일 경로 |
 | `--json` | `-j` | `false` | JSON으로 값 출력 |
 
 ```bash
@@ -1251,7 +1251,7 @@ prx config set <KEY> <VALUE> [OPTIONS]
 
 | 플래그 | 축약 | 기본값 | 설명 |
 |--------|------|--------|------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | 설정 파일 경로 |
+| `--config-dir` | | `~/.openprx` | 설정 파일 경로 |
 
 ```bash
 # 기본 프로바이더 변경
@@ -1285,7 +1285,7 @@ prx config schema [OPTIONS]
 prx config schema
 
 # 에디터 통합을 위해 스키마 저장
-prx config schema --output ~/.config/prx/schema.json
+prx config schema --output ~/.openprx/schema.json
 ```
 
 #### `prx config split`
@@ -1298,14 +1298,14 @@ prx config split [OPTIONS]
 
 | 플래그 | 축약 | 기본값 | 설명 |
 |--------|------|--------|------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | 소스 설정 파일 |
-| `--output-dir` | `-o` | `~/.config/prx/config.d/` | 출력 디렉터리 |
+| `--config-dir` | | `~/.openprx` | 소스 설정 파일 |
+| `--output-dir` | `-o` | `~/.openprx/config.d/` | 출력 디렉터리 |
 
 ```bash
 prx config split
 
 # 결과:
-# ~/.config/prx/config.d/
+# ~/.openprx/config.d/
 #   providers.toml
 #   channels.toml
 #   cron.toml
@@ -1325,8 +1325,8 @@ prx config merge [OPTIONS]
 
 | 플래그 | 축약 | 기본값 | 설명 |
 |--------|------|--------|------|
-| `--input-dir` | `-i` | `~/.config/prx/config.d/` | 소스 디렉터리 |
-| `--output` | `-o` | `~/.config/prx/config.toml` | 출력 파일 |
+| `--input-dir` | `-i` | `~/.openprx/config.d/` | 소스 디렉터리 |
+| `--output` | `-o` | `~/.openprx/config.toml` | 출력 파일 |
 | `--force` | `-f` | `false` | 기존 출력 파일 덮어쓰기 |
 
 ```bash
@@ -1343,14 +1343,14 @@ prx config get .  # 전체 설정 출력
 prx config set providers.anthropic.api_key "sk-ant-..."
 
 # VS Code용 스키마 생성
-prx config schema --output ~/.config/prx/schema.json
+prx config schema --output ~/.openprx/schema.json
 # 그런 다음 VS Code settings.json에서:
 # "json.schemas": [{"fileMatch": ["**/prx/config.toml"], "url": "./schema.json"}]
 
 # 버전 관리를 위한 백업 및 분할
-cp ~/.config/prx/config.toml ~/.config/prx/config.toml.bak
+cp ~/.openprx/config.toml ~/.openprx/config.toml.bak
 prx config split
-cd ~/.config/prx/config.d && git init && git add . && git commit -m "initial config"
+cd ~/.openprx/config.d && git init && git add . && git commit -m "initial config"
 ```
 
 ### 관련 문서
@@ -1376,7 +1376,7 @@ prx doctor [SUBCOMMAND] [OPTIONS]
 
 | 플래그 | 축약 | 기본값 | 설명 |
 |--------|------|--------|------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | 설정 파일 경로 |
+| `--config-dir` | | `~/.openprx` | 설정 파일 경로 |
 | `--json` | `-j` | `false` | JSON으로 출력 |
 | `--verbose` | `-v` | `false` | 상세 점검 출력 표시 |
 | `--fix` | | `false` | 일반적인 문제 자동 수정 시도 |
@@ -1521,7 +1521,7 @@ prx service install [OPTIONS]
 
 | 플래그 | 축약 | 기본값 | 설명 |
 |--------|------|--------|------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | 서비스용 설정 파일 경로 |
+| `--config-dir` | | `~/.openprx` | 서비스용 설정 파일 경로 |
 | `--user` | `-u` | 현재 사용자 | 서비스를 실행할 사용자 |
 | `--group` | `-g` | 현재 그룹 | 서비스를 실행할 그룹 |
 | `--bin-path` | | 자동 감지 | `prx` 바이너리 경로 |
@@ -1536,7 +1536,7 @@ sudo prx service install --user prx --group prx --enable
 prx service install --user-service --enable
 
 # 사용자 지정 설정 경로로 설치
-sudo prx service install --config /etc/prx/config.toml --user prx
+sudo prx service install --config-dir /etc/prx --user prx
 ```
 
 install 명령이 수행하는 작업:
@@ -1616,7 +1616,7 @@ Wants=network-online.target
 
 [Service]
 Type=notify
-ExecStart=/usr/local/bin/prx daemon --config /etc/prx/config.toml
+ExecStart=/usr/local/bin/prx daemon --config-dir /etc/prx
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
@@ -1640,7 +1640,7 @@ WantedBy=multi-user.target
 
 name="PRX AI Agent Daemon"
 command="/usr/local/bin/prx"
-command_args="daemon --config /etc/prx/config.toml"
+command_args="daemon --config-dir /etc/prx"
 command_user="prx:prx"
 pidfile="/run/prx.pid"
 start_stop_daemon_args="--background --make-pidfile"

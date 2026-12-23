@@ -600,7 +600,7 @@ prx channel doctor linq
 - Ein Matrix-Homeserver (z.B. [matrix.org](https://matrix.org) oder selbstgehosteter Synapse/Dendrite)
 - Ein Bot-Konto auf dem Homeserver mit einem Zugriffstoken
 - Die Raum-ID, in der der Bot lauschen soll
-- PRX mit dem `channel-matrix`-Feature-Flag kompiliert
+- PRX mit dem `[channels_config]`-Feature-Flag kompiliert
 
 ### Schnelleinrichtung
 
@@ -666,7 +666,7 @@ prx channel doctor matrix
 ### Einschränkungen
 
 - Lauscht derzeit in einem einzelnen Raum (über `room_id` gesetzt)
-- Erfordert das `channel-matrix`-Feature-Flag zur Kompilierzeit
+- Erfordert das `[channels_config]`-Feature-Flag zur Kompilierzeit
 - E2EE-Schlüsselbackup und Cross-Signing-Verifizierung werden noch nicht unterstützt
 - Große Räume mit hohem Nachrichtenaufkommen können den Ressourcenverbrauch erhöhen
 - Der Bot muss in den Raum eingeladen werden, bevor er lauschen kann

@@ -17,7 +17,7 @@ SDは4つのインストール方法をサポートしています。ワーク�
 | オペレーティングシステム | Linux（x86_64、aarch64）、macOS（12以上）、Windows（WSL2） | ネイティブWindowsは非対応 |
 | ディスク容量 | 200 MB | バイナリ約50MB + シグネチャデータベース約150MB |
 | RAM | 512 MB | 大規模ディレクトリスキャンには2GB以上を推奨 |
-| Rust（ソースビルドのみ） | 1.85.0 | スクリプトまたはDockerインストールには不要 |
+| Rust（ソースビルドのみ） | 1.98 | スクリプトまたはDockerインストールには不要 |
 | Git（ソースビルドのみ） | 2.30以上 | リポジトリのクローンに必要 |
 | Docker（Dockerのみ） | 20.10以上 | またはPodman 3.0以上 |
 
@@ -32,7 +32,7 @@ curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash
 特定のバージョンをインストールするには：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version 0.5.0
+curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version v0.3.0
 ```
 
 スクリプトは以下の環境変数をサポートします：
@@ -48,7 +48,15 @@ curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -
 Rustがインストールされている場合、crates.ioから直接インストールできます：
 
 ```bash
-cargo install sd
+# Homebrew (macOS/Linux)
+brew install sylvode/tap/sd
+
+# Scoop (Windows)
+scoop bucket add sylvode https://github.com/sylvode/scoop-bucket
+scoop install sd
+
+# Or build from source (do not use crates.io `sd`)
+git clone https://github.com/sylvode/sd.git && cd sd && cargo build --release
 ```
 
 これはソースからコンパイルし、`sd`バイナリを`~/.cargo/bin/`に配置します。
@@ -84,21 +92,21 @@ sudo cp target/release/sd /usr/local/bin/sd
 
 | フィーチャーフラグ | デフォルト | 説明 |
 |-------------|---------|-------------|
-| `yara` | 有効 | YARA-Xルールエンジン |
-| `ml` | 無効 | ONNX ML推論エンジン |
-| `gui` | 無効 | Tauri + Vue 3デスクトップGUI |
-| `virustotal` | 無効 | VirusTotal API統合 |
+| *(default)* | enabled | YARA-X, hash/heuristic scan, `sd tui` terminal UI |
+| `ebpf` | optional (Linux) | eBPF kernel runtime monitoring (`--features ebpf`) |
 
 ML推論サポートでビルドするには：
 
 ```bash
-cargo build --release --features ml
+cargo build --release --features ebpf
+# Note: ONNX ML is a library feature in prx-sd-heuristic (`onnx`), not a CLI flag.
 ```
 
 デスクトップGUIをビルドするには：
 
 ```bash
-cargo build --release --features gui
+# Terminal UI is built into the default `sd` binary:
+sd tui
 ```
 
 ## 方法4: Docker
@@ -170,7 +178,7 @@ sd --version
 期待される出力：
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 シグネチャデータベースを含むシステム全体のステータスを確認：
@@ -189,7 +197,7 @@ sd info
 # バイナリを削除
 sudo rm /usr/local/bin/sd
 # またはCargoでインストールした場合
-cargo uninstall sd
+rm -f ~/.local/bin/sd
 
 # シグネチャデータベースと設定を削除
 rm -rf ~/.config/sd
@@ -236,7 +244,7 @@ sd --version
 次のような出力が表示されます：
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 ### ステップ2: シグネチャデータベースを更新

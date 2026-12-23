@@ -12,6 +12,7 @@ PRX ships with 9 built-in providers, an OpenAI-compatible endpoint for third-par
 
 | Provider | Key Models | Streaming | Vision | Tool Use | OAuth | Self-hosted |
 |----------|-----------|-----------|--------|----------|-------|-------------|
+| [Tensvode](#tensvode) | Local `tv serve` models (`Inkling-2`, `Qwen4`, `DeepSeek-V4.1`, GGUF/SafeTensors/`TVQPACK v5`) | Yes | Depends on model | Yes | No (local) | Yes |
 | [Anthropic](#anthropic) | Claude Opus 4, Claude Sonnet 4 | Yes | Yes | Yes | Yes (Claude Code) | No |
 | [OpenAI](#openai) | GPT-4o, o1, o3 | Yes | Yes | Yes | No | No |
 | [Google Gemini](#google-gemini) | Gemini 2.0 Flash, Gemini 1.5 Pro | Yes | Yes | Yes | Yes (Gemini CLI) | No |
@@ -25,7 +26,7 @@ PRX ships with 9 built-in providers, an OpenAI-compatible endpoint for third-par
 
 ## Quick Configuration
 
-Providers are configured in `~/.config/prx/config.toml` (or `~/.prx/config.toml`). At minimum, set the default provider and supply an API key:
+Providers are configured in `~/.openprx/config.toml` (or `~/.openprx/config.toml`). At minimum, set the default provider and supply an API key:
 
 ```toml
 # Select the default provider and model
@@ -37,7 +38,30 @@ default_temperature = 0.7
 api_key = "sk-ant-..."
 ```
 
-For self-hosted providers like Ollama, specify the endpoint:
+For self-hosted providers like Tensvode or Ollama, specify the endpoint:
+
+```toml
+# First-class local Tensvode provider (default endpoint: http://127.0.0.1:18080/v1)
+default_provider = "tensvode"
+default_model = "inkling2-mini"
+api_url = "http://127.0.0.1:18080/v1"
+```
+
+### Tensvode Local Provider {#tensvode}
+
+PRX includes a dedicated `tensvode` provider (`--provider tensvode`) for connecting to local or private-mesh [Tensvode](/en/tensvode/) (`tv serve`) servers:
+
+- **Endpoint resolution**: `api_url` > `PRX_TENSVODE_BASE_URL` > `TENSVODE_BASE_URL` > `http://127.0.0.1:18080/v1`.
+- **J1 Model-Identity Handshake**: Verifies live `/health`, `/v1/models`, and `/v1/tensvode/receipt` digests (`base_sha256`, `adapter_sha256`, `tokenizer_sha256`, `template_sha256`) and rejects silent demo/Tier0 fallbacks during formal evaluation.
+- **Loop-1 Decision & Research Integration**: Supports Tensvode `/v1/decisions` and structured `tv.tune.event.v1` telemetry events for `prx research`.
+
+```bash
+tv serve --model /path/to/model --require-real-model --host 127.0.0.1 --port 18080
+prx init --provider tensvode --model <served-model-id> --native-tools
+prx chat
+```
+
+For Ollama:
 
 ```toml
 default_provider = "ollama"
@@ -491,7 +515,7 @@ PRX could not find any authentication. Options:
 1. Set `GEMINI_API_KEY` environment variable
 2. Run the `gemini` CLI to authenticate (tokens will be reused automatically)
 3. Get an API key from [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
-4. Run `prx onboard` to configure interactively
+4. Run `prx init` to configure interactively
 
 #### "400 Bad Request: API key not valid" with Gemini CLI
 
@@ -950,7 +974,7 @@ OpenRouter is PRX's default provider. If no `provider` is specified in your conf
 
 #### "OpenRouter API key not set"
 
-Set the `OPENROUTER_API_KEY` environment variable or add `api_key` under `[providers.openrouter]` in your `config.toml`. You can also run `prx onboard` for interactive setup.
+Set the `OPENROUTER_API_KEY` environment variable or add `api_key` under `[providers.openrouter]` in your `config.toml`. You can also run `prx init` for interactive setup.
 
 #### 402 Payment Required
 

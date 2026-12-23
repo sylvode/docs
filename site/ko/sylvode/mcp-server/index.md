@@ -1,10 +1,10 @@
 ---
 title: MCP 서버
-description: "Sylvode MCP 서버는 HTTP, stdio, SSE를 통해 140개의 도구, 4개의 정적 리소스, 22개의 리소스 템플릿을 노출합니다. 모든 HTTP 및 SSE 요청은 호출자 자신의 워크스페이스 봇으로 동작합니다."
+description: "Sylvode MCP 서버는 HTTP, stdio, SSE를 통해 189개의 도구, 4개의 정적 리소스, 22개의 리소스 템플릿을 노출합니다. 모든 HTTP 및 SSE 요청은 호출자 자신의 워크스페이스 봇으로 동작합니다."
 ---
 # MCP 서버
 
-Sylvode에는 AI 어시스턴트가 프로젝트, 이슈, 스프린트, 레이블, 댓글, 제안, 폼, 플러그인, Flow 객체 등을 다룰 수 있게 해 주는 내장 **MCP(Model Context Protocol) 서버**가 포함되어 있습니다. 서버는 **140개의 도구**를 노출합니다. 도구 개수와 정렬된 도구 이름의 해시는 `apps/mcp-server/tool-registry-baseline.json`에 고정되어 있으며 실제 레지스트리와 대조하여 검사됩니다.
+Sylvode에는 AI 어시스턴트가 프로젝트, 이슈, 스프린트, 레이블, 댓글, 제안, 폼, 플러그인, Flow 객체 등을 다룰 수 있게 해 주는 내장 **MCP(Model Context Protocol) 서버**가 포함되어 있습니다. 서버는 **189개의 도구**를 노출합니다. 도구 개수와 정렬된 도구 이름의 해시는 `apps/mcp-server/tool-registry-baseline.json`에 고정되어 있으며 실제 레지스트리와 대조하여 검사됩니다.
 
 서버는 `serve`로 시작하는 `mcp-server` 바이너리입니다. 데이터베이스 연결도 서명 키도 보유하지 않으며, 모든 호출을 Sylvode API로 전달합니다.
 
@@ -136,7 +136,7 @@ mcp-server:
 
 이 서비스의 설정 파일에는 `[logging]`과 `[mcp]`만 있으며, 데이터베이스 URL과 서명 키는 없습니다.
 
-## 도구 (140)
+## 도구 (189)
 
 레지스트리의 도메인별 개수:
 

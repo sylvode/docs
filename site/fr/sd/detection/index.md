@@ -31,7 +31,7 @@ graph LR
 | **Couche 1** | Correspondance de hachages LMDB | ~1 microseconde/fichier | Logiciels malveillants connus (correspondance exacte) | Oui (par défaut) |
 | **Couche 2** | Analyse de règles YARA-X | ~0,3 ms/fichier | Basé sur des motifs (38 800+ règles) | Oui (par défaut) |
 | **Couche 3** | Analyse heuristique | ~1-5 ms/fichier | Indicateurs comportementaux par type de fichier | Oui (par défaut) |
-| **Couche 4** | Inférence ML ONNX | ~10-50 ms/fichier | Logiciels malveillants nouveaux/polymorphes | Optionnel (`--features ml`) |
+| **Couche 4** | Inférence ML ONNX | ~10-50 ms/fichier | Logiciels malveillants nouveaux/polymorphes | Optionnel (`prx-sd-heuristic` (`onnx`)) |
 | **Couche 5** | API VirusTotal | ~200-500 ms/fichier | Consensus de 70+ fournisseurs | Optionnel (`--features virustotal`) |
 
 ## Couche 1 : Correspondance de hachages
@@ -94,7 +94,8 @@ Lorsque compilé avec la fonctionnalité `ml`, SD peut faire passer les fichiers
 
 ```bash
 # Compiler avec le support ML
-cargo build --release --features ml
+cargo build --release --features ebpf
+# Note: ONNX ML is a library feature in prx-sd-heuristic (`onnx`), not a CLI flag.
 ```
 
 Le modèle ML s'exécute localement en utilisant ONNX Runtime. Aucune connexion cloud n'est requise.

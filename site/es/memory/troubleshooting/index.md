@@ -131,7 +131,7 @@ PRX_ALERT_TOOL_ERROR_RATIO_CRIT=0.30
 **Solución:** Recompila con el indicador de característica:
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ### Errores de compilación en Linux

@@ -70,7 +70,7 @@ Das WASM-Plugin ermöglicht es Email, innerhalb der PRX-Laufzeitumgebung als san
 ### WASM-Plugin bauen
 
 ```bash
-cd prx_email
+cd email
 
 # WASM-Target hinzufügen
 rustup target add wasm32-wasip1

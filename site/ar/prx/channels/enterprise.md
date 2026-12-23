@@ -600,7 +600,7 @@ prx channel doctor linq
 - خادم Matrix منزلي (مثل [matrix.org](https://matrix.org) أو Synapse/Dendrite مستضاف ذاتيًا)
 - حساب bot على الخادم مع access token
 - Room ID التي يجب أن يستمع فيها البوت
-- بناء PRX مع علم الميزة `channel-matrix`
+- بناء PRX مع علم الميزة `[channels_config]`
 
 ### الإعداد السريع
 
@@ -666,7 +666,7 @@ prx channel doctor matrix
 ### القيود
 
 - يستمع حاليًا في غرفة واحدة فقط (محددة عبر `room_id`)
-- يتطلب علم الميزة `channel-matrix` وقت البناء
+- يتطلب علم الميزة `[channels_config]` وقت البناء
 - لا يدعم بعد نسخ مفاتيح E2EE الاحتياطي والتحقق المتبادل عبر cross-signing
 - الغرف الكبيرة ذات معدل الرسائل المرتفع قد تزيد استهلاك الموارد
 - يجب دعوة البوت إلى الغرفة قبل أن يتمكن من الاستماع

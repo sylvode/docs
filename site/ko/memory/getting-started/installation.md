@@ -4,7 +4,7 @@ description: "Cargo를 사용하여 소스에서 Memory 설치 또는 stdio 및 
 ---
 # 설치
 
-Memory는 Rust 워크스페이스로 배포됩니다. 주요 아티팩트는 `memory-mcp` 크레이트의 `memoryd` 데몬 바이너리입니다.
+Memory는 Rust 워크스페이스로 배포됩니다. 주요 아티팩트는 `prx-memory-mcp` 크레이트의 `prx-memoryd` 데몬 바이너리입니다.
 
 ::: tip 권장
 소스에서 빌드하면 최신 기능을 사용할 수 있으며 LanceDB와 같은 선택적 백엔드를 활성화할 수 있습니다.
@@ -27,13 +27,13 @@ Memory는 Rust 워크스페이스로 배포됩니다. 주요 아티팩트는 `me
 ```bash
 git clone https://github.com/sylvode/memory.git
 cd memory
-cargo build --release -p memory-mcp --bin memoryd
+cargo build --release -p prx-memory-mcp --bin prx-memoryd
 ```
 
-바이너리는 `target/release/memoryd`에 위치합니다. PATH에 복사합니다:
+바이너리는 `target/release/prx-memoryd`에 위치합니다. PATH에 복사합니다:
 
 ```bash
-sudo cp target/release/memoryd /usr/local/bin/memoryd
+sudo cp target/release/prx-memoryd /usr/local/bin/prx-memoryd
 ```
 
 ### 빌드 옵션
@@ -45,7 +45,7 @@ sudo cp target/release/memoryd /usr/local/bin/memoryd
 LanceDB 지원으로 빌드:
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ::: warning 빌드 의존성
@@ -64,10 +64,10 @@ xcode-select --install
 Rust가 설치되어 있으면 직접 설치할 수 있습니다:
 
 ```bash
-cargo install memory-mcp
+cargo install --git https://github.com/sylvode/memory.git prx-memory-mcp --bin prx-memoryd
 ```
 
-소스에서 컴파일하고 `memoryd` 바이너리를 `~/.cargo/bin/`에 배치합니다.
+소스에서 컴파일하고 `prx-memoryd` 바이너리를 `~/.cargo/bin/`에 배치합니다.
 
 ## 방법 3: 라이브러리로 사용
 
@@ -75,10 +75,10 @@ Memory 크레이트를 자체 Rust 프로젝트의 의존성으로 사용하려�
 
 ```toml
 [dependencies]
-memory-core = "0.1"
-memory-embed = "0.1"
-memory-rerank = "0.1"
-memory-storage = "0.1"
+prx-memory-core = "0.1"
+prx-memory-embed = "0.1"
+prx-memory-rerank = "0.1"
+prx-memory-storage = "0.1"
 ```
 
 ## 설치 확인
@@ -86,7 +86,7 @@ memory-storage = "0.1"
 빌드 후 바이너리가 실행되는지 확인합니다:
 
 ```bash
-memoryd --help
+prx-memoryd --help
 ```
 
 기본 stdio 세션 테스트:
@@ -94,7 +94,7 @@ memoryd --help
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 HTTP 세션 테스트:
@@ -103,7 +103,7 @@ HTTP 세션 테스트:
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 헬스 엔드포인트 확인:
@@ -134,9 +134,9 @@ cargo check --all-targets --all-features
 
 ```bash
 # Remove the binary
-sudo rm /usr/local/bin/memoryd
+sudo rm /usr/local/bin/prx-memoryd
 # Or if installed via Cargo
-cargo uninstall memory-mcp
+cargo uninstall prx-memory-mcp
 
 # Remove data files
 rm -rf ./data/memory-db.json
@@ -159,7 +159,7 @@ rm -rf ./data/memory-db.json
 ```bash
 git clone https://github.com/sylvode/memory.git
 cd memory
-cargo build -p memory-mcp --bin memoryd
+cargo build -p prx-memory-mcp --bin prx-memoryd
 ```
 
 ### 2. 서버 시작
@@ -171,7 +171,7 @@ MCP 클라이언트 직접 통합용:
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 #### 옵션 B: HTTP 전송
@@ -182,7 +182,7 @@ PRX_MEMORY_DB=./data/memory-db.json \
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 서버가 실행 중인지 확인합니다:
@@ -199,7 +199,7 @@ MCP 클라이언트 설정 파일에 Memory를 추가합니다. 예를 들어 Cl
 {
   "mcpServers": {
     "prx_memory": {
-      "command": "/path/to/memory/target/release/memoryd",
+      "command": "/path/to/memory/target/release/prx-memoryd",
       "env": {
         "PRX_MEMORYD_TRANSPORT": "stdio",
         "PRX_MEMORY_BACKEND": "json",
@@ -266,7 +266,7 @@ PRX_EMBED_API_KEY=your_jina_api_key \
 PRX_EMBED_MODEL=jina-embeddings-v3 \
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 임베딩이 활성화되면 회상 쿼리에서 어휘 매칭 외에 벡터 유사도를 사용하여 자연어 쿼리의 검색 품질이 크게 향상됩니다.
@@ -284,7 +284,7 @@ PRX_RERANK_API_KEY=your_cohere_key \
 PRX_RERANK_MODEL=rerank-v3.5 \
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 ### 사용 가능한 MCP 도구

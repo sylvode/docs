@@ -38,7 +38,7 @@ database_url = "postgresql://prx_waf:prx_waf@127.0.0.1:5432/prx_waf"
 4. **运行迁移**（如果数据库存在但表缺失）：
 
 ```bash
-waf -c configs/default.toml migrate
+prx-waf -c configs/default.toml migrate
 ```
 
 ## 规则未加载
@@ -50,7 +50,7 @@ waf -c configs/default.toml migrate
 1. **检查规则统计：**
 
 ```bash
-waf rules stats
+prx-waf rules stats
 ```
 
 如果输出显示 0 条规则，规则目录可能为空或配置不正确。
@@ -101,7 +101,7 @@ reload_debounce_ms = 500
 2. **手动触发重载：**
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 3. **发送 SIGHUP：**
@@ -136,7 +136,7 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:9527/api/security-events
 2. **禁用特定规则：**
 
 ```bash
-waf rules disable CRS-942100
+prx-waf rules disable CRS-942100
 ```
 
 3. **降低偏执级别。** 如果运行在偏执级别 2+，尝试降到 1。
@@ -146,7 +146,7 @@ waf rules disable CRS-942100
 编辑规则文件，将 `action: "block"` 改为 `action: "log"`，然后重载：
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 5. **为可信来源添加 IP 白名单：**
@@ -221,7 +221,7 @@ seeds = ["node-a:16851"]   # 必须能解析到主节点
 5. **使用 debug 级别查看日志：**
 
 ```bash
-waf -c config.toml run 2>&1 | grep -i "cluster\|quic\|peer"
+prx-waf -c config.toml run 2>&1 | grep -i "cluster\|quic\|peer"
 ```
 
 ## 内存占用过高
@@ -260,7 +260,7 @@ worker_threads = 2    # 从 CPU 核数减少
 1. **测试 LAPI 连接：**
 
 ```bash
-waf crowdsec test
+prx-waf crowdsec test
 ```
 
 2. **验证 API 密钥：**

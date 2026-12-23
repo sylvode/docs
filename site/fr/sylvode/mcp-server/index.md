@@ -1,10 +1,10 @@
 ---
 title: Serveur MCP
-description: "Le serveur MCP de Sylvode expose 140 outils, 4 ressources statiques et 22 modèles de ressources sur HTTP, stdio et SSE. Chaque requête HTTP et SSE agit en tant que bot de l'espace de travail de l'appelant."
+description: "Le serveur MCP de Sylvode expose 189 outils, 4 ressources statiques et 22 modèles de ressources sur HTTP, stdio et SSE. Chaque requête HTTP et SSE agit en tant que bot de l'espace de travail de l'appelant."
 ---
 # Serveur MCP
 
-Sylvode inclut un **serveur MCP (Model Context Protocol)** intégré qui permet aux assistants IA de travailler avec les projets, problèmes, sprints, étiquettes, commentaires, propositions, formulaires, plugins, objets Flow, et plus encore. Il expose **140 outils** ; ce nombre ainsi qu'un hachage des noms d'outils triés sont figés dans `apps/mcp-server/tool-registry-baseline.json` et vérifiés par rapport au registre réel.
+Sylvode inclut un **serveur MCP (Model Context Protocol)** intégré qui permet aux assistants IA de travailler avec les projets, problèmes, sprints, étiquettes, commentaires, propositions, formulaires, plugins, objets Flow, et plus encore. Il expose **189 outils** ; ce nombre ainsi qu'un hachage des noms d'outils triés sont figés dans `apps/mcp-server/tool-registry-baseline.json` et vérifiés par rapport au registre réel.
 
 Le serveur est le binaire `mcp-server`, lancé avec `serve`. Il ne détient ni connexion à la base de données ni clé de signature : il transmet chaque appel à l'API Sylvode.
 
@@ -136,7 +136,7 @@ mcp-server:
 
 Son fichier de configuration ne contient que `[logging]` et `[mcp]`, sans URL de base de données ni clé de signature.
 
-## Outils (140)
+## Outils (189)
 
 Nombre d'outils du registre par domaine :
 

@@ -11,17 +11,17 @@ PRX는 핫 리로드를 지원하는 TOML 기반 설정 시스템을 사용합�
 기본 설정 파일의 위치:
 
 ```
-~/.prx/config.toml
+~/.openprx/config.toml
 ```
 
 PRX는 다음 순서로 설정 디렉터리를 결정합니다:
 
-1. `PRX_CONFIG_DIR` 환경 변수 (설정된 경우)
-2. `PRX_WORKSPACE` 환경 변수 (설정된 경우)
-3. 활성 워크스페이스 마커 (`~/.prx/active_workspace.toml`)
-4. `~/.prx/` (기본값)
+1. `OPENPRX_CONFIG_DIR` 환경 변수 (설정된 경우)
+2. `OPENPRX_WORKSPACE` 환경 변수 (설정된 경우)
+3. 활성 워크스페이스 마커 (`~/.openprx/active_workspace.toml`)
+4. `~/.openprx/` (기본값)
 
-워크스페이스 디렉터리(메모리, 세션, 데이터가 저장되는 곳)의 기본값은 `~/.prx/workspace/`입니다.
+워크스페이스 디렉터리(메모리, 세션, 데이터가 저장되는 곳)의 기본값은 `~/.openprx/workspace/`입니다.
 
 ## TOML 형식
 
@@ -85,7 +85,7 @@ host = "127.0.0.1"
 복잡한 배포의 경우 PRX는 `config.toml` 옆의 `config.d/` 디렉터리 아래에 프래그먼트 파일로 설정을 분할하는 것을 지원합니다:
 
 ```
-~/.prx/
+~/.openprx/
   config.toml          # 메인 설정 (최상위 + 재정의)
   config.d/
     channels.toml      # [channels_config] 섹션
@@ -106,7 +106,7 @@ host = "127.0.0.1"
 온보딩 마법사가 프로바이더 선택, 채널 설정, 메모리 구성을 안내합니다:
 
 ```bash
-prx onboard
+prx init
 ```
 
 ### CLI 설정 명령
@@ -127,7 +127,7 @@ prx config reload
 
 ### 직접 편집
 
-텍스트 에디터로 `~/.prx/config.toml`을 엽니다. 변경 사항은 파일 감시자에 의해 자동으로 감지되며 1초 이내에 적용됩니다 ([핫 리로드](#hot-reload) 참조).
+텍스트 에디터로 `~/.openprx/config.toml`을 엽니다. 변경 사항은 파일 감시자에 의해 자동으로 감지되며 1초 이내에 적용됩니다 ([핫 리로드](#hot-reload) 참조).
 
 ### 스키마 내보내기
 
@@ -270,17 +270,17 @@ PRX는 API 키, 설정 경로, 런타임 재정의를 위한 환경 변수를 �
 
 | 변수 | 기본값 | 설명 |
 |------|--------|------|
-| `PRX_CONFIG_DIR` | `~/.prx` | 설정 디렉터리를 재정의합니다. PRX는 이 디렉터리 내에서 `config.toml`과 `config.d/`를 찾습니다 |
-| `PRX_WORKSPACE` | `~/.prx/workspace` | 워크스페이스 디렉터리(메모리, 세션, 데이터)를 재정의합니다 |
+| `OPENPRX_CONFIG_DIR` | `~/.openprx` | 설정 디렉터리를 재정의합니다. PRX는 이 디렉터리 내에서 `config.toml`과 `config.d/`를 찾습니다 |
+| `OPENPRX_WORKSPACE` | `~/.openprx/workspace` | 워크스페이스 디렉터리(메모리, 세션, 데이터)를 재정의합니다 |
 
-`PRX_CONFIG_DIR`이 설정된 경우 `PRX_WORKSPACE`와 활성 워크스페이스 마커보다 우선합니다.
+`OPENPRX_CONFIG_DIR`이 설정된 경우 `OPENPRX_WORKSPACE`와 활성 워크스페이스 마커보다 우선합니다.
 
 설정 디렉터리 결정 순서:
 
-1. `PRX_CONFIG_DIR` (최우선)
-2. `PRX_WORKSPACE`
-3. 활성 워크스페이스 마커 (`~/.prx/active_workspace.toml`)
-4. `~/.prx/` (기본값)
+1. `OPENPRX_CONFIG_DIR` (최우선)
+2. `OPENPRX_WORKSPACE`
+3. 활성 워크스페이스 마커 (`~/.openprx/active_workspace.toml`)
+4. `~/.openprx/` (기본값)
 
 ### 프로바이더 API 키
 
@@ -382,7 +382,7 @@ default_model = "anthropic/claude-sonnet-4-6"
 `envsubst` 또는 유사한 도구를 사용하여 템플릿에서 `config.toml`을 생성합니다:
 
 ```bash
-envsubst < config.toml.template > ~/.prx/config.toml
+envsubst < config.toml.template > ~/.openprx/config.toml
 ```
 
 #### 3. 시크릿이 포함된 분할 설정 사용
@@ -391,7 +391,7 @@ envsubst < config.toml.template > ~/.prx/config.toml
 
 ```bash
 # 시크릿 프래그먼트 생성
-cat > ~/.prx/config.d/secrets.toml << EOF
+cat > ~/.openprx/config.d/secrets.toml << EOF
 api_key = "$ANTHROPIC_API_KEY"
 
 [channels_config.telegram]
@@ -441,4 +441,4 @@ export TELEGRAM_BOT_TOKEN="123456:ABC-DEF..."
 - PRX의 `[secrets]` 하위 시스템은 `config.toml`의 민감한 필드를 ChaCha20-Poly1305로 암호화합니다. `[secrets] encrypt = true`로 활성화합니다 (기본적으로 활성화).
 - PRX와 함께 제공되는 `.dockerignore`는 컨테이너 빌드에서 `.env` 및 `.env.*` 파일을 제외합니다.
 - 감사 로그는 API 키와 토큰을 자동으로 수정합니다.
-- `PRX_CONFIG_DIR`을 사용하여 공유 디렉터리를 가리킬 때 적절한 파일 권한(`chmod 600 config.toml`)을 확인하세요.
+- `OPENPRX_CONFIG_DIR`을 사용하여 공유 디렉터리를 가리킬 때 적절한 파일 권한(`chmod 600 config.toml`)을 확인하세요.

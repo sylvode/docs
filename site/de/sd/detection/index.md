@@ -31,7 +31,7 @@ graph LR
 | **Schicht 1** | LMDB Hash-Matching | ~1 Mikrosekunde/Datei | Bekannte Malware (exakter Treffer) | Ja (Standard) |
 | **Schicht 2** | YARA-X-Regel-Scan | ~0,3 ms/Datei | Musterbasiert (38.800+ Regeln) | Ja (Standard) |
 | **Schicht 3** | Heuristische Analyse | ~1-5 ms/Datei | Verhaltens-Indikatoren nach Dateityp | Ja (Standard) |
-| **Schicht 4** | ONNX ML-Inferenz | ~10-50 ms/Datei | Neuartige/polymorphe Malware | Optional (`--features ml`) |
+| **Schicht 4** | ONNX ML-Inferenz | ~10-50 ms/Datei | Neuartige/polymorphe Malware | Optional (`prx-sd-heuristic` (`onnx`)) |
 | **Schicht 5** | VirusTotal API | ~200-500 ms/Datei | 70+ Anbieter-Konsens | Optional (`--features virustotal`) |
 
 ## Schicht 1: Hash-Matching
@@ -94,7 +94,8 @@ Wenn mit der `ml`-Funktion kompiliert, kann SD Dateien durch ein ONNX-Machine-Le
 
 ```bash
 # Mit ML-Unterstützung erstellen
-cargo build --release --features ml
+cargo build --release --features ebpf
+# Note: ONNX ML is a library feature in prx-sd-heuristic (`onnx`), not a CLI flag.
 ```
 
 Das ML-Modell läuft lokal mit ONNX Runtime. Keine Cloud-Verbindung erforderlich.

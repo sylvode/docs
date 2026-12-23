@@ -85,7 +85,7 @@ Vous pouvez également déclencher un rechargement manuellement :
 
 ```bash
 # Via CLI
-waf rules reload
+prx-waf rules reload
 
 # Via SIGHUP (Unix uniquement)
 kill -HUP $(pgrep waf)
@@ -413,7 +413,7 @@ python rules/tools/sync.py --source owasp-crs --output rules/owasp-crs/ --tag v4
 python rules/tools/sync.py --source owasp-crs --output rules/owasp-crs/
 
 # Rechargement à chaud après mise à jour
-waf rules reload
+prx-waf rules reload
 ```
 
 ### Statistiques des règles
@@ -421,7 +421,7 @@ waf rules reload
 Affichez les statistiques de règles actuelles via le CLI :
 
 ```bash
-waf rules stats
+prx-waf rules stats
 ```
 
 Exemple de sortie :
@@ -475,7 +475,7 @@ python rules/tools/validate.py rules/custom/myapp.yaml
 4. Les règles sont rechargées à chaud automatiquement, ou déclenchez un rechargement manuel :
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 ### Exemple : Bloquer l'accès aux chemins internes
@@ -640,13 +640,13 @@ Vous pouvez également importer des règles depuis des fichiers ou des URLs en u
 
 ```bash
 # Importer depuis un fichier local
-waf rules import /path/to/rules.yaml
+prx-waf rules import /path/to/rules.yaml
 
 # Importer depuis une URL
-waf rules import https://example.com/rules/custom.yaml
+prx-waf rules import https://example.com/rules/custom.yaml
 
 # Valider un fichier de règles
-waf rules validate /path/to/rules.yaml
+prx-waf rules validate /path/to/rules.yaml
 ```
 
 ### Importer des règles ModSecurity

@@ -286,6 +286,11 @@ const nav: DefaultTheme.NavItem[] = [
     items: [
       { text: 'Memory', link: '/es/memory/' },
       { text: 'Email', link: '/es/email/' },
+      { text: 'Voice', link: 'https://github.com/sylvode/voice' },
+      { text: 'Voice Realtime', link: 'https://github.com/sylvode/voice-realtime' },
+      { text: 'Plugins', link: 'https://github.com/sylvode/plugins' },
+      { text: 'Ramflux Docs', link: 'https://ramflux.org/docs' },
+      { text: 'Fluxpeer', link: 'https://fluxpeer.org' },
       { text: 'sylvode.org', link: 'https://sylvode.org/' },
     ],
   },

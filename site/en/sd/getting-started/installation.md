@@ -1,38 +1,45 @@
 ---
 title: Installation
-description: Install SD on Linux, macOS, or Windows WSL2 using the install script, Cargo, building from source, or Docker.
+description: Install SD v0.3.0 on Linux, macOS, or Windows using the install script, Homebrew, Scoop, source build, or Docker.
 ---
 # Installation
 
-SD supports six installation methods. Choose the one that best fits your workflow.
+SD (`v0.3.0`) supports five installation methods. Choose the one that best fits your workflow.
 
 ::: tip Recommended
-The **install script** is the fastest way to get started. It detects your platform, downloads the correct binary, and places it in your PATH.
+The **install script** is the fastest way to get started. On Linux, running with `sudo bash` installs system-wide and enables default protection under `/etc/prx-sd`; running without `sudo` installs the scanner only to `~/.local/bin`.
 :::
 
 ## Prerequisites
 
 | Requirement | Minimum | Notes |
 |-------------|---------|-------|
-| Operating System | Linux (x86_64, aarch64), macOS (12+), Windows (WSL2) | Native Windows is not supported |
+| Operating System | Linux (x86_64, aarch64), macOS (12+), Windows (x86_64) | Scoop on Windows; Linux-only features noted below |
 | Disk Space | 200 MB | ~50 MB binary + ~150 MB signature database |
 | RAM | 512 MB | 2 GB+ recommended for large directory scans |
-| Rust (source build only) | 1.85.0 | Not needed for script or Docker install |
+| Rust (source build only) | 1.98 | Edition 2024; not needed for script, Homebrew, Scoop, or Docker |
 | Git (source build only) | 2.30+ | For cloning the repository |
 | Docker (Docker only) | 20.10+ | Or Podman 3.0+ |
 
 ## Method 1: Install Script (Recommended)
 
-The install script downloads the latest release binary for your platform and places it in your PATH.
+On Linux, run with `sudo bash` to install system-wide and enable default system protection (`/etc/prx-sd`). Pass `--no-protection` to install system-wide with default protection turned off. Running without `sudo` (`bash`) installs the scanner only into `~/.local/bin`:
 
 ```bash
+# Linux system-wide install with default protection enabled (/etc/prx-sd)
+curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | sudo bash
+
+# Linux system-wide install with default protection disabled
+curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | sudo bash -s -- --no-protection
+
+# Non-root user install (scanner only, installed to ~/.local/bin)
 curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash
 ```
 
 To install a specific version:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version v0.2.3
+curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version v0.3.0
 ```
 
 The script supports the following environment variables:
@@ -64,30 +71,13 @@ scoop bucket add sylvode https://github.com/sylvode/scoop-bucket
 scoop install sd
 ```
 
-## Method 4: Cargo Install
+## Method 4: Build from Source
 
-If you have Rust installed, you can install directly from crates.io:
-
-```bash
-cargo install sd
-```
-
-This compiles from source and places the `sd` binary in `~/.cargo/bin/`.
-
-::: warning Build Dependencies
-Cargo install compiles native dependencies. On Debian/Ubuntu you may need:
-```bash
-sudo apt install -y build-essential pkg-config libssl-dev
-```
-On macOS, Xcode Command Line Tools are required:
-```bash
-xcode-select --install
-```
+::: warning Do Not Install `sd` from crates.io
+The `sd` package on crates.io is an unrelated find-and-replace CLI (`chmln/sd`), not Sylvode SD. Always install Sylvode SD via `install.sh`, Homebrew (`sylvode/tap/sd`), Scoop (`sylvode/scoop-bucket`), or by cloning `github.com/sylvode/sd`.
 :::
 
-## Method 5: Build from Source
-
-Clone the repository and build in release mode:
+Clone the repository and build in release mode (requires Rust `1.98+`):
 
 ```bash
 git clone https://github.com/sylvode/sd.git
@@ -101,28 +91,36 @@ The binary is located at `target/release/sd`. Copy it to your PATH:
 sudo cp target/release/sd /usr/local/bin/sd
 ```
 
+::: warning Build Dependencies
+On Debian/Ubuntu you may need:
+```bash
+sudo apt install -y build-essential pkg-config libssl-dev
+```
+On macOS, Xcode Command Line Tools are required:
+```bash
+xcode-select --install
+```
+:::
+
 ### Build Options
 
 | Feature Flag | Default | Description |
 |-------------|---------|-------------|
-| `yara` | enabled | YARA-X rule engine |
-| `ml` | disabled | ONNX ML inference engine |
-| `gui` | disabled | Tauri + Vue 3 desktop GUI |
-| `virustotal` | disabled | VirusTotal API integration |
+| *(default)* | enabled | Hash matching, YARA-X, heuristics, AI model inspection, `sd tui` terminal UI |
+| `ebpf` | disabled | eBPF kernel-level runtime monitoring (`--features ebpf`, Linux only) |
 
-To build with ML inference support:
+To build with eBPF runtime telemetry support on Linux:
 
 ```bash
-cargo build --release --features ml
+cargo build --release --features ebpf
 ```
 
-To build the desktop GUI:
+::: info Optional ML Inference & Terminal UI
+- **Interactive UI:** `sd tui` is compiled into the default `sd` binary; there is no separate desktop GUI Cargo feature.
+- **ONNX ML Inference:** ONNX inference is an optional library feature (`onnx`) in the `prx-sd-heuristic` crate, not a CLI Cargo feature flag on `sd`.
+:::
 
-```bash
-cargo build --release --features gui
-```
-
-## Method 6: Docker
+## Method 5: Docker
 
 Pull the official Docker image:
 
@@ -197,7 +195,7 @@ sd --version
 Expected output:
 
 ```
-sd 0.2.3
+sd 0.3.0
 ```
 
 Check the full system status including signature database:
@@ -229,14 +227,15 @@ brew uninstall sd
 scoop uninstall sd
 ```
 
-### Via Cargo Install
+### Source / Manual Install
 
 ```bash
 # Remove the binary
-cargo uninstall sd
+sudo rm -f /usr/local/bin/sd
+rm -f ~/.local/bin/sd
 
 # Remove signature database and configuration
-rm -rf ~/.sd
+rm -rf ~/.prx-sd ~/.sd
 ```
 
 ### Docker
@@ -279,7 +278,7 @@ sd --version
 You should see output like:
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 ### Step 2: Update the Signature Database

@@ -127,19 +127,19 @@ graph TB
 ## Schnellinstallation
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 Oder Installation über Cargo:
 
 ```bash
-cargo install prx
+cargo install openprx
 ```
 
 Dann den Einrichtungsassistenten starten:
 
 ```bash
-prx onboard
+prx init
 ```
 
 Alle Methoden einschließlich Docker und Kompilierung aus dem Quellcode finden Sie im [Installationsleitfaden](/de/prx/getting-started/installation).
@@ -165,4 +165,4 @@ Alle Methoden einschließlich Docker und Kompilierung aus dem Quellcode finden S
 - **Lizenz:** MIT OR Apache-2.0
 - **Sprache:** Rust (Edition 2024)
 - **Repository:** [github.com/sylvode/prx](https://github.com/sylvode/prx)
-- **Minimale Rust-Version:** 1.92.0
+- **Minimale Rust-Version:** 1.100.1

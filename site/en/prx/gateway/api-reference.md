@@ -4,12 +4,12 @@ description: Complete REST API reference for the PRX gateway -- sessions, channe
 ---
 # API Reference
 
-This page documents all REST API endpoints exposed by the PRX gateway. The API is built on Axum and uses JSON for request and response bodies. All endpoints are prefixed with `/api/v1`.
+This page documents all REST API endpoints exposed by the PRX gateway. The API is built on Axum and uses JSON for request and response bodies. All endpoints are prefixed with `/api`.
 
 ## Base URL
 
 ```
-http://127.0.0.1:3120/api/v1
+http://127.0.0.1:3120/api
 ```
 
 The host and port are configurable:
@@ -25,7 +25,7 @@ port = 3120
 All API endpoints require a bearer token unless otherwise noted.
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/status
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/status
 ```
 
 Generate a token with:
@@ -34,11 +34,32 @@ Generate a token with:
 prx auth token
 ```
 
+## Top-Level Gateway & Protocol Endpoints
+
+In addition to the authenticated REST API mounted under `/api` (no `/v1` prefix), the PRX gateway exposes top-level health, pairing, webhook, MCP, and A2A routes directly on the server root:
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/health` | Non-blocking gateway liveness and component health status |
+| `GET` | `/metrics` | Prometheus metrics scrape endpoint |
+| `POST` | `/pair` | Device/operator pairing handshake to mint a bearer token |
+| `POST` | `/webhook` | Inbound generic webhook trigger (also `/whatsapp`, `/linq`, `/nextcloud-talk`) |
+| `GET` / `POST` | `/mcp/v1/initialize` | MCP server handshake |
+| `GET` / `POST` | `/mcp/v1/list_servers` | List configured MCP servers |
+| `GET` / `POST` | `/mcp/v1/tools/list` | List exposed MCP tool descriptors |
+| `POST` | `/mcp/v1/tools/call` | Execute an MCP tool call |
+| `GET` / `POST` | `/a2a/v1/identity` | Return pinned A2A agent identity |
+| `GET` / `POST` | `/a2a/v1/discover` | Discover A2A peers and capabilities |
+| `GET` | `/a2a/v1/.well-known/jwks.json` | A2A JSON Web Key Set |
+| `GET` | `/.well-known/agent.json` | Public A2A Agent Card discovery document |
+
+Additional `/api/*` management and runtime endpoints include `/api/providers`, `/api/models`, `/api/routes`, `/api/decision-engine/*`, `/api/runtime/tasks`, `/api/runtime/pools`, `/api/console/bootstrap`, `/api/console/diy/*`, `/api/awareness/ws`, and `/api/connectors`.
+
 ## Sessions
 
 Manage agent sessions -- create, list, inspect, and terminate.
 
-### POST /api/v1/sessions
+### POST /api/sessions
 
 Create a new agent session.
 
@@ -69,7 +90,7 @@ Create a new agent session.
 }
 ```
 
-### GET /api/v1/sessions
+### GET /api/sessions
 
 List active sessions.
 
@@ -100,7 +121,7 @@ List active sessions.
 }
 ```
 
-### GET /api/v1/sessions/:id
+### GET /api/sessions/:id
 
 Get detailed information about a specific session.
 
@@ -125,7 +146,7 @@ Get detailed information about a specific session.
 }
 ```
 
-### DELETE /api/v1/sessions/:id
+### DELETE /api/sessions/:id
 
 Terminate a session.
 
@@ -135,7 +156,7 @@ Terminate a session.
 
 Query and manage messaging channel connections.
 
-### GET /api/v1/channels
+### GET /api/channels
 
 List all configured channels and their connection status.
 
@@ -159,7 +180,7 @@ List all configured channels and their connection status.
 }
 ```
 
-### POST /api/v1/channels/:name/restart
+### POST /api/channels/:name/restart
 
 Restart a specific channel connection.
 
@@ -172,7 +193,7 @@ Restart a specific channel connection.
 }
 ```
 
-### GET /api/v1/channels/:name/health
+### GET /api/channels/:name/health
 
 Health check for a specific channel.
 
@@ -191,7 +212,7 @@ Health check for a specific channel.
 
 Manage webhook endpoints for external integrations.
 
-### GET /api/v1/hooks
+### GET /api/hooks
 
 List registered webhooks.
 
@@ -211,7 +232,7 @@ List registered webhooks.
 }
 ```
 
-### POST /api/v1/hooks
+### POST /api/hooks
 
 Register a new webhook.
 
@@ -237,7 +258,7 @@ Register a new webhook.
 }
 ```
 
-### DELETE /api/v1/hooks/:id
+### DELETE /api/hooks/:id
 
 Remove a webhook.
 
@@ -247,7 +268,7 @@ Remove a webhook.
 
 Manage Model Context Protocol server connections.
 
-### GET /api/v1/mcp
+### GET /api/mcp
 
 List connected MCP servers.
 
@@ -267,7 +288,7 @@ List connected MCP servers.
 }
 ```
 
-### POST /api/v1/mcp/:name/reconnect
+### POST /api/mcp/:name/reconnect
 
 Reconnect to an MCP server.
 
@@ -284,7 +305,7 @@ Reconnect to an MCP server.
 
 Manage WASM plugins.
 
-### GET /api/v1/plugins
+### GET /api/plugins
 
 List installed plugins and their status.
 
@@ -304,7 +325,7 @@ List installed plugins and their status.
 }
 ```
 
-### POST /api/v1/plugins/:name/reload
+### POST /api/plugins/:name/reload
 
 Reload a plugin (unload and load again).
 
@@ -318,7 +339,7 @@ Reload a plugin (unload and load again).
 }
 ```
 
-### POST /api/v1/plugins/:name/disable
+### POST /api/plugins/:name/disable
 
 Disable a plugin without unloading it.
 
@@ -335,7 +356,7 @@ Disable a plugin without unloading it.
 
 Query registered agent skills.
 
-### GET /api/v1/skills
+### GET /api/skills
 
 List all available skills.
 
@@ -364,7 +385,7 @@ List all available skills.
 
 System status and health information.
 
-### GET /api/v1/status
+### GET /api/status
 
 Get overall system status.
 
@@ -395,7 +416,7 @@ Get overall system status.
 }
 ```
 
-### GET /api/v1/status/health
+### GET /api/status/health
 
 Lightweight health check (suitable for load balancer probes).
 
@@ -411,7 +432,7 @@ Lightweight health check (suitable for load balancer probes).
 
 Read and update runtime configuration.
 
-### GET /api/v1/config
+### GET /api/config
 
 Get the current runtime configuration (secrets are redacted).
 
@@ -436,7 +457,7 @@ Get the current runtime configuration (secrets are redacted).
 }
 ```
 
-### PATCH /api/v1/config
+### PATCH /api/config
 
 Update configuration values at runtime. Changes are applied via hot-reload.
 
@@ -464,7 +485,7 @@ Some configuration changes require a full restart and cannot be hot-reloaded. Th
 
 Query agent logs and diagnostics.
 
-### GET /api/v1/logs
+### GET /api/logs
 
 Stream or query recent log entries.
 
@@ -495,13 +516,13 @@ Stream or query recent log entries.
 }
 ```
 
-### GET /api/v1/logs/stream
+### GET /api/logs/stream
 
 Server-Sent Events stream for real-time log tailing.
 
 ```bash
 curl -N -H "Authorization: Bearer <token>" \
-  http://localhost:3120/api/v1/logs/stream?level=info
+  http://localhost:3120/api/logs/stream?level=info
 ```
 
 ## Error Responses

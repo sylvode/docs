@@ -15,7 +15,7 @@ Sylvodeは、`scripts/start.sh` を使ったDocker Compose、Podman、または�
 | 要件 | 必要になる場面 | 備考 |
 |-------------|------------|-------|
 | `docker compose` プラグイン付きのDocker、またはPodman | Composeでのインストール | `scripts/start.sh` は `docker compose` を呼び出す |
-| Rustツールチェーン | Composeでのインストールとソースビルド | `scripts/start.sh` はホスト上で `cargo build --workspace --release` を実行し、`Dockerfile.prebuilt` がそのバイナリをイメージにコピーする。`rust-toolchain.toml` でRust 1.97.1に固定されている |
+| Rustツールチェーン | Composeでのインストールとソースビルド | `scripts/start.sh` はホスト上で `cargo build --workspace --release` を実行し、`Dockerfile.prebuilt` がそのバイナリをイメージにコピーする。`rust-toolchain.toml` でRust 1.100.1に固定されている |
 | `tomllib` 付きのPython 3（3.11+） | Composeでのインストール | `scripts/start.sh` が生成したファイルの検証に使用する |
 | `curl` | Composeでのインストール | サービスの応答を待つために使用する |
 | Bun | フロントエンドのソースビルド | ComposeのフロントエンドイメージはコンテナでBunを使ってビルドする |

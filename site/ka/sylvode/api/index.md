@@ -121,7 +121,7 @@ curl http://localhost:8081/ready
 
 - [ავთენტიფიკაცია](#authentication) -- JWT ავთენტიფიკაცია და ბოტ-ტოკენები
 - [endpoint-ების ცნობარი](#endpoints) -- endpoint-ების სია
-- [MCP სერვერი](/ka/sylvode/mcp-server/) -- AI-სთვის მოსახერხებელი ინტერფეისი 140 ინსტრუმენტით
+- [MCP სერვერი](/ka/sylvode/mcp-server/) -- AI-სთვის მოსახერხებელი ინტერფეისი 189 ინსტრუმენტით
 
 ---
 

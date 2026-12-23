@@ -70,7 +70,7 @@ Le plugin WASM permet à Email de s'exécuter dans le runtime PRX comme module W
 ### Compiler le plugin WASM
 
 ```bash
-cd prx_email
+cd email
 
 # Ajouter la cible WASM
 rustup target add wasm32-wasip1

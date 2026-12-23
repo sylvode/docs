@@ -16,64 +16,65 @@ description: 5 分钟从安装到与 PRX 进行第一次对话，覆盖安装、
 ## 步骤 1: 安装 PRX
 
 ```bash
-curl -fsSL https://get.sylvode.org | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 安装完成后验证：
 
 ```bash
 prx --version
-# prx 0.3.0
+# prx 0.9.28
 ```
 
 ::: tip 其他安装方式
 如果你偏好其他安装方式（cargo install、源码编译、Docker），请参阅 [安装指南](/zh/prx/getting-started/installation)。
 :::
 
-## 步骤 2: 运行引导向导
+## 步骤 2: 初始化配置（`prx init`）或零配置即时启动（`prx go`）
 
-PRX 提供交互式向导，帮助你完成初始配置：
-
-```bash
-prx onboard
-```
-
-向导会引导你：
-
-1. 选择 LLM 提供商（如 Anthropic、OpenAI、Ollama 等）
-2. 选择默认模型（如 `claude-sonnet-4-6`）
-3. 输入 API Key
-4. 配置网关端口（默认 `8300`）
-5. 生成配置文件
-
-如果你想跳过交互式向导，可以使用快速模式：
+运行交互式初始化向导（`prx init` 已取代旧版 `prx onboard`）：
 
 ```bash
-# 使用 Anthropic Claude
-prx onboard --quick --provider anthropic --model claude-sonnet-4-6
-
-# 使用本地 Ollama
-prx onboard --quick --provider ollama --model llama3
+prx init --interactive
 ```
 
-完成后，配置文件会写入 `~/.config/prx/prx.toml`。
+如需跳过交互提示，可直接使用快速模式（建议通过 `--from-env` 或 `--from-stdin` 传入密钥，避免明文暴露在进程列表中）：
 
-::: details 最小配置文件示例
-```toml
-[agent]
-default_provider = "anthropic"
-default_model = "claude-sonnet-4-6"
+```bash
+# 使用 Anthropic Claude（从环境变量读取密钥）
+export ANTHROPIC_API_KEY="sk-ant-..."
+prx init --provider anthropic --from-env ANTHROPIC_API_KEY --model claude-sonnet-4-6
 
-[providers.anthropic]
-api_key_env = "ANTHROPIC_API_KEY"
+# 连接本地 Tensvode 推理服务器（无需云端密钥）
+prx init --provider tensvode --model <served-model-id> --native-tools
+```
 
-[gateway]
-host = "127.0.0.1"
-port = 8300
+完成后，配置文件写入 `~/.openprx/config.toml`（PRX 保留 `~/.openprx` 目录与 `OPENPRX_*` 环境变量以保持向后兼容）。
+
+::: tip 零配置即时启动（`prx go`）
+不想写入持久化配置、希望直接开始对话时，可使用 `prx go`：
+
+```bash
+prx go --from-env ANTHROPIC_API_KEY
+prx go --from-env OPENAI_API_KEY --message "总结当前目录"
 ```
 :::
 
-更多关于引导向导的细节，请参阅 [引导向导详解](#onboarding)。
+::: details 最小配置文件示例
+```toml
+default_provider = "anthropic"
+default_model = "claude-sonnet-4-6"
+
+[memory]
+backend = "sqlite"
+
+[gateway]
+host = "127.0.0.1"
+port = 16830
+```
+:::
+
+更多关于初始化选项的说明，请参阅 [初始化配置详解](#onboarding)。
 
 ## 步骤 3: 启动守护进程
 
@@ -139,10 +140,10 @@ CLI 对话验证成功后，你可以接入真正的消息平台。以 Telegram 
 
 ### 5.2 配置渠道
 
-编辑 `~/.config/prx/prx.toml`，添加 Telegram 渠道配置：
+编辑 `~/.openprx/config.toml`，添加 Telegram 渠道配置：
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 enabled = true
 token_env = "TELEGRAM_BOT_TOKEN"
 
@@ -237,7 +238,7 @@ prx chat list
 
 你已经成功运行了 PRX 并完成了第一次对话。接下来可以：
 
-- **[引导向导详解](#onboarding)** — 深入了解 `prx onboard` 的全部选项
+- **[引导向导详解](#onboarding)** — 深入了解 `prx init` 的全部选项
 - **[消息渠道](/zh/prx/channels/)** — 接入更多平台（Discord、Slack、飞书等）
 - **[LLM 提供商](/zh/prx/providers/)** — 配置多个提供商，启用 LLM 路由
 - **[工具](/zh/prx/tools/)** — 了解 46+ 内置工具的能力
@@ -246,141 +247,57 @@ prx chat list
 
 ---
 
-## 引导向导 {#onboarding}
+## 初始化配置（`prx init`）{#onboarding}
 
-`prx onboard` 是 PRX 的交互式配置向导，帮助你在首次使用时完成所有必要的初始化设置。本文详细说明向导的每个步骤、可用选项以及生成的配置内容。
+`prx init`（取代已移除的 `prx onboard`）用于初始化或修复 `~/.openprx/config.toml` 与工作区目录。
 
-### 向导做了什么
-
-`prx onboard` 完成以下工作：
-
-1. **配置 LLM 提供商** — 选择提供商、模型，设置 API Key
-2. **配置网关** — 设置 HTTP/WebSocket 监听地址和端口
-3. **初始化记忆后端** — 选择并初始化记忆存储（默认 SQLite）
-4. **创建数据目录** — 初始化 `~/.local/share/prx/` 下的数据结构
-5. **生成配置文件** — 写入 `~/.config/prx/prx.toml`
-6. **运行连通性检查** — 验证 API Key 有效、模型可用
-
-### 交互模式
-
-默认运行方式，适合首次使用：
+### 交互式向导与快速模式
 
 ```bash
-prx onboard
+# 完整交互式向导
+prx init --interactive
+
+# 快速模式：从环境变量读取密钥
+prx init --provider anthropic --from-env ANTHROPIC_API_KEY --model claude-sonnet-4-6
+
+# 快速模式：从标准输入读取密钥
+printf '%s\n' "$OPENAI_API_KEY" | prx init --provider openai --from-stdin --model gpt-4o
+
+# 连接本地 Tensvode（默认 http://127.0.0.1:18080/v1）
+prx init --provider tensvode --model <served-model-id> --native-tools
+
+# 仅重新配置渠道
+prx init --channels-only
 ```
 
-向导会逐步引导你完成配置：
-
-```
-Welcome to PRX! Let's get you set up.
-
-? Select your LLM provider:
-  > Anthropic (Claude)
-    OpenAI (GPT)
-    Google (Gemini)
-    Ollama (Local)
-    AWS Bedrock
-    GitHub Copilot
-    GLM (Zhipu)
-    OpenRouter
-    Custom Compatible
-
-? Select default model:
-  > claude-sonnet-4-6
-    claude-opus-4-6
-    claude-haiku-3-5
-
-? Enter your Anthropic API Key:
-  > sk-ant-api03-****
-
-  ✓ API Key validated successfully
-
-? Gateway listen address [127.0.0.1]:
-  >
-
-? Gateway port [8300]:
-  >
-
-? Memory backend:
-  > SQLite (recommended)
-    PostgreSQL
-    Markdown (file-based)
-
-  ✓ Configuration written to ~/.config/prx/prx.toml
-  ✓ Data directory initialized at ~/.local/share/prx/
-  ✓ Memory backend (sqlite) ready
-
-All done! Run `prx daemon` to start, then `prx chat` to talk.
-```
-
-### 快速模式
-
-跳过交互式提示，通过命令行参数直接配置：
-
-```bash
-# Anthropic Claude
-prx onboard --quick \
-  --provider anthropic \
-  --model claude-sonnet-4-6
-
-# 需要先设置环境变量
-export ANTHROPIC_API_KEY="sk-ant-api03-..."
-```
-
-```bash
-# OpenAI GPT
-prx onboard --quick \
-  --provider openai \
-  --model gpt-4o
-
-export OPENAI_API_KEY="sk-..."
-```
-
-```bash
-# 本地 Ollama（无需 API Key）
-prx onboard --quick \
-  --provider ollama \
-  --model llama3 \
-  --ollama-url http://localhost:11434
-```
-
-```bash
-# 自定义兼容端点
-prx onboard --quick \
-  --provider custom-compatible \
-  --model my-model \
-  --base-url https://my-llm.example.com/v1
-
-export CUSTOM_API_KEY="..."
-```
-
-#### 快速模式可用参数
+### 常用参数
 
 | 参数 | 说明 | 默认值 |
 |------|------|--------|
-| `--quick` | 启用快速模式，跳过交互 | - |
-| `--provider <name>` | LLM 提供商名称 | 必填 |
-| `--model <name>` | 默认模型 | 必填 |
-| `--gateway-host <host>` | 网关监听地址 | `127.0.0.1` |
-| `--gateway-port <port>` | 网关监听端口 | `8300` |
-| `--memory-backend <type>` | 记忆后端 (`sqlite`/`postgres`/`markdown`) | `sqlite` |
-| `--ollama-url <url>` | Ollama 服务地址 | `http://localhost:11434` |
-| `--base-url <url>` | 自定义兼容端点 URL | - |
-| `--data-dir <path>` | 数据目录 | `~/.local/share/prx` |
-| `--config-dir <path>` | 配置目录 | `~/.config/prx` |
+| `--interactive` | 运行完整交互式配置向导 | `false` |
+| `--spec <PRESET>` | 使用预设配置模板 | `minimal` |
+| `--dir <PATH>` / `--activate` | 指定配置目录并可选写入 `~/.openprx/active_workspace.toml` | `~/.openprx` |
+| `--provider <NAME>` | LLM 提供商名称（如 `tensvode`、`anthropic`、`openai`、`ollama`） | — |
+| `--from-env <VAR>` / `--from-stdin` | 安全读取 API Key，避免出现在命令行参数中 | — |
+| `--model <ID>` | 默认模型 ID | — |
+| `--native-tools` / `--no-native-tools` | 为自定义或本地模型声明原生工具调用支持 | — |
+| `--memory <BACKEND>` | 记忆后端（`sqlite` / `lucid` / `markdown` / `none`） | `sqlite` |
+| `--decision-backend <KIND>` | 顾问决策引擎后端（`builtin` / `compatible_http`），配合 `--decision-enable` 启用 | 关闭 |
+| `--channels-only` | 仅重新配置消息渠道 | `false` |
+| `--force` | 修复已有配置同时保留显式设置 | `false` |
 
 ### 配置文件位置
 
 引导向导生成的主配置文件位于：
 
 ```
-~/.config/prx/prx.toml
+~/.openprx/config.toml
 ```
 
 完整的目录结构：
 
 ```
-~/.config/prx/
+~/.openprx/
 ├── prx.toml           # 主配置文件
 ├── channels/              # 渠道专属配置（可选）
 │   ├── telegram.toml
@@ -401,11 +318,11 @@ export CUSTOM_API_KEY="..."
 
 ### 生成的配置文件详解
 
-以下是一个典型的 `prx onboard` 生成的配置文件：
+以下是一个典型的 `prx init` 生成的配置文件：
 
 ```toml
-# ~/.config/prx/prx.toml
-# 由 prx onboard 生成
+# ~/.openprx/config.toml
+# 由 prx init 生成
 
 # ─── Agent 核心配置 ─────────────────────────
 [agent]
@@ -498,7 +415,7 @@ PRX Doctor — System Diagnostics
 ────────────────────────────────
 
 Configuration
-  ✓ Config file found at ~/.config/prx/prx.toml
+  ✓ Config file found at ~/.openprx/config.toml
   ✓ Config syntax valid
   ✓ Data directory exists
 
@@ -530,13 +447,13 @@ Result: 8 passed, 0 failed, 2 informational
 
 ```bash
 # 重新运行（会提示是否覆盖已有配置）
-prx onboard
+prx init
 
 # 强制覆盖（不提示）
-prx onboard --force
+prx init --force
 
 # 仅添加新的提供商（不修改其他配置）
-prx onboard --add-provider openai
+prx init --add-provider openai
 ```
 
 ### 多提供商配置

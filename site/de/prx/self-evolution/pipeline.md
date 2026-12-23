@@ -263,11 +263,11 @@ Das Entscheidungsprotokoll ist uber die Gateway-API zuganglich:
 ```bash
 # Letzte Entscheidungen auflisten
 curl -H "Authorization: Bearer <token>" \
-  http://localhost:3120/api/v1/evolution/decisions?limit=20
+  http://localhost:3120/api/evolution/decisions?limit=20
 
 # Eine bestimmte Entscheidung abrufen
 curl -H "Authorization: Bearer <token>" \
-  http://localhost:3120/api/v1/evolution/decisions/019520b0-5678-7000-8000-000000000042
+  http://localhost:3120/api/evolution/decisions/019520b0-5678-7000-8000-000000000042
 ```
 
 ### Entscheidungsmuster analysieren

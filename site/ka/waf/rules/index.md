@@ -85,7 +85,7 @@ WAF `rules/` დირექტორიას ფაილ-ცვლილე�
 
 ```bash
 # Via CLI
-waf rules reload
+prx-waf rules reload
 
 # Via SIGHUP (Unix only)
 kill -HUP $(pgrep waf)
@@ -413,7 +413,7 @@ python rules/tools/sync.py --source owasp-crs --output rules/owasp-crs/ --tag v4
 python rules/tools/sync.py --source owasp-crs --output rules/owasp-crs/
 
 # Hot-reload after updating
-waf rules reload
+prx-waf rules reload
 ```
 
 ### წეს-სტატისტიკა
@@ -421,7 +421,7 @@ waf rules reload
 მიმდინარე წეს-სტატისტიკის CLI-ის გავლით ნახვა:
 
 ```bash
-waf rules stats
+prx-waf rules stats
 ```
 
 მაგალითი-გამოტანა:
@@ -475,7 +475,7 @@ python rules/tools/validate.py rules/custom/myapp.yaml
 4. წესები ავტომატურად hot-reload ხდება, ან ხელით-reload-ის გამოძახება:
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 ### მაგალითი: შიდა გზებზე წვდომის ბლოკვა
@@ -640,13 +640,13 @@ CLI-ის გამოყენებით ფაილებიდან ა�
 
 ```bash
 # Import from a local file
-waf rules import /path/to/rules.yaml
+prx-waf rules import /path/to/rules.yaml
 
 # Import from a URL
-waf rules import https://example.com/rules/custom.yaml
+prx-waf rules import https://example.com/rules/custom.yaml
 
 # Validate a rule file
-waf rules validate /path/to/rules.yaml
+prx-waf rules validate /path/to/rules.yaml
 ```
 
 ### ModSecurity წესების იმპორტი

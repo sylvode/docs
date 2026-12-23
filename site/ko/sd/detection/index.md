@@ -31,7 +31,7 @@ graph LR
 | **레이어 1** | LMDB 해시 매칭 | ~1마이크로초/파일 | 알려진 악성코드 (정확한 매치) | 예 (기본값) |
 | **레이어 2** | YARA-X 규칙 스캔 | ~0.3ms/파일 | 패턴 기반 (38,800개 이상의 규칙) | 예 (기본값) |
 | **레이어 3** | 휴리스틱 분석 | ~1-5ms/파일 | 파일 유형별 행동 지표 | 예 (기본값) |
-| **레이어 4** | ONNX ML 추론 | ~10-50ms/파일 | 신규/다형성 악성코드 | 선택사항 (`--features ml`) |
+| **레이어 4** | ONNX ML 추론 | ~10-50ms/파일 | 신규/다형성 악성코드 | 선택사항 (`prx-sd-heuristic` (`onnx`)) |
 | **레이어 5** | VirusTotal API | ~200-500ms/파일 | 70개 이상 벤더 합의 | 선택사항 (`--features virustotal`) |
 
 ## 레이어 1: 해시 매칭
@@ -94,7 +94,8 @@ YARA 규칙 매치는 보고서에 규칙 이름이 포함된 `MALICIOUS` 판정
 
 ```bash
 # ML 지원으로 빌드
-cargo build --release --features ml
+cargo build --release --features ebpf
+# Note: ONNX ML is a library feature in prx-sd-heuristic (`onnx`), not a CLI flag.
 ```
 
 ML 모델은 ONNX Runtime을 사용하여 로컬로 실행됩니다. 클라우드 연결이 필요하지 않습니다.

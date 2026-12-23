@@ -15,7 +15,7 @@ description: ثبّت Sylvode باستخدام Docker Compose (scripts/start.sh)
 | المتطلب | مطلوب من أجل | ملاحظات |
 |-------------|------------|-------|
 | Docker مع الإضافة `docker compose`، أو Podman | التثبيت عبر compose | يستدعي `scripts/start.sh` الأمر `docker compose` |
-| سلسلة أدوات Rust | التثبيت عبر compose والبناء من المصدر | يشغّل `scripts/start.sh` الأمر `cargo build --workspace --release` على المضيف، وينسخ `Dockerfile.prebuilt` تلك الملفات التنفيذية إلى الصور. يثبّت `rust-toolchain.toml` إصدار Rust 1.97.1 |
+| سلسلة أدوات Rust | التثبيت عبر compose والبناء من المصدر | يشغّل `scripts/start.sh` الأمر `cargo build --workspace --release` على المضيف، وينسخ `Dockerfile.prebuilt` تلك الملفات التنفيذية إلى الصور. يثبّت `rust-toolchain.toml` إصدار Rust 1.100.1 |
 | Python 3 مع `tomllib` (3.11+) | التثبيت عبر compose | يتحقق `scripts/start.sh` به من صحة الملفات المُنشأة |
 | `curl` | التثبيت عبر compose | يُستخدم لانتظار استجابة الخدمات |
 | Bun | بناء الواجهة الأمامية من المصدر | تُبنى صورة الواجهة الأمامية في compose باستخدام Bun داخل الحاوية |

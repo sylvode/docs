@@ -131,7 +131,7 @@ PRX_ALERT_TOOL_ERROR_RATIO_CRIT=0.30
 **해결책:** 기능 플래그를 사용하여 재빌드하세요:
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ### Linux에서 컴파일 오류

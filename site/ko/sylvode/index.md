@@ -8,7 +8,7 @@ description: "Sylvode는 내장 거버넌스, 유니버설 비즈니스 폼, WAS
 
 **Sylvode**는 투명한 거버넌스, AI 지원 워크플로우, 프로젝트 데이터에 대한 완전한 제어를 원하는 팀을 위한 오픈소스 자체 호스팅 프로젝트 관리 플랫폼입니다. 이슈 추적, 스프린트, 칸반 보드, 그리고 제안, 투표, 신뢰 점수, 거부권과 에스컬레이션으로 이루어진 거버넌스 센터를 유니버설 비즈니스 폼 엔진, WASM 플러그인, 그리고 페이지, 내비게이터, Collection으로 구성된 협업 공간인 Flow와 결합합니다.
 
-백엔드는 **Rust**(Axum + SeaORM), 프론트엔드는 **SvelteKit**으로 작성되었으며, 데이터는 **PostgreSQL**에 저장됩니다. Sylvode는 `/api/v1` 아래의 REST API와, 세 가지 전송 방식(HTTP, stdio, SSE)으로 140개 도구를 제공하는 내장 MCP 서버를 노출하므로 Claude, Codex, Cursor 같은 AI 어시스턴트가 Sylvode 안에서 직접 작업할 수 있습니다.
+백엔드는 **Rust**(Axum + SeaORM), 프론트엔드는 **SvelteKit**으로 작성되었으며, 데이터는 **PostgreSQL**에 저장됩니다. Sylvode는 `/api/v1` 아래의 REST API와, 세 가지 전송 방식(HTTP, stdio, SSE)으로 189개 도구를 제공하는 내장 MCP 서버를 노출하므로 Claude, Codex, Cursor 같은 AI 어시스턴트가 Sylvode 안에서 직접 작업할 수 있습니다.
 
 ## Sylvode를 선택하는 이유
 
@@ -25,7 +25,7 @@ description: "Sylvode는 내장 거버넌스, 유니버설 비즈니스 폼, WAS
 | **거버넌스** | 제안, 투표 규칙, 결정 기록, 거부권 및 에스컬레이션, 신뢰 점수 및 이의 신청, 제안 템플릿, 영향 검토, 감사 로그 |
 | **비즈니스 데이터** | 레코드, 뷰, 권한, 가져오기/내보내기, 첨부 파일을 갖춘 유니버설 폼, 프로젝트 유형과 시나리오 템플릿, WASM 플러그인 |
 | **Flow** | 레코드를 담는 협업 페이지, 내비게이터, Collection. 워크스페이스별로 활성화 |
-| **AI 통합** | 워크스페이스 봇 토큰(`opr_` 접두사), AI 참여자, AI 작업, MCP 서버(140개 도구, 3가지 전송 방식), HMAC 서명 웹훅 |
+| **AI 통합** | 워크스페이스 봇 토큰(`opr_` 접두사), AI 참여자, AI 작업, MCP 서버(189개 도구, 3가지 전송 방식), HMAC 서명 웹훅 |
 | **인증** | JWT 액세스 토큰 및 리프레시 토큰, 봇 토큰, 시스템 역할(`admin`, `user`), 워크스페이스 역할(`owner`, `admin`, `member`) |
 | **배포** | Docker Compose 또는 Podman, PostgreSQL 16, 프론트엔드 앞단의 임의의 리버스 프록시 |
 
@@ -127,5 +127,5 @@ bash scripts/start.sh
 - **라이선스:** MIT OR Apache-2.0
 - **언어:** Rust (edition 2024)
 - **저장소:** [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
-- **Rust 툴체인:** `rust-toolchain.toml`에서 1.97.1로 고정
+- **Rust 툴체인:** `rust-toolchain.toml`에서 1.100.1로 고정
 - **프론트엔드:** SvelteKit, Bun으로 빌드

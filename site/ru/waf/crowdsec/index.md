@@ -174,7 +174,7 @@ api_key = "abc123def456..."
 
 ```bash
 # Через CLI
-waf crowdsec test
+prx-waf crowdsec test
 
 # Или через API
 curl http://localhost:9527/api/crowdsec/test -X POST \
@@ -216,7 +216,7 @@ pusher_password = "your-secure-password"
 Для управляемой настройки используйте мастер CLI:
 
 ```bash
-waf crowdsec setup
+prx-waf crowdsec setup
 ```
 
 Мастер проведёт через настройку URL LAPI, ввод API-ключа, выбор режима и тестирование связности.
@@ -390,25 +390,25 @@ GET /api/crowdsec/stats
 ### Статус
 
 ```bash
-waf crowdsec status
+prx-waf crowdsec status
 ```
 
 ### Список решений
 
 ```bash
-waf crowdsec decisions
+prx-waf crowdsec decisions
 ```
 
 ### Проверка связности
 
 ```bash
-waf crowdsec test
+prx-waf crowdsec test
 ```
 
 ### Мастер настройки
 
 ```bash
-waf crowdsec setup
+prx-waf crowdsec setup
 ```
 
 ## Устранение неполадок

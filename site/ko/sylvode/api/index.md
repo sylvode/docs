@@ -121,7 +121,7 @@ curl http://localhost:8081/ready
 
 - [인증](#authentication) -- JWT 인증과 봇 토큰
 - [엔드포인트 레퍼런스](#endpoints) -- 엔드포인트 목록
-- [MCP 서버](/ko/sylvode/mcp-server/) -- 140개 도구를 갖춘 AI 친화적 인터페이스
+- [MCP 서버](/ko/sylvode/mcp-server/) -- 189개 도구를 갖춘 AI 친화적 인터페이스
 
 ---
 

@@ -62,7 +62,7 @@ PRX გეითვეი RESTful HTTP API-ს გამოაქვეყნე
 
 ### საბაზო URL
 
-ნაგულისხმევად, API ხელმისაწვდომია `http://127.0.0.1:3120/api/v1` მისამართზე.
+ნაგულისხმევად, API ხელმისაწვდომია `http://127.0.0.1:3120/api` მისამართზე.
 
 ### ენდფოინთები
 
@@ -95,7 +95,7 @@ PRX გეითვეი RESTful HTTP API-ს გამოაქვეყნე
 API მოთხოვნები bearer ტოკენს მოითხოვს:
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/sessions
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/sessions
 ```
 
 ### დაკავშირებული გვერდები

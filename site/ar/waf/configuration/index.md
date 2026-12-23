@@ -7,7 +7,7 @@ description: "كيفية عمل إعداد WAF. بنية ملف إعداد TOML 
 يُهيَّأ WAF من خلال ملف TOML يُمرَّر عبر العلم `-c` / `--config`. المسار الافتراضي هو `configs/default.toml`.
 
 ```bash
-waf -c /etc/waf/config.toml run
+prx-waf -c /etc/waf/config.toml run
 ```
 
 ## مصادر الإعداد
@@ -114,10 +114,10 @@ guard_status = true
 
 ```bash
 # تشغيل الترحيلات
-waf -c configs/default.toml migrate
+prx-waf -c configs/default.toml migrate
 
 # إنشاء مستخدم المسؤول الافتراضي
-waf -c configs/default.toml seed-admin
+prx-waf -c configs/default.toml seed-admin
 ```
 
 الترحيلات خاملة الأثر وآمنة للتشغيل عدة مرات.

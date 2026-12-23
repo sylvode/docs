@@ -7,7 +7,7 @@ description: How WAF configuration works. TOML config file structure, environmen
 WAF is configured through a TOML file passed via the `-c` / `--config` flag. The default path is `configs/default.toml`.
 
 ```bash
-waf -c /etc/waf/config.toml run
+prx-waf -c /etc/waf/config.toml run
 ```
 
 ## Configuration Sources
@@ -114,10 +114,10 @@ WAF includes 8 migration files that create the required database schema:
 
 ```bash
 # Run migrations
-waf -c configs/default.toml migrate
+prx-waf -c configs/default.toml migrate
 
 # Create default admin user
-waf -c configs/default.toml seed-admin
+prx-waf -c configs/default.toml seed-admin
 ```
 
 Migrations are idempotent and safe to run multiple times.

@@ -579,7 +579,7 @@ prx audit export --since "2026-03-01" --output audit-march.json
 
 ```bash
 curl -H "Authorization: Bearer <token>" \
-  "http://localhost:16830/api/v1/audit?event=policy.deny&since=2026-03-20&limit=100"
+  "http://localhost:16830/api/audit?event=policy.deny&since=2026-03-20&limit=100"
 ```
 
 ### 合规与安全

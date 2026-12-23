@@ -13,7 +13,7 @@ PRX をインストールする前に、システムが以下の要件を満た�
 | 要件 | 詳細 |
 |-------------|---------|
 | **OS** | Linux (x86_64, aarch64)、macOS (Apple Silicon, Intel)、または Windows (WSL2 経由) |
-| **Rust** | 1.92.0+ (2024 edition) -- Cargo インストールまたはソースビルドの場合のみ必要 |
+| **Rust** | 1.100.1+ (2024 edition) -- Cargo インストールまたはソースビルドの場合のみ必要 |
 | **システムパッケージ** | `pkg-config` (Linux、ソースビルドの場合のみ) |
 | **ディスク容量** | バイナリ本体 約 50 MB、WASM プラグインランタイム込みで 約 200 MB |
 | **RAM** | デーモン最低 64 MB（LLM 推論を除く） |
@@ -27,7 +27,7 @@ PRX をインストールする前に、システムが以下の要件を満た�
 最も手軽に始められる方法です。スクリプトが OS とアーキテクチャを検出し、最新リリースのバイナリをダウンロードして `PATH` に配置します。
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 スクリプトはデフォルトで `prx` を `~/.local/bin/` にインストールします。このディレクトリが `PATH` に含まれていることを確認してください：
@@ -39,13 +39,13 @@ export PATH="$HOME/.local/bin:$PATH"
 特定のバージョンをインストールするには：
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash -s -- --version 0.3.0
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash -s -- --version v0.9.28
 ```
 
 カスタムディレクトリにインストールするには：
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash -s -- --prefix /usr/local
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash -s -- --install-dir /usr/local/bin
 ```
 
 ## 方法 2: Cargo インストール
@@ -53,7 +53,7 @@ curl -fsSL https://sylvode.org/install.sh | bash -s -- --prefix /usr/local
 Rust ツールチェーンがインストールされている場合、crates.io から直接 PRX をインストールできます：
 
 ```bash
-cargo install prx
+cargo install openprx
 ```
 
 これによりデフォルト機能でリリースバイナリがビルドされ、`~/.cargo/bin/prx` に配置されます。
@@ -61,7 +61,7 @@ cargo install prx
 すべてのオプション機能（Matrix E2EE、WhatsApp Web など）を含めてインストールするには：
 
 ```bash
-cargo install prx --all-features
+cargo install openprx --all-features
 ```
 
 ::: info フィーチャーフラグ
@@ -69,7 +69,9 @@ PRX はオプションのチャネルサポートに Cargo フィーチャーフ
 
 | フィーチャー | 説明 |
 |---------|-------------|
-| `channel-matrix` | E2E 暗号化対応の Matrix チャネル |
+| `llm-router` | Adaptive model-routing support (enabled by default) |
+| `wasm-plugins` | WebAssembly Component Model plugin host (enabled by default) |
+| `terminal-tui` | Fullscreen Ratatui chat interface (enabled by default) |
 | `whatsapp-web` | WhatsApp Web マルチデバイスチャネル |
 | **default** | すべての安定チャネルが有効 |
 :::
@@ -128,7 +130,7 @@ docker pull ghcr.io/sylvode/prx:latest
 ```bash
 docker run -d \
   --name prx \
-  -v ~/.config/prx:/home/prx/.config/prx \
+  -v ~/.openprx:/home/prx/.openprx \
   -p 3120:3120 \
   ghcr.io/sylvode/prx:latest \
   daemon
@@ -145,7 +147,7 @@ services:
     ports:
       - "3120:3120"
     volumes:
-      - ./config:/home/prx/.config/prx
+      - ./config:/home/prx/.openprx
       - ./data:/home/prx/.local/share/prx
     command: daemon
 ```
@@ -165,7 +167,7 @@ prx --version
 期待される出力：
 
 ```
-prx 0.3.0
+prx 0.9.28
 ```
 
 ヘルスチェックの実行：
@@ -217,7 +219,7 @@ wsl --install -d Ubuntu
 その後、WSL2 内で：
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 ::: warning
@@ -233,10 +235,10 @@ PRX を削除するには：
 rm ~/.local/bin/prx
 
 # Cargo でインストールした場合
-cargo uninstall prx
+cargo uninstall openprx
 
 # 設定とデータを削除（任意）
-rm -rf ~/.config/prx
+rm -rf ~/.openprx
 rm -rf ~/.local/share/prx
 ```
 

@@ -174,7 +174,7 @@ api_key = "abc123def456..."
 
 ```bash
 # Via CLI
-waf crowdsec test
+prx-waf crowdsec test
 
 # Oder via API
 curl http://localhost:9527/api/crowdsec/test -X POST \
@@ -216,7 +216,7 @@ pusher_password = "your-secure-password"
 Für eine geführte Einrichtungserfahrung den CLI-Assistenten verwenden:
 
 ```bash
-waf crowdsec setup
+prx-waf crowdsec setup
 ```
 
 Der Assistent führt durch LAPI-URL-Konfiguration, API-Schlüsseleingabe, Modusauswahl und Konnektivitätstests.
@@ -349,7 +349,7 @@ Gibt detaillierte Cache-Statistiken einschließlich Treffer-/Fehlerquoten und En
 ### Status
 
 ```bash
-waf crowdsec status
+prx-waf crowdsec status
 ```
 
 Zeigt Integrationsstatus, LAPI-Verbindungsstatus, Cache-Größe und Pusher-Statistiken an.
@@ -357,7 +357,7 @@ Zeigt Integrationsstatus, LAPI-Verbindungsstatus, Cache-Größe und Pusher-Stati
 ### Entscheidungen auflisten
 
 ```bash
-waf crowdsec decisions
+prx-waf crowdsec decisions
 ```
 
 Gibt eine Tabelle aller aktiven Entscheidungen im lokalen Cache aus.
@@ -365,7 +365,7 @@ Gibt eine Tabelle aller aktiven Entscheidungen im lokalen Cache aus.
 ### Konnektivität testen
 
 ```bash
-waf crowdsec test
+prx-waf crowdsec test
 ```
 
 Führt eine Konnektivitätsprüfung gegen die LAPI und den AppSec-Endpunkt durch und meldet Latenz und Versionsinformationen.
@@ -373,7 +373,7 @@ Führt eine Konnektivitätsprüfung gegen die LAPI und den AppSec-Endpunkt durch
 ### Einrichtungsassistent
 
 ```bash
-waf crowdsec setup
+prx-waf crowdsec setup
 ```
 
 Ein interaktiver Assistent, der durch folgende Schritte führt:
@@ -478,7 +478,7 @@ CrowdSec AppSec timeout after 500ms
 
 ### Leerer Entscheidungscache
 
-Wenn `waf crowdsec decisions` keine Einträge zeigt:
+Wenn `prx-waf crowdsec decisions` keine Einträge zeigt:
 
 1. Verifizieren, dass LAPI Entscheidungen hat: `sudo cscli decisions list`
 2. Szenario-Filterung prüfen -- Ihr `scenarios_containing`-Filter ist möglicherweise zu restriktiv

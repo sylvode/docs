@@ -624,7 +624,7 @@ Email includes a bootstrap script for Outlook/Office 365 OAuth that handles the 
 #### 2. Run the Bootstrap Script
 
 ```bash
-cd /path/to/prx_email
+cd /path/to/email
 chmod +x scripts/outlook_oauth_bootstrap.sh
 
 CLIENT_ID='your-azure-client-id' \

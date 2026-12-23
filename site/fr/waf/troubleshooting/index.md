@@ -38,7 +38,7 @@ database_url = "postgresql://prx_waf:prx_waf@127.0.0.1:5432/prx_waf"
 4. **Exécuter les migrations** si la base de données existe mais que les tables manquent :
 
 ```bash
-waf -c configs/default.toml migrate
+prx-waf -c configs/default.toml migrate
 ```
 
 ## Règles non chargées
@@ -50,7 +50,7 @@ waf -c configs/default.toml migrate
 1. **Vérifier les statistiques des règles :**
 
 ```bash
-waf rules stats
+prx-waf rules stats
 ```
 
 Si la sortie montre 0 règles, le répertoire de règles peut être vide ou mal configuré.
@@ -101,7 +101,7 @@ reload_debounce_ms = 500
 2. **Déclencher un rechargement manuel :**
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 3. **Envoyer un SIGHUP :**
@@ -136,7 +136,7 @@ Recherchez le champ `rule_id` dans l'événement.
 2. **Désactiver la règle spécifique :**
 
 ```bash
-waf rules disable CRS-942100
+prx-waf rules disable CRS-942100
 ```
 
 3. **Réduire le niveau de paranoïa.** Si vous êtes au niveau de paranoïa 2+, essayez de réduire à 1 :
@@ -150,7 +150,7 @@ waf rules disable CRS-942100
 Modifiez le fichier de règles et changez `action: "block"` en `action: "log"`, puis rechargez :
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 5. **Ajouter une liste blanche IP** pour les sources de confiance :
@@ -225,7 +225,7 @@ seeds = ["node-a:16851"]   # Doit résoudre vers le nœud principal
 5. **Examiner les journaux** avec verbosité de débogage :
 
 ```bash
-waf -c config.toml run 2>&1 | grep -i "cluster\|quic\|peer"
+prx-waf -c config.toml run 2>&1 | grep -i "cluster\|quic\|peer"
 ```
 
 ## Utilisation mémoire élevée
@@ -270,7 +270,7 @@ ps aux | grep waf
 1. **Tester la connectivité LAPI :**
 
 ```bash
-waf crowdsec test
+prx-waf crowdsec test
 ```
 
 2. **Vérifier la clé API :**

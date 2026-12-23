@@ -20,6 +20,7 @@ PRX 的消息渠道（Channel）是连接 AI 助手与用户的桥梁。通过�
 
 | 渠道 | 私聊 | 群聊 | 媒体 | 语音 | 端到端加密 | 平台 |
 |:-----|:----:|:----:|:----:|:----:|:----------:|:-----|
+| [Ramflux](#ramflux) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :white_check_mark: | 本地 Unix Socket (E2EE) |
 | [Telegram](/zh/prx/channels/messaging#telegram) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | 跨平台 |
 | [Discord](/zh/prx/channels/messaging#discord) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | 跨平台 |
 | [Slack](/zh/prx/channels/messaging#slack) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :x: | 跨平台 |
@@ -79,12 +80,12 @@ PRX 的消息渠道（Channel）是连接 AI 助手与用户的桥梁。通过�
 
 ## 通用配置模式
 
-所有渠道遵循统一的配置模式。在 `~/.config/prx/prx.toml` 中添加渠道配置：
+所有渠道遵循统一的配置模式。在 `~/.openprx/config.toml` 中添加渠道配置：
 
 ### 基础配置
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 # 是否启用此渠道
 enabled = true
 
@@ -102,18 +103,31 @@ rate_limit_rpm = 60          # 每分钟最大请求数
 rate_limit_burst = 10        # 突发请求上限
 ```
 
+### Ramflux 端到端加密渠道 {#ramflux}
+
+PRX 通过本机同用户 Unix 域套接字（`<workspace>/ramflux/run/<sha256(account_id)>.sock`，权限 `0700`）桥接 [Ramflux](https://ramflux.org)，支持端到端加密私聊与群聊、分页 `group.peers` 群成员名册、`@mention` 回复协作以及 A2UI 富交互表面：
+
+```toml
+[channels_config.ramflux]
+authorization_mode = "full"
+max_in_flight_per_conversation = 1
+max_bot_hops = 3
+on_new_message = "queue"
+encrypt_at_rest = true
+```
+
 ### 多渠道配置示例
 
 ```toml
 # ─── Telegram ──────────────────────────────
-[channels.telegram]
+[channels_config.telegram]
 enabled = true
 token_env = "TELEGRAM_BOT_TOKEN"
 dm_policy = "pairing"
 group_mode = "mention"
 
 # ─── Discord ──────────────────────────────
-[channels.discord]
+[channels_config.discord]
 enabled = true
 token_env = "DISCORD_BOT_TOKEN"
 dm_policy = "allowlist"
@@ -122,28 +136,28 @@ group_mode = "mention"
 allowed_guilds = ["1234567890"]
 
 # ─── Slack ────────────────────────────────
-[channels.slack]
+[channels_config.slack]
 enabled = true
 app_token_env = "SLACK_APP_TOKEN"
 bot_token_env = "SLACK_BOT_TOKEN"
 dm_policy = "open"
 
 # ─── 飞书 ────────────────────────────────
-[channels.lark]
+[channels_config.lark]
 enabled = true
 app_id_env = "LARK_APP_ID"
 app_secret_env = "LARK_APP_SECRET"
 dm_policy = "pairing"
 
 # ─── 钉钉 ────────────────────────────────
-[channels.dingtalk]
+[channels_config.dingtalk]
 enabled = true
 app_key_env = "DINGTALK_APP_KEY"
 app_secret_env = "DINGTALK_APP_SECRET"
 dm_policy = "allowlist"
 
 # ─── 邮件 ────────────────────────────────
-[channels.email]
+[channels_config.email]
 enabled = true
 imap_host = "imap.example.com"
 imap_port = 993
@@ -156,7 +170,7 @@ dm_policy = "allowlist"
 poll_interval_secs = 30
 
 # ─── Matrix ──────────────────────────────
-[channels.matrix]
+[channels_config.matrix]
 enabled = true
 homeserver = "https://matrix.org"
 username = "@prx-bot:matrix.org"
@@ -164,7 +178,7 @@ password_env = "MATRIX_PASSWORD"
 dm_policy = "pairing"
 
 # ─── CLI（始终可用）─────────────────────
-[channels.cli]
+[channels_config.cli]
 enabled = true
 ```
 
@@ -177,7 +191,7 @@ DM（Direct Message，私聊）策略控制谁可以与 PRX 进行私聊对话�
 用户需要输入一次性配对码才能开始对话，最安全：
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 dm_policy = "pairing"
 # 配对码有效期（秒），0 = 不过期
 pairing_ttl_secs = 300
@@ -198,7 +212,7 @@ prx channel pair telegram
 仅允许指定用户对话：
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 dm_policy = "allowlist"
 
 # 按平台用户 ID 指定
@@ -213,7 +227,7 @@ allowed_users = [
 任何人都可以直接对话，适合公开服务场景：
 
 ```toml
-[channels.slack]
+[channels_config.slack]
 dm_policy = "open"
 # 建议同时启用速率限制
 rate_limit_rpm = 30
@@ -228,7 +242,7 @@ rate_limit_rpm = 30
 完全禁止私聊，仅在群组中响应（通常配合 `group_mode = "mention"` 使用）：
 
 ```toml
-[channels.discord]
+[channels_config.discord]
 dm_policy = "disabled"
 group_mode = "mention"
 ```
@@ -297,7 +311,7 @@ CLI 渠道默认启用，无需额外配置。如需显式控制：
 
 #### 编辑配置
 
-在 `~/.config/prx/config.toml` 中：
+在 `~/.openprx/config.toml` 中：
 
 ```toml
 [channels_config]

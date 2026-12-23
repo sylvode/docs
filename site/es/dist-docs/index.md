@@ -88,7 +88,7 @@ graph LR
 ## Instalación Rápida
 
 ```bash
-docker run -d --name dist -p 8000:8000 dist/dist:latest
+docker run -d --name dist -p 8000:8000 ghcr.io/sylvode/dist:latest
 ```
 
 Visita `http://localhost:8000/admin` e inicia sesión con el token `dev-admin-token`.

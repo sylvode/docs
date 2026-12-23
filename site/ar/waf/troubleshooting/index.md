@@ -38,7 +38,7 @@ database_url = "postgresql://prx_waf:prx_waf@127.0.0.1:5432/prx_waf"
 4. **شغِّل الترحيلات** إذا كانت قاعدة البيانات موجودة لكن الجداول مفقودة:
 
 ```bash
-waf -c configs/default.toml migrate
+prx-waf -c configs/default.toml migrate
 ```
 
 ## القواعد لا تُحمَّل
@@ -50,7 +50,7 @@ waf -c configs/default.toml migrate
 1. **تحقق من إحصاءات القواعد:**
 
 ```bash
-waf rules stats
+prx-waf rules stats
 ```
 
 إذا أظهرت المخرجات 0 قاعدة، قد يكون دليل القواعد فارغاً أو مُهيَّأ بشكل خاطئ.
@@ -101,7 +101,7 @@ reload_debounce_ms = 500
 2. **شغِّل إعادة تحميل يدوية:**
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 3. **أرسل SIGHUP:**
@@ -136,7 +136,7 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:9527/api/security-events
 2. **عطِّل القاعدة المحددة:**
 
 ```bash
-waf rules disable CRS-942100
+prx-waf rules disable CRS-942100
 ```
 
 3. **اخفِض مستوى الذعر.** إذا كنت تعمل على مستوى ذعر 2 أو أعلى، جرِّب التخفيض إلى 1:
@@ -150,7 +150,7 @@ waf rules disable CRS-942100
 حرِّر ملف القاعدة وغيِّر `action: "block"` إلى `action: "log"`، ثم أعِد التحميل:
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 5. **أضِف قائمة سماح IP** للمصادر الموثوقة:
@@ -225,7 +225,7 @@ seeds = ["node-a:16851"]   # Must resolve to the main node
 5. **راجع السجلات** بتفاصيل debug:
 
 ```bash
-waf -c config.toml run 2>&1 | grep -i "cluster\|quic\|peer"
+prx-waf -c config.toml run 2>&1 | grep -i "cluster\|quic\|peer"
 ```
 
 ## استهلاك ذاكرة عالٍ
@@ -270,7 +270,7 @@ ps aux | grep waf
 1. **اختبر الاتصال بـ LAPI:**
 
 ```bash
-waf crowdsec test
+prx-waf crowdsec test
 ```
 
 2. **تحقق من مفتاح API:**

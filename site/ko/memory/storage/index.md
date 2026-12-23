@@ -4,7 +4,7 @@ description: "Memory 스토리지 백엔드 개요. JSON 파일 기반 스토리
 ---
 # 스토리지 백엔드
 
-Memory는 메모리와 벡터 임베딩을 영속화하기 위한 여러 스토리지 백엔드를 지원합니다. `memory-storage` 크레이트는 모든 백엔드가 구현하는 통합 인터페이스를 제공합니다.
+Memory는 메모리와 벡터 임베딩을 영속화하기 위한 여러 스토리지 백엔드를 지원합니다. `prx-memory-storage` 크레이트는 모든 백엔드가 구현하는 통합 인터페이스를 제공합니다.
 
 ## 사용 가능한 백엔드
 
@@ -53,7 +53,7 @@ PRX_MEMORY_DB=./data/memory.db
 LanceDB는 열 형식 스토리지가 있는 네이티브 근사 최근접 이웃(ANN) 벡터 검색을 제공합니다. `lancedb-backend` 기능 플래그로 활성화합니다:
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ```bash

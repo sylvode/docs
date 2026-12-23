@@ -12,7 +12,7 @@ description: prx ბრძანების ხაზის ინტერფ�
 
 | ფლაგი | მოკლე | ნაგულისხმევი | აღწერა |
 |-------|-------|-------------|--------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | კონფიგურაციის ფაილის გზა |
+| `--config-dir` | | `~/.openprx` | კონფიგურაციის ფაილის გზა |
 | `--log-level` | `-l` | `info` | ლოგის სიტყვიერება: `trace`, `debug`, `info`, `warn`, `error` |
 | `--no-color` | | `false` | ფერადი გამოსავლის გამორთვა |
 | `--quiet` | `-q` | `false` | არაარსებითი გამოსავლის დახშობა |
@@ -23,11 +23,11 @@ description: prx ბრძანების ხაზის ინტერფ�
 
 | ბრძანება | აღწერა |
 |----------|--------|
-| [`prx agent`](#agent) | ერთჯერადი LLM ურთიერთქმედება (მილის თავსებადი) |
+| [`prx chat`](#agent) | ერთჯერადი LLM ურთიერთქმედება (მილის თავსებადი) |
 | [`prx chat`](#chat) | მდიდარი ტერმინალის ჩატი სტრიმინგითა და ისტორიით |
 | [`prx daemon`](#daemon) | სრული PRX გაშვების გარემოს გაშვება (გეითვეი + არხები + cron + ევოლუცია) |
 | [`prx gateway`](#gateway) | ცალკეული HTTP/WebSocket გეითვეი სერვერი |
-| [`prx onboard`](#onboard) | ინტერაქტიული დაყენების ოსტატი |
+| [`prx init`](#onboard) | ინტერაქტიული დაყენების ოსტატი |
 | [`prx channel`](#channel) | არხების მართვა (სია, დამატება, წაშლა, გაშვება, ექიმი) |
 | [`prx cron`](#cron) | Cron ამოცანების მართვა (სია, დამატება, წაშლა, პაუზა, განახლება) |
 | [`prx evolution`](#evolution) | თვითევოლუციის ოპერაციები (სტატუსი, ისტორია, კონფიგურაცია, ტრიგერი) |
@@ -45,13 +45,13 @@ description: prx ბრძანების ხაზის ინტერფ�
 
 ```bash
 # პირველი დაყენება
-prx onboard
+prx init
 
 # ინტერაქტიული ჩატის დაწყება
 prx chat
 
 # ერთჯერადი მოთხოვნა (სკრიპტებისთვის)
-echo "Summarize this file" | prx agent -f report.pdf
+echo "Summarize this file" | prx chat -f report.pdf
 
 # დემონის გაშვება ყველა სერვისით
 prx daemon
@@ -81,7 +81,7 @@ PRX პატივს სცემს შემდეგ გარემოს 
 
 | ცვლადი | აღწერა |
 |--------|--------|
-| `PRX_CONFIG` | კონფიგურაციის ფაილის გზა (იგივეა, რაც `--config`) |
+| `OPENPRX_CONFIG_DIR` | კონფიგურაციის ფაილის გზა (იგივეა, რაც `--config`) |
 | `PRX_LOG` | ლოგის დონე (იგივეა, რაც `--log-level`) |
 | `PRX_DATA_DIR` | მონაცემების დირექტორია (ნაგულისხმევი: `~/.local/share/prx`) |
 | `ANTHROPIC_API_KEY` | Anthropic პროვაიდერის API გასაღები |
@@ -96,14 +96,14 @@ PRX პატივს სცემს შემდეგ გარემოს 
 
 ---
 
-## prx onboard {#onboard}
+## prx init {#onboard}
 
 გაუშვით დაყენების ოსტატი PRX-ის პირველადი გამოყენებისთვის კონფიგურაციისთვის. ოსტატი გაგატარებთ პროვაიდერის არჩევაში, API გასაღების დაყენებაში, არხების კონფიგურაციასა და ძირითად პარამეტრებში.
 
 ### გამოყენება
 
 ```bash
-prx onboard [OPTIONS]
+prx init [OPTIONS]
 ```
 
 ### ვარიანტები
@@ -112,7 +112,7 @@ prx onboard [OPTIONS]
 |-------|-------|-------------|--------|
 | `--quick` | `-q` | `false` | სწრაფი რეჟიმი -- მინიმალური მოთხოვნები, გონივრული ნაგულისხმევი მნიშვნელობები |
 | `--provider` | `-P` | | პროვაიდერის წინასწარ არჩევა (პროვაიდერის არჩევის ნაბიჯის გამოტოვება) |
-| `--config` | `-c` | `~/.config/prx/config.toml` | კონფიგურაციის ფაილის გამოტანის გზა |
+| `--config-dir` | | `~/.openprx` | კონფიგურაციის ფაილის გამოტანის გზა |
 | `--force` | `-f` | `false` | არსებული კონფიგურაციის ფაილის გადაწერა |
 | `--non-interactive` | | `false` | არაინტერაქტიული რეჟიმი (მოითხოვს `--provider`-ს და გარემოს ცვლადებს გასაღებებისთვის) |
 
@@ -132,20 +132,20 @@ prx onboard [OPTIONS]
 
 ```bash
 # სრული ინტერაქტიული ოსტატი
-prx onboard
+prx init
 
 # სწრაფი დაყენება Anthropic-ით
-prx onboard --quick --provider anthropic
+prx init --provider anthropic
 
 # არაინტერაქტიული (API გასაღები გარემოდან)
 export ANTHROPIC_API_KEY="sk-ant-..."
-prx onboard --non-interactive --provider anthropic
+prx init --provider anthropic
 
 # კონფიგურაციის ჩაწერა მორგებულ გზაზე
-prx onboard --config /etc/prx/config.toml
+prx init --config-dir /etc/prx
 
 # ოსტატის ხელახლა გაშვება (არსებული კონფიგურაციის გადაწერა)
-prx onboard --force
+prx init --force
 ```
 
 ### სწრაფი რეჟიმი
@@ -160,7 +160,7 @@ prx onboard --force
 ეს არის მოქმედი კონფიგურაციის მიღების ყველაზე სწრაფი გზა:
 
 ```bash
-prx onboard --quick --provider ollama
+prx init --provider ollama
 ```
 
 ### დაყენების შემდეგ
@@ -190,14 +190,14 @@ prx daemon
 
 ---
 
-## prx agent {#agent}
+## prx chat {#agent}
 
 შეასრულეთ ერთჯერადი LLM ურთიერთქმედება. აგენტი ამუშავებს ერთ პრომფთს, აბრუნებს პასუხს და სრულდება. შექმნილია სკრიპტებისთვის, მილებისთვის (piping) და სხვა ინსტრუმენტებთან ინტეგრაციისთვის.
 
 ### გამოყენება
 
 ```bash
-prx agent [OPTIONS] [PROMPT]
+prx chat [OPTIONS] [PROMPT]
 ```
 
 თუ `PROMPT` გამოტოვებულია, შეტანა იკითხება stdin-იდან.
@@ -221,22 +221,22 @@ prx agent [OPTIONS] [PROMPT]
 
 ```bash
 # მარტივი კითხვა
-prx agent "What is the capital of France?"
+prx chat "What is the capital of France?"
 
 # შინაარსის გადაცემა ანალიზისთვის
-cat error.log | prx agent "Summarize these errors"
+cat error.log | prx chat "Summarize these errors"
 
 # ფაილის მიმაგრება
-prx agent -f report.pdf "Summarize the key findings"
+prx chat -f report.pdf "Summarize the key findings"
 
 # კონკრეტული მოდელის გამოყენება
-prx agent -P anthropic -m claude-sonnet-4-20250514 "Explain quantum entanglement"
+prx chat -P anthropic -m claude-sonnet-4-20250514 "Explain quantum entanglement"
 
 # JSON გამოტანა სკრიპტებისთვის
-prx agent --json "List 5 programming languages" | jq '.content'
+prx chat --json "List 5 programming languages" | jq '.content'
 
 # სხვა ბრძანებებთან ჯაჭვური კავშირი
-git diff HEAD~1 | prx agent "Write a commit message for this diff"
+git diff HEAD~1 | prx chat "Write a commit message for this diff"
 ```
 
 ### Stdin და არგუმენტი
@@ -245,13 +245,13 @@ git diff HEAD~1 | prx agent "Write a commit message for this diff"
 
 ```bash
 # მხოლოდ არგუმენტი
-prx agent "Hello"
+prx chat "Hello"
 
 # მხოლოდ stdin
-echo "Hello" | prx agent
+echo "Hello" | prx chat
 
 # ორივე: stdin კონტექსტის სახით, არგუმენტი ინსტრუქციის სახით
-cat data.csv | prx agent "Find anomalies in this dataset"
+cat data.csv | prx chat "Find anomalies in this dataset"
 ```
 
 ### ფაილის მიმაგრებები
@@ -259,7 +259,7 @@ cat data.csv | prx agent "Find anomalies in this dataset"
 `--file` ფლაგი ამატებს ფაილის შინაარსს პრომფთის კონტექსტში. რამდენიმე ფაილის მიმაგრება შეიძლება:
 
 ```bash
-prx agent -f src/main.rs -f src/lib.rs "Review this code for bugs"
+prx chat -f src/main.rs -f src/lib.rs "Review this code for bugs"
 ```
 
 მხარდაჭერილი ფაილის ტიპები მოიცავს ტექსტურ ფაილებს, PDF-ებს, სურათებს (ხედვის შესაძლებლობის მქონე მოდელებისთვის) და გავრცელებულ დოკუმენტის ფორმატებს.
@@ -397,7 +397,7 @@ prx chat --provider openai
 
 ### დაკავშირებული
 
-- [prx agent](#agent) -- არაინტერაქტიული ერთჯერადი რეჟიმი
+- [prx chat](#agent) -- არაინტერაქტიული ერთჯერადი რეჟიმი
 - [პროვაიდერების მიმოხილვა](/ka/prx/providers/) -- მხარდაჭერილი LLM პროვაიდერები
 - [მეხსიერების მიმოხილვა](/ka/prx/memory/) -- როგორ მუშაობს მეხსიერება საუბრებში
 - [ინსტრუმენტების მიმოხილვა](/ka/prx/tools/) -- ჩატის დროს ხელმისაწვდომი ინსტრუმენტები
@@ -418,7 +418,7 @@ prx daemon [OPTIONS]
 
 | ფლაგი | მოკლე | ნაგულისხმევი | აღწერა |
 |-------|-------|-------------|--------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | კონფიგურაციის ფაილის გზა |
+| `--config-dir` | | `~/.openprx` | კონფიგურაციის ფაილის გზა |
 | `--port` | `-p` | `3120` | გეითვეის მოსმენის პორტი |
 | `--host` | `-H` | `127.0.0.1` | გეითვეის მიბმის მისამართი |
 | `--log-level` | `-l` | `info` | ლოგის სიტყვიერება: `trace`, `debug`, `info`, `warn`, `error` |
@@ -454,7 +454,7 @@ prx daemon --log-level debug
 prx daemon --no-evolution
 
 # მორგებული კონფიგურაციის ფაილის გამოყენება
-prx daemon --config /etc/prx/production.toml
+prx daemon --config-dir /etc/prx
 ```
 
 ### სიგნალები
@@ -487,7 +487,7 @@ Wants=network-online.target
 
 [Service]
 Type=notify
-ExecStart=/usr/local/bin/prx daemon --config /etc/prx/config.toml
+ExecStart=/usr/local/bin/prx daemon --config-dir /etc/prx
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
@@ -567,7 +567,7 @@ prx gateway [OPTIONS]
 
 | ფლაგი | მოკლე | ნაგულისხმევი | აღწერა |
 |-------|-------|-------------|--------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | კონფიგურაციის ფაილის გზა |
+| `--config-dir` | | `~/.openprx` | კონფიგურაციის ფაილის გზა |
 | `--port` | `-p` | `3120` | მოსმენის პორტი |
 | `--host` | `-H` | `127.0.0.1` | მიბმის მისამართი |
 | `--log-level` | `-l` | `info` | ლოგის სიტყვიერება: `trace`, `debug`, `info`, `warn`, `error` |
@@ -582,12 +582,12 @@ prx gateway [OPTIONS]
 | გზა | მეთოდი | აღწერა |
 |-----|--------|--------|
 | `/health` | GET | ჯანმრთელობის შემოწმება (აბრუნებს `200 OK`) |
-| `/api/v1/chat` | POST | ჩატის შეტყობინების გაგზავნა |
-| `/api/v1/chat/stream` | POST | ჩატის შეტყობინების გაგზავნა (სტრიმინგი SSE) |
-| `/api/v1/sessions` | GET, POST | სესიების მართვა |
-| `/api/v1/sessions/:id` | GET, DELETE | ცალკეული სესიის ოპერაციები |
-| `/api/v1/tools` | GET | ხელმისაწვდომი ინსტრუმენტების ჩამოთვლა |
-| `/api/v1/memory` | GET, POST | მეხსიერების ოპერაციები |
+| `/api/chat` | POST | ჩატის შეტყობინების გაგზავნა |
+| `/api/chat/stream` | POST | ჩატის შეტყობინების გაგზავნა (სტრიმინგი SSE) |
+| `/api/sessions` | GET, POST | სესიების მართვა |
+| `/api/sessions/:id` | GET, DELETE | ცალკეული სესიის ოპერაციები |
+| `/api/tools` | GET | ხელმისაწვდომი ინსტრუმენტების ჩამოთვლა |
+| `/api/memory` | GET, POST | მეხსიერების ოპერაციები |
 | `/ws` | WS | WebSocket ენდფოინთი რეალურ დროში კომუნიკაციისთვის |
 | `/webhooks/:channel` | POST | შემომავალი webhook მიმღები არხებისთვის |
 
@@ -1227,7 +1227,7 @@ prx config get <KEY> [OPTIONS]
 
 | ფლაგი | მოკლე | ნაგულისხმევი | აღწერა |
 |-------|-------|-------------|--------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | კონფიგურაციის ფაილის გზა |
+| `--config-dir` | | `~/.openprx` | კონფიგურაციის ფაილის გზა |
 | `--json` | `-j` | `false` | მნიშვნელობის გამოტანა JSON ფორმატში |
 
 ```bash
@@ -1251,7 +1251,7 @@ prx config set <KEY> <VALUE> [OPTIONS]
 
 | ფლაგი | მოკლე | ნაგულისხმევი | აღწერა |
 |-------|-------|-------------|--------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | კონფიგურაციის ფაილის გზა |
+| `--config-dir` | | `~/.openprx` | კონფიგურაციის ფაილის გზა |
 
 ```bash
 # ნაგულისხმევი პროვაიდერის შეცვლა
@@ -1285,7 +1285,7 @@ prx config schema [OPTIONS]
 prx config schema
 
 # სქემის შენახვა რედაქტორის ინტეგრაციისთვის
-prx config schema --output ~/.config/prx/schema.json
+prx config schema --output ~/.openprx/schema.json
 ```
 
 #### `prx config split`
@@ -1298,14 +1298,14 @@ prx config split [OPTIONS]
 
 | ფლაგი | მოკლე | ნაგულისხმევი | აღწერა |
 |-------|-------|-------------|--------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | წყაროს კონფიგურაციის ფაილი |
-| `--output-dir` | `-o` | `~/.config/prx/config.d/` | გამოტანის დირექტორია |
+| `--config-dir` | | `~/.openprx` | წყაროს კონფიგურაციის ფაილი |
+| `--output-dir` | `-o` | `~/.openprx/config.d/` | გამოტანის დირექტორია |
 
 ```bash
 prx config split
 
 # შედეგი:
-# ~/.config/prx/config.d/
+# ~/.openprx/config.d/
 #   providers.toml
 #   channels.toml
 #   cron.toml
@@ -1325,8 +1325,8 @@ prx config merge [OPTIONS]
 
 | ფლაგი | მოკლე | ნაგულისხმევი | აღწერა |
 |-------|-------|-------------|--------|
-| `--input-dir` | `-i` | `~/.config/prx/config.d/` | წყაროს დირექტორია |
-| `--output` | `-o` | `~/.config/prx/config.toml` | გამოტანის ფაილი |
+| `--input-dir` | `-i` | `~/.openprx/config.d/` | წყაროს დირექტორია |
+| `--output` | `-o` | `~/.openprx/config.toml` | გამოტანის ფაილი |
 | `--force` | `-f` | `false` | არსებული გამოტანის ფაილის გადაწერა |
 
 ```bash
@@ -1343,14 +1343,14 @@ prx config get .  # მთელი კონფიგურაციის ჩ�
 prx config set providers.anthropic.api_key "sk-ant-..."
 
 # სქემის გენერირება VS Code-ისთვის
-prx config schema --output ~/.config/prx/schema.json
+prx config schema --output ~/.openprx/schema.json
 # შემდეგ VS Code settings.json-ში:
 # "json.schemas": [{"fileMatch": ["**/prx/config.toml"], "url": "./schema.json"}]
 
 # სარეზერვო ასლი და დაყოფა ვერსიის კონტროლისთვის
-cp ~/.config/prx/config.toml ~/.config/prx/config.toml.bak
+cp ~/.openprx/config.toml ~/.openprx/config.toml.bak
 prx config split
-cd ~/.config/prx/config.d && git init && git add . && git commit -m "initial config"
+cd ~/.openprx/config.d && git init && git add . && git commit -m "initial config"
 ```
 
 ### დაკავშირებული
@@ -1376,7 +1376,7 @@ prx doctor [SUBCOMMAND] [OPTIONS]
 
 | ფლაგი | მოკლე | ნაგულისხმევი | აღწერა |
 |-------|-------|-------------|--------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | კონფიგურაციის ფაილის გზა |
+| `--config-dir` | | `~/.openprx` | კონფიგურაციის ფაილის გზა |
 | `--json` | `-j` | `false` | გამოტანა JSON ფორმატში |
 | `--verbose` | `-v` | `false` | დეტალური შემოწმების გამოსავლის ჩვენება |
 | `--fix` | | `false` | გავრცელებული პრობლემების ავტომატური გამოსწორების მცდელობა |
@@ -1521,7 +1521,7 @@ prx service install [OPTIONS]
 
 | ფლაგი | მოკლე | ნაგულისხმევი | აღწერა |
 |-------|-------|-------------|--------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | კონფიგურაციის ფაილის გზა სერვისისთვის |
+| `--config-dir` | | `~/.openprx` | კონფიგურაციის ფაილის გზა სერვისისთვის |
 | `--user` | `-u` | მიმდინარე მომხმარებელი | მომხმარებელი, რომლის სახელითაც გაეშვება სერვისი |
 | `--group` | `-g` | მიმდინარე ჯგუფი | ჯგუფი, რომლის სახელითაც გაეშვება სერვისი |
 | `--bin-path` | | ავტომატურად აღმოჩენილი | `prx` ბინარის გზა |
@@ -1536,7 +1536,7 @@ sudo prx service install --user prx --group prx --enable
 prx service install --user-service --enable
 
 # ინსტალაცია მორგებული კონფიგურაციის გზით
-sudo prx service install --config /etc/prx/config.toml --user prx
+sudo prx service install --config-dir /etc/prx --user prx
 ```
 
 ინსტალაციის ბრძანება:
@@ -1616,7 +1616,7 @@ Wants=network-online.target
 
 [Service]
 Type=notify
-ExecStart=/usr/local/bin/prx daemon --config /etc/prx/config.toml
+ExecStart=/usr/local/bin/prx daemon --config-dir /etc/prx
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
@@ -1640,7 +1640,7 @@ WantedBy=multi-user.target
 
 name="PRX AI Agent Daemon"
 command="/usr/local/bin/prx"
-command_args="daemon --config /etc/prx/config.toml"
+command_args="daemon --config-dir /etc/prx"
 command_user="prx:prx"
 pidfile="/run/prx.pid"
 start_stop_daemon_args="--background --make-pidfile"

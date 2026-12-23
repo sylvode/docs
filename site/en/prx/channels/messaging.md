@@ -372,7 +372,7 @@ cargo build --release --features whatsapp-web
 
 ```toml
 [channels_config.whatsapp]
-session_path = "~/.config/prx/whatsapp-session.db"
+session_path = "~/.openprx/whatsapp-session.db"
 allowed_numbers = ["+1234567890", "*"]
 ```
 
@@ -380,7 +380,7 @@ For pair code linking (instead of QR code):
 
 ```toml
 [channels_config.whatsapp]
-session_path = "~/.config/prx/whatsapp-session.db"
+session_path = "~/.openprx/whatsapp-session.db"
 pair_phone = "15551234567"
 allowed_numbers = ["*"]
 ```

@@ -323,7 +323,7 @@ cache_dir = "/etc/waf/acme-cache"
 
 ```bash
 # 1. ACME 설정으로 서버 시작
-waf -c configs/default.toml run
+prx-waf -c configs/default.toml run
 
 # 인증서는 시작 시 자동으로 요청됨
 # 갱신은 자동으로 처리됨 (만료 30일 전)

@@ -1,10 +1,10 @@
 ---
 title: CLI Command Reference
-description: Complete reference for all 27 sd CLI subcommands, organized by category, with global options and quick usage examples.
+description: Complete reference for all sd v0.3.0 CLI subcommands, including scanning, AI model inspection, default protection trust index, real-time monitoring, eBPF runtime, quarantine migration, and terminal UI.
 ---
 # CLI Command Reference
 
-The `sd` command-line interface provides 27 subcommands organized into 10 categories. This page serves as a quick-reference index. Each command links to its detailed documentation page where available.
+The `sd` command-line interface (`v0.3.0`) provides commands for file and system scanning, static AI model inspection, real-time monitoring, default protection trust management, quarantine operations, and an interactive terminal UI (`sd tui`).
 
 ## Global Options
 
@@ -32,73 +32,130 @@ Commands for on-demand file and system scanning.
 | Command | Description |
 |---------|-------------|
 | `sd scan <PATH>` | Scan a file or directory for threats |
+| `sd model scan <PATH>` | Statically inspect an AI model file or repository (GGUF, SafeTensors, ONNX, PyTorch, Keras/TF) without executing model code; emits `sd.model-report/1` with `--json` |
 | `sd scan-memory` | Scan running process memory (Linux only, requires root) |
 | `sd scan-usb [DEVICE]` | Scan USB/removable devices |
 | `sd check-rootkit` | Check for rootkit indicators (Linux only) |
+
+### Key `sd scan` Flags
+
+| Flag | Description |
+|------|-------------|
+| `-r, --recursive` / `--no-recursive` | Control directory recursion (recursive by default for directories; `--no-recursive` scans top-level files only) |
+| `--json` / `--json-object` | Emit JSON results (`--json-object` returns a single object with results and a summary including skipped file counts) |
+| `--strict-exit` | Exit `1` on threat found, `3` on incomplete scan, `2` on error (default exits `0` unless the command fails) |
+| `--no-default-exclusions` | Include SD's own data directories (rule files, audit log, update staging, Apple rule stores) in this run |
+| `--auto-quarantine` / `--remediate` | Automatically quarantine detected threats or remediate (kill process, quarantine, report persistence) |
+| `-t, --threads <N>` / `-e, --exclude <GLOB>` / `--report <PATH>` | Parallel threads, glob exclusions, HTML report output |
 
 ```bash
 # Scan a directory recursively with auto-quarantine
 sd scan /home --auto-quarantine
 
-# Scan with JSON output for automation
-sd scan /tmp --json
+# Scan top-level files only without recursing
+sd scan /downloads --no-recursive
+
+# CI-friendly single JSON object with strict exit codes (1=threat, 3=incomplete, 2=error)
+sd scan /srv/app --json-object --strict-exit
+
+# Include SD's own data paths in the scan
+sd scan /etc/prx-sd --no-default-exclusions
 
 # Scan with 4 threads and HTML report
 sd scan /var --threads 4 --report /tmp/report.html
 
-# Exclude patterns
-sd scan /home --exclude "*.log" --exclude "/home/user/.cache"
+# Statically inspect an AI model file or repository (emits sd.model-report/1)
+sd model scan ./model.gguf --profile standard --json
+sd model scan ./hf-model-repo --profile deep --verify-content --json
 
-# Scan and auto-remediate (kill process, quarantine, clean persistence)
-sd scan /tmp --remediate
-
-# Scan process memory
-sudo sd scan-memory
+# Scan process memory (Linux, root)
 sudo sd scan-memory --pid 1234
 
 # Scan USB devices
-sd scan-usb
 sd scan-usb /dev/sdb1 --auto-quarantine
 
-# Check for rootkits
-sudo sd check-rootkit
+# Check for rootkits (Linux, root)
 sudo sd check-rootkit --json
 ```
 
-## Real-Time Monitoring
+## Real-Time Monitoring & eBPF Runtime
 
-Commands for continuous file system monitoring and background daemon operation.
+Commands for continuous file system monitoring, background daemon operation, and eBPF runtime diagnostics.
 
 | Command | Description |
 |---------|-------------|
-| `sd monitor <PATHS...>` | Start real-time file system monitoring |
-| `sd daemon [PATHS...]` | Run as a background daemon with monitoring and auto-updates |
+| `sd monitor <PATHS...> [--backend auto\|notify\|ebpf\|fanotify] [--ebpf-policy <FILE>] [--block] [--daemon]` | Start real-time file system monitoring with selectable backend |
+| `sd daemon [PATHS...] [--update-hours N] [--ebpf] [--ebpf-fail-open] [--ebpf-policy <FILE>]` | Run as a background daemon with monitoring and auto-updates |
+| `sd runtime status` | Show eBPF runtime status, kernel capabilities, and event metrics |
 
 ```bash
-# Monitor /home and /tmp for changes
-sd monitor /home /tmp
+# Monitor with automatic backend selection (fanotify -> ebpf -> notify)
+sd monitor /home /tmp --backend auto
 
-# Monitor with block mode (fanotify, requires root)
-sudo sd monitor /home --block
+# Explicit notify or fanotify backend
+sd monitor /home --backend notify
+sudo sd monitor /home --backend fanotify --block
 
-# Run as daemon with default paths (/home, /tmp)
-sd daemon
+# eBPF monitoring with runtime response policy (Linux, built with --features ebpf)
+sudo sd monitor /home /tmp --backend ebpf --ebpf-policy /etc/prx-sd/ebpf-policy.toml
 
-# Daemon with custom update interval (every 2 hours)
-sd daemon /home /tmp /var --update-hours 2
+# Inspect eBPF runtime capabilities and metrics
+sd runtime status
+
+# Run as daemon with default paths (/home, /tmp) and eBPF enabled
+sudo sd daemon /home /tmp --update-hours 4 --ebpf --ebpf-policy /etc/prx-sd/ebpf-policy.toml
+```
+
+## Default Protection (`trust`, `recover`, `agent`, `shell-hook`)
+
+Commands for Linux default system protection (`/etc/prx-sd`), trust index management, file recovery, desktop notices, and shell download-to-exec warnings.
+
+| Command | Description |
+|---------|-------------|
+| `sd trust baseline [--json]` | Run the one-time first-run baseline: index installed packages and learn clean programs |
+| `sd trust explain <PATH> [--json]` | Show a program's trust class, reason, origin, and object sets |
+| `sd trust list [--class <CLASS>] [--limit N] [--json]` | List entries in the trust index |
+| `sd trust allow [<PATH> \| --package <PKG>] [--reason <TEXT>] [--fingerprint <HEX>] [--user <UID> \| --all-users] [--send]` | Grant trust to a verified program or installed package (root) |
+| `sd trust revoke <PATH>` | Remove trust grants and remembered answers for a program |
+| `sd recover --list` / `sd recover --tree <ID> [--dry-run] [--json]` | List or restore files modified, deleted, or created by a process tree under default protection (Linux, root) |
+| `sd agent [--list]` | Display default protection notices as desktop notifications (or print recent notices with `--list`) |
+| `sd shell-hook bash\|zsh` | Print shell hook snippet to warn before running downloaded code (`curl ... \| sh`) |
+| `sd shell-hook check -- <CMD...>` | Check a command line and warn if it executes downloaded code (never blocks; exits `0`) |
+
+```bash
+# Run trust baseline and inspect a binary
+sudo sd trust baseline --json
+sd trust explain /usr/bin/curl --json
+sd trust list --class package-verified
+
+# Grant or revoke trust
+sudo sd trust allow /opt/mytool/bin/mytool --reason "verified internal build"
+sudo sd trust revoke /opt/mytool/bin/mytool
+
+# List and preview recovery for a process tree
+sudo sd recover --list
+sudo sd recover --tree 42 --dry-run
+
+# Print recent desktop protection notices
+sd agent --list
+
+# Enable shell-hook warnings in bash or zsh
+eval "$(sd shell-hook bash)"
+eval "$(sd shell-hook zsh)"
 ```
 
 ## Quarantine Management
 
-Commands for managing the AES-256-GCM encrypted quarantine vault.
+Commands for managing the encrypted quarantine vault (AES-128-GCM in authenticated 1 MiB segments with HKDF-SHA256; older AES-256-GCM entries are readable and can be migrated).
 
 | Command | Description |
 |---------|-------------|
 | `sd quarantine list` | List all quarantined files |
-| `sd quarantine restore <ID>` | Restore a quarantined file to its original location |
+| `sd quarantine restore <ID> [--to <PATH>] [--overwrite] [--yes]` | Restore a quarantined file to its original or alternate location |
 | `sd quarantine delete <ID>` | Permanently delete a quarantined file |
-| `sd quarantine delete-all` | Permanently delete all quarantined files |
+| `sd quarantine delete-all [--yes]` | Permanently delete all quarantined files |
 | `sd quarantine stats` | Show quarantine vault statistics |
+| `sd quarantine migrate` | Reseal entries written by earlier versions into the current segmented AES-128-GCM vault format (resumable) |
 
 ```bash
 # List quarantined files
@@ -110,16 +167,11 @@ sd quarantine restore a1b2c3d4
 # Restore to an alternate path
 sd quarantine restore a1b2c3d4 --to /tmp/recovered/
 
-# Delete a specific entry
+# Migrate legacy AES-256-GCM vault entries to the segmented AES-128-GCM format
+sd quarantine migrate
+
+# Delete a specific entry or view stats
 sd quarantine delete a1b2c3d4
-
-# Delete all entries (with confirmation prompt)
-sd quarantine delete-all
-
-# Delete all without confirmation
-sd quarantine delete-all --yes
-
-# View quarantine statistics
 sd quarantine stats
 ```
 
@@ -626,225 +678,37 @@ Drop a new plugin directory into `~/.sd/plugins/` and the registry will pick it 
 
 ---
 
-## Desktop Application (GUI) {#gui}
+## Terminal User Interface (`sd tui`) {#gui}
 
-SD includes a cross-platform desktop application built with **Tauri 2** (Rust backend) and **Vue 3** (TypeScript frontend). The GUI provides a visual interface to all core engine features without requiring the command line.
+SD `v0.3.0` ships a built-in interactive terminal user interface (`sd tui`) compiled directly into the `sd` binary (there is no separate desktop GUI build feature).
 
-### Architecture
+### Launch Options
 
-```
-+----------------------------------------------+
-|              SD Desktop App               |
-|                                               |
-|   Vue 3 Frontend          Tauri 2 Backend     |
-|   (Vite + TypeScript)     (Rust + IPC)        |
-|                                               |
-|   +------------------+   +-----------------+  |
-|   | Dashboard        |<->| scan_path()     |  |
-|   | File Scanner     |   | scan_directory()|  |
-|   | Quarantine Mgmt  |   | get_config()    |  |
-|   | Config Editor    |   | save_config()   |  |
-|   | Signature Update |   | update_sigs()   |  |
-|   | Alert History    |   | get_alerts()    |  |
-|   | Adblock Panel    |   | adblock_*()     |  |
-|   | Monitor Control  |   | start/stop()    |  |
-|   +------------------+   +-----------------+  |
-|                                               |
-|   System Tray Icon (32x32)                    |
-+----------------------------------------------+
-```
-
-The Tauri backend exposes 18 IPC commands that the Vue frontend calls to interact with the scan engine, quarantine vault, signature database, and adblock filter engine. All heavy lifting (scanning, YARA matching, hash lookups) runs in Rust; the frontend only handles rendering.
-
-### Features
-
-#### Real-Time Dashboard
-
-The dashboard displays at-a-glance security status:
-
-- **Total scans** performed
-- **Threats found** count
-- **Files quarantined** count
-- **Last scan time**
-- **Monitoring status** (active/inactive)
-- **Scan history chart** (last 7 days)
-- **Recent threats** list with paths, threat names, and severity levels
-
-<!-- Screenshot placeholder: dashboard.png -->
-
-#### Drag-and-Drop Scanning
-
-Drop files or folders onto the application window to immediately start a scan. Results appear in a sortable table with columns for path, threat level, detection type, threat name, and scan time.
-
-<!-- Screenshot placeholder: scan-results.png -->
-
-#### Quarantine Management
-
-View, restore, and delete quarantined files through a visual interface:
-
-- Sortable table with ID, original path, threat name, date, and file size
-- One-click restore to original location
-- One-click permanent deletion
-- Vault statistics (total files, total size, oldest/newest entry)
-
-#### Configuration Editor
-
-Edit all engine settings through a form-based interface. Changes are written to `~/.sd/config.json` and take effect on the next scan.
-
-#### Signature Updates
-
-Trigger signature database updates from the GUI. The backend downloads the latest manifest, verifies SHA-256 integrity, and installs the update. The engine is automatically reinitialized with the new signatures.
-
-#### Adblock Panel
-
-Manage ad and malicious domain blocking:
-
-- Enable/disable adblock protection
-- Sync filter lists
-- Check individual domains
-- View block log (last 50 entries)
-- View list configuration and statistics
-
-#### System Tray
-
-SD sits in the system tray with a persistent icon, providing quick access to:
-
-- Open the main window
-- Start/stop real-time monitoring
-- Check daemon status
-- Trigger a quick scan
-- Quit the application
-
-::: tip
-The system tray icon is configured at 32x32 pixels. On high-DPI displays, Tauri automatically uses the `128x128@2x.png` variant.
-:::
-
-### Building from Source
-
-#### Prerequisites
-
-- **Rust** 1.85.0 or later
-- **Node.js** 18+ with npm
-- **System dependencies** (Linux):
+| Flag | Description |
+|------|-------------|
+| `[PATHS...]` | Pre-populate target paths in the Scan screen |
+| `--screen <SCREEN>` | Open directly on a specific screen |
+| `--ascii` | Render ASCII borders and markers only |
+| `--no-color` | Disable color output (same as `NO_COLOR`) |
+| `--read-only` | Disable all state-changing actions |
+| `--theme <THEME>` | Color theme: `sublime` (default), `light`, `plain` |
+| `--lang <LANG>` | Interface language, e.g. `en` or `zh-CN` |
 
 ```bash
-# Debian/Ubuntu
-sudo apt install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+# Launch the interactive terminal UI
+sd tui
 
-# Fedora
-sudo dnf install -y webkit2gtk4.1-devel libappindicator-gtk3-devel librsvg2-devel
+# Preload paths into the Scan view in read-only mode
+sd tui /home /tmp --read-only
+
+# Use plain ASCII without color (for minimal terminals or SSH)
+sd tui --ascii --no-color --theme plain
 ```
 
-#### Development Mode
-
-Run the frontend dev server and Tauri backend together with hot reload:
-
-```bash
-cd gui
-npm install
-npm run tauri dev
-```
-
-This starts:
-- Vite dev server at `http://localhost:1420`
-- Tauri backend that loads the dev URL
-
-#### Production Build
-
-Build the distributable application bundle:
-
-```bash
-cd gui
-npm install
-npm run tauri build
-```
-
-The build output varies by platform:
-
-| Platform | Output |
-|----------|--------|
-| Linux | `.deb`, `.AppImage`, `.rpm` in `src-tauri/target/release/bundle/` |
-| macOS | `.dmg`, `.app` in `src-tauri/target/release/bundle/` |
-| Windows | `.msi`, `.exe` in `src-tauri\target\release\bundle\` |
-
-### Application Configuration
-
-The Tauri app is configured via `gui/src-tauri/tauri.conf.json`:
-
-```json
-{
-  "productName": "SD",
-  "version": "0.1.0",
-  "identifier": "com.prxsd.app",
-  "app": {
-    "windows": [
-      {
-        "title": "SD Antivirus",
-        "width": 1200,
-        "height": 800,
-        "minWidth": 900,
-        "minHeight": 600,
-        "center": true,
-        "resizable": true
-      }
-    ],
-    "trayIcon": {
-      "id": "main-tray",
-      "iconPath": "icons/32x32.png",
-      "tooltip": "SD Antivirus"
-    }
-  }
-}
-```
-
-### IPC Commands
-
-The backend exposes these Tauri commands to the frontend:
-
-| Command | Description |
-|---------|-------------|
-| `scan_path` | Scan a file or directory, return results |
-| `scan_directory` | Scan a directory recursively |
-| `start_monitor` | Validate and start real-time monitoring |
-| `stop_monitor` | Stop the monitoring daemon |
-| `get_quarantine_list` | List all quarantined entries |
-| `restore_quarantine` | Restore a quarantined file by ID |
-| `delete_quarantine` | Delete a quarantine entry by ID |
-| `get_config` | Read current scan configuration |
-| `save_config` | Write scan configuration to disk |
-| `get_engine_info` | Get engine version, signature count, YARA rules |
-| `update_signatures` | Download and install latest signatures |
-| `get_alert_history` | Read alert history from audit logs |
-| `get_dashboard_stats` | Aggregate dashboard statistics |
-| `get_adblock_stats` | Get adblock status and rule counts |
-| `adblock_enable` | Enable hosts-file ad blocking |
-| `adblock_disable` | Disable hosts-file ad blocking |
-| `adblock_sync` | Re-download filter lists |
-| `adblock_check` | Check if a domain is blocked |
-| `get_adblock_log` | Read recent block log entries |
-
-### Data Directory
-
-The GUI uses the same `~/.sd/` data directory as the CLI. Configuration changes made in the GUI are visible to `sd` commands and vice versa.
-
-::: warning
-The GUI and CLI share the same scan engine state. If the daemon is running via `sd daemon`, the GUI's "Start Monitor" button validates readiness but the actual monitoring is handled by the daemon process. Avoid running the GUI scanner and daemon scanner simultaneously on the same files.
-:::
-
-### Tech Stack
-
-| Component | Technology |
-|-----------|-----------|
-| Backend | Tauri 2, Rust |
-| Frontend | Vue 3, TypeScript, Vite 6 |
-| IPC | Tauri command protocol |
-| Tray | Tauri tray plugin |
-| Bundler | Tauri bundler (deb/AppImage/dmg/msi) |
-| API bindings | `@tauri-apps/api` v2 |
+The TUI uses the same data directory (`~/.prx-sd/`, or `/etc/prx-sd` for root) as the CLI and displays whether a running daemon is actively blocking or operating in detect-only mode.
 
 ### Next Steps
 
 - Install SD following the [Installation Guide](/en/sd/getting-started/installation)
-- Learn about the [CLI](/en/sd/cli/) for scripting and automation
 - Configure the engine via the [Configuration Reference](/en/sd/configuration/#reference)
 - Extend detection with [WASM Plugins](#plugins)

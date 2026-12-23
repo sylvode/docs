@@ -600,7 +600,7 @@ prx channel doctor linq
 - Un homeserver de Matrix (ej., [matrix.org](https://matrix.org), o Synapse/Dendrite auto-alojado)
 - Una cuenta de bot en el homeserver con un token de acceso
 - El ID de la sala donde el bot debe escuchar
-- PRX compilado con el feature flag `channel-matrix`
+- PRX compilado con el feature flag `[channels_config]`
 
 ### Configuracion rapida
 
@@ -666,7 +666,7 @@ prx channel doctor matrix
 ### Limitaciones
 
 - Actualmente escucha en una sola sala (establecida via `room_id`)
-- Requiere el feature flag `channel-matrix` en tiempo de compilacion
+- Requiere el feature flag `[channels_config]` en tiempo de compilacion
 - El respaldo de claves E2EE y la verificacion de firma cruzada aun no estan soportados
 - Salas grandes con alto volumen de mensajes pueden aumentar el uso de recursos
 - El bot debe ser invitado a la sala antes de poder escuchar

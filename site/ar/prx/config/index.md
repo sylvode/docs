@@ -11,17 +11,17 @@ description: نظرة عامة على نظام إعدادات PRX -- إعداد�
 ملف الإعدادات الرئيسي هو:
 
 ```
-~/.prx/config.toml
+~/.openprx/config.toml
 ```
 
 يحدد PRX مجلد الإعدادات بالترتيب التالي:
 
-1. متغير البيئة `PRX_CONFIG_DIR` (إذا كان معيّنًا)
-2. متغير البيئة `PRX_WORKSPACE` (إذا كان معيّنًا)
-3. علامة مساحة العمل النشطة (`~/.prx/active_workspace.toml`)
-4. `~/.prx/` (الافتراضي)
+1. متغير البيئة `OPENPRX_CONFIG_DIR` (إذا كان معيّنًا)
+2. متغير البيئة `OPENPRX_WORKSPACE` (إذا كان معيّنًا)
+3. علامة مساحة العمل النشطة (`~/.openprx/active_workspace.toml`)
+4. `~/.openprx/` (الافتراضي)
 
-مجلد مساحة العمل (حيث تُخزّن الذاكرة والجلسات والبيانات) يكون افتراضيًا `~/.prx/workspace/`.
+مجلد مساحة العمل (حيث تُخزّن الذاكرة والجلسات والبيانات) يكون افتراضيًا `~/.openprx/workspace/`.
 
 ## تنسيق TOML
 
@@ -85,7 +85,7 @@ host = "127.0.0.1"
 لعمليات النشر المعقدة، يدعم PRX تقسيم الإعدادات إلى ملفات أجزاء ضمن مجلد `config.d/` بجانب `config.toml`:
 
 ```
-~/.prx/
+~/.openprx/
   config.toml          # الإعدادات الرئيسية (المستوى الأعلى + التجاوزات)
   config.d/
     channels.toml      # قسم [channels_config]
@@ -106,7 +106,7 @@ host = "127.0.0.1"
 يرشدك معالج الإعداد عبر اختيار المزود وإعداد القنوات وضبط الذاكرة:
 
 ```bash
-prx onboard
+prx init
 ```
 
 ### أوامر الإعدادات في سطر الأوامر
@@ -127,7 +127,7 @@ prx config reload
 
 ### التحرير المباشر
 
-افتح `~/.prx/config.toml` في أي محرر نصوص. يتم اكتشاف التغييرات تلقائيًا بواسطة مراقب الملفات وتُطبَّق خلال ثانية واحدة (راجع [إعادة التحميل الفوري](#hot-reload)).
+افتح `~/.openprx/config.toml` في أي محرر نصوص. يتم اكتشاف التغييرات تلقائيًا بواسطة مراقب الملفات وتُطبَّق خلال ثانية واحدة (راجع [إعادة التحميل الفوري](#hot-reload)).
 
 ### تصدير المخطط
 
@@ -270,17 +270,17 @@ curl http://localhost:16830/api/status
 
 | المتغير | القيمة الافتراضية | الوصف |
 |---------|-------------------|-------|
-| `PRX_CONFIG_DIR` | `~/.prx` | تجاوز مجلد الإعدادات. يبحث PRX عن `config.toml` و`config.d/` داخل هذا المجلد |
-| `PRX_WORKSPACE` | `~/.prx/workspace` | تجاوز مجلد مساحة العمل (الذاكرة، الجلسات، البيانات) |
+| `OPENPRX_CONFIG_DIR` | `~/.openprx` | تجاوز مجلد الإعدادات. يبحث PRX عن `config.toml` و`config.d/` داخل هذا المجلد |
+| `OPENPRX_WORKSPACE` | `~/.openprx/workspace` | تجاوز مجلد مساحة العمل (الذاكرة، الجلسات، البيانات) |
 
-عند تعيين `PRX_CONFIG_DIR`، يأخذ الأولوية على `PRX_WORKSPACE` وعلامة مساحة العمل النشطة.
+عند تعيين `OPENPRX_CONFIG_DIR`، يأخذ الأولوية على `OPENPRX_WORKSPACE` وعلامة مساحة العمل النشطة.
 
 ترتيب تحديد مجلد الإعدادات:
 
-1. `PRX_CONFIG_DIR` (الأولوية الأعلى)
-2. `PRX_WORKSPACE`
-3. علامة مساحة العمل النشطة (`~/.prx/active_workspace.toml`)
-4. `~/.prx/` (الافتراضي)
+1. `OPENPRX_CONFIG_DIR` (الأولوية الأعلى)
+2. `OPENPRX_WORKSPACE`
+3. علامة مساحة العمل النشطة (`~/.openprx/active_workspace.toml`)
+4. `~/.openprx/` (الافتراضي)
 
 ### مفاتيح API للمزودين
 
@@ -382,7 +382,7 @@ default_model = "anthropic/claude-sonnet-4-6"
 أنشئ `config.toml` من قالب باستخدام `envsubst` أو ما شابه:
 
 ```bash
-envsubst < config.toml.template > ~/.prx/config.toml
+envsubst < config.toml.template > ~/.openprx/config.toml
 ```
 
 #### 3. استخدام إعدادات مقسّمة مع الأسرار
@@ -391,7 +391,7 @@ envsubst < config.toml.template > ~/.prx/config.toml
 
 ```bash
 # إنشاء جزء الأسرار
-cat > ~/.prx/config.d/secrets.toml << EOF
+cat > ~/.openprx/config.d/secrets.toml << EOF
 api_key = "$ANTHROPIC_API_KEY"
 
 [channels_config.telegram]
@@ -441,4 +441,4 @@ export TELEGRAM_BOT_TOKEN="123456:ABC-DEF..."
 - يشفّر نظام `[secrets]` في PRX الحقول الحساسة في `config.toml` باستخدام ChaCha20-Poly1305. فعّله بـ `[secrets] encrypt = true` (مفعّل افتراضيًا).
 - يستبعد `.dockerignore` المرفق مع PRX ملفات `.env` و`.env.*` من بناء الحاويات.
 - تحجب سجلات التدقيق مفاتيح API والرموز تلقائيًا.
-- عند استخدام `PRX_CONFIG_DIR` للإشارة إلى مجلد مشترك، تأكد من الصلاحيات المناسبة (`chmod 600 config.toml`).
+- عند استخدام `OPENPRX_CONFIG_DIR` للإشارة إلى مجلد مشترك، تأكد من الصلاحيات المناسبة (`chmod 600 config.toml`).

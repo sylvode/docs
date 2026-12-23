@@ -72,7 +72,7 @@ Memory funciona sin un proveedor de embedding usando coincidencia léxica solame
 # Works without embedding
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 ## Características de Rendimiento
@@ -91,7 +91,7 @@ memoryd
 
 ## Modelos de Embedding {#embedding-models}
 
-Memory soporta múltiples proveedores de embedding a través del crate `memory-embed`. Cada proveedor implementa el mismo trait adaptador, lo que permite cambios sin problemas.
+Memory soporta múltiples proveedores de embedding a través del crate `prx-memory-embed`. Cada proveedor implementa el mismo trait adaptador, lo que permite cambios sin problemas.
 
 ### OpenAI-Compatible
 
@@ -354,7 +354,7 @@ El recall sigue funcionando usando coincidencia léxica y similitud vectorial si
 
 ## Modelos de Reranking {#reranking-models}
 
-Memory soporta múltiples proveedores de reranking a través del crate `memory-rerank`. Cada proveedor implementa el mismo trait adaptador, lo que permite cambios sin problemas.
+Memory soporta múltiples proveedores de reranking a través del crate `prx-memory-rerank`. Cada proveedor implementa el mismo trait adaptador, lo que permite cambios sin problemas.
 
 ### Jina AI
 

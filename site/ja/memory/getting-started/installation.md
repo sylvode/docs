@@ -4,7 +4,7 @@ description: CargoでMemoryをソースからインストールするか、stdio
 ---
 # インストール
 
-MemoryはRustワークスペースとして配布されています。主要な成果物は`memory-mcp`クレートの`memoryd`デーモンバイナリです。
+MemoryはRustワークスペースとして配布されています。主要な成果物は`prx-memory-mcp`クレートの`prx-memoryd`デーモンバイナリです。
 
 ::: tip 推奨
 ソースからビルドすることで最新機能が使用でき、LanceDBなどのオプションバックエンドを有効にできます。
@@ -27,13 +27,13 @@ MemoryはRustワークスペースとして配布されています。主要な�
 ```bash
 git clone https://github.com/sylvode/memory.git
 cd memory
-cargo build --release -p memory-mcp --bin memoryd
+cargo build --release -p prx-memory-mcp --bin prx-memoryd
 ```
 
-バイナリは`target/release/memoryd`にあります。PATHにコピーします：
+バイナリは`target/release/prx-memoryd`にあります。PATHにコピーします：
 
 ```bash
-sudo cp target/release/memoryd /usr/local/bin/memoryd
+sudo cp target/release/prx-memoryd /usr/local/bin/prx-memoryd
 ```
 
 ### ビルドオプション
@@ -45,7 +45,7 @@ sudo cp target/release/memoryd /usr/local/bin/memoryd
 LanceDBサポートでビルドするには：
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ::: warning ビルド依存関係
@@ -64,10 +64,10 @@ xcode-select --install
 Rustがインストールされている場合は直接インストールできます：
 
 ```bash
-cargo install memory-mcp
+cargo install --git https://github.com/sylvode/memory.git prx-memory-mcp --bin prx-memoryd
 ```
 
-これはソースからコンパイルし、`memoryd`バイナリを`~/.cargo/bin/`に配置します。
+これはソースからコンパイルし、`prx-memoryd`バイナリを`~/.cargo/bin/`に配置します。
 
 ## 方法3：ライブラリとして使用
 
@@ -75,10 +75,10 @@ Memoryクレートを自分のRustプロジェクトの依存関係として使�
 
 ```toml
 [dependencies]
-memory-core = "0.1"
-memory-embed = "0.1"
-memory-rerank = "0.1"
-memory-storage = "0.1"
+prx-memory-core = "0.1"
+prx-memory-embed = "0.1"
+prx-memory-rerank = "0.1"
+prx-memory-storage = "0.1"
 ```
 
 ## インストールの確認
@@ -86,7 +86,7 @@ memory-storage = "0.1"
 ビルド後、バイナリが動作することを確認します：
 
 ```bash
-memoryd --help
+prx-memoryd --help
 ```
 
 基本的なstdioセッションをテストします：
@@ -94,7 +94,7 @@ memoryd --help
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 HTTPセッションをテストします：
@@ -103,7 +103,7 @@ HTTPセッションをテストします：
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 ヘルスエンドポイントを確認します：
@@ -134,9 +134,9 @@ cargo check --all-targets --all-features
 
 ```bash
 # Remove the binary
-sudo rm /usr/local/bin/memoryd
+sudo rm /usr/local/bin/prx-memoryd
 # Or if installed via Cargo
-cargo uninstall memory-mcp
+cargo uninstall prx-memory-mcp
 
 # Remove data files
 rm -rf ./data/memory-db.json
@@ -159,7 +159,7 @@ rm -rf ./data/memory-db.json
 ```bash
 git clone https://github.com/sylvode/memory.git
 cd memory
-cargo build -p memory-mcp --bin memoryd
+cargo build -p prx-memory-mcp --bin prx-memoryd
 ```
 
 ### 2. サーバーを起動する
@@ -171,7 +171,7 @@ MCPクライアントとの直接統合用：
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 #### オプションB: HTTPトランスポート
@@ -182,7 +182,7 @@ PRX_MEMORY_DB=./data/memory-db.json \
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 サーバーが動作していることを確認します：
@@ -199,7 +199,7 @@ MemoryをMCPクライアントの設定に追加します。たとえば、Claud
 {
   "mcpServers": {
     "prx_memory": {
-      "command": "/path/to/memory/target/release/memoryd",
+      "command": "/path/to/memory/target/release/prx-memoryd",
       "env": {
         "PRX_MEMORYD_TRANSPORT": "stdio",
         "PRX_MEMORY_BACKEND": "json",
@@ -266,7 +266,7 @@ PRX_EMBED_API_KEY=your_jina_api_key \
 PRX_EMBED_MODEL=jina-embeddings-v3 \
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 埋め込みが有効になると、呼び出しクエリは語彙マッチングに加えてベクトル類似度を使用し、自然言語クエリの検索品質を大幅に向上させます。
@@ -284,7 +284,7 @@ PRX_RERANK_API_KEY=your_cohere_key \
 PRX_RERANK_MODEL=rerank-v3.5 \
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 ### 利用可能なMCPツール

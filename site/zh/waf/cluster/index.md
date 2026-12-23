@@ -257,7 +257,7 @@ docker compose -f docker-compose.cluster.yml up -d
 
 ```bash
 # 在每个节点上
-waf -c /etc/waf/config.toml run
+prx-waf -c /etc/waf/config.toml run
 ```
 
 ### 第 5 步：验证集群

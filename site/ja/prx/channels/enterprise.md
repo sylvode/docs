@@ -600,7 +600,7 @@ prx channel doctor linq
 - Matrix ホームサーバー（例: [matrix.org](https://matrix.org)、またはセルフホストの Synapse/Dendrite）
 - アクセストークンを持つホームサーバー上のボットアカウント
 - ボットがリッスンするルーム ID
-- `channel-matrix` フィーチャーフラグでビルドされた PRX
+- `[channels_config]` フィーチャーフラグでビルドされた PRX
 
 ### クイックセットアップ
 
@@ -666,7 +666,7 @@ prx channel doctor matrix
 ### 制限事項
 
 - 現在は単一のルーム（`room_id` で設定）でのみリッスン
-- コンパイル時に `channel-matrix` フィーチャーフラグが必要
+- コンパイル時に `[channels_config]` フィーチャーフラグが必要
 - E2EE キーバックアップとクロスサイニング検証はまだサポートされていない
 - メッセージ量の多い大規模ルームではリソース使用量が増加する可能性あり
 - ボットがリッスンするにはルームに招待されている必要あり

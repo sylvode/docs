@@ -32,7 +32,7 @@ description: PRX 因果ツリーエンジン (CTE) の概要 — 投機的マル
 
 ## クイックスタート
 
-PRX 設定ファイル（`~/.prx/config.toml`）に追加：
+PRX 設定ファイル（`~/.openprx/config.toml`）に追加：
 
 ```toml
 [causal_tree]

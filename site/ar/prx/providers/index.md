@@ -25,7 +25,7 @@ description: نظرة عامة على أكثر من 9 مزوّدين لـ LLM ي
 
 ## إعداد سريع
 
-يتم إعداد المزوّدين في `~/.config/prx/config.toml` (أو `~/.prx/config.toml`). كحد أدنى، اضبط المزوّد الافتراضي ومرّر مفتاح API:
+يتم إعداد المزوّدين في `~/.openprx/config.toml` (أو `~/.openprx/config.toml`). كحد أدنى، اضبط المزوّد الافتراضي ومرّر مفتاح API:
 
 ```toml
 # Select the default provider and model
@@ -491,7 +491,7 @@ prx doctor models
 1. اضبط متغير البيئة `GEMINI_API_KEY`
 2. شغّل Gemini CLI (`gemini`) لإتمام المصادقة (سيتم إعادة استخدام الرموز تلقائيًا)
 3. احصل على مفتاح API من [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
-4. شغّل `prx onboard` للإعداد التفاعلي
+4. شغّل `prx init` للإعداد التفاعلي
 
 #### "400 Bad Request: API key not valid" مع Gemini CLI
 
@@ -950,7 +950,7 @@ OpenRouter هو المزوّد الافتراضي في PRX. إذا لم يتم �
 
 #### "OpenRouter API key not set"
 
-اضبط متغير البيئة `OPENROUTER_API_KEY` أو أضف `api_key` تحت `[providers.openrouter]` في `config.toml`. يمكنك أيضًا تشغيل `prx onboard` للإعداد التفاعلي.
+اضبط متغير البيئة `OPENROUTER_API_KEY` أو أضف `api_key` تحت `[providers.openrouter]` في `config.toml`. يمكنك أيضًا تشغيل `prx init` للإعداد التفاعلي.
 
 #### 402 Payment Required
 

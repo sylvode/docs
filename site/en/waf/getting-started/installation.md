@@ -4,10 +4,14 @@ description: Install WAF using Docker Compose, Cargo, or by building from source
 ---
 # Installation
 
-WAF supports three installation methods. Choose the one that best fits your workflow.
+WAF (`v0.4.2`) supports container deployment via `ghcr.io/sylvode/waf`, building from source with Cargo, and bare-metal systemd services.
+
+::: info Drop-in Compatibility Identifiers
+The compiled binary (`prx-waf`), crate (`prx-waf`), systemd unit (`prx-waf.service`), and environment prefixes (`PRXWAF_*`, `PRX_WAF_*`) remain unchanged for drop-in upgrades.
+:::
 
 ::: tip Recommended
-**Docker Compose** is the fastest way to get started. It brings up WAF, PostgreSQL, and the admin UI in a single command.
+**Docker Compose** is the fastest way to get started. It pulls the signed multi-arch `ghcr.io/sylvode/waf` image alongside PostgreSQL 16 and the admin UI.
 :::
 
 ## Prerequisites
@@ -16,41 +20,59 @@ WAF supports three installation methods. Choose the one that best fits your work
 |-------------|---------|-------|
 | Operating System | Linux (x86_64, aarch64), macOS (12+) | Windows via WSL2 |
 | PostgreSQL | 16+ | Included in Docker Compose |
-| Rust (source build only) | 1.82.0 | Not needed for Docker install |
-| Node.js (admin UI build only) | 18+ | Not needed for Docker install |
+| Rust (source build only) | 1.95 | Not needed for Docker install |
+| Node.js (admin UI build only) | 20+ | Not needed for Docker install |
 | Docker | 20.10+ | Or Podman 3.0+ |
 | Disk Space | 500 MB | ~100 MB binary + ~400 MB PostgreSQL data |
 | RAM | 512 MB | 2 GB+ recommended for production |
 
-## Method 1: Docker Compose (Recommended)
+## Method 1: Docker Compose & `ghcr.io/sylvode/waf` (Recommended)
 
-Clone the repository and start all services with Docker Compose:
+Tagged releases publish multi-arch (`linux/amd64` and `linux/arm64`) images to `ghcr.io/sylvode/waf`. Clone the repository for `docker-compose.yml`, `configs/`, and `rules/`, configure `.env`, and start the stack:
 
 ```bash
 git clone https://github.com/sylvode/waf
 cd waf
 
-# Review and edit environment variables in docker-compose.yml
-# (database password, admin credentials, listen ports)
+cp .env.example .env
+# Set JWT_SECRET, MASTER_KEY (>= 32 chars each), POSTGRES_PASSWORD, and PRXWAF_DB_PASSWORD
 docker compose up -d
 ```
 
-This starts three containers:
+To pin `v0.4.2` explicitly:
 
-| Container | Port | Description |
-|-----------|------|-------------|
-| `waf` | `80`, `443` | Reverse proxy (HTTP + HTTPS) |
-| `waf` | `9527` | Admin API + Vue 3 UI |
+```bash
+PRX_WAF_VERSION=v0.4.2 docker compose up -d
+```
+
+You can also pull and verify the signed container image directly:
+
+```bash
+docker pull ghcr.io/sylvode/waf:v0.4.2
+cosign verify ghcr.io/sylvode/waf:v0.4.2 \
+  --certificate-identity-regexp '^https://github\.com/sylvode/waf/\.github/workflows/release\.yml@refs/tags/v.*$' \
+  --certificate-oidc-issuer 'https://token.actions.githubusercontent.com'
+```
+
+This starts the WAF and PostgreSQL services:
+
+| Service | Port | Description |
+|---------|------|-------------|
+| `waf` (`ghcr.io/sylvode/waf`) | `80`, `443` | Reverse proxy (HTTP + HTTPS / HTTP/3) |
+| `waf` (`ghcr.io/sylvode/waf`) | `9527` (`16827` on host via Compose) | Admin API + Vue 3 UI |
 | `postgres` | `5432` | PostgreSQL 16 database |
 
-Verify the deployment:
+Verify the deployment with both liveness (`/health`) and readiness (`/ready`) probes:
 
 ```bash
 # Check container status
 docker compose ps
 
-# Check health endpoint
-curl http://localhost:9527/health
+# Liveness probe
+curl -fsS http://localhost:9527/health
+
+# Readiness probe (verifies database connectivity and complete CRS pack)
+curl -fsS http://localhost:9527/ready
 ```
 
 Open the admin UI at `http://localhost:9527` and log in with the default credentials: `admin` / `admin`.
@@ -81,10 +103,10 @@ cd waf
 cargo build --release
 ```
 
-The binary is located at `target/release/waf`. Copy it to your PATH:
+The binary is located at `target/release/prx-waf`. Copy it to your PATH:
 
 ```bash
-sudo cp target/release/waf /usr/local/bin/waf
+sudo cp target/release/prx-waf /usr/local/bin/prx-waf
 ```
 
 ::: warning Build Dependencies
@@ -108,16 +130,16 @@ createdb prx_waf
 createuser prx_waf
 
 # Run migrations
-./target/release/waf -c configs/default.toml migrate
+./target/release/prx-waf -c configs/default.toml migrate
 
 # Create default admin user (admin/admin)
-./target/release/waf -c configs/default.toml seed-admin
+./target/release/prx-waf -c configs/default.toml seed-admin
 ```
 
 ### Start the Server
 
 ```bash
-./target/release/waf -c configs/default.toml run
+./target/release/prx-waf -c configs/default.toml run
 ```
 
 This starts the reverse proxy on ports 80/443 and the admin API on port 9527.
@@ -158,7 +180,7 @@ The built files are embedded into the Rust binary at compile time and served by 
 For production deployments on bare metal, create a systemd service:
 
 ```ini
-# /etc/systemd/system/waf.service
+# /etc/systemd/system/prx-waf.service
 [Unit]
 Description=WAF Web Application Firewall
 After=network.target postgresql.service
@@ -166,7 +188,7 @@ After=network.target postgresql.service
 [Service]
 Type=simple
 User=waf
-ExecStart=/usr/local/bin/waf -c /etc/waf/config.toml run
+ExecStart=/usr/local/bin/prx-waf -c /etc/waf/config.toml run
 Restart=always
 RestartSec=5
 
@@ -175,23 +197,37 @@ WantedBy=multi-user.target
 ```
 
 ```bash
-sudo systemctl enable --now waf
-sudo systemctl status waf
+sudo systemctl enable --now prx-waf
+sudo systemctl status prx-waf
 ```
 
 ## Verify Installation
 
-After installation, verify that WAF is running:
+After installation, verify that `prx-waf` is running and inspect its capability manifest:
 
 ```bash
-# Check health endpoint
-curl http://localhost:9527/health
+# Check binary version and commit
+prx-waf --version
 
-# Check admin UI
-curl -s http://localhost:9527 | head -5
+# Print five-state capability manifest (CRS counts, Lane 2, feature status)
+prx-waf -c configs/default.toml info
+
+# Liveness probe
+curl -fsS http://localhost:9527/health
+
+# Readiness probe
+curl -fsS http://localhost:9527/ready
 ```
 
-Log in to the admin UI at `http://localhost:9527` to verify the dashboard loads correctly.
+Log in to the admin UI at `http://localhost:9527` (or `http://localhost:16827` under Docker Compose) to verify the dashboard loads correctly.
+
+### Security & Operational Endpoints (`v0.4.2`)
+
+- **OIDC & TOTP:** `/api/auth/oidc`, `/api/auth/oidc/start`, `/api/auth/oidc/callback`, `/api/account/totp`, `/api/account/totp/setup`, `/api/account/totp/verify`, `/api/account/totp/disable`, and `/api/admin/users/totp-reset`.
+- **JWT Password-Hash Revocation:** Changing an account password immediately invalidates previously issued JWTs (`401 Unauthorized`).
+- **Idempotency Enforcement:** Reusing an `Idempotency-Key` header with a different request payload hash returns `409 Conflict`.
+- **Tenant Cache Purge:** `DELETE /api/cache/tenant/{tenant_id}` clears cached responses for a single tenant.
+- **Rule Pack Sources & Change Receipts:** `GET /api/rule-packs/sources` lists approved rule pack sources; `GET /api/operations` and `GET /api/operations/{id}` return durable change operation receipts reconciled across restarts and cluster nodes.
 
 ## Next Steps
 

@@ -4,7 +4,7 @@ description: "Descripción general de los backends de almacenamiento de Memory i
 ---
 # Backends de Almacenamiento
 
-Memory soporta múltiples backends de almacenamiento para persistir memorias y sus embeddings vectoriales. El crate `memory-storage` proporciona una interfaz unificada que todos los backends implementan.
+Memory soporta múltiples backends de almacenamiento para persistir memorias y sus embeddings vectoriales. El crate `prx-memory-storage` proporciona una interfaz unificada que todos los backends implementan.
 
 ## Backends Disponibles
 
@@ -53,7 +53,7 @@ Ver [Almacenamiento SQLite](#sqlite) para configuración detallada.
 LanceDB proporciona búsqueda vectorial de vecino más cercano aproximado (ANN) nativa con almacenamiento columnar. Habilítalo con el indicador de característica `lancedb-backend`:
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ```bash

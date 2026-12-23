@@ -600,7 +600,7 @@ prx channel doctor linq
 - Matrix 홈서버 (예: [matrix.org](https://matrix.org) 또는 자체 호스팅 Synapse/Dendrite)
 - 액세스 토큰이 있는 홈서버의 봇 계정
 - 봇이 수신할 룸 ID
-- `channel-matrix` 기능 플래그로 빌드된 PRX
+- `[channels_config]` 기능 플래그로 빌드된 PRX
 
 ### 빠른 설정
 
@@ -666,7 +666,7 @@ prx channel doctor matrix
 ### 제한 사항
 
 - 현재 단일 룸에서만 수신합니다 (`room_id`로 설정)
-- 컴파일 시 `channel-matrix` 기능 플래그가 필요합니다
+- 컴파일 시 `[channels_config]` 기능 플래그가 필요합니다
 - E2EE 키 백업 및 교차 서명 검증은 아직 지원되지 않습니다
 - 메시지 양이 많은 대규모 룸에서는 리소스 사용량이 증가할 수 있습니다
 - 봇이 수신하기 전에 룸에 초대되어야 합니다

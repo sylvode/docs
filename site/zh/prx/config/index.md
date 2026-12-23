@@ -11,18 +11,19 @@ PRX 使用 TOML 格式的配置文件管理所有运行时行为。配置系统�
 PRX 的配置文件存储在用户目录下：
 
 ```
-~/.prx/
+~/.openprx/
   config.toml          # 主配置文件
   workspace/           # 工作区目录（记忆、日志等）
   active_workspace.toml # 活跃工作区指针（可选）
 ```
 
-**解析优先级（从高到低）：**
+**解析优先级（从高到低；为兼容旧版，PRX 保留 `~/.openprx` 目录与 `OPENPRX_*` 环境变量）：**
 
-1. `PRX_CONFIG_DIR` 环境变量 - 完全覆盖配置目录
-2. `PRX_WORKSPACE` 环境变量 - 指定工作区路径
-3. `active_workspace.toml` 标记文件 - 持久化的工作区切换
-4. `~/.prx/config.toml` - 默认位置
+1. 全局选项 `--config-dir <path>`
+2. `OPENPRX_CONFIG_DIR` 环境变量 - 完全覆盖配置目录
+3. `OPENPRX_WORKSPACE` 环境变量 - 指定工作区路径
+4. `active_workspace.toml` 标记文件 - 持久化的工作区切换
+5. `~/.openprx/config.toml` - 默认位置
 
 ## TOML 格式说明
 
@@ -57,7 +58,10 @@ PRX 配置文件由以下主要节组成：
 |--------|------|------|
 | 顶层字段 | `default_provider`、`default_model`、`default_temperature`、`api_key` | [完整参考](/zh/prx/config/reference) |
 | `[gateway]` | 网关服务器：主机、端口、配对认证、速率限制 | [完整参考](/zh/prx/config/reference#gateway) |
-| `[channels_config]` | 消息渠道：Telegram、Discord、Slack、WhatsApp 等 | [完整参考](/zh/prx/config/reference#channels-config) |
+| `[channels_config]` | 消息渠道：Ramflux E2EE、Telegram、Discord、Slack、WhatsApp 等 | [完整参考](/zh/prx/config/reference#channels-config) |
+| `[channels_config.ramflux]` | 本地 Ramflux E2EE 桥接（`max_bot_hops`、`encrypt_at_rest`、A2UI 限制） | [消息渠道](/zh/prx/channels/) |
+| `[tool_tiering]` | 1M 上下文延迟工具加载（`defer_unlisted`、`always_include`、`always_exclude`、`channel_exclude`） | [工具概览](/zh/prx/tools/) |
+| `[decision_engine]` | 顾问决策引擎（默认 `enabled = false`，取代已退役的 `[causal_tree]`） | [完整参考](/zh/prx/config/reference) |
 | `[memory]` | 记忆后端：SQLite/Markdown/PostgreSQL、嵌入向量、清理策略 | [完整参考](/zh/prx/config/reference#memory) |
 | `[router]` | LLM 路由器：启发式权重、KNN、Automix | [完整参考](/zh/prx/config/reference#router) |
 | `[security]` | 安全策略：沙箱、资源限制、审计日志、工具策略 | [完整参考](/zh/prx/config/reference#security) |
@@ -79,7 +83,7 @@ PRX 配置文件由以下主要节组成：
 首次使用推荐通过引导向导完成配置，它会交互式引导你选择提供商、设置 API Key、配置渠道：
 
 ```bash
-prx onboard
+prx init
 ```
 
 ### CLI 命令
@@ -104,11 +108,11 @@ prx config reload
 
 ```bash
 # 使用默认编辑器
-$EDITOR ~/.prx/config.toml
+$EDITOR ~/.openprx/config.toml
 
 # 或者直接编辑
-nano ~/.prx/config.toml
-vim ~/.prx/config.toml
+nano ~/.openprx/config.toml
+vim ~/.openprx/config.toml
 ```
 
 ## Schema 导出
@@ -156,7 +160,7 @@ PRX 使用 ChaCha20-Poly1305 对配置文件中的敏感字段进行加密存储
 encrypt = true
 ```
 
-启用后，`api_key`、`bot_token` 等敏感字段在写入 `config.toml` 时会自动加密，运行时自动解密。密钥文件存储在 `~/.prx/` 目录下。
+启用后，`api_key`、`bot_token` 等敏感字段在写入 `config.toml` 时会自动加密，运行时自动解密。密钥文件存储在 `~/.openprx/` 目录下。
 
 ## 最小配置示例
 
@@ -321,7 +325,7 @@ PRX 使用 `ArcSwap` 进行无锁原子配置更新。重载过程中：
 重载完成后，PRX 会报告所有检测到的变更：
 
 ```
-Config reloaded from `/home/user/.prx/config.toml`.
+Config reloaded from `/home/user/.openprx/config.toml`.
 
 Changes applied:
   - temperature: 0.70 -> 0.30
@@ -332,7 +336,7 @@ Changes applied:
 如果没有检测到可热重载的变更，会提示：
 
 ```
-Config reloaded from `/home/user/.prx/config.toml` -- no hot-reloadable changes detected.
+Config reloaded from `/home/user/.openprx/config.toml` -- no hot-reloadable changes detected.
 ```
 
 #### 错误处理
@@ -349,7 +353,7 @@ Config reloaded from `/home/user/.prx/config.toml` -- no hot-reloadable changes 
 
 ```bash
 # 编辑配置
-sed -i 's/default_temperature = 0.7/default_temperature = 0.3/' ~/.prx/config.toml
+sed -i 's/default_temperature = 0.7/default_temperature = 0.3/' ~/.openprx/config.toml
 
 # 热重载
 prx config reload
@@ -394,15 +398,15 @@ PRX 支持通过环境变量覆盖配置文件中的设置。环境变量的优�
 
 | 环境变量 | 说明 | 示例 |
 |----------|------|------|
-| `PRX_CONFIG_DIR` | 完全覆盖配置目录路径（config.toml 所在目录） | `/opt/prx/config` |
-| `PRX_WORKSPACE` | 指定工作区路径（workspace 子目录） | `/data/prx-workspace` |
+| `OPENPRX_CONFIG_DIR` | 完全覆盖配置目录路径（config.toml 所在目录） | `/opt/prx/config` |
+| `OPENPRX_WORKSPACE` | 指定工作区路径（workspace 子目录） | `/data/prx-workspace` |
 
 **解析优先级（从高到低）：**
 
-1. `PRX_CONFIG_DIR` - 最高优先级，完全覆盖
-2. `PRX_WORKSPACE` - 指定工作区，配置目录自动推导
+1. `OPENPRX_CONFIG_DIR` - 最高优先级，完全覆盖
+2. `OPENPRX_WORKSPACE` - 指定工作区，配置目录自动推导
 3. `active_workspace.toml` - 持久化的工作区切换标记
-4. `~/.prx/` - 默认位置
+4. `~/.openprx/` - 默认位置
 
 ```bash
 # 使用自定义配置目录
@@ -505,7 +509,7 @@ PRX 当前版本不支持在 `config.toml` 中直接使用 `${VAR_NAME}` 语法�
 #### Shell 方式
 
 ```bash
-# ~/.prx/.env
+# ~/.openprx/.env
 ANTHROPIC_API_KEY=sk-ant-...
 OPENAI_API_KEY=sk-...
 GEMINI_API_KEY=AIza...
@@ -515,7 +519,7 @@ BRAVE_API_KEY=BSA...
 ```bash
 # 在 ~/.bashrc 或 ~/.zshrc 中加载
 set -a
-source ~/.prx/.env
+source ~/.openprx/.env
 set +a
 ```
 
@@ -538,7 +542,7 @@ PRX_CONFIG_DIR=/opt/prx/config
 
 ```bash
 podman run -d \
-  --env-file ~/.prx/.env \
+  --env-file ~/.openprx/.env \
   -v ~/.prx:/home/prx/.prx \
   sylvode/prx:latest daemon
 ```
@@ -564,7 +568,7 @@ PRX_WORKSPACE
   ↓ 如果未设置
 active_workspace.toml 标记
   ↓ 如果不存在
-~/.prx/ (默认)
+~/.openprx/ (默认)
 ```
 
 ### 安全建议

@@ -4,7 +4,7 @@ description: "Memory는 코딩 에이전트를 위한 로컬 우선 시맨틱 �
 ---
 # Memory
 
-**Memory**는 코딩 에이전트를 위한 로컬 우선 시맨틱 메모리 엔진입니다. 임베딩 기반 검색, 리랭킹, 거버넌스 제어, 측정 가능한 진화를 단일 MCP 호환 컴포넌트로 결합합니다. Memory는 stdio 또는 HTTP를 통해 통신하는 독립 실행형 데몬(`memoryd`)으로 제공되어 Codex, Claude Code, OpenClaw, Sylvode 및 기타 MCP 클라이언트와 호환됩니다.
+**Memory**는 코딩 에이전트를 위한 로컬 우선 시맨틱 메모리 엔진입니다. 임베딩 기반 검색, 리랭킹, 거버넌스 제어, 측정 가능한 진화를 단일 MCP 호환 컴포넌트로 결합합니다. Memory는 stdio 또는 HTTP를 통해 통신하는 독립 실행형 데몬(`prx-memoryd`)으로 제공되어 Codex, Claude Code, OpenClaw, Sylvode 및 기타 MCP 클라이언트와 호환됩니다.
 
 Memory는 원시 로그가 아닌 **재사용 가능한 엔지니어링 지식**에 집중합니다. 시스템은 태그, 범위, 중요도 점수가 있는 구조화된 메모리를 저장하고, 어휘 검색, 벡터 유사도, 선택적 리랭킹의 조합을 사용하여 검색합니다 -- 모두 품질 및 안전 제약 조건에 의해 관리됩니다.
 
@@ -80,17 +80,17 @@ graph TB
 메모리 데몬을 빌드하고 실행합니다:
 
 ```bash
-cargo build -p memory-mcp --bin memoryd
+cargo build -p prx-memory-mcp --bin prx-memoryd
 
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 또는 Cargo로 설치합니다:
 
 ```bash
-cargo install memory-mcp
+cargo install --git https://github.com/sylvode/memory.git prx-memory-mcp --bin prx-memoryd
 ```
 
 모든 방법 및 설정 옵션은 [설치 가이드](/ko/memory/getting-started/installation)를 참조하세요.
@@ -99,13 +99,13 @@ cargo install memory-mcp
 
 | 크레이트 | 설명 |
 |---------|------|
-| `memory-core` | 핵심 점수 및 진화 도메인 프리미티브 |
-| `memory-embed` | 임베딩 프로바이더 추상화 및 어댑터 |
-| `memory-rerank` | 리랭크 프로바이더 추상화 및 어댑터 |
-| `memory-ai` | 임베딩 및 리랭크를 위한 통합 프로바이더 추상화 |
-| `memory-skill` | 내장 거버넌스 스킬 페이로드 |
-| `memory-storage` | 로컬 영구 스토리지 엔진 (JSON, SQLite, LanceDB) |
-| `memory-mcp` | stdio 및 HTTP 전송을 갖춘 MCP 서버 서페이스 |
+| `prx-memory-core` | 핵심 점수 및 진화 도메인 프리미티브 |
+| `prx-memory-embed` | 임베딩 프로바이더 추상화 및 어댑터 |
+| `prx-memory-rerank` | 리랭크 프로바이더 추상화 및 어댑터 |
+| `prx-memory-ai` | 임베딩 및 리랭크를 위한 통합 프로바이더 추상화 |
+| `prx-memory-skill` | 내장 거버넌스 스킬 페이로드 |
+| `prx-memory-storage` | 로컬 영구 스토리지 엔진 (JSON, SQLite, LanceDB) |
+| `prx-memory-mcp` | stdio 및 HTTP 전송을 갖춘 MCP 서버 서페이스 |
 
 ## 문서 섹션
 

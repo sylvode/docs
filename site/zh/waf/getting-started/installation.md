@@ -4,10 +4,14 @@ description: 通过 Docker Compose、Cargo 或源码编译安装 WAF。包括前
 ---
 # 安装
 
-WAF 支持三种安装方式，请选择最适合你工作流程的方式。
+WAF（`v0.4.2`）支持通过 `ghcr.io/sylvode/waf` 容器镜像部署、使用 Cargo 从源码编译安装以及裸机 systemd 服务部署。
+
+::: info 平滑升级兼容标识
+编译后的二进制文件（`prx-waf`）、crate（`prx-waf`）、systemd 服务单元（`prx-waf.service`）和环境变量前缀（`PRXWAF_*`、`PRX_WAF_*`）保持不变，便于直接原地升级。
+:::
 
 ::: tip 推荐
-**Docker Compose** 是最快的入门方式。一条命令即可启动 WAF、PostgreSQL 和管理界面。
+**Docker Compose** 是最快的入门方式，可直接拉取带签名的多架构 `ghcr.io/sylvode/waf` 镜像并同时启动 PostgreSQL 16 与管理界面。
 :::
 
 ## 前置要求
@@ -16,41 +20,59 @@ WAF 支持三种安装方式，请选择最适合你工作流程的方式。
 |------|----------|------|
 | 操作系统 | Linux（x86_64、aarch64）、macOS（12+） | Windows 可通过 WSL2 |
 | PostgreSQL | 16+ | Docker Compose 中已包含 |
-| Rust（仅源码编译） | 1.82.0 | Docker 安装无需 |
-| Node.js（仅管理界面编译） | 18+ | Docker 安装无需 |
+| Rust（仅源码编译） | 1.95 | Docker 安装无需 |
+| Node.js（仅管理界面编译） | 20+ | Docker 安装无需 |
 | Docker | 20.10+ | 或 Podman 3.0+ |
 | 磁盘空间 | 500 MB | ~100 MB 二进制 + ~400 MB PostgreSQL 数据 |
 | 内存 | 512 MB | 生产环境建议 2 GB+ |
 
-## 方式一：Docker Compose（推荐）
+## 方式一：Docker Compose 与 `ghcr.io/sylvode/waf`（推荐）
 
-克隆仓库并用 Docker Compose 启动所有服务：
+每个标记版本均会发布多架构（`linux/amd64`、`linux/arm64`）镜像至 `ghcr.io/sylvode/waf`。克隆仓库以获取 `docker-compose.yml`、`configs/` 和 `rules/`，配置 `.env` 后启动服务：
 
 ```bash
 git clone https://github.com/sylvode/waf
 cd waf
 
-# 查看并编辑 docker-compose.yml 中的环境变量
-# （数据库密码、管理员凭据、监听端口）
+cp .env.example .env
+# 设置 JWT_SECRET、MASTER_KEY（均需 >= 32 字符）、POSTGRES_PASSWORD 与 PRXWAF_DB_PASSWORD
 docker compose up -d
 ```
 
-启动后包含三个容器：
+生产环境显式固定 `v0.4.2`：
 
-| 容器 | 端口 | 说明 |
+```bash
+PRX_WAF_VERSION=v0.4.2 docker compose up -d
+```
+
+也可以直接拉取并校验镜像签名：
+
+```bash
+docker pull ghcr.io/sylvode/waf:v0.4.2
+cosign verify ghcr.io/sylvode/waf:v0.4.2 \
+  --certificate-identity-regexp '^https://github\.com/sylvode/waf/\.github/workflows/release\.yml@refs/tags/v.*$' \
+  --certificate-oidc-issuer 'https://token.actions.githubusercontent.com'
+```
+
+启动后包含以下服务：
+
+| 服务 | 端口 | 说明 |
 |------|------|------|
-| `waf` | `80`、`443` | 反向代理（HTTP + HTTPS） |
-| `waf` | `9527` | 管理 API + Vue 3 界面 |
+| `waf`（`ghcr.io/sylvode/waf`） | `80`、`443` | 反向代理（HTTP + HTTPS / HTTP/3） |
+| `waf`（`ghcr.io/sylvode/waf`） | `9527`（Compose 宿主机映射 `16827`） | 管理 API + Vue 3 界面 |
 | `postgres` | `5432` | PostgreSQL 16 数据库 |
 
-验证部署：
+使用分离的存活探针（`/health`）和就绪探针（`/ready`）验证部署：
 
 ```bash
 # 检查容器状态
 docker compose ps
 
-# 检查健康端点
-curl http://localhost:9527/health
+# 存活探针
+curl -fsS http://localhost:9527/health
+
+# 就绪探针（验证数据库连接与 CRS 规则包完整加载）
+curl -fsS http://localhost:9527/ready
 ```
 
 打开管理界面 `http://localhost:9527`，使用默认凭据登录：`admin` / `admin`。
@@ -81,10 +103,10 @@ cd waf
 cargo build --release
 ```
 
-二进制文件位于 `target/release/waf`。将其复制到 PATH 中：
+二进制文件位于 `target/release/prx-waf`。将其复制到 PATH 中：
 
 ```bash
-sudo cp target/release/waf /usr/local/bin/waf
+sudo cp target/release/prx-waf /usr/local/bin/prx-waf
 ```
 
 ::: warning 编译依赖
@@ -108,16 +130,16 @@ createdb prx_waf
 createuser prx_waf
 
 # 运行迁移
-./target/release/waf -c configs/default.toml migrate
+./target/release/prx-waf -c configs/default.toml migrate
 
 # 创建默认管理员用户（admin/admin）
-./target/release/waf -c configs/default.toml seed-admin
+./target/release/prx-waf -c configs/default.toml seed-admin
 ```
 
 ### 启动服务
 
 ```bash
-./target/release/waf -c configs/default.toml run
+./target/release/prx-waf -c configs/default.toml run
 ```
 
 这将在 80/443 端口启动反向代理，在 9527 端口启动管理 API。
@@ -148,7 +170,7 @@ cargo run -- -c configs/default.toml run
 生产环境裸机部署时，创建 systemd 服务：
 
 ```ini
-# /etc/systemd/system/waf.service
+# /etc/systemd/system/prx-waf.service
 [Unit]
 Description=WAF Web 应用防火墙
 After=network.target postgresql.service
@@ -156,7 +178,7 @@ After=network.target postgresql.service
 [Service]
 Type=simple
 User=waf
-ExecStart=/usr/local/bin/waf -c /etc/waf/config.toml run
+ExecStart=/usr/local/bin/prx-waf -c /etc/waf/config.toml run
 Restart=always
 RestartSec=5
 
@@ -165,23 +187,37 @@ WantedBy=multi-user.target
 ```
 
 ```bash
-sudo systemctl enable --now waf
-sudo systemctl status waf
+sudo systemctl enable --now prx-waf
+sudo systemctl status prx-waf
 ```
 
 ## 验证安装
 
-安装完成后，验证 WAF 是否正常运行：
+安装完成后，验证 `prx-waf` 正常运行并检查能力清单：
 
 ```bash
-# 检查健康端点
-curl http://localhost:9527/health
+# 查看二进制版本与构建提交
+prx-waf --version
 
-# 检查管理界面
-curl -s http://localhost:9527 | head -5
+# 输出五态能力清单（CRS 规则统计、Lane 2 模式、功能状态）
+prx-waf -c configs/default.toml info
+
+# 存活探针
+curl -fsS http://localhost:9527/health
+
+# 就绪探针
+curl -fsS http://localhost:9527/ready
 ```
 
-在浏览器中打开 `http://localhost:9527`，验证仪表板是否正常加载。
+在浏览器中打开 `http://localhost:9527`（Docker Compose 默认为 `http://localhost:16827`），验证仪表板是否正常加载。
+
+### 安全与运维接口（`v0.4.2`）
+
+- **OIDC 与 TOTP：** `/api/auth/oidc`、`/api/auth/oidc/start`、`/api/auth/oidc/callback`、`/api/account/totp`、`/api/account/totp/setup`、`/api/account/totp/verify`、`/api/account/totp/disable` 及 `/api/admin/users/totp-reset`。
+- **JWT 密码哈希撤销：** 修改账户密码后，旧密码签发的 JWT 会立即失效并返回 `401 Unauthorized`。
+- **幂等键冲突强制校验：** 复用相同 `Idempotency-Key` 但请求体哈希不同时返回 `409 Conflict`。
+- **按租户清理缓存：** `DELETE /api/cache/tenant/{tenant_id}` 仅清除指定租户的响应缓存。
+- **规则包来源与变更回执：** `GET /api/rule-packs/sources` 列出已批准的规则包来源；`GET /api/operations` 与 `GET /api/operations/{id}` 返回跨重启与集群节点对账的持久化变更操作回执。
 
 ## 下一步
 

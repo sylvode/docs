@@ -257,7 +257,7 @@ docker compose -f docker-compose.cluster.yml up -d
 
 ```bash
 # على كل عقدة
-waf -c /etc/waf/config.toml run
+prx-waf -c /etc/waf/config.toml run
 ```
 
 ### الخطوة 5: التحقق من الكتلة

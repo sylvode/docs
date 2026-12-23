@@ -174,7 +174,7 @@ api_key = "abc123def456..."
 
 ```bash
 # Using the CLI
-waf crowdsec test
+prx-waf crowdsec test
 
 # Or via the API
 curl http://localhost:9527/api/crowdsec/test -X POST \
@@ -216,7 +216,7 @@ pusher_password = "your-secure-password"
 للتجربة الموجَّهة، استخدم معالج CLI:
 
 ```bash
-waf crowdsec setup
+prx-waf crowdsec setup
 ```
 
 يرشدك المعالج خلال إعداد عنوان URL للـ LAPI وإدخال مفتاح API واختيار الوضع والتحقق من الاتصال.
@@ -446,7 +446,7 @@ GET /api/crowdsec/events
 ### الحالة
 
 ```bash
-waf crowdsec status
+prx-waf crowdsec status
 ```
 
 يعرض حالة التكامل وحالة اتصال LAPI وحجم ذاكرة التخزين المؤقت وإحصاءات الناقل.
@@ -476,7 +476,7 @@ CrowdSec Integration Status
 ### سرد القرارات
 
 ```bash
-waf crowdsec decisions
+prx-waf crowdsec decisions
 ```
 
 يطبع جدولاً بجميع القرارات النشطة في ذاكرة التخزين المؤقت المحلية.
@@ -484,7 +484,7 @@ waf crowdsec decisions
 ### اختبار الاتصال
 
 ```bash
-waf crowdsec test
+prx-waf crowdsec test
 ```
 
 يُجري فحص اتصال مع LAPI ونقطة نهاية AppSec، مُبلِّغاً عن زمن الاستجابة ومعلومات الإصدار.
@@ -492,7 +492,7 @@ waf crowdsec test
 ### معالج الإعداد
 
 ```bash
-waf crowdsec setup
+prx-waf crowdsec setup
 ```
 
 معالج تفاعلي يرشدك خلال:
@@ -702,7 +702,7 @@ CrowdSec AppSec timeout after 500ms
 
 ### ذاكرة تخزين مؤقت للقرارات فارغة
 
-إذا لم يُظهر `waf crowdsec decisions` أي إدخالات:
+إذا لم يُظهر `prx-waf crowdsec decisions` أي إدخالات:
 
 1. تحقق من وجود قرارات في LAPI: `sudo cscli decisions list`
 2. تحقق من تصفية السيناريو -- قد يكون مرشح `scenarios_containing` مقيِّداً جداً

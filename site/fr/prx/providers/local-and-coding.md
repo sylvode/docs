@@ -191,7 +191,7 @@ Tous les modeles Ollama ne prennent pas en charge l'appel d'outils. Modeles conn
 prx auth login --provider openai-codex
 ```
 
-Cela initie le flux de code d'appareil GitHub OAuth et stocke les tokens dans `~/.prx/`.
+Cela initie le flux de code d'appareil GitHub OAuth et stocke les tokens dans `~/.openprx/`.
 
 #### 2. Configurer
 
@@ -225,7 +225,7 @@ prx doctor models
 |-------|------|--------|-------------|
 | `model` | string | `gpt-5.3-codex` | Modele Codex par defaut a utiliser |
 
-Aucune cle API n'est necessaire dans la configuration. L'authentification est geree via le flux OAuth stocke dans `~/.prx/`.
+Aucune cle API n'est necessaire dans la configuration. L'authentification est geree via le flux OAuth stocke dans `~/.openprx/`.
 
 ### Fonctionnalites
 
@@ -259,7 +259,7 @@ Les definitions d'outils sont envoyees au format de l'API Responses avec `type: 
 PRX gere le cycle de vie OAuth2 complet :
 
 1. **Connexion** : `prx auth login --provider openai-codex` initie le flux de code d'appareil
-2. **Stockage des tokens** : Les tokens sont stockes chiffres dans `~/.prx/`
+2. **Stockage des tokens** : Les tokens sont stockes chiffres dans `~/.openprx/`
 3. **Rafraichissement automatique** : Les tokens d'acces expires sont automatiquement rafraichis en utilisant le token de rafraichissement stocke
 4. **Import Codex CLI** : Si vous avez une installation Codex CLI existante, PRX peut importer ses tokens automatiquement
 
@@ -371,13 +371,13 @@ Le fournisseur Copilot implemente le meme flux de code d'appareil OAuth utilise 
 1. **Demande de code d'appareil** : PRX demande un code d'appareil a GitHub
 2. **Autorisation utilisateur** : Vous visitez `github.com/login/device` et entrez le code
 3. **Echange de token** : Le token OAuth GitHub est echange contre une cle API Copilot a duree de vie courte
-4. **Mise en cache automatique** : Les tokens sont mis en cache dans `~/.config/prx/copilot/` avec des permissions de fichier securisees (0600)
+4. **Mise en cache automatique** : Les tokens sont mis en cache dans `~/.openprx/copilot/` avec des permissions de fichier securisees (0600)
 5. **Rafraichissement automatique** : Les cles API Copilot expirees sont automatiquement reechangees sans reauthentification
 
 #### Stockage securise des tokens
 
 Les tokens sont stockes avec une securite stricte :
-- Repertoire : `~/.config/prx/copilot/` avec permissions 0700
+- Repertoire : `~/.openprx/copilot/` avec permissions 0700
 - Fichiers : `access-token` et `api-key.json` avec permissions 0600
 - Sur les plateformes non-Unix, la creation de fichiers standard est utilisee
 

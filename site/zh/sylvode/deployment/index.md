@@ -170,7 +170,15 @@ webhook:
 
 `ghcr.io/sylvode/sylvode-webhook` 这个镜像名从 0.3.3 之后的首个 Sylvode Webhook 版本起才存在。这些版本都会以旧镜像名再发布一次同一镜像，摘要相同，且镜像同时包含 `/app/sylvode-webhook` 和旧的可执行文件（参见安装）。在该版本发布之前，用默认值启动该 profile 会因无法拉取镜像而失败。要运行更早的版本，请把 `SYLVODE_WEBHOOK_IMAGE` 设为旧镜像的固定标签，并用旧的可执行文件覆盖服务的 `command`，因为 0.3.3 及更早的镜像不包含 `/app/sylvode-webhook`；两个旧名称都列在[从 OpenPR 迁移](/zh/sylvode/getting-started/installation#migrating-from-openpr)中。
 
-启动服务前请先编辑配置文件。其中 `security.webhook_secrets` 的条目是占位符 `replace_with_webhook_secret`，必须替换为在 Sylvode 中创建的 webhook 订阅的 `secret`。Sylvode Webhook 遇到空密钥或其自身示例中的占位符会拒绝启动，但不认识这个占位符：不加修改就启动时，服务会接受用一个公开已知的值签名的请求。示例按容器的要求监听 `0.0.0.0:9090`，并设置 `security.allow_unsigned = false`；若在这个非回环地址上设置 `allow_unsigned = true`，除非同时设置 `security.allow_unsigned_non_loopback = true`，否则服务拒绝启动。被拒绝的配置以状态码 1 退出，`restart: unless-stopped` 会反复重启它，错误可通过 `docker compose logs webhook` 查看。所有启动拒绝情形见 webhook 的[升级检查](https://github.com/sylvode/sylvode#upgrade-checks)。
+启动服务前请先编辑配置文件。其中 `security.webhook_secrets` 的条目是占位符 `replace_with_webhook_secret`，必须替换为在 Sylvode 中创建的 webhook 订阅的 `secret`。Sylvode Webhook 遇到空密钥或其自身示例中的占位符会拒绝启动，但不认识这个占位符：不加修改就启动时，服务会接受用一个公开已知的值签名的请求。示例按容器的要求监听 `0.0.0.0:9090`，并设置 `security.allow_unsigned = false`；若在这个非回环地址上设置 `allow_unsigned = true`，除非同时设置 `security.allow_unsigned_non_loopback = true`，否则服务拒绝启动。被拒绝的配置以状态码 1 退出，`restart: unless-stopped` 会反复重启它，错误可通过 `docker compose logs webhook` 查看。关于 Webhook 启动校验与升级变更，请参阅 [Sylvode Releases](https://github.com/sylvode/sylvode/releases)。
+
+#### 发布二进制布局与 `sylvode-runner` {#runner-and-binaries}
+
+- **`collab-isolated-apply-worker`**：`api` 二进制在每次 Flow 协作写入和对象 diff 时都会拉起 `collab-isolated-apply-worker`。在发布归档（`sylvode-linux-amd64.tar.gz`、`sylvode-linux-arm64.tar.gz`）、容器镜像以及手动部署中，`collab-isolated-apply-worker` **必须与 `api` 位于同一目录**。在 Linux 上需要允许 `timer_create`、`timer_settime` 和 `timer_delete` 系统调用。
+- **`sylvode-runner`**：可选的代理任务执行器，用于接收任务投递并为 Bot 运行编码代理 CLI 或受控代理。获取方式：
+  - 容器镜像：`ghcr.io/sylvode/sylvode-runner:<version>`
+  - 预构建归档：`sylvode-runner-<platform>.tar.gz`（Linux 与 macOS，amd64 与 arm64，见 [GitHub Releases](https://github.com/sylvode/sylvode/releases)）
+  - 一键安装脚本：`scripts/install-runner.sh`（安装 `sylvode-runner` 及可选的 `mcp-server`，并注册 `systemd` 或 `launchd` 服务）
 
 ### 卷
 

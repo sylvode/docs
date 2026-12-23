@@ -4,7 +4,7 @@ description: "Memory هو محرك ذاكرة دلالية محلي أولاً �
 ---
 # Memory
 
-**Memory** هو محرك ذاكرة دلالية محلي أولاً، مصمم لوكلاء الترميز. يجمع بين الاسترجاع القائم على التضمين وإعادة الترتيب وضوابط الحوكمة والتطور القابل للقياس في مكوّن واحد متوافق مع MCP. يأتي Memory كخادم مستقل (`memoryd`) يتواصل عبر stdio أو HTTP، مما يجعله متوافقاً مع Codex وClaude Code وOpenClaw وSylvode وأي عميل MCP آخر.
+**Memory** هو محرك ذاكرة دلالية محلي أولاً، مصمم لوكلاء الترميز. يجمع بين الاسترجاع القائم على التضمين وإعادة الترتيب وضوابط الحوكمة والتطور القابل للقياس في مكوّن واحد متوافق مع MCP. يأتي Memory كخادم مستقل (`prx-memoryd`) يتواصل عبر stdio أو HTTP، مما يجعله متوافقاً مع Codex وClaude Code وOpenClaw وSylvode وأي عميل MCP آخر.
 
 يركز Memory على **المعرفة الهندسية القابلة لإعادة الاستخدام**، وليس السجلات الخام. يخزّن النظام الذكريات المنظمة مع وسوم ونطاقات ودرجات أهمية، ثم يستردها باستخدام مزيج من البحث المعجمي والتشابه المتجهي وإعادة الترتيب الاختيارية -- كل ذلك خاضع لقيود الجودة والأمان.
 
@@ -84,17 +84,17 @@ graph TB
 بناء وتشغيل خادم الذاكرة:
 
 ```bash
-cargo build -p memory-mcp --bin memoryd
+cargo build -p prx-memory-mcp --bin prx-memoryd
 
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 أو التثبيت عبر Cargo:
 
 ```bash
-cargo install memory-mcp
+cargo install --git https://github.com/sylvode/memory.git prx-memory-mcp --bin prx-memoryd
 ```
 
 راجع [دليل التثبيت](/ar/memory/getting-started/installation) لجميع الطرق وخيارات الإعداد.
@@ -103,13 +103,13 @@ cargo install memory-mcp
 
 | الحزمة | الوصف |
 |--------|-------|
-| `memory-core` | البدائيات الجوهرية للنطاق: التقييم والتطور وتمثيل الذاكرة |
-| `memory-embed` | تجريد مزوّد التضمين والمحوّلات |
-| `memory-rerank` | تجريد مزوّد إعادة الترتيب والمحوّلات |
-| `memory-ai` | تجريد مزوّد موحد للتضمين وإعادة الترتيب |
-| `memory-skill` | حمولات مهارات الحوكمة المدمجة |
-| `memory-storage` | محرك التخزين المستمر المحلي (JSON، SQLite، LanceDB) |
-| `memory-mcp` | سطح خادم MCP مع نقلَي stdio وHTTP |
+| `prx-memory-core` | البدائيات الجوهرية للنطاق: التقييم والتطور وتمثيل الذاكرة |
+| `prx-memory-embed` | تجريد مزوّد التضمين والمحوّلات |
+| `prx-memory-rerank` | تجريد مزوّد إعادة الترتيب والمحوّلات |
+| `prx-memory-ai` | تجريد مزوّد موحد للتضمين وإعادة الترتيب |
+| `prx-memory-skill` | حمولات مهارات الحوكمة المدمجة |
+| `prx-memory-storage` | محرك التخزين المستمر المحلي (JSON، SQLite، LanceDB) |
+| `prx-memory-mcp` | سطح خادم MCP مع نقلَي stdio وHTTP |
 
 ## أقسام التوثيق
 

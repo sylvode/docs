@@ -41,12 +41,12 @@ description: يتصل PRX بـ 19 منصة مراسلة. نظرة عامة عل�
 
 ## نمط الإعدادات المشترك
 
-جميع القنوات تُضبط تحت قسم `[channels]` من `~/.config/prx/prx.toml`. لكل قناة قسم فرعي خاص بإعدادات المنصة.
+جميع القنوات تُضبط تحت قسم `[channels_config]` من `~/.openprx/config.toml`. لكل قناة قسم فرعي خاص بإعدادات المنصة.
 
 ### الهيكل الأساسي
 
 ```toml
-[channels]
+[channels_config]
 # تفعيل قناة سطر الأوامر المدمجة (الافتراضي: true)
 cli = true
 
@@ -54,14 +54,14 @@ cli = true
 message_timeout_secs = 300
 
 # ── Telegram ──────────────────────────────────────────────
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "123456789:ABCdefGHIjklMNOpqrsTUVwxyz"
 allowed_users = ["alice", "bob"]
 stream_mode = "edit"            # "edit" | "append" | "none"
 mention_only = false
 
 # ── Discord ───────────────────────────────────────────────
-[channels.discord]
+[channels_config.discord]
 bot_token = "MTIzNDU2Nzg5.XXXXXX.XXXXXXXXXX"
 guild_id = "1234567890"         # اختياري: تقييد لخادم واحد
 allowed_users = []              # فارغ = السماح للكل
@@ -69,7 +69,7 @@ listen_to_bots = false
 mention_only = false
 
 # ── Slack ─────────────────────────────────────────────────
-[channels.slack]
+[channels_config.slack]
 bot_token = "xoxb-..."
 app_token = "xapp-..."
 allowed_users = []
@@ -81,7 +81,7 @@ mention_only = true
 **Lark / Feishu:**
 
 ```toml
-[channels.lark]
+[channels_config.lark]
 app_id = "cli_xxxxxxxxxxxx"
 app_secret = "xxxxxxxxxxxxxxxxxxxxxxxx"
 allowed_users = []
@@ -93,7 +93,7 @@ mention_only = false
 **Signal:**
 
 ```toml
-[channels.signal]
+[channels_config.signal]
 phone_number = "+1234567890"
 signal_cli_path = "/usr/local/bin/signal-cli"
 allowed_users = ["+1987654321"]
@@ -102,7 +102,7 @@ allowed_users = ["+1987654321"]
 **Matrix (مع التشفير من طرف لطرف):**
 
 ```toml
-[channels.matrix]
+[channels_config.matrix]
 homeserver_url = "https://matrix.org"
 username = "@prx-bot:matrix.org"
 password = "secure-password"
@@ -112,7 +112,7 @@ allowed_users = ["@alice:matrix.org"]
 **البريد الإلكتروني (IMAP/SMTP):**
 
 ```toml
-[channels.email]
+[channels_config.email]
 imap_host = "imap.gmail.com"
 imap_port = 993
 smtp_host = "smtp.gmail.com"
@@ -125,7 +125,7 @@ allowed_from = ["alice@example.com"]
 **DingTalk:**
 
 ```toml
-[channels.dingtalk]
+[channels_config.dingtalk]
 app_key = "dingxxxxxxxxxxxxxxxx"
 app_secret = "xxxxxxxxxxxxxxxxxxxxxxxx"
 robot_code = "dingxxxxxxxxx"
@@ -150,14 +150,14 @@ allowed_users = []
 تُعيَّن سياسات الرسائل المباشرة على المستوى الأعلى لإعدادات القنوات:
 
 ```toml
-[channels]
+[channels_config]
 dm_policy = "allowlist"         # "pairing" | "allowlist" | "open" | "disabled"
 ```
 
 مصفوفة `allowed_users` لكل قناة هي قائمة السماح لتلك القناة:
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 allowed_users = ["alice", "bob"]  # فقط هؤلاء المستخدمون يمكنهم المراسلة
 ```
@@ -175,10 +175,10 @@ allowed_users = ["alice", "bob"]  # فقط هؤلاء المستخدمون يم�
 | `disabled` | تُتجاهل جميع رسائل المجموعات. |
 
 ```toml
-[channels]
+[channels_config]
 group_policy = "allowlist"
 
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 # قائمة سماح المجموعات تُضبط لكل قناة
 ```
@@ -188,7 +188,7 @@ bot_token = "..."
 معظم القنوات تدعم خيار `mention_only`. عند تفعيله، يرد الوكيل فقط على الرسائل التي تشير إليه صراحة (عبر @إشارة أو رد أو محفز خاص بالمنصة). هذا مفيد في دردشات المجموعات لتجنب رد الوكيل على كل رسالة.
 
 ```toml
-[channels.discord]
+[channels_config.discord]
 bot_token = "..."
 mention_only = true   # الرد فقط عند الإشارة بـ @
 ```
@@ -204,7 +204,7 @@ mention_only = true   # الرد فقط عند الإشارة بـ @
 | `none` | ينتظر الاستجابة الكاملة قبل الإرسال |
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 stream_mode = "edit"
 draft_update_interval_ms = 1000   # مدى تكرار تحديث المسودة (مللي ثانية)

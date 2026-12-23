@@ -70,7 +70,7 @@ WASM plugin-ი Email-ს PRX runtime-ში sandbox-ირებული WebAs
 ### WASM Plugin-ის Build
 
 ```bash
-cd prx_email
+cd email
 
 # Add the WASM target
 rustup target add wasm32-wasip1

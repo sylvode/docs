@@ -27,7 +27,7 @@ Dist는 Docker (권장)와 소스에서 빌드하는 두 가지 설치 방법을
 docker run -d \
   --name dist \
   -p 8000:8000 \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 `http://localhost:8000/admin`을 방문하고 기본 토큰 `dev-admin-token`으로 로그인합니다.
@@ -47,7 +47,7 @@ docker run -d \
   -p 8000:8000 \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 ### 사용자 정의 설정 사용
@@ -62,7 +62,7 @@ docker run -d \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
   -v ./config.json:/app/config.json:ro \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 모든 사용 가능한 옵션은 [설정 레퍼런스](/ko/dist/deployment/#configuration)를 참조하세요.
@@ -80,7 +80,7 @@ docker run -d \
   -e DIST_PRIMARY_DOMAIN=https://dist.example.com \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 | 변수 | 설명 | 기본값 |
@@ -99,7 +99,7 @@ docker run -d \
 version: "3.8"
 services:
   dist:
-    image: dist/dist:latest
+    image: ghcr.io/sylvode/dist:latest
     container_name: dist
     restart: unless-stopped
     ports:
@@ -193,7 +193,7 @@ curl http://localhost:8000/healthz
 ### 1단계: Dist 시작
 
 ```bash
-docker run -d --name dist -p 8000:8000 dist/dist:latest
+docker run -d --name dist -p 8000:8000 ghcr.io/sylvode/dist:latest
 ```
 
 브라우저에서 `http://localhost:8000/admin`을 엽니다. 기본 관리 토큰 `dev-admin-token`으로 로그인합니다.

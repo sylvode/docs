@@ -18,7 +18,7 @@ docker run -d \
   -e DIST_ADMIN_TOKEN=your-admin-token \
   -e DIST_UPLOAD_TOKEN=your-upload-token \
   -e DIST_PRIMARY_DOMAIN=https://your-domain.com \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 ## متغيرات البيئة
@@ -44,7 +44,7 @@ version: "3.8"
 
 services:
   dist:
-    image: dist/dist:latest
+    image: ghcr.io/sylvode/dist:latest
     container_name: dist
     restart: unless-stopped
     ports:
@@ -147,7 +147,7 @@ docker run -d --name dist -p 8000:8000 \
   -v ./data:/data -v ./uploads:/app/uploads \
   -e DIST_ADMIN_TOKEN=admin-token \
   -e DIST_UPLOAD_TOKEN=upload-token \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 ### الخطوة 2: إنشاء منتج

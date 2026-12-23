@@ -92,7 +92,7 @@ graph LR
 ## 빠른 설치
 
 ```bash
-docker run -d --name dist -p 8000:8000 dist/dist:latest
+docker run -d --name dist -p 8000:8000 ghcr.io/sylvode/dist:latest
 ```
 
 `http://localhost:8000/admin`을 방문하고 토큰 `dev-admin-token`으로 로그인합니다.

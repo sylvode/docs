@@ -4,7 +4,7 @@ description: "Übersicht der Memory-Speicher-Backends, einschließlich JSON-date
 ---
 # Speicher-Backends
 
-Memory unterstützt mehrere Speicher-Backends zur Persistierung von Erinnerungen und ihren Vektorembeddings. Das `memory-storage`-Crate bietet eine einheitliche Schnittstelle, die alle Backends implementieren.
+Memory unterstützt mehrere Speicher-Backends zur Persistierung von Erinnerungen und ihren Vektorembeddings. Das `prx-memory-storage`-Crate bietet eine einheitliche Schnittstelle, die alle Backends implementieren.
 
 ## Verfügbare Backends
 
@@ -53,7 +53,7 @@ Siehe [SQLite-Speicher](#sqlite) für detaillierte Konfiguration.
 LanceDB bietet native Approximate-Nearest-Neighbor (ANN)-Vektorsuche mit spaltenbasiertem Speicher. Mit dem `lancedb-backend`-Feature-Flag aktivieren:
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ```bash

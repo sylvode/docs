@@ -38,7 +38,7 @@ database_url = "postgresql://prx_waf:prx_waf@127.0.0.1:5432/prx_waf"
 4. **Запустите миграции**, если база данных существует, но таблицы отсутствуют:
 
 ```bash
-waf -c configs/default.toml migrate
+prx-waf -c configs/default.toml migrate
 ```
 
 ## Правила не загружаются
@@ -50,7 +50,7 @@ waf -c configs/default.toml migrate
 1. **Проверьте статистику правил:**
 
 ```bash
-waf rules stats
+prx-waf rules stats
 ```
 
 Если вывод показывает 0 правил, каталог правил может быть пустым или неправильно настроенным.
@@ -101,7 +101,7 @@ reload_debounce_ms = 500
 2. **Запустите перезагрузку вручную:**
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 3. **Отправьте SIGHUP:**
@@ -136,7 +136,7 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:9527/api/security-events
 2. **Отключите конкретное правило:**
 
 ```bash
-waf rules disable CRS-942100
+prx-waf rules disable CRS-942100
 ```
 
 3. **Понизьте уровень паранойи.** Если вы используете паранойю 2+, попробуйте снизить до 1.
@@ -146,7 +146,7 @@ waf rules disable CRS-942100
 Отредактируйте файл правила, измените `action: "block"` на `action: "log"`, затем перезагрузите:
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 5. **Добавьте IP в белый список** для доверенных источников:
@@ -221,7 +221,7 @@ seeds = ["node-a:16851"]   # Должен разрешаться в главны
 5. **Проверьте журналы** с debug-уровнем:
 
 ```bash
-waf -c config.toml run 2>&1 | grep -i "cluster\|quic\|peer"
+prx-waf -c config.toml run 2>&1 | grep -i "cluster\|quic\|peer"
 ```
 
 ## Высокое использование памяти
@@ -266,7 +266,7 @@ ps aux | grep waf
 1. **Проверьте связность LAPI:**
 
 ```bash
-waf crowdsec test
+prx-waf crowdsec test
 ```
 
 2. **Проверьте API-ключ:**

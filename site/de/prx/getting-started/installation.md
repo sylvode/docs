@@ -13,7 +13,7 @@ Stellen Sie vor der Installation sicher, dass Ihr System diese Anforderungen erf
 | Anforderung | Details |
 |-------------|---------|
 | **Betriebssystem** | Linux (x86_64, aarch64), macOS (Apple Silicon, Intel) oder Windows über WSL2 |
-| **Rust** | 1.92.0+ (Edition 2024) -- nur für Cargo-Installation oder Quellcode-Kompilierung erforderlich |
+| **Rust** | 1.100.1+ (Edition 2024) -- nur für Cargo-Installation oder Quellcode-Kompilierung erforderlich |
 | **Systempakete** | `pkg-config` (Linux, nur für Quellcode-Kompilierung) |
 | **Speicherplatz** | ~50 MB für die Binärdatei, ~200 MB mit WASM-Plugin-Laufzeit |
 | **Arbeitsspeicher** | Mindestens 64 MB für den Daemon (ohne LLM-Inferenz) |
@@ -27,7 +27,7 @@ Wenn Sie das Installationsskript oder Docker verwenden, muss Rust nicht auf Ihre
 Der schnellste Weg zum Einstieg. Das Skript erkennt Ihr Betriebssystem und Ihre Architektur, lädt die neueste Release-Binärdatei herunter und platziert sie in Ihrem `PATH`.
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 Das Skript installiert `prx` standardmäßig nach `~/.local/bin/`. Stellen Sie sicher, dass dieses Verzeichnis in Ihrem `PATH` enthalten ist:
@@ -39,13 +39,13 @@ export PATH="$HOME/.local/bin:$PATH"
 Um eine bestimmte Version zu installieren:
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash -s -- --version 0.3.0
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash -s -- --version v0.9.28
 ```
 
 Um in ein benutzerdefiniertes Verzeichnis zu installieren:
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash -s -- --prefix /usr/local
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash -s -- --install-dir /usr/local/bin
 ```
 
 ## Methode 2: Cargo-Installation
@@ -53,7 +53,7 @@ curl -fsSL https://sylvode.org/install.sh | bash -s -- --prefix /usr/local
 Wenn Sie die Rust-Toolchain installiert haben, können Sie PRX direkt von crates.io installieren:
 
 ```bash
-cargo install prx
+cargo install openprx
 ```
 
 Dies kompiliert die Release-Binärdatei mit Standard-Features und platziert sie unter `~/.cargo/bin/prx`.
@@ -61,7 +61,7 @@ Dies kompiliert die Release-Binärdatei mit Standard-Features und platziert sie 
 Um mit allen optionalen Features zu installieren (Matrix E2EE, WhatsApp Web usw.):
 
 ```bash
-cargo install prx --all-features
+cargo install openprx --all-features
 ```
 
 ::: info Feature-Flags
@@ -69,7 +69,9 @@ PRX verwendet Cargo-Feature-Flags für optionale Kanalunterstützung:
 
 | Feature | Beschreibung |
 |---------|-------------|
-| `channel-matrix` | Matrix-Kanal mit Ende-zu-Ende-Verschlüsselung |
+| `llm-router` | Adaptive model-routing support (enabled by default) |
+| `wasm-plugins` | WebAssembly Component Model plugin host (enabled by default) |
+| `terminal-tui` | Fullscreen Ratatui chat interface (enabled by default) |
 | `whatsapp-web` | WhatsApp Web Multi-Device-Kanal |
 | **default** | Alle stabilen Kanäle aktiviert |
 :::
@@ -128,7 +130,7 @@ Ausführen mit einem eingebundenen Konfigurationsverzeichnis:
 ```bash
 docker run -d \
   --name prx \
-  -v ~/.config/prx:/home/prx/.config/prx \
+  -v ~/.openprx:/home/prx/.openprx \
   -p 3120:3120 \
   ghcr.io/sylvode/prx:latest \
   daemon
@@ -145,7 +147,7 @@ services:
     ports:
       - "3120:3120"
     volumes:
-      - ./config:/home/prx/.config/prx
+      - ./config:/home/prx/.openprx
       - ./data:/home/prx/.local/share/prx
     command: daemon
 ```
@@ -165,7 +167,7 @@ prx --version
 Erwartete Ausgabe:
 
 ```
-prx 0.3.0
+prx 0.9.28
 ```
 
 Führen Sie den Gesundheitscheck aus:
@@ -217,7 +219,7 @@ wsl --install -d Ubuntu
 Dann innerhalb von WSL2:
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 ::: warning
@@ -233,10 +235,10 @@ Um PRX zu entfernen:
 rm ~/.local/bin/prx
 
 # Bei Installation über Cargo
-cargo uninstall prx
+cargo uninstall openprx
 
 # Konfiguration und Daten entfernen (optional)
-rm -rf ~/.config/prx
+rm -rf ~/.openprx
 rm -rf ~/.local/share/prx
 ```
 

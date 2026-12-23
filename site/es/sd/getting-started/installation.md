@@ -17,7 +17,7 @@ El **script de instalación** es la forma más rápida de comenzar. Detecta tu p
 | Sistema Operativo | Linux (x86_64, aarch64), macOS (12+), Windows (WSL2) | Windows nativo no es compatible |
 | Espacio en Disco | 200 MB | ~50 MB binario + ~150 MB base de datos de firmas |
 | RAM | 512 MB | 2 GB+ recomendado para escaneos de directorios grandes |
-| Rust (solo compilación desde fuente) | 1.85.0 | No necesario para instalación por script o Docker |
+| Rust (solo compilación desde fuente) | 1.98 | No necesario para instalación por script o Docker |
 | Git (solo compilación desde fuente) | 2.30+ | Para clonar el repositorio |
 | Docker (solo Docker) | 20.10+ | O Podman 3.0+ |
 
@@ -32,7 +32,7 @@ curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash
 Para instalar una versión específica:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version 0.5.0
+curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version v0.3.0
 ```
 
 El script admite las siguientes variables de entorno:
@@ -48,7 +48,15 @@ El script admite las siguientes variables de entorno:
 Si tienes Rust instalado, puedes instalar directamente desde crates.io:
 
 ```bash
-cargo install sd
+# Homebrew (macOS/Linux)
+brew install sylvode/tap/sd
+
+# Scoop (Windows)
+scoop bucket add sylvode https://github.com/sylvode/scoop-bucket
+scoop install sd
+
+# Or build from source (do not use crates.io `sd`)
+git clone https://github.com/sylvode/sd.git && cd sd && cargo build --release
 ```
 
 Esto compila desde el código fuente y coloca el binario `sd` en `~/.cargo/bin/`.
@@ -84,21 +92,21 @@ sudo cp target/release/sd /usr/local/bin/sd
 
 | Indicador de Característica | Predeterminado | Descripción |
 |----------------------------|----------------|-------------|
-| `yara` | habilitado | Motor de reglas YARA-X |
-| `ml` | deshabilitado | Motor de inferencia ML ONNX |
-| `gui` | deshabilitado | GUI de escritorio Tauri + Vue 3 |
-| `virustotal` | deshabilitado | Integración con la API de VirusTotal |
+| *(default)* | enabled | YARA-X, hash/heuristic scan, `sd tui` terminal UI |
+| `ebpf` | optional (Linux) | eBPF kernel runtime monitoring (`--features ebpf`) |
 
 Para compilar con soporte de inferencia ML:
 
 ```bash
-cargo build --release --features ml
+cargo build --release --features ebpf
+# Note: ONNX ML is a library feature in prx-sd-heuristic (`onnx`), not a CLI flag.
 ```
 
 Para compilar la GUI de escritorio:
 
 ```bash
-cargo build --release --features gui
+# Terminal UI is built into the default `sd` binary:
+sd tui
 ```
 
 ## Método 4: Docker
@@ -170,7 +178,7 @@ sd --version
 Salida esperada:
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 Comprueba el estado completo del sistema incluyendo la base de datos de firmas:
@@ -189,7 +197,7 @@ Esto muestra la versión instalada, recuentos de firmas, recuentos de reglas YAR
 # Eliminar el binario
 sudo rm /usr/local/bin/sd
 # O si se instaló mediante Cargo
-cargo uninstall sd
+rm -f ~/.local/bin/sd
 
 # Eliminar base de datos de firmas y configuración
 rm -rf ~/.config/sd
@@ -236,7 +244,7 @@ sd --version
 Deberías ver una salida como:
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 ### Paso 2: Actualizar la Base de Datos de Firmas

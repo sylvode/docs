@@ -4,12 +4,12 @@ description: PRX 게이트웨이의 완전한 REST API 레퍼런스 -- 세션, �
 ---
 # API 레퍼런스
 
-이 페이지는 PRX 게이트웨이가 노출하는 모든 REST API 엔드포인트를 문서화합니다. API는 Axum 기반으로 구축되며 요청과 응답 본문에 JSON을 사용합니다. 모든 엔드포인트는 `/api/v1` 접두사가 붙습니다.
+이 페이지는 PRX 게이트웨이가 노출하는 모든 REST API 엔드포인트를 문서화합니다. API는 Axum 기반으로 구축되며 요청과 응답 본문에 JSON을 사용합니다. 모든 엔드포인트는 `/api` 접두사가 붙습니다.
 
 ## 기본 URL
 
 ```
-http://127.0.0.1:3120/api/v1
+http://127.0.0.1:3120/api
 ```
 
 호스트와 포트는 설정 가능합니다:
@@ -25,7 +25,7 @@ port = 3120
 별도로 명시되지 않는 한 모든 API 엔드포인트는 Bearer 토큰이 필요합니다.
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/status
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/status
 ```
 
 토큰 생성:
@@ -38,7 +38,7 @@ prx auth token
 
 에이전트 세션 관리 -- 생성, 목록 조회, 상세 조회, 종료.
 
-### POST /api/v1/sessions
+### POST /api/sessions
 
 새 에이전트 세션을 생성합니다.
 
@@ -69,7 +69,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/sessions
+### GET /api/sessions
 
 활성 세션 목록을 조회합니다.
 
@@ -100,7 +100,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/sessions/:id
+### GET /api/sessions/:id
 
 특정 세션의 상세 정보를 조회합니다.
 
@@ -125,7 +125,7 @@ prx auth token
 }
 ```
 
-### DELETE /api/v1/sessions/:id
+### DELETE /api/sessions/:id
 
 세션을 종료합니다.
 
@@ -135,7 +135,7 @@ prx auth token
 
 메시징 채널 연결을 조회하고 관리합니다.
 
-### GET /api/v1/channels
+### GET /api/channels
 
 설정된 모든 채널과 연결 상태를 조회합니다.
 
@@ -159,7 +159,7 @@ prx auth token
 }
 ```
 
-### POST /api/v1/channels/:name/restart
+### POST /api/channels/:name/restart
 
 특정 채널 연결을 재시작합니다.
 
@@ -172,7 +172,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/channels/:name/health
+### GET /api/channels/:name/health
 
 특정 채널의 상태를 확인합니다.
 
@@ -191,7 +191,7 @@ prx auth token
 
 외부 통합을 위한 웹훅 엔드포인트를 관리합니다.
 
-### GET /api/v1/hooks
+### GET /api/hooks
 
 등록된 웹훅을 조회합니다.
 
@@ -211,7 +211,7 @@ prx auth token
 }
 ```
 
-### POST /api/v1/hooks
+### POST /api/hooks
 
 새 웹훅을 등록합니다.
 
@@ -237,7 +237,7 @@ prx auth token
 }
 ```
 
-### DELETE /api/v1/hooks/:id
+### DELETE /api/hooks/:id
 
 웹훅을 제거합니다.
 
@@ -247,7 +247,7 @@ prx auth token
 
 Model Context Protocol 서버 연결을 관리합니다.
 
-### GET /api/v1/mcp
+### GET /api/mcp
 
 연결된 MCP 서버를 조회합니다.
 
@@ -267,7 +267,7 @@ Model Context Protocol 서버 연결을 관리합니다.
 }
 ```
 
-### POST /api/v1/mcp/:name/reconnect
+### POST /api/mcp/:name/reconnect
 
 MCP 서버에 재연결합니다.
 
@@ -284,7 +284,7 @@ MCP 서버에 재연결합니다.
 
 WASM 플러그인을 관리합니다.
 
-### GET /api/v1/plugins
+### GET /api/plugins
 
 설치된 플러그인과 상태를 조회합니다.
 
@@ -304,7 +304,7 @@ WASM 플러그인을 관리합니다.
 }
 ```
 
-### POST /api/v1/plugins/:name/reload
+### POST /api/plugins/:name/reload
 
 플러그인을 리로드합니다 (언로드 후 다시 로드).
 
@@ -318,7 +318,7 @@ WASM 플러그인을 관리합니다.
 }
 ```
 
-### POST /api/v1/plugins/:name/disable
+### POST /api/plugins/:name/disable
 
 플러그인을 언로드하지 않고 비활성화합니다.
 
@@ -335,7 +335,7 @@ WASM 플러그인을 관리합니다.
 
 등록된 에이전트 스킬을 조회합니다.
 
-### GET /api/v1/skills
+### GET /api/skills
 
 사용 가능한 모든 스킬을 조회합니다.
 
@@ -364,7 +364,7 @@ WASM 플러그인을 관리합니다.
 
 시스템 상태 및 건강 정보.
 
-### GET /api/v1/status
+### GET /api/status
 
 전체 시스템 상태를 조회합니다.
 
@@ -395,7 +395,7 @@ WASM 플러그인을 관리합니다.
 }
 ```
 
-### GET /api/v1/status/health
+### GET /api/status/health
 
 경량 상태 확인 (로드 밸런서 프로브에 적합).
 
@@ -411,7 +411,7 @@ WASM 플러그인을 관리합니다.
 
 런타임 설정을 읽고 업데이트합니다.
 
-### GET /api/v1/config
+### GET /api/config
 
 현재 런타임 설정을 조회합니다 (시크릿은 마스킹됨).
 
@@ -436,7 +436,7 @@ WASM 플러그인을 관리합니다.
 }
 ```
 
-### PATCH /api/v1/config
+### PATCH /api/config
 
 런타임에 설정 값을 업데이트합니다. 변경 사항은 핫 리로드를 통해 적용됩니다.
 
@@ -464,7 +464,7 @@ WASM 플러그인을 관리합니다.
 
 에이전트 로그 및 진단을 조회합니다.
 
-### GET /api/v1/logs
+### GET /api/logs
 
 최근 로그 항목을 스트리밍하거나 조회합니다.
 
@@ -495,13 +495,13 @@ WASM 플러그인을 관리합니다.
 }
 ```
 
-### GET /api/v1/logs/stream
+### GET /api/logs/stream
 
 실시간 로그 테일링을 위한 Server-Sent Events 스트림.
 
 ```bash
 curl -N -H "Authorization: Bearer <token>" \
-  http://localhost:3120/api/v1/logs/stream?level=info
+  http://localhost:3120/api/logs/stream?level=info
 ```
 
 ## 오류 응답

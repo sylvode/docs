@@ -174,7 +174,7 @@ api_key = "abc123def456..."
 
 ```bash
 # 使用 CLI
-waf crowdsec test
+prx-waf crowdsec test
 
 # 或通过 API
 curl http://localhost:9527/api/crowdsec/test -X POST \
@@ -216,7 +216,7 @@ pusher_password = "your-secure-password"
 使用 CLI 向导可获得引导式的配置体验：
 
 ```bash
-waf crowdsec setup
+prx-waf crowdsec setup
 ```
 
 向导将依次引导完成 LAPI URL 配置、API 密钥输入、模式选择和连通性测试。
@@ -446,7 +446,7 @@ GET /api/crowdsec/events
 ### 状态
 
 ```bash
-waf crowdsec status
+prx-waf crowdsec status
 ```
 
 显示集成状态、LAPI 连接状态、缓存大小和推送器统计信息。
@@ -476,7 +476,7 @@ CrowdSec 集成状态
 ### 决策列表
 
 ```bash
-waf crowdsec decisions
+prx-waf crowdsec decisions
 ```
 
 以表格形式打印本地缓存中的所有活跃决策。
@@ -484,7 +484,7 @@ waf crowdsec decisions
 ### 连通性测试
 
 ```bash
-waf crowdsec test
+prx-waf crowdsec test
 ```
 
 对 LAPI 和 AppSec 端点执行连通性检查，报告延迟和版本信息。
@@ -492,7 +492,7 @@ waf crowdsec test
 ### 设置向导
 
 ```bash
-waf crowdsec setup
+prx-waf crowdsec setup
 ```
 
 交互式向导，依次引导完成：
@@ -702,7 +702,7 @@ CrowdSec AppSec timeout after 500ms
 
 ### 决策缓存为空
 
-如果 `waf crowdsec decisions` 显示无条目：
+如果 `prx-waf crowdsec decisions` 显示无条目：
 
 1. 确认 LAPI 中有决策：`sudo cscli decisions list`
 2. 检查场景过滤 -- `scenarios_containing` 过滤条件可能过于严格

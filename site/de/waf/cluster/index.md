@@ -257,7 +257,7 @@ Knoten in der Reihenfolge starten: zuerst Datenbank, dann Main, dann Worker:
 
 ```bash
 # Auf jedem Knoten
-waf -c /etc/waf/config.toml run
+prx-waf -c /etc/waf/config.toml run
 ```
 
 ### Schritt 5: Cluster verifizieren

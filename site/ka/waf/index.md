@@ -45,7 +45,7 @@ WAF 7-crate Cargo workspace-ად არის ორგანიზებუ�
 
 | Crate | როლი |
 |-------|------|
-| `waf` | ბინარა: CLI შესასვლელი წერტილი, სერვერ-bootstrap |
+| `prx-waf` | ბინარა: CLI შესასვლელი წერტილი, სერვერ-bootstrap |
 | `gateway` | Pingora proxy, HTTP/3, SSL ავტომატიზაცია, ქეშირება, tunnels |
 | `waf-engine` | გამოვლენის პაიფლაინი, წეს-ძრავა, შემოწმებები, plugin-ები, CrowdSec |
 | `waf-storage` | PostgreSQL ფენა (sqlx), მიგრაციები, მოდელები |
@@ -136,6 +136,6 @@ docker compose up -d
 - **ლიცენზია:** MIT OR Apache-2.0
 - **ენა:** Rust (2024 edition)
 - **საცავი:** [github.com/sylvode/waf](https://github.com/sylvode/waf)
-- **მინიმალური Rust:** 1.82.0
+- **მინიმალური Rust:** 1.95
 - **ადმინ UI:** Vue 3 + Tailwind CSS
 - **მონაცემთა ბაზა:** PostgreSQL 16+

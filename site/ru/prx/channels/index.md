@@ -41,12 +41,12 @@ PRX поддерживает 19 каналов обмена сообщениям
 
 ## Общий шаблон конфигурации
 
-Все каналы настраиваются в разделе `[channels]` файла `~/.config/prx/prx.toml`. Каждый канал имеет собственную подсекцию с платформо-специфичными настройками.
+Все каналы настраиваются в разделе `[channels_config]` файла `~/.openprx/config.toml`. Каждый канал имеет собственную подсекцию с платформо-специфичными настройками.
 
 ### Базовая структура
 
 ```toml
-[channels]
+[channels_config]
 # Включение встроенного CLI-канала (по умолчанию: true)
 cli = true
 
@@ -54,14 +54,14 @@ cli = true
 message_timeout_secs = 300
 
 # ── Telegram ──────────────────────────────────────────────
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "123456789:ABCdefGHIjklMNOpqrsTUVwxyz"
 allowed_users = ["alice", "bob"]
 stream_mode = "edit"            # "edit" | "append" | "none"
 mention_only = false
 
 # ── Discord ───────────────────────────────────────────────
-[channels.discord]
+[channels_config.discord]
 bot_token = "MTIzNDU2Nzg5.XXXXXX.XXXXXXXXXX"
 guild_id = "1234567890"         # необязательно: ограничить одним сервером
 allowed_users = []              # пусто = разрешить всем
@@ -69,7 +69,7 @@ listen_to_bots = false
 mention_only = false
 
 # ── Slack ─────────────────────────────────────────────────
-[channels.slack]
+[channels_config.slack]
 bot_token = "xoxb-..."
 app_token = "xapp-..."
 allowed_users = []
@@ -81,7 +81,7 @@ mention_only = true
 **Lark / Feishu:**
 
 ```toml
-[channels.lark]
+[channels_config.lark]
 app_id = "cli_xxxxxxxxxxxx"
 app_secret = "xxxxxxxxxxxxxxxxxxxxxxxx"
 allowed_users = []
@@ -93,7 +93,7 @@ mention_only = false
 **Signal:**
 
 ```toml
-[channels.signal]
+[channels_config.signal]
 phone_number = "+1234567890"
 signal_cli_path = "/usr/local/bin/signal-cli"
 allowed_users = ["+1987654321"]
@@ -102,7 +102,7 @@ allowed_users = ["+1987654321"]
 **Matrix (с E2EE):**
 
 ```toml
-[channels.matrix]
+[channels_config.matrix]
 homeserver_url = "https://matrix.org"
 username = "@prx-bot:matrix.org"
 password = "secure-password"
@@ -112,7 +112,7 @@ allowed_users = ["@alice:matrix.org"]
 **Email (IMAP/SMTP):**
 
 ```toml
-[channels.email]
+[channels_config.email]
 imap_host = "imap.gmail.com"
 imap_port = 993
 smtp_host = "smtp.gmail.com"
@@ -125,7 +125,7 @@ allowed_from = ["alice@example.com"]
 **DingTalk:**
 
 ```toml
-[channels.dingtalk]
+[channels_config.dingtalk]
 app_key = "dingxxxxxxxxxxxxxxxx"
 app_secret = "xxxxxxxxxxxxxxxxxxxxxxxx"
 robot_code = "dingxxxxxxxxx"
@@ -150,14 +150,14 @@ PRX обеспечивает детальный контроль над тем, 
 Политики ЛС задаются на верхнем уровне конфигурации каналов:
 
 ```toml
-[channels]
+[channels_config]
 dm_policy = "allowlist"         # "pairing" | "allowlist" | "open" | "disabled"
 ```
 
 Массив `allowed_users` каждого канала является списком разрешённых для этого канала:
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 allowed_users = ["alice", "bob"]  # Только эти пользователи могут писать в ЛС
 ```
@@ -175,10 +175,10 @@ allowed_users = ["alice", "bob"]  # Только эти пользователи
 | `disabled` | Все групповые сообщения игнорируются. |
 
 ```toml
-[channels]
+[channels_config]
 group_policy = "allowlist"
 
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 # Список разрешённых групп настраивается для каждого канала
 ```
@@ -188,7 +188,7 @@ bot_token = "..."
 Большинство каналов поддерживают флаг `mention_only`. При его включении агент отвечает только на сообщения, явно упоминающие его (через @-упоминание, ответ или платформо-специфичный триггер). Это полезно в групповых чатах, чтобы агент не отвечал на каждое сообщение.
 
 ```toml
-[channels.discord]
+[channels_config.discord]
 bot_token = "..."
 mention_only = true   # Отвечать только при @-упоминании
 ```
@@ -204,7 +204,7 @@ mention_only = true   # Отвечать только при @-упоминан�
 | `none` | Ожидает полный ответ перед отправкой |
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 stream_mode = "edit"
 draft_update_interval_ms = 1000   # Как часто обновлять черновик (мс)

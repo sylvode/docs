@@ -27,7 +27,7 @@ Distは2つのインストール方法をサポートしています：Docker（
 docker run -d \
   --name dist \
   -p 8000:8000 \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 `http://localhost:8000/admin`にアクセスし、デフォルトトークン`dev-admin-token`でログインします。
@@ -47,7 +47,7 @@ docker run -d \
   -p 8000:8000 \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 ### カスタム設定を使用する場合
@@ -62,7 +62,7 @@ docker run -d \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
   -v ./config.json:/app/config.json:ro \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 利用可能なすべてのオプションについては[設定リファレンス](/ja/dist/deployment/#configuration)を参照してください。
@@ -80,7 +80,7 @@ docker run -d \
   -e DIST_PRIMARY_DOMAIN=https://dist.example.com \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 | 変数 | 説明 | デフォルト |
@@ -99,7 +99,7 @@ docker run -d \
 version: "3.8"
 services:
   dist:
-    image: dist/dist:latest
+    image: ghcr.io/sylvode/dist:latest
     container_name: dist
     restart: unless-stopped
     ports:
@@ -193,7 +193,7 @@ curl http://localhost:8000/healthz
 ### ステップ1: Distを起動する
 
 ```bash
-docker run -d --name dist -p 8000:8000 dist/dist:latest
+docker run -d --name dist -p 8000:8000 ghcr.io/sylvode/dist:latest
 ```
 
 ブラウザで`http://localhost:8000/admin`を開きます。デフォルトの管理トークン`dev-admin-token`でログインします。

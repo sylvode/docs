@@ -17,7 +17,7 @@ SD는 네 가지 설치 방법을 지원합니다. 워크플로우에 가장 적
 | 운영 체제 | Linux (x86_64, aarch64), macOS (12+), Windows (WSL2) | 네이티브 Windows는 지원되지 않음 |
 | 디스크 공간 | 200 MB | ~50 MB 바이너리 + ~150 MB 시그니처 데이터베이스 |
 | RAM | 512 MB | 대용량 디렉토리 스캔에는 2 GB 이상 권장 |
-| Rust (소스 빌드 전용) | 1.85.0 | 스크립트 또는 Docker 설치에는 필요 없음 |
+| Rust (소스 빌드 전용) | 1.98 | 스크립트 또는 Docker 설치에는 필요 없음 |
 | Git (소스 빌드 전용) | 2.30+ | 저장소 클론용 |
 | Docker (Docker 전용) | 20.10+ | 또는 Podman 3.0+ |
 
@@ -32,7 +32,7 @@ curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash
 특정 버전을 설치하려면:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version 0.5.0
+curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version v0.3.0
 ```
 
 스크립트는 다음 환경 변수를 지원합니다:
@@ -48,7 +48,15 @@ curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -
 Rust가 설치된 경우 crates.io에서 직접 설치할 수 있습니다:
 
 ```bash
-cargo install sd
+# Homebrew (macOS/Linux)
+brew install sylvode/tap/sd
+
+# Scoop (Windows)
+scoop bucket add sylvode https://github.com/sylvode/scoop-bucket
+scoop install sd
+
+# Or build from source (do not use crates.io `sd`)
+git clone https://github.com/sylvode/sd.git && cd sd && cargo build --release
 ```
 
 이 방법은 소스에서 컴파일하여 `~/.cargo/bin/`에 `sd` 바이너리를 설치합니다.
@@ -84,21 +92,21 @@ sudo cp target/release/sd /usr/local/bin/sd
 
 | 기능 플래그 | 기본값 | 설명 |
 |-------------|---------|-------------|
-| `yara` | 활성화됨 | YARA-X 규칙 엔진 |
-| `ml` | 비활성화됨 | ONNX ML 추론 엔진 |
-| `gui` | 비활성화됨 | Tauri + Vue 3 데스크톱 GUI |
-| `virustotal` | 비활성화됨 | VirusTotal API 통합 |
+| *(default)* | enabled | YARA-X, hash/heuristic scan, `sd tui` terminal UI |
+| `ebpf` | optional (Linux) | eBPF kernel runtime monitoring (`--features ebpf`) |
 
 ML 추론 지원으로 빌드하려면:
 
 ```bash
-cargo build --release --features ml
+cargo build --release --features ebpf
+# Note: ONNX ML is a library feature in prx-sd-heuristic (`onnx`), not a CLI flag.
 ```
 
 데스크톱 GUI를 빌드하려면:
 
 ```bash
-cargo build --release --features gui
+# Terminal UI is built into the default `sd` binary:
+sd tui
 ```
 
 ## 방법 4: Docker
@@ -170,7 +178,7 @@ sd --version
 예상 출력:
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 시그니처 데이터베이스를 포함한 전체 시스템 상태를 확인합니다:
@@ -189,7 +197,7 @@ sd info
 # 바이너리 제거
 sudo rm /usr/local/bin/sd
 # 또는 Cargo로 설치한 경우
-cargo uninstall sd
+rm -f ~/.local/bin/sd
 
 # 시그니처 데이터베이스 및 설정 제거
 rm -rf ~/.config/sd
@@ -236,7 +244,7 @@ sd --version
 다음과 같은 출력이 표시되어야 합니다:
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 ### 2단계: 시그니처 데이터베이스 업데이트

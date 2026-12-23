@@ -11,7 +11,7 @@ description: شغّل PRX في 5 دقائق. ثبّت، واضبط مزود ال
 ثبّت أحدث إصدار:
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 تحقق من التثبيت:
@@ -29,7 +29,7 @@ prx --version
 يضبط معالج الإعداد الأولي مزود النماذج اللغوية ومفتاح API والإعدادات الأولية بشكل تفاعلي:
 
 ```bash
-prx onboard
+prx init
 ```
 
 يرشدك المعالج عبر:
@@ -39,13 +39,13 @@ prx onboard
 3. **اختيار نموذج افتراضي** -- يجلب المعالج النماذج المتاحة من مزودك
 4. **تعيين واجهة الذاكرة** -- Markdown (افتراضي)، SQLite، أو PostgreSQL
 
-بعد اكتمال المعالج، تُحفظ إعداداتك في `~/.config/prx/prx.toml`.
+بعد اكتمال المعالج، تُحفظ إعداداتك في `~/.openprx/config.toml`.
 
 ::: info إعداد سريع
 إذا كنت تعرف مزودك ونموذجك مسبقًا، تجاوز المعالج التفاعلي:
 
 ```bash
-prx onboard --provider anthropic --api-key sk-ant-... --model claude-sonnet-4-20250514
+prx init --provider anthropic --api-key sk-ant-... --model claude-sonnet-4-20250514
 ```
 
 راجع [معالج الإعداد الأولي](#onboarding) لجميع الخيارات.
@@ -100,12 +100,12 @@ prx chat --provider ollama --model llama3.2
 
 ## الخطوة 5: ربط قناة
 
-يدعم PRX 19 قناة مراسلة. لربط واحدة، أضف إعداداتها إلى ملف `~/.config/prx/prx.toml`.
+يدعم PRX 19 قناة مراسلة. لربط واحدة، أضف إعداداتها إلى ملف `~/.openprx/config.toml`.
 
 على سبيل المثال، لربط بوت Telegram:
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "123456:ABC-DEF..."
 allowed_users = ["your_telegram_username"]
 ```
@@ -149,7 +149,7 @@ PRX Status
 
 Version:     0.3.0
 Workspace:   /home/user/.local/share/prx
-Config:      /home/user/.config/prx/prx.toml
+Config:      /home/user/.openprx/config.toml
 Provider:    anthropic (claude-sonnet-4-20250514)
 Memory:      markdown (/home/user/.local/share/prx/memory)
 Channels:    telegram (connected), cli (active)
@@ -175,18 +175,18 @@ Uptime:      2h 15m
 
 ## معالج الإعداد الأولي {#onboarding}
 
-ينشئ أمر `prx onboard` ملف الإعدادات الأولي من خلال إرشادك عبر اختيار المزود وإدخال مفتاح API واختيار النموذج وإعداد واجهة الذاكرة. وهو الطريقة الموصى بها لضبط PRX لأول مرة.
+ينشئ أمر `prx init` ملف الإعدادات الأولي من خلال إرشادك عبر اختيار المزود وإدخال مفتاح API واختيار النموذج وإعداد واجهة الذاكرة. وهو الطريقة الموصى بها لضبط PRX لأول مرة.
 
 ### ما يفعله الإعداد الأولي
 
-عند تشغيل `prx onboard`، ينفذ المعالج الخطوات التالية:
+عند تشغيل `prx init`، ينفذ المعالج الخطوات التالية:
 
 1. **اختيار مزود النماذج اللغوية** -- يطلب منك الاختيار من بين 9 مزودين مدعومين (Anthropic، OpenAI، Google Gemini، Ollama، OpenRouter، إلخ.)
 2. **تخزين مفتاح API** -- يكتب بيانات اعتماد المزود بأمان في ملف الإعدادات
 3. **جلب النماذج المتاحة** -- يستعلم واجهة API الخاصة بالمزود لعرض النماذج التي يمكنك الوصول إليها
 4. **تعيين نموذج افتراضي** -- يتيح لك اختيار النموذج المستخدم افتراضيًا
 5. **ضبط واجهة الذاكرة** -- الاختيار بين Markdown (قائم على الملفات) أو SQLite أو PostgreSQL
-6. **كتابة ملف الإعدادات** -- ينشئ `~/.config/prx/prx.toml` بإعداداتك
+6. **كتابة ملف الإعدادات** -- ينشئ `~/.openprx/config.toml` بإعداداتك
 
 بعد الإعداد الأولي، يصبح PRX جاهزًا للتشغيل باستخدام `prx daemon` أو `prx chat`.
 
@@ -195,7 +195,7 @@ Uptime:      2h 15m
 تجربة الإعداد الافتراضية هي الإعداد السريع الذي يطرح الأسئلة الأساسية فقط. للحصول على معالج تفاعلي كامل يمر عبر كل قسم من أقسام الإعدادات، استخدم الراية `--interactive`:
 
 ```bash
-prx onboard --interactive
+prx init --interactive
 ```
 
 يتضمن المعالج التفاعلي إعدادات إضافية لـ:
@@ -208,10 +208,10 @@ prx onboard --interactive
 
 ### الإعداد السريع (الافتراضي)
 
-يشغّل أمر `prx onboard` الافتراضي إعدادًا سريعًا مبسطًا:
+يشغّل أمر `prx init` الافتراضي إعدادًا سريعًا مبسطًا:
 
 ```bash
-prx onboard
+prx init
 ```
 
 يسأل فقط عن المزود ومفتاح API والنموذج -- لا شيء أكثر. جميع الإعدادات الأخرى تستخدم قيمًا افتراضية معقولة.
@@ -221,7 +221,7 @@ prx onboard
 تجاوز الأسئلة التفاعلية تمامًا بتمرير الرايات:
 
 ```bash
-prx onboard \
+prx init \
   --provider anthropic \
   --api-key sk-ant-api03-xxxxxxxxxxxx \
   --model claude-sonnet-4-20250514
@@ -243,25 +243,25 @@ prx onboard \
 **Anthropic Claude مع الإعدادات الافتراضية:**
 
 ```bash
-prx onboard --provider anthropic --api-key "$ANTHROPIC_API_KEY"
+prx init --provider anthropic --api-key "$ANTHROPIC_API_KEY"
 ```
 
 **Ollama محلي (لا حاجة لمفتاح API):**
 
 ```bash
-prx onboard --provider ollama --model llama3.2
+prx init --provider ollama --model llama3.2
 ```
 
 **OpenRouter مع نموذج محدد:**
 
 ```bash
-prx onboard --provider openrouter --api-key "$OPENROUTER_API_KEY" --model anthropic/claude-sonnet-4-20250514
+prx init --provider openrouter --api-key "$OPENROUTER_API_KEY" --model anthropic/claude-sonnet-4-20250514
 ```
 
 **OpenAI مع ذاكرة SQLite:**
 
 ```bash
-prx onboard --provider openai --api-key "$OPENAI_API_KEY" --model gpt-4o --memory sqlite
+prx init --provider openai --api-key "$OPENAI_API_KEY" --model gpt-4o --memory sqlite
 ```
 
 ### ملف الإعدادات
@@ -269,18 +269,18 @@ prx onboard --provider openai --api-key "$OPENAI_API_KEY" --model gpt-4o --memor
 يكتب معالج الإعداد الأولي الإعدادات في:
 
 ```
-~/.config/prx/prx.toml
+~/.openprx/config.toml
 ```
 
 على Linux، يتبع هذا مواصفة XDG Base Directory. على macOS، يستخدم `~/Library/Application Support/prx/prx.toml` ما لم يكن `XDG_CONFIG_HOME` معيّنًا.
 
 #### مثال على الإعدادات المولّدة
 
-بعد تشغيل `prx onboard --provider anthropic --model claude-sonnet-4-20250514`، تبدو الإعدادات المولّدة هكذا:
+بعد تشغيل `prx init --provider anthropic --model claude-sonnet-4-20250514`، تبدو الإعدادات المولّدة هكذا:
 
 ```toml
 # PRX Configuration
-# Generated by: prx onboard
+# Generated by: prx init
 
 # ── Provider ──────────────────────────────────────────────
 default_provider = "anthropic"
@@ -302,7 +302,7 @@ host = "127.0.0.1"
 port = 3120
 
 # ── Channels ──────────────────────────────────────────────
-[channels]
+[channels_config]
 cli = true
 
 # ── Security ──────────────────────────────────────────────
@@ -323,9 +323,9 @@ autonomy = "supervised"
 | `api_key` | بيانات اعتماد API للمزود |
 | `[memory]` | واجهة الذاكرة وإعدادات التخزين |
 | `[gateway]` | إعدادات بوابة HTTP/WebSocket |
-| `[channels]` | إعدادات قنوات المراسلة |
-| `[channels.telegram]` | إعدادات بوت Telegram |
-| `[channels.discord]` | إعدادات بوت Discord |
+| `[channels_config]` | إعدادات قنوات المراسلة |
+| `[channels_config.telegram]` | إعدادات بوت Telegram |
+| `[channels_config.discord]` | إعدادات بوت Discord |
 | `[security]` | مستوى الاستقلالية، صندوق الرمل، السياسات |
 | `[router]` | استراتيجية توجيه النماذج اللغوية |
 | `[self_system]` | إعدادات أنبوب التطور الذاتي |
@@ -357,7 +357,7 @@ prx doctor
 ```
 PRX Doctor
 
-  Config file .............. OK  (~/.config/prx/prx.toml)
+  Config file .............. OK  (~/.openprx/config.toml)
   Provider (anthropic) ..... OK  (authenticated)
   Model .................... OK  (claude-sonnet-4-20250514)
   Memory (markdown) ........ OK  (writable)
@@ -385,14 +385,14 @@ prx doctor models --provider anthropic
 إذا أكملت الإعداد الأولي بالفعل وتريد إضافة أو إصلاح إعدادات القنوات، استخدم الراية `--channels-only`:
 
 ```bash
-prx onboard --channels-only
+prx init --channels-only
 ```
 
 يتجاوز هذا إعداد المزود والنموذج وينتقل مباشرة إلى إعدادات القنوات.
 
 ### إعادة تشغيل الإعداد الأولي
 
-يمكنك تشغيل `prx onboard` مرة أخرى في أي وقت. يكتشف المعالج إعداداتك الحالية ويعرض تحديثها بدلاً من الكتابة فوقها من الصفر. تُحفظ إعدادات القنوات الحالية وبيانات الذاكرة والإعدادات المخصصة.
+يمكنك تشغيل `prx init` مرة أخرى في أي وقت. يكتشف المعالج إعداداتك الحالية ويعرض تحديثها بدلاً من الكتابة فوقها من الصفر. تُحفظ إعدادات القنوات الحالية وبيانات الذاكرة والإعدادات المخصصة.
 
 ### الخطوات التالية
 

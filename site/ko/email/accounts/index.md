@@ -624,7 +624,7 @@ Email에는 전체 인증 코드 흐름을 처리하는 Outlook/Office 365 OAuth
 #### 2. 부트스트랩 스크립트 실행
 
 ```bash
-cd /path/to/prx_email
+cd /path/to/email
 chmod +x scripts/outlook_oauth_bootstrap.sh
 
 CLIENT_ID='your-azure-client-id' \

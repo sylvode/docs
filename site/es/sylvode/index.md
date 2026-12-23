@@ -8,7 +8,7 @@ description: "Sylvode es una plataforma de gestión de proyectos de código abie
 
 **Sylvode** es una plataforma de gestión de proyectos de código abierto y autoalojada para equipos que quieren gobernanza transparente, flujos de trabajo asistidos por IA y control total sobre los datos de sus proyectos. Combina seguimiento de incidencias, sprints, un tablero kanban y un centro de gobernanza -- propuestas, votación, puntuaciones de confianza, veto y escalación -- con un motor universal de formularios de negocio, plugins WASM y Flow, un espacio colaborativo de páginas, navegadores y Collections.
 
-El backend está escrito en **Rust** (Axum + SeaORM), el frontend en **SvelteKit**, y los datos residen en **PostgreSQL**. Sylvode expone una API REST bajo `/api/v1` y un servidor MCP integrado con 140 herramientas sobre tres transportes (HTTP, stdio, SSE), de modo que asistentes de IA como Claude, Codex o Cursor pueden trabajar en él directamente.
+El backend está escrito en **Rust** (Axum + SeaORM), el frontend en **SvelteKit**, y los datos residen en **PostgreSQL**. Sylvode expone una API REST bajo `/api/v1` y un servidor MCP integrado con 189 herramientas sobre tres transportes (HTTP, stdio, SSE), de modo que asistentes de IA como Claude, Codex o Cursor pueden trabajar en él directamente.
 
 ## ¿Por Qué Sylvode?
 
@@ -25,7 +25,7 @@ El backend está escrito en **Rust** (Axum + SeaORM), el frontend en **SvelteKit
 | **Gobernanza** | Propuestas, reglas de votación, registros de decisiones, veto y escalación, puntuaciones de confianza y apelaciones, plantillas de propuestas, revisiones de impacto, registros de auditoría |
 | **Datos de negocio** | Formularios universales con registros, vistas, permisos, importación/exportación y adjuntos; tipos de proyecto y plantillas de escenario; plugins WASM |
 | **Flow** | Páginas colaborativas, navegadores y Collections con registros, habilitados por espacio de trabajo |
-| **Integración con IA** | Tokens de bot del espacio de trabajo (prefijo `opr_`), participantes de IA, tareas de IA, servidor MCP (140 herramientas, 3 transportes), webhooks firmados con HMAC |
+| **Integración con IA** | Tokens de bot del espacio de trabajo (prefijo `opr_`), participantes de IA, tareas de IA, servidor MCP (189 herramientas, 3 transportes), webhooks firmados con HMAC |
 | **Autenticación** | Tokens JWT de acceso y de refresco, tokens de bot, roles de sistema (`admin`, `user`), roles de espacio de trabajo (`owner`, `admin`, `member`) |
 | **Despliegue** | Docker Compose o Podman, PostgreSQL 16, cualquier proxy inverso delante del frontend |
 
@@ -127,5 +127,5 @@ Consulta la [Guía de Instalación](/es/sylvode/getting-started/installation) pa
 - **Licencia:** MIT OR Apache-2.0
 - **Lenguaje:** Rust (edición 2024)
 - **Repositorio:** [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
-- **Toolchain de Rust:** fijada en 1.97.1 por `rust-toolchain.toml`
+- **Toolchain de Rust:** fijada en 1.100.1 por `rust-toolchain.toml`
 - **Frontend:** SvelteKit, compilado con Bun

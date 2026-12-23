@@ -121,7 +121,7 @@ curl http://localhost:8081/ready
 
 - [المصادقة](#authentication) -- مصادقة JWT ورموز البوت
 - [مرجع نقاط النهاية](#endpoints) -- قائمة نقاط النهاية
-- [خادم MCP](/ar/sylvode/mcp-server/) -- واجهة ملائمة للذكاء الاصطناعي تضم 140 أداة
+- [خادم MCP](/ar/sylvode/mcp-server/) -- واجهة ملائمة للذكاء الاصطناعي تضم 189 أداة
 
 ---
 

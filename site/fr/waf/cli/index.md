@@ -4,7 +4,7 @@ description: "Référence complète de toutes les commandes et sous-commandes CL
 ---
 # Référence des commandes CLI
 
-L'interface en ligne de commande `waf` fournit des commandes pour la gestion du serveur, les opérations sur les règles, l'intégration CrowdSec et la détection de bots.
+L'interface en ligne de commande `prx-waf` fournit des commandes pour la gestion du serveur, les opérations sur les règles, l'intégration CrowdSec et la détection de bots.
 
 ## Options globales
 
@@ -13,26 +13,26 @@ L'interface en ligne de commande `waf` fournit des commandes pour la gestion du 
 | `-c, --config <FILE>` | `configs/default.toml` | Chemin vers le fichier de configuration TOML |
 
 ```bash
-waf -c /etc/waf/config.toml <COMMAND>
+prx-waf -c /etc/waf/config.toml <COMMAND>
 ```
 
 ## Commandes du serveur
 
 | Commande | Description |
 |----------|-------------|
-| `waf run` | Démarrer le proxy inverse + l'API de gestion (bloque indéfiniment) |
-| `waf migrate` | Exécuter les migrations de base de données uniquement |
-| `waf seed-admin` | Créer l'utilisateur admin par défaut (admin/admin) |
+| `prx-waf run` | Démarrer le proxy inverse + l'API de gestion (bloque indéfiniment) |
+| `prx-waf migrate` | Exécuter les migrations de base de données uniquement |
+| `prx-waf seed-admin` | Créer l'utilisateur admin par défaut (admin/admin) |
 
 ```bash
 # Démarrer le serveur
-waf -c configs/default.toml run
+prx-waf -c configs/default.toml run
 
 # Exécuter les migrations avant le premier démarrage
-waf -c configs/default.toml migrate
+prx-waf -c configs/default.toml migrate
 
 # Créer l'utilisateur admin
-waf -c configs/default.toml seed-admin
+prx-waf -c configs/default.toml seed-admin
 ```
 
 ::: tip
@@ -45,49 +45,49 @@ Commandes pour gérer les règles de détection. Toutes les commandes de règles
 
 | Commande | Description |
 |----------|-------------|
-| `waf rules list` | Lister toutes les règles chargées |
-| `waf rules list --category <CAT>` | Filtrer les règles par catégorie |
-| `waf rules list --source <SRC>` | Filtrer les règles par source |
-| `waf rules info <RULE-ID>` | Afficher les informations détaillées d'une règle |
-| `waf rules enable <RULE-ID>` | Activer une règle désactivée |
-| `waf rules disable <RULE-ID>` | Désactiver une règle |
-| `waf rules reload` | Recharger à chaud toutes les règles depuis le disque |
-| `waf rules validate <PATH>` | Valider un fichier de règles pour sa correction |
-| `waf rules import <PATH\|URL>` | Importer des règles depuis un fichier ou une URL |
-| `waf rules export [--format yaml]` | Exporter l'ensemble de règles actuel |
-| `waf rules update` | Récupérer les dernières règles depuis les sources distantes |
-| `waf rules search <QUERY>` | Rechercher des règles par nom ou description |
-| `waf rules stats` | Afficher les statistiques des règles |
+| `prx-waf rules list` | Lister toutes les règles chargées |
+| `prx-waf rules list --category <CAT>` | Filtrer les règles par catégorie |
+| `prx-waf rules list --source <SRC>` | Filtrer les règles par source |
+| `prx-waf rules info <RULE-ID>` | Afficher les informations détaillées d'une règle |
+| `prx-waf rules enable <RULE-ID>` | Activer une règle désactivée |
+| `prx-waf rules disable <RULE-ID>` | Désactiver une règle |
+| `prx-waf rules reload` | Recharger à chaud toutes les règles depuis le disque |
+| `prx-waf rules validate <PATH>` | Valider un fichier de règles pour sa correction |
+| `prx-waf rules import <PATH\|URL>` | Importer des règles depuis un fichier ou une URL |
+| `prx-waf rules export [--format yaml]` | Exporter l'ensemble de règles actuel |
+| `prx-waf rules update` | Récupérer les dernières règles depuis les sources distantes |
+| `prx-waf rules search <QUERY>` | Rechercher des règles par nom ou description |
+| `prx-waf rules stats` | Afficher les statistiques des règles |
 
 ### Exemples
 
 ```bash
 # Lister toutes les règles d'injection SQL
-waf rules list --category sqli
+prx-waf rules list --category sqli
 
 # Lister les règles OWASP CRS
-waf rules list --source owasp
+prx-waf rules list --source owasp
 
 # Afficher les détails d'une règle spécifique
-waf rules info CRS-942100
+prx-waf rules info CRS-942100
 
 # Désactiver une règle causant des faux positifs
-waf rules disable CRS-942100
+prx-waf rules disable CRS-942100
 
 # Recharger après modification des règles
-waf rules reload
+prx-waf rules reload
 
 # Valider les règles personnalisées avant déploiement
-waf rules validate rules/custom/myapp.yaml
+prx-waf rules validate rules/custom/myapp.yaml
 
 # Importer des règles depuis une URL
-waf rules import https://example.com/rules/custom.yaml
+prx-waf rules import https://example.com/rules/custom.yaml
 
 # Exporter toutes les règles en YAML
-waf rules export --format yaml > all-rules.yaml
+prx-waf rules export --format yaml > all-rules.yaml
 
 # Afficher les statistiques
-waf rules stats
+prx-waf rules stats
 ```
 
 ## Gestion des sources de règles
@@ -96,26 +96,26 @@ Commandes pour gérer les sources de règles distantes.
 
 | Commande | Description |
 |----------|-------------|
-| `waf sources list` | Lister les sources de règles configurées |
-| `waf sources add <NAME> <URL>` | Ajouter une source de règles distante |
-| `waf sources remove <NAME>` | Supprimer une source de règles |
-| `waf sources update [NAME]` | Récupérer les dernières règles depuis une source spécifique (ou toutes) |
-| `waf sources sync` | Synchroniser toutes les sources distantes |
+| `prx-waf sources list` | Lister les sources de règles configurées |
+| `prx-waf sources add <NAME> <URL>` | Ajouter une source de règles distante |
+| `prx-waf sources remove <NAME>` | Supprimer une source de règles |
+| `prx-waf sources update [NAME]` | Récupérer les dernières règles depuis une source spécifique (ou toutes) |
+| `prx-waf sources sync` | Synchroniser toutes les sources distantes |
 
 ### Exemples
 
 ```bash
 # Lister toutes les sources
-waf sources list
+prx-waf sources list
 
 # Ajouter une source personnalisée
-waf sources add my-rules https://example.com/rules/latest.yaml
+prx-waf sources add my-rules https://example.com/rules/latest.yaml
 
 # Synchroniser toutes les sources
-waf sources sync
+prx-waf sources sync
 
 # Mettre à jour une source spécifique
-waf sources update owasp-crs
+prx-waf sources update owasp-crs
 ```
 
 ## Intégration CrowdSec
@@ -124,25 +124,25 @@ Commandes pour gérer l'intégration de l'intelligence sur les menaces CrowdSec.
 
 | Commande | Description |
 |----------|-------------|
-| `waf crowdsec status` | Afficher l'état de l'intégration CrowdSec |
-| `waf crowdsec decisions` | Lister les décisions actives depuis le LAPI |
-| `waf crowdsec test` | Tester la connectivité LAPI |
-| `waf crowdsec setup` | Assistant de configuration CrowdSec interactif |
+| `prx-waf crowdsec status` | Afficher l'état de l'intégration CrowdSec |
+| `prx-waf crowdsec decisions` | Lister les décisions actives depuis le LAPI |
+| `prx-waf crowdsec test` | Tester la connectivité LAPI |
+| `prx-waf crowdsec setup` | Assistant de configuration CrowdSec interactif |
 
 ### Exemples
 
 ```bash
 # Vérifier l'état de l'intégration
-waf crowdsec status
+prx-waf crowdsec status
 
 # Lister les décisions de blocage/captcha actives
-waf crowdsec decisions
+prx-waf crowdsec decisions
 
 # Tester la connectivité avec le LAPI CrowdSec
-waf crowdsec test
+prx-waf crowdsec test
 
 # Lancer l'assistant de configuration
-waf crowdsec setup
+prx-waf crowdsec setup
 ```
 
 ## Détection de bots
@@ -151,28 +151,28 @@ Commandes pour gérer les règles de détection de bots.
 
 | Commande | Description |
 |----------|-------------|
-| `waf bot list` | Lister les signatures de bots connues |
-| `waf bot add <PATTERN> [--action ACTION]` | Ajouter un pattern de détection de bot |
-| `waf bot remove <PATTERN>` | Supprimer un pattern de détection de bot |
-| `waf bot test <USER-AGENT>` | Tester un user-agent contre les règles de bots |
+| `prx-waf bot list` | Lister les signatures de bots connues |
+| `prx-waf bot add <PATTERN> [--action ACTION]` | Ajouter un pattern de détection de bot |
+| `prx-waf bot remove <PATTERN>` | Supprimer un pattern de détection de bot |
+| `prx-waf bot test <USER-AGENT>` | Tester un user-agent contre les règles de bots |
 
 ### Exemples
 
 ```bash
 # Lister toutes les signatures de bots
-waf bot list
+prx-waf bot list
 
 # Ajouter un nouveau pattern de bot
-waf bot add "(?i)my-bad-bot" --action block
+prx-waf bot add "(?i)my-bad-bot" --action block
 
 # Ajouter un pattern de bot en mode journalisation uniquement
-waf bot add "(?i)suspicious-crawler" --action log
+prx-waf bot add "(?i)suspicious-crawler" --action log
 
 # Tester une chaîne user-agent
-waf bot test "Mozilla/5.0 (compatible; Googlebot/2.1)"
+prx-waf bot test "Mozilla/5.0 (compatible; Googlebot/2.1)"
 
 # Supprimer un pattern de bot
-waf bot remove "(?i)my-bad-bot"
+prx-waf bot remove "(?i)my-bad-bot"
 ```
 
 ## Cas d'utilisation courants
@@ -181,42 +181,42 @@ waf bot remove "(?i)my-bad-bot"
 
 ```bash
 # 1. Exécuter les migrations
-waf -c configs/default.toml migrate
+prx-waf -c configs/default.toml migrate
 
 # 2. Créer l'utilisateur admin
-waf -c configs/default.toml seed-admin
+prx-waf -c configs/default.toml seed-admin
 
 # 3. Démarrer le serveur
-waf -c configs/default.toml run
+prx-waf -c configs/default.toml run
 ```
 
 ### Flux de maintenance des règles
 
 ```bash
 # 1. Vérifier les mises à jour de règles en amont
-waf rules update
+prx-waf rules update
 
 # 2. Valider après mise à jour
-waf rules validate rules/
+prx-waf rules validate rules/
 
 # 3. Examiner les changements
-waf rules stats
+prx-waf rules stats
 
 # 4. Recharger à chaud
-waf rules reload
+prx-waf rules reload
 ```
 
 ### Configuration de l'intégration CrowdSec
 
 ```bash
 # 1. Lancer l'assistant de configuration
-waf crowdsec setup
+prx-waf crowdsec setup
 
 # 2. Tester la connectivité
-waf crowdsec test
+prx-waf crowdsec test
 
 # 3. Vérifier que les décisions arrivent
-waf crowdsec decisions
+prx-waf crowdsec decisions
 ```
 
 ## Étapes suivantes

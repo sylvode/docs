@@ -29,7 +29,7 @@ graph LR
 
 ## 供应商架构
 
-`memory-embed` crate 定义了所有嵌入后端都实现的供应商 trait。这种设计允许在不更改应用代码的情况下切换供应商。
+`prx-memory-embed` crate 定义了所有嵌入后端都实现的供应商 trait。这种设计允许在不更改应用代码的情况下切换供应商。
 
 支持的供应商：
 
@@ -83,7 +83,7 @@ PRX_EMBED_BASE_URL=https://api.jina.ai  # 可选，用于自定义端点
 
 ## 支持的嵌入模型 {#embedding-models}
 
-Memory 支持三个嵌入供应商系列。每个供应商通过 `memory-embed` crate 的统一适配器接口连接。
+Memory 支持三个嵌入供应商系列。每个供应商通过 `prx-memory-embed` crate 的统一适配器接口连接。
 
 ### OpenAI 兼容
 
@@ -364,7 +364,7 @@ PRX_RERANK_PROVIDER=none
 
 ## 重排序模型 {#reranking-models}
 
-Memory 通过 `memory-rerank` crate 支持多个重排序供应商。每个供应商都实现相同的适配器 trait，允许无缝切换。
+Memory 通过 `prx-memory-rerank` crate 支持多个重排序供应商。每个供应商都实现相同的适配器 trait，允许无缝切换。
 
 ### Jina AI
 

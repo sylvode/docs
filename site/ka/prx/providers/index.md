@@ -25,7 +25,7 @@ PRX-ს გააჩნია 9 ჩაშენებული პროვა�
 
 ## სწრაფი კონფიგურაცია
 
-პროვაიდერები კონფიგურირდება `~/.config/prx/config.toml` (ან `~/.prx/config.toml`) ფაილში. მინიმუმ მიუთითეთ ნაგულისხმევი პროვაიდერი და API გასაღები:
+პროვაიდერები კონფიგურირდება `~/.openprx/config.toml` (ან `~/.openprx/config.toml`) ფაილში. მინიმუმ მიუთითეთ ნაგულისხმევი პროვაიდერი და API გასაღები:
 
 ```toml
 # ნაგულისხმევი პროვაიდერისა და მოდელის არჩევა
@@ -491,7 +491,7 @@ PRX ვერ იპოვა ავტენტიფიკაცია. ვა
 1. დააყენეთ `GEMINI_API_KEY` გარემოს ცვლადი
 2. გაუშვით `gemini` CLI ავტენტიფიკაციისთვის (ტოკენები ავტომატურად იქნება ხელახლა გამოყენებული)
 3. მიიღეთ API გასაღები [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)-დან
-4. გაუშვით `prx onboard` ინტერაქტიული კონფიგურაციისთვის
+4. გაუშვით `prx init` ინტერაქტიული კონფიგურაციისთვის
 
 #### "400 Bad Request: API key not valid" Gemini CLI-ით
 
@@ -950,7 +950,7 @@ OpenRouter არის PRX-ის ნაგულისხმევი პრ�
 
 #### "OpenRouter API key not set"
 
-დააყენეთ `OPENROUTER_API_KEY` გარემოს ცვლადი ან დაამატეთ `api_key` თქვენს `config.toml`-ში `[providers.openrouter]` სექციაში. ასევე შეგიძლიათ `prx onboard`-ის გაშვება ინტერაქტიული კონფიგურაციისთვის.
+დააყენეთ `OPENROUTER_API_KEY` გარემოს ცვლადი ან დაამატეთ `api_key` თქვენს `config.toml`-ში `[providers.openrouter]` სექციაში. ასევე შეგიძლიათ `prx init`-ის გაშვება ინტერაქტიული კონფიგურაციისთვის.
 
 #### 402 Payment Required
 

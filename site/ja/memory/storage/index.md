@@ -4,7 +4,7 @@ description: "Memoryのストレージバックエンドの概要（JSONファ�
 ---
 # ストレージバックエンド
 
-Memoryはメモリとそのベクトル埋め込みを永続化するために複数のストレージバックエンドをサポートします。`memory-storage`クレートはすべてのバックエンドが実装する統一インターフェースを提供します。
+Memoryはメモリとそのベクトル埋め込みを永続化するために複数のストレージバックエンドをサポートします。`prx-memory-storage`クレートはすべてのバックエンドが実装する統一インターフェースを提供します。
 
 ## 利用可能なバックエンド
 
@@ -53,7 +53,7 @@ PRX_MEMORY_DB=./data/memory.db
 LanceDBはカラムナストレージを持つネイティブな近似最近傍（ANN）ベクトル検索を提供します。`lancedb-backend`フィーチャーフラグで有効にします：
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ```bash

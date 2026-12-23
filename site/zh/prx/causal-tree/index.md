@@ -34,7 +34,7 @@ CTE 对复杂的多步骤 Agent 任务最有价值，在这些场景中选错策
 
 ## 快速开始
 
-在 PRX 配置文件（`~/.prx/config.toml`）中添加：
+在 PRX 配置文件（`~/.openprx/config.toml`）中添加：
 
 ```toml
 [causal_tree]

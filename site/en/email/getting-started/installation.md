@@ -70,7 +70,7 @@ The WASM plugin allows Email to run inside the PRX runtime as a sandboxed WebAss
 ### Build the WASM Plugin
 
 ```bash
-cd prx_email
+cd email
 
 # Add the WASM target
 rustup target add wasm32-wasip1

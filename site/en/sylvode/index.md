@@ -8,7 +8,7 @@ description: Sylvode is an open-source project management platform with built-in
 
 **Sylvode** is an open-source, self-hosted project management platform for teams that want transparent governance, AI-assisted workflows, and full control over their project data. It combines issue tracking, sprints, a kanban board, and a governance center -- proposals, voting, trust scores, veto and escalation -- with a universal business-form engine, WASM plugins, and Flow, a collaborative space of pages, navigators and Collections.
 
-The backend is written in **Rust** (Axum + SeaORM), the frontend in **SvelteKit**, and data lives in **PostgreSQL**. Sylvode exposes a REST API under `/api/v1` and a built-in MCP server with 140 tools over three transports (HTTP, stdio, SSE), so AI assistants such as Claude, Codex or Cursor can work in it directly.
+The backend is written in **Rust** (Axum + SeaORM), the frontend in **SvelteKit**, and data lives in **PostgreSQL**. Sylvode exposes a REST API under `/api/v1` and a built-in MCP server with 189 tools over three transports (HTTP, stdio, SSE), so AI assistants such as Claude, Codex or Cursor can work in it directly.
 
 ## Why Sylvode?
 
@@ -23,9 +23,9 @@ The backend is written in **Rust** (Axum + SeaORM), the frontend in **SvelteKit*
 |----------|----------|
 | **Project management** | Workspaces, projects, issues (work items), kanban board, sprints, labels, comments, file uploads, activity feed, notifications, search |
 | **Governance** | Proposals, voting rules, decision records, veto and escalation, trust scores and appeals, proposal templates, impact reviews, audit logs |
-| **Business data** | Universal forms with records, views, permissions, import/export and attachments; project types and scenario templates; WASM plugins |
+| **Business data** | Universal Forms v2 (`sv.field_contract.v2`, 44 field types including 12 industry types and encrypted `secret` fields), records, views, permissions, `typed_json` export; 9 built-in `v2.0.0` `sv.industry.v1` packages; WASM plugins & public plugin index (`sylvode/plugins`) |
 | **Flow** | Collaborative pages, navigators and Collections with records, enabled per workspace |
-| **AI integration** | Workspace bot tokens (`opr_` prefix), AI participants, AI tasks, MCP server (140 tools, 3 transports), HMAC-signed webhooks |
+| **AI integration** | Workspace bot tokens (`opr_` prefix), AI participants, AI tasks, `sylvode-runner`, MCP server (189 tools, 3 transports), HMAC-signed webhooks |
 | **Authentication** | JWT access and refresh tokens, bot tokens, system roles (`admin`, `user`), workspace roles (`owner`, `admin`, `member`) |
 | **Deployment** | Docker Compose or Podman, PostgreSQL 16, any reverse proxy in front of the frontend |
 
@@ -118,8 +118,8 @@ See the [Installation Guide](/en/sylvode/getting-started/installation) for all d
 | Repository | Description |
 |------------|-------------|
 | [sylvode](https://github.com/sylvode/sylvode) | Sylvode core platform (this project) |
-| [openpr-webhook](https://github.com/sylvode/sylvode) | Sylvode Webhook, a receiver that dispatches Sylvode webhook deliveries to agents |
-| [prx](https://github.com/sylvode/prx) | AI assistant framework |
+| [plugins](https://github.com/sylvode/plugins) | Official Sylvode public plugin index |
+| [prx](https://github.com/sylvode/prx) | AI agent runtime |
 | [memory](https://github.com/sylvode/memory) | Local-first MCP memory for coding agents |
 
 ## Project Info
@@ -127,5 +127,5 @@ See the [Installation Guide](/en/sylvode/getting-started/installation) for all d
 - **License:** MIT OR Apache-2.0
 - **Language:** Rust (edition 2024)
 - **Repository:** [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
-- **Rust toolchain:** pinned to 1.97.1 by `rust-toolchain.toml`
+- **Rust toolchain:** pinned to 1.100.1 by `rust-toolchain.toml`
 - **Frontend:** SvelteKit, built with Bun

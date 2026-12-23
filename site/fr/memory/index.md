@@ -4,7 +4,7 @@ description: "Memory est un moteur de mémoire sémantique local pour les agents
 ---
 # Memory
 
-**Memory** est un moteur de mémoire sémantique local conçu pour les agents de codage. Il combine la récupération basée sur l'embedding, le reranking, les contrôles de gouvernance et une évolution mesurable en un seul composant compatible MCP. Memory est livré comme un démon autonome (`memoryd`) qui communique via stdio ou HTTP, le rendant compatible avec Codex, Claude Code, OpenClaw, Sylvode et tout autre client MCP.
+**Memory** est un moteur de mémoire sémantique local conçu pour les agents de codage. Il combine la récupération basée sur l'embedding, le reranking, les contrôles de gouvernance et une évolution mesurable en un seul composant compatible MCP. Memory est livré comme un démon autonome (`prx-memoryd`) qui communique via stdio ou HTTP, le rendant compatible avec Codex, Claude Code, OpenClaw, Sylvode et tout autre client MCP.
 
 Memory se concentre sur les **connaissances d'ingénierie réutilisables**, pas sur les journaux bruts. Le système stocke des mémoires structurées avec des étiquettes, des portées et des scores d'importance, puis les récupère en combinant la recherche lexicale, la similarité vectorielle et le reranking optionnel -- le tout gouverné par des contraintes de qualité et de sécurité.
 
@@ -84,17 +84,17 @@ graph TB
 Compilez et exécutez le démon de mémoire :
 
 ```bash
-cargo build -p memory-mcp --bin memoryd
+cargo build -p prx-memory-mcp --bin prx-memoryd
 
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 Ou installez via Cargo :
 
 ```bash
-cargo install memory-mcp
+cargo install --git https://github.com/sylvode/memory.git prx-memory-mcp --bin prx-memoryd
 ```
 
 Consultez le [Guide d'installation](/fr/memory/getting-started/installation) pour toutes les méthodes et options de configuration.
@@ -103,13 +103,13 @@ Consultez le [Guide d'installation](/fr/memory/getting-started/installation) pou
 
 | Crate | Description |
 |-------|-------------|
-| `memory-core` | Primitives de domaine pour le scoring et l'évolution |
-| `memory-embed` | Abstraction et adaptateurs du fournisseur d'embedding |
-| `memory-rerank` | Abstraction et adaptateurs du fournisseur de reranking |
-| `memory-ai` | Abstraction de fournisseur unifiée pour l'embedding et le reranking |
-| `memory-skill` | Payloads de compétences de gouvernance intégrés |
-| `memory-storage` | Moteur de stockage persistant local (JSON, SQLite, LanceDB) |
-| `memory-mcp` | Surface du serveur MCP avec transports stdio et HTTP |
+| `prx-memory-core` | Primitives de domaine pour le scoring et l'évolution |
+| `prx-memory-embed` | Abstraction et adaptateurs du fournisseur d'embedding |
+| `prx-memory-rerank` | Abstraction et adaptateurs du fournisseur de reranking |
+| `prx-memory-ai` | Abstraction de fournisseur unifiée pour l'embedding et le reranking |
+| `prx-memory-skill` | Payloads de compétences de gouvernance intégrés |
+| `prx-memory-storage` | Moteur de stockage persistant local (JSON, SQLite, LanceDB) |
+| `prx-memory-mcp` | Surface du serveur MCP avec transports stdio et HTTP |
 
 ## Sections de la documentation
 

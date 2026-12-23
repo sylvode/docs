@@ -11,7 +11,7 @@ description: Запуск PRX за 5 минут. Установка, настр�
 Установите последний релиз:
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 Проверьте установку:
@@ -29,7 +29,7 @@ prx --version
 Мастер настройки в интерактивном режиме конфигурирует ваш LLM-провайдер, API-ключ и начальные параметры:
 
 ```bash
-prx onboard
+prx init
 ```
 
 Мастер проведёт вас через следующие этапы:
@@ -39,13 +39,13 @@ prx onboard
 3. **Выбор модели по умолчанию** — мастер запрашивает список доступных моделей у вашего провайдера
 4. **Выбор бэкенда памяти** — Markdown (по умолчанию), SQLite или PostgreSQL
 
-После завершения работы мастера конфигурация сохраняется в `~/.config/prx/prx.toml`.
+После завершения работы мастера конфигурация сохраняется в `~/.openprx/config.toml`.
 
 ::: info Быстрая настройка
 Если вы уже знаете своего провайдера и модель, можно пропустить интерактивный мастер:
 
 ```bash
-prx onboard --provider anthropic --api-key sk-ant-... --model claude-sonnet-4-20250514
+prx init --provider anthropic --api-key sk-ant-... --model claude-sonnet-4-20250514
 ```
 
 Все доступные параметры описаны в разделе [Мастер настройки](#onboarding).
@@ -100,12 +100,12 @@ prx chat --provider ollama --model llama3.2
 
 ## Шаг 5: Подключение канала
 
-PRX поддерживает 19 каналов обмена сообщениями. Чтобы подключить канал, добавьте его конфигурацию в файл `~/.config/prx/prx.toml`.
+PRX поддерживает 19 каналов обмена сообщениями. Чтобы подключить канал, добавьте его конфигурацию в файл `~/.openprx/config.toml`.
 
 Например, для подключения Telegram-бота:
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "123456:ABC-DEF..."
 allowed_users = ["your_telegram_username"]
 ```
@@ -149,7 +149,7 @@ PRX Status
 
 Version:     0.3.0
 Workspace:   /home/user/.local/share/prx
-Config:      /home/user/.config/prx/prx.toml
+Config:      /home/user/.openprx/config.toml
 Provider:    anthropic (claude-sonnet-4-20250514)
 Memory:      markdown (/home/user/.local/share/prx/memory)
 Channels:    telegram (connected), cli (active)
@@ -175,18 +175,18 @@ Uptime:      2h 15m
 
 ## Мастер настройки {#onboarding}
 
-Команда `prx onboard` создаёт начальный файл конфигурации, проводя вас через выбор провайдера, ввод API-ключа, выбор модели и настройку бэкенда памяти. Это рекомендуемый способ первоначальной настройки PRX.
+Команда `prx init` создаёт начальный файл конфигурации, проводя вас через выбор провайдера, ввод API-ключа, выбор модели и настройку бэкенда памяти. Это рекомендуемый способ первоначальной настройки PRX.
 
 ### Что делает Onboard
 
-При запуске `prx onboard` мастер выполняет следующие шаги:
+При запуске `prx init` мастер выполняет следующие шаги:
 
 1. **Выбор LLM-провайдера** — предлагает выбрать из 9 поддерживаемых провайдеров (Anthropic, OpenAI, Google Gemini, Ollama, OpenRouter и т.д.)
 2. **Сохранение API-ключа** — безопасно записывает учётные данные провайдера в файл конфигурации
 3. **Получение доступных моделей** — запрашивает API провайдера для получения списка моделей, к которым у вас есть доступ
 4. **Установка модели по умолчанию** — позволяет выбрать модель, используемую по умолчанию
 5. **Настройка бэкенда памяти** — выбор между Markdown (файловый), SQLite или PostgreSQL
-6. **Запись файла конфигурации** — создаёт `~/.config/prx/prx.toml` с вашими настройками
+6. **Запись файла конфигурации** — создаёт `~/.openprx/config.toml` с вашими настройками
 
 После настройки PRX готов к запуску с помощью `prx daemon` или `prx chat`.
 
@@ -195,7 +195,7 @@ Uptime:      2h 15m
 По умолчанию используется быстрая настройка, которая задаёт только основные вопросы. Для полного интерактивного мастера, проходящего через каждый раздел конфигурации, используйте флаг `--interactive`:
 
 ```bash
-prx onboard --interactive
+prx init --interactive
 ```
 
 Интерактивный мастер включает дополнительную конфигурацию:
@@ -208,10 +208,10 @@ prx onboard --interactive
 
 ### Быстрая настройка (по умолчанию)
 
-По умолчанию `prx onboard` запускает упрощённую быструю настройку:
+По умолчанию `prx init` запускает упрощённую быструю настройку:
 
 ```bash
-prx onboard
+prx init
 ```
 
 Запрашивается только провайдер, API-ключ и модель — ничего более. Все остальные параметры используют разумные значения по умолчанию.
@@ -221,7 +221,7 @@ prx onboard
 Пропустите интерактивные запросы полностью, передав флаги:
 
 ```bash
-prx onboard \
+prx init \
   --provider anthropic \
   --api-key sk-ant-api03-xxxxxxxxxxxx \
   --model claude-sonnet-4-20250514
@@ -243,25 +243,25 @@ prx onboard \
 **Anthropic Claude со значениями по умолчанию:**
 
 ```bash
-prx onboard --provider anthropic --api-key "$ANTHROPIC_API_KEY"
+prx init --provider anthropic --api-key "$ANTHROPIC_API_KEY"
 ```
 
 **Локальный Ollama (API-ключ не требуется):**
 
 ```bash
-prx onboard --provider ollama --model llama3.2
+prx init --provider ollama --model llama3.2
 ```
 
 **OpenRouter с конкретной моделью:**
 
 ```bash
-prx onboard --provider openrouter --api-key "$OPENROUTER_API_KEY" --model anthropic/claude-sonnet-4-20250514
+prx init --provider openrouter --api-key "$OPENROUTER_API_KEY" --model anthropic/claude-sonnet-4-20250514
 ```
 
 **OpenAI с памятью SQLite:**
 
 ```bash
-prx onboard --provider openai --api-key "$OPENAI_API_KEY" --model gpt-4o --memory sqlite
+prx init --provider openai --api-key "$OPENAI_API_KEY" --model gpt-4o --memory sqlite
 ```
 
 ### Файл конфигурации
@@ -269,18 +269,18 @@ prx onboard --provider openai --api-key "$OPENAI_API_KEY" --model gpt-4o --memor
 Мастер настройки записывает конфигурацию в:
 
 ```
-~/.config/prx/prx.toml
+~/.openprx/config.toml
 ```
 
 В Linux это соответствует спецификации XDG Base Directory. В macOS используется `~/Library/Application Support/prx/prx.toml`, если переменная `XDG_CONFIG_HOME` не задана.
 
 #### Пример сгенерированной конфигурации
 
-После выполнения `prx onboard --provider anthropic --model claude-sonnet-4-20250514` сгенерированная конфигурация выглядит так:
+После выполнения `prx init --provider anthropic --model claude-sonnet-4-20250514` сгенерированная конфигурация выглядит так:
 
 ```toml
 # PRX Configuration
-# Generated by: prx onboard
+# Generated by: prx init
 
 # ── Provider ──────────────────────────────────────────────
 default_provider = "anthropic"
@@ -302,7 +302,7 @@ host = "127.0.0.1"
 port = 3120
 
 # ── Channels ──────────────────────────────────────────────
-[channels]
+[channels_config]
 cli = true
 
 # ── Security ──────────────────────────────────────────────
@@ -323,9 +323,9 @@ autonomy = "supervised"
 | `api_key` | Учётные данные API провайдера |
 | `[memory]` | Бэкенд памяти и настройки хранилища |
 | `[gateway]` | Конфигурация шлюза HTTP/WebSocket |
-| `[channels]` | Конфигурации каналов обмена сообщениями |
-| `[channels.telegram]` | Настройки Telegram-бота |
-| `[channels.discord]` | Настройки Discord-бота |
+| `[channels_config]` | Конфигурации каналов обмена сообщениями |
+| `[channels_config.telegram]` | Настройки Telegram-бота |
+| `[channels_config.discord]` | Настройки Discord-бота |
 | `[security]` | Уровень автономности, песочница, политики |
 | `[router]` | Стратегия маршрутизации LLM |
 | `[self_system]` | Настройки конвейера самоэволюции |
@@ -357,7 +357,7 @@ prx doctor
 ```
 PRX Doctor
 
-  Config file .............. OK  (~/.config/prx/prx.toml)
+  Config file .............. OK  (~/.openprx/config.toml)
   Provider (anthropic) ..... OK  (authenticated)
   Model .................... OK  (claude-sonnet-4-20250514)
   Memory (markdown) ........ OK  (writable)
@@ -385,14 +385,14 @@ prx doctor models --provider anthropic
 Если вы уже завершили настройку и хотите добавить или исправить конфигурации каналов, используйте флаг `--channels-only`:
 
 ```bash
-prx onboard --channels-only
+prx init --channels-only
 ```
 
 Это пропускает настройку провайдера и модели и переходит непосредственно к конфигурации каналов.
 
 ### Повторный запуск Onboard
 
-Вы можете запустить `prx onboard` повторно в любое время. Мастер обнаруживает существующую конфигурацию и предлагает обновить её, а не перезаписывать с нуля. Существующие конфигурации каналов, данные памяти и пользовательские настройки сохраняются.
+Вы можете запустить `prx init` повторно в любое время. Мастер обнаруживает существующую конфигурацию и предлагает обновить её, а не перезаписывать с нуля. Существующие конфигурации каналов, данные памяти и пользовательские настройки сохраняются.
 
 ### Следующие шаги
 

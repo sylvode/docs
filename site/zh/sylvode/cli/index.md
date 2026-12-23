@@ -7,9 +7,9 @@ description: sylvode 命令行工具：Flow 命令与工作区命令、全局参
 `sylvode` 是 Sylvode 的命令行工具，包含两类命令：
 
 - **Flow 命令** -- `features`、`objects`、`collections`、`records`、`collab`、`deliveries` -- 用于 Flow 对象、Collection、记录和协作诊断。
-- **工作区命令** -- `projects`、`work-items`、`comments`、`labels`、`sprints`、`search`、`files`、`operation-logs`、`tools` -- 用于项目、Issue 及工作区中的其他内容。
+- **工作区命令** -- `projects`、`work-items`、`comments`、`labels`、`sprints`、`search`、`files`、`operation-logs`、`forms`、`industry`、`tools`（共 11 个命令组） -- 用于项目、Issue、通用表单 v2、行业动作及工作区中的其他内容。
 
-每条命令都连接到一个正在运行的 Sylvode API；CLI 不保存任何本地状态。`sylvode` 没有 `serve` 命令：MCP 服务器通过 `mcp-server serve` 启动（参见 [MCP 服务器](/zh/sylvode/mcp-server/)）。
+每条命令都连接到一个正在运行的 Sylvode API；CLI 不保存任何本地状态。`sylvode` 没有 `serve`、`doctor` 或 `service` 命令：这些命令位于 `mcp-server` 二进制上（参见 [`mcp-server` 运维命令](#mcp-server-operations) 与 [MCP 服务器](/zh/sylvode/mcp-server/)）。
 
 ## 安装
 
@@ -104,6 +104,16 @@ Flow 命令退出码：
 | `search <QUERY>` | 工作区全局搜索 |
 | `files upload --file <FILE>` | 从磁盘上传文件 |
 | `operation-logs list [--bot-id <ID>] [--tool-name <NAME>] [--outcome <OUTCOME>] [--cursor <CURSOR>] [--limit <N>]` | 列出仅含元数据的 Bot 操作记录，最新的在前（`--limit` 默认为 50） |
+| `forms types [--contract 1\|2] [--json]` | 获取通用表单字段类型目录（契约 1 为 32 种旧类型，契约 2 为 44 种类型） |
+| `forms options --form-id <ID> [--field-id <FID>] [-q <QUERY>] [--parent-id <PID>] [--cursor <N>] [--limit <N>] [--contract 1\|2] [--input <PATH\|->] [--json]` | 分页查询表单字段的可选项 |
+| `forms records validate --form-id <ID> [--contract 1\|2] [--input <PATH\|->] [--require-valid] [--json]` | 预校验表单记录值而不写入数据库 |
+| `forms records query --form-id <ID> [--contract 2] [--input <PATH\|->] [--json]` | 运行契约 v2 类型化筛选、排序、`group_by` 和指标查询 |
+| `industry describe --project-id <ID> [--form-id <FID>] [--json]` | 查看项目已启用的行业配置与闭集动作 |
+| `industry preview --project-id <ID> [--input <PATH\|->] [--json]` | 预览闭集行业动作并获取绑定的 `preview_digest` |
+| `industry request --project-id <ID> [--input <PATH\|->] [--json]` | 提交闭集行业动作的执行或审批请求 |
+| `industry install-preview [--workspace-id <ID>] [--input <PATH\|->] [--json]` | 预览将签名包安装到工作区或项目范围 |
+| `industry install-request [--workspace-id <ID>] [--input <PATH\|->] [--json]` | 提交签名包安装请求以待管理员审批 |
+| `industry upgrade-request [--installation-id <ID>] [--input <PATH\|->] [--json]` | 为已安装包请求新一代升级 |
 | `tools call --name <NAME> [--args-json <JSON>]` | 按名称调用任意 MCP 工具，参数为 JSON 对象（默认 `{}`） |
 
 `tools call` 可以调用所有 MCP 工具，因此能覆盖没有专用子命令的任何操作。它与其他工具调用一样，经过相同的 schema 校验、策略检查和审计。
@@ -116,6 +126,9 @@ sylvode work-items get API-42
 sylvode comments create --work-item <work-item-uuid> --content "Fixed in commit abc123"
 sylvode files upload --file ./report.pdf
 sylvode operation-logs list --outcome error --limit 50
+sylvode forms types --contract 2 --json
+sylvode forms options --form-id <form-uuid> --field-id <field-id>
+sylvode industry describe --project-id <project-uuid>
 sylvode tools call --name forms.list --args-json '{"project_id":"<project-uuid>"}'
 ```
 
@@ -160,15 +173,26 @@ sylvode tools call --name forms.list --args-json '{"project_id":"<project-uuid>"
 
 每条命令的 `--help` 输出是其参数的权威列表。
 
+## `mcp-server` 运维命令 {#mcp-server-operations}
+
+除 `mcp-server serve` 外，`mcp-server` 二进制还提供两条宿主机运维命令：
+
+| 命令 | 用法 |
+|---------|----------|
+| `mcp-server doctor [--json] [--cli <CLI>...] [--as-service]` | 检查配置文件、`tmux`、已注册的代理 CLI、Runner 可用性与 API 连通性 |
+| `mcp-server service install [--transport http\|sse] [--working-dir <DIR>] [--name <INST>] [--scope user\|system] [--user <USER>] [--no-start] [--dry-run]` | 渲染、启用并启动原生系统服务（Linux `systemd` / macOS `launchd`） |
+| `mcp-server service uninstall\|start\|stop\|restart\|status [--name <INST>] [--scope user\|system]` | 管理已安装的系统服务 |
+| `mcp-server service logs [--name <INST>] [--scope user\|system] [-f] [-n <LINES>]` | 查看或跟踪服务日志 |
+
 ## 遗留的 `mcp-server` CLI
 
-`mcp-server` 可执行文件仍然接受这九条工作区命令 -- 与 `sylvode` 使用相同的命令定义和处理逻辑，标准输出和退出码逐字节一致 -- 并且每个进程在 stderr 上输出一行弃用提示：
+`mcp-server` 可执行文件仍然接受这十一条工作区命令 -- 与 `sylvode` 使用相同的命令定义和处理逻辑，标准输出和退出码逐字节一致 -- 并且每个进程在 stderr 上输出一行弃用提示：
 
 ```
 warning: `mcp-server projects list` is deprecated; use `sylvode projects list` instead (the mcp-server CLI subcommands are not removed before Sylvode v2.0)
 ```
 
-`mcp-server serve` 不会发出警告。Flow 命令只存在于 `sylvode` 下。遗留的 CLI 名称在 Sylvode v2.0 之前不会移除；参见[从 OpenPR 迁移](/zh/sylvode/getting-started/installation#migrating-from-openpr)。
+`mcp-server serve`、`mcp-server doctor` 和 `mcp-server service` 不会发出警告。Flow 命令只存在于 `sylvode` 下。遗留的 CLI 名称在 Sylvode v2.0 之前不会移除；参见[从 OpenPR 迁移](/zh/sylvode/getting-started/installation#migrating-from-openpr)。
 
 ## 脚本示例
 

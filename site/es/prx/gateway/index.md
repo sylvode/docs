@@ -62,7 +62,7 @@ El gateway de PRX expone una API HTTP RESTful para gestionar sesiones del agente
 
 ### URL base
 
-Por defecto, la API esta disponible en `http://127.0.0.1:3120/api/v1`.
+Por defecto, la API esta disponible en `http://127.0.0.1:3120/api`.
 
 ### Endpoints
 
@@ -95,7 +95,7 @@ Por defecto, la API esta disponible en `http://127.0.0.1:3120/api/v1`.
 Las solicitudes a la API requieren un token bearer:
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/sessions
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/sessions
 ```
 
 ### Paginas relacionadas

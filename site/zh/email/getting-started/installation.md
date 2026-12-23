@@ -70,7 +70,7 @@ WASM 插件允许 Email 作为沙箱化 WebAssembly 模块在 PRX 运行时中�
 ### 构建 WASM 插件
 
 ```bash
-cd prx_email
+cd email
 
 # 添加 WASM 目标
 rustup target add wasm32-wasip1

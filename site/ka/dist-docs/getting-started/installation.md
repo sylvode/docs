@@ -27,7 +27,7 @@ Dist ინსტალაციის ორ მეთოდს მხარს
 docker run -d \
   --name dist \
   -p 8000:8000 \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 ეწვიეთ `http://localhost:8000/admin` და შედით ნაგულისხმევი token-ით `dev-admin-token`.
@@ -47,7 +47,7 @@ docker run -d \
   -p 8000:8000 \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 ### Custom კონფიგურაციით
@@ -62,7 +62,7 @@ docker run -d \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
   -v ./config.json:/app/config.json:ro \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 ყველა ხელმისაწვდომი პარამეტრისთვის იხილეთ [კონფიგურაციის ცნობარი](/ka/dist/deployment/#configuration).
@@ -80,7 +80,7 @@ docker run -d \
   -e DIST_PRIMARY_DOMAIN=https://dist.example.com \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 | ცვლადი | აღწერა | ნაგულისხმევი |
@@ -99,7 +99,7 @@ docker run -d \
 version: "3.8"
 services:
   dist:
-    image: dist/dist:latest
+    image: ghcr.io/sylvode/dist:latest
     container_name: dist
     restart: unless-stopped
     ports:
@@ -193,7 +193,7 @@ curl http://localhost:8000/healthz
 ### ნაბიჯი 1: Dist-ს გაშვება
 
 ```bash
-docker run -d --name dist -p 8000:8000 dist/dist:latest
+docker run -d --name dist -p 8000:8000 ghcr.io/sylvode/dist:latest
 ```
 
 ბრაუზერში გახსენით `http://localhost:8000/admin`. შედით ნაგულისხმევი admin token-ით: `dev-admin-token`.

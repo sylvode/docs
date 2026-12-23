@@ -70,7 +70,7 @@ cargo clippy -- -D warnings
 ### بناء مكوّن WASM
 
 ```bash
-cd prx_email
+cd email
 
 # Add the WASM target
 rustup target add wasm32-wasip1

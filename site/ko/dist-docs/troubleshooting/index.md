@@ -103,7 +103,7 @@ docker logs dist
 docker run -d --name dist -p 8000:8000 \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 ### 마운트된 볼륨에 권한 거부됨

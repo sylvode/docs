@@ -11,7 +11,7 @@ This guide gets you from zero to a running PRX agent in under 5 minutes.
 Install the latest release:
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 Verify the installation:
@@ -24,31 +24,34 @@ prx --version
 See the [Installation Guide](/en/prx/getting-started/installation) for alternative methods (Cargo, source build, Docker).
 :::
 
-## Step 2: Run the Onboarding Wizard
+## Step 2: Initialize Configuration (`prx init`) or Instant Start (`prx go`)
 
-The onboarding wizard configures your LLM provider, API key, and initial settings interactively:
-
-```bash
-prx onboard
-```
-
-The wizard walks you through:
-
-1. **Selecting a provider** -- Anthropic, OpenAI, Ollama, OpenRouter, and more
-2. **Entering your API key** -- stored securely in the config file
-3. **Choosing a default model** -- the wizard fetches available models from your provider
-4. **Setting a memory backend** -- Markdown (default), SQLite, or PostgreSQL
-
-After the wizard completes, your configuration is saved to `~/.config/prx/prx.toml`.
-
-::: info Quick Setup
-If you already know your provider and model, skip the interactive wizard:
+Run the interactive setup wizard to configure your LLM provider, credential, and initial settings:
 
 ```bash
-prx onboard --provider anthropic --api-key sk-ant-... --model claude-sonnet-4-20250514
+prx init --interactive
 ```
 
-See [Onboarding Wizard](#onboarding) for all options.
+Or skip the wizard with quick setup (reads credentials from an environment variable or stdin rather than passing keys in the process list):
+
+```bash
+# Cloud provider via environment variable
+export ANTHROPIC_API_KEY="sk-ant-..."
+prx init --provider anthropic --from-env ANTHROPIC_API_KEY --model claude-sonnet-4-20250514
+
+# Local Tensvode server (zero cloud keys required)
+prx init --provider tensvode --model <served-model-id> --native-tools
+```
+
+Configuration is written to `~/.openprx/config.toml` (`~/.openprx` and `OPENPRX_*` environment variables are preserved for backward compatibility).
+
+::: tip Zero-Config Instant Start (`prx go`)
+Want to chat immediately without writing permanent config files? Use `prx go`:
+
+```bash
+prx go --from-env ANTHROPIC_API_KEY
+prx go --from-env OPENAI_API_KEY --message "Summarize this repo"
+```
 :::
 
 ## Step 3: Start the Daemon
@@ -100,12 +103,12 @@ Press `Ctrl+C` or type `/quit` to exit the chat.
 
 ## Step 5: Connect a Channel
 
-PRX supports 19 messaging channels. To connect one, add its configuration to your `~/.config/prx/prx.toml` file.
+PRX supports 19 messaging channels. To connect one, add its configuration to your `~/.openprx/config.toml` file.
 
 For example, to connect a Telegram bot:
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "123456:ABC-DEF..."
 allowed_users = ["your_telegram_username"]
 ```
@@ -149,7 +152,7 @@ PRX Status
 
 Version:     0.3.0
 Workspace:   /home/user/.local/share/prx
-Config:      /home/user/.config/prx/prx.toml
+Config:      /home/user/.openprx/config.toml
 Provider:    anthropic (claude-sonnet-4-20250514)
 Memory:      markdown (/home/user/.local/share/prx/memory)
 Channels:    telegram (connected), cli (active)
@@ -173,114 +176,61 @@ Now that PRX is running, explore the rest of the documentation:
 
 ---
 
-## Onboarding Wizard {#onboarding}
+## Initial Setup (`prx init`) {#onboarding}
 
-The `prx onboard` command creates your initial configuration file by walking you through provider selection, API key entry, model choice, and memory backend setup. It is the recommended way to configure PRX for the first time.
-
-### What Onboard Does
-
-When you run `prx onboard`, the wizard performs the following steps:
-
-1. **Selects an LLM provider** -- Prompts you to choose from the 9 supported providers (Anthropic, OpenAI, Google Gemini, Ollama, OpenRouter, etc.)
-2. **Stores your API key** -- Securely writes your provider credential into the config file
-3. **Fetches available models** -- Queries the provider API to list models you have access to
-4. **Sets a default model** -- Lets you pick the model to use by default
-5. **Configures memory backend** -- Chooses between Markdown (file-based), SQLite, or PostgreSQL
-6. **Writes the config file** -- Creates `~/.config/prx/prx.toml` with your settings
-
-After onboarding, PRX is ready to run with `prx daemon` or `prx chat`.
+The `prx init` command (which replaced the removed `prx onboard` command) creates or repairs your initial configuration in `~/.openprx/config.toml`.
 
 ### Interactive Mode
 
-The default onboarding experience is the quick setup, which asks only essential questions. For a full interactive wizard that walks through every configuration section, use the `--interactive` flag:
-
 ```bash
-prx onboard --interactive
+prx init --interactive
 ```
 
-The interactive wizard includes additional configuration for:
+### Quick Setup Flags
 
-- Gateway host and port settings
-- Channel pre-configuration (Telegram, Discord, etc.)
-- Security and autonomy level
-- Workspace directory
-- Observability settings
-
-### Quick Setup (Default)
-
-The default `prx onboard` runs a streamlined quick setup:
+`prx init` runs in quick mode by default and accepts non-interactive flags:
 
 ```bash
-prx onboard
+# Read credential from environment variable (recommended over --api-key)
+prx init --provider anthropic --from-env ANTHROPIC_API_KEY --model claude-sonnet-4-20250514
+
+# Read credential from stdin
+printf '%s\n' "$OPENAI_API_KEY" | prx init --provider openai --from-stdin --model gpt-4o
+
+# Local Tensvode server (default endpoint http://127.0.0.1:18080/v1)
+prx init --provider tensvode --model <served-model-id> --native-tools
+
+# Reconfigure channels only
+prx init --channels-only
 ```
 
-This asks for your provider, API key, and model -- nothing more. All other settings use sensible defaults.
-
-#### Quick Setup with Flags
-
-Skip the interactive prompts entirely by passing flags:
-
-```bash
-prx onboard \
-  --provider anthropic \
-  --api-key sk-ant-api03-xxxxxxxxxxxx \
-  --model claude-sonnet-4-20250514
-```
-
-Available flags:
+Key flags:
 
 | Flag | Description | Example |
 |------|-------------|---------|
-| `--provider` | LLM provider name | `anthropic`, `openai`, `ollama`, `openrouter` |
-| `--api-key` | Provider API key or credential | `sk-ant-...`, `sk-...` |
-| `--model` | Default model identifier | `claude-sonnet-4-20250514`, `gpt-4o` |
-| `--memory` | Memory backend | `markdown`, `sqlite`, `postgres` |
-| `--interactive` | Run the full interactive wizard | (no value) |
-| `--channels-only` | Re-run only the channel repair wizard | (no value) |
-
-#### Examples
-
-**Anthropic Claude with defaults:**
-
-```bash
-prx onboard --provider anthropic --api-key "$ANTHROPIC_API_KEY"
-```
-
-**Local Ollama (no API key needed):**
-
-```bash
-prx onboard --provider ollama --model llama3.2
-```
-
-**OpenRouter with a specific model:**
-
-```bash
-prx onboard --provider openrouter --api-key "$OPENROUTER_API_KEY" --model anthropic/claude-sonnet-4-20250514
-```
-
-**OpenAI with SQLite memory:**
-
-```bash
-prx onboard --provider openai --api-key "$OPENAI_API_KEY" --model gpt-4o --memory sqlite
-```
+| `--interactive` | Run the full interactive setup wizard | (no value) |
+| `--spec <PRESET>` | Configuration preset (`minimal`, etc.) | `--spec minimal` |
+| `--dir <PATH>` / `--activate` | Target config directory and optionally persist in `~/.openprx/active_workspace.toml` | `--dir /etc/prx --activate` |
+| `--provider <NAME>` | LLM provider name | `tensvode`, `anthropic`, `openai`, `ollama`, `openrouter` |
+| `--from-env <VAR>` / `--from-stdin` | Read provider credential safely without exposing it in process arguments | `--from-env ANTHROPIC_API_KEY` |
+| `--model <ID>` | Default model identifier | `claude-sonnet-4-20250514` |
+| `--native-tools` / `--no-native-tools` | Declare native tool calling for a custom or local model | `--native-tools` |
+| `--memory <BACKEND>` | Memory backend (`sqlite`, `lucid`, `markdown`, `none`) | `sqlite` |
+| `--decision-backend <KIND>` | Advisory decision engine backend (`builtin`, `compatible_http`) | `--decision-backend builtin --decision-enable` |
+| `--channels-only` | Reconfigure channels only | (no value) |
+| `--force` | Repair existing configuration while preserving explicit operator settings | (no value) |
 
 ### Config File
 
-The onboarding wizard writes the configuration to:
-
-```
-~/.config/prx/prx.toml
-```
-
-On Linux, this follows the XDG Base Directory specification. On macOS, it uses `~/Library/Application Support/prx/prx.toml` unless `XDG_CONFIG_HOME` is set.
+`prx init` writes the configuration to `~/.openprx/config.toml` (override with global `--config-dir <path>` or `OPENPRX_CONFIG_DIR`).
 
 #### Example Generated Config
 
-After running `prx onboard --provider anthropic --model claude-sonnet-4-20250514`, the generated config looks like this:
+After running `prx init --provider anthropic --model claude-sonnet-4-20250514`, the generated config looks like this:
 
 ```toml
 # PRX Configuration
-# Generated by: prx onboard
+# Generated by: prx init
 
 # ── Provider ──────────────────────────────────────────────
 default_provider = "anthropic"
@@ -302,7 +252,7 @@ host = "127.0.0.1"
 port = 3120
 
 # ── Channels ──────────────────────────────────────────────
-[channels]
+[channels_config]
 cli = true
 
 # ── Security ──────────────────────────────────────────────
@@ -323,9 +273,9 @@ The config file supports the following top-level sections:
 | `api_key` | Provider API credential |
 | `[memory]` | Memory backend and storage settings |
 | `[gateway]` | HTTP/WebSocket gateway configuration |
-| `[channels]` | Messaging channel configurations |
-| `[channels.telegram]` | Telegram bot settings |
-| `[channels.discord]` | Discord bot settings |
+| `[channels_config]` | Messaging channel configurations |
+| `[channels_config.telegram]` | Telegram bot settings |
+| `[channels_config.discord]` | Discord bot settings |
 | `[security]` | Autonomy level, sandbox, policies |
 | `[router]` | LLM routing strategy |
 | `[self_system]` | Self-evolution pipeline settings |
@@ -357,7 +307,7 @@ Example output:
 ```
 PRX Doctor
 
-  Config file .............. OK  (~/.config/prx/prx.toml)
+  Config file .............. OK  (~/.openprx/config.toml)
   Provider (anthropic) ..... OK  (authenticated)
   Model .................... OK  (claude-sonnet-4-20250514)
   Memory (markdown) ........ OK  (writable)
@@ -385,14 +335,14 @@ prx doctor models --provider anthropic
 If you have already completed onboarding and want to add or fix channel configurations, use the `--channels-only` flag:
 
 ```bash
-prx onboard --channels-only
+prx init --channels-only
 ```
 
 This skips provider and model setup and goes directly to channel configuration.
 
 ### Re-running Onboard
 
-You can run `prx onboard` again at any time. The wizard detects your existing configuration and offers to update it rather than overwriting from scratch. Your existing channel configurations, memory data, and custom settings are preserved.
+You can run `prx init` again at any time. The wizard detects your existing configuration and offers to update it rather than overwriting from scratch. Your existing channel configurations, memory data, and custom settings are preserved.
 
 ### Next Steps
 
