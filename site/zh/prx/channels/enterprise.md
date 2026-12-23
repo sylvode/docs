@@ -28,7 +28,7 @@ title: 企业协作与开放协议
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中添加：
+在 `~/.openprx/config.toml` 中添加：
 
 ```toml
 [channels_config.lark]
@@ -112,7 +112,7 @@ prx channel doctor lark
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中添加：
+在 `~/.openprx/config.toml` 中添加：
 
 ```toml
 [channels_config.dingtalk]
@@ -185,7 +185,7 @@ prx channel doctor dingtalk
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中添加：
+在 `~/.openprx/config.toml` 中添加：
 
 ```toml
 [channels_config.mattermost]
@@ -266,7 +266,7 @@ prx channel doctor mattermost
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中添加：
+在 `~/.openprx/config.toml` 中添加：
 
 ```toml
 [channels_config.nextcloud_talk]
@@ -358,7 +358,7 @@ QQ 渠道基于腾讯 QQ 开放平台官方 Bot API 实现，通过 WebSocket �
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中添加：
+在 `~/.openprx/config.toml` 中添加：
 
 ```toml
 [channels_config.qq]
@@ -507,7 +507,7 @@ message_format = "embed"
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中添加：
+在 `~/.openprx/config.toml` 中添加：
 
 ```toml
 [channels_config.linq]
@@ -587,7 +587,7 @@ curl -X POST "https://matrix.org/_matrix/client/r0/login" \
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中添加：
+在 `~/.openprx/config.toml` 中添加：
 
 ```toml
 [channels_config.matrix]
@@ -667,7 +667,7 @@ prx channel doctor matrix
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中添加：
+在 `~/.openprx/config.toml` 中添加：
 
 ```toml
 [channels_config.email]
@@ -765,7 +765,7 @@ prx channel doctor email
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中添加：
+在 `~/.openprx/config.toml` 中添加：
 
 ```toml
 [channels_config.irc]

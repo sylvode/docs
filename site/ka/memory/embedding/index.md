@@ -29,7 +29,7 @@ graph LR
 
 ## პროვაიდერის არქიტექტურა
 
-`memory-embed` crate განსაზღვრავს პროვაიდერის trait-ს, რომელსაც ყველა embedding backend-ი ახორციელებს. ეს დიზაინი პროვაიდერების გადართვის საშუალებას იძლევა აპლიკაციის კოდის შეცვლის გარეშე.
+`prx-memory-embed` crate განსაზღვრავს პროვაიდერის trait-ს, რომელსაც ყველა embedding backend-ი ახორციელებს. ეს დიზაინი პროვაიდერების გადართვის საშუალებას იძლევა აპლიკაციის კოდის შეცვლის გარეშე.
 
 მხარდაჭერილი პროვაიდერები:
 
@@ -83,7 +83,7 @@ PRX_EMBED_BASE_URL=https://api.jina.ai  # optional, for custom endpoints
 
 ## მხარდაჭერილი Embedding მოდელები {#embedding-models}
 
-Memory მხარს უჭერს სამ embedding პროვაიდერის ოჯახს. ყოველი პროვაიდერი `memory-embed` crate-ის ერთიანი adapter ინტერფეისის მეშვეობით ერთვება.
+Memory მხარს უჭერს სამ embedding პროვაიდერის ოჯახს. ყოველი პროვაიდერი `prx-memory-embed` crate-ის ერთიანი adapter ინტერფეისის მეშვეობით ერთვება.
 
 ### OpenAI-თავსებადი
 
@@ -364,7 +364,7 @@ PRX_RERANK_PROVIDER=none
 
 ## Reranking მოდელები {#reranking-models}
 
-Memory მხარს უჭერს მრავალ reranking პროვაიდერს `memory-rerank` crate-ის მეშვეობით. ყოველი პროვაიდერი ერთსა და იმავე adapter trait-ს ახორციელებს, უშუალო გადართვის საშუალებით.
+Memory მხარს უჭერს მრავალ reranking პროვაიდერს `prx-memory-rerank` crate-ის მეშვეობით. ყოველი პროვაიდერი ერთსა და იმავე adapter trait-ს ახორციელებს, უშუალო გადართვის საშუალებით.
 
 ### Jina AI
 

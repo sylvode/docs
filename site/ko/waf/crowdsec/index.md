@@ -75,7 +75,7 @@ sudo cscli bouncers add waf
 ### CrowdSec 연결 테스트
 
 ```bash
-waf crowdsec test
+prx-waf crowdsec test
 ```
 
 성공 응답:
@@ -90,25 +90,25 @@ CrowdSec LAPI 연결 상태: OK
 
 | 명령어 | 설명 |
 |--------|------|
-| `waf crowdsec status` | 통합 상태 표시 |
-| `waf crowdsec decisions` | LAPI의 활성 결정 나열 |
-| `waf crowdsec test` | LAPI 연결 테스트 |
-| `waf crowdsec setup` | 인터랙티브 설정 마법사 실행 |
+| `prx-waf crowdsec status` | 통합 상태 표시 |
+| `prx-waf crowdsec decisions` | LAPI의 활성 결정 나열 |
+| `prx-waf crowdsec test` | LAPI 연결 테스트 |
+| `prx-waf crowdsec setup` | 인터랙티브 설정 마법사 실행 |
 
 ### 예제
 
 ```bash
 # 상태 확인
-waf crowdsec status
+prx-waf crowdsec status
 
 # 활성 차단/캡차 결정 나열
-waf crowdsec decisions
+prx-waf crowdsec decisions
 
 # LAPI 연결 테스트
-waf crowdsec test
+prx-waf crowdsec test
 
 # 설정 마법사 실행
-waf crowdsec setup
+prx-waf crowdsec setup
 ```
 
 ## REST API 통합

@@ -70,7 +70,7 @@ WASM-плагин позволяет Email работать внутри PRX-с�
 ### Сборка WASM-плагина
 
 ```bash
-cd prx_email
+cd email
 
 # Добавить WASM-цель
 rustup target add wasm32-wasip1

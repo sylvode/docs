@@ -85,7 +85,7 @@ description: "كيفية عمل محرك قواعد WAF. قواعد YAML تصر�
 
 ```bash
 # عبر CLI
-waf rules reload
+prx-waf rules reload
 
 # عبر SIGHUP (Unix فقط)
 kill -HUP $(pgrep waf)
@@ -413,7 +413,7 @@ python rules/tools/sync.py --source owasp-crs --output rules/owasp-crs/ --tag v4
 python rules/tools/sync.py --source owasp-crs --output rules/owasp-crs/
 
 # إعادة التحميل الساخنة بعد التحديث
-waf rules reload
+prx-waf rules reload
 ```
 
 ### إحصاءات القواعد
@@ -421,7 +421,7 @@ waf rules reload
 اعرض إحصاءات القواعد الحالية عبر CLI:
 
 ```bash
-waf rules stats
+prx-waf rules stats
 ```
 
 مثال على المخرجات:
@@ -475,7 +475,7 @@ python rules/tools/validate.py rules/custom/myapp.yaml
 4. تُعاد القواعد تلقائياً، أو شغِّل إعادة التحميل يدوياً:
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 ### مثال: حجب الوصول إلى المسارات الداخلية
@@ -640,13 +640,13 @@ python rules/tools/validate.py rules/custom/
 
 ```bash
 # الاستيراد من ملف محلي
-waf rules import /path/to/rules.yaml
+prx-waf rules import /path/to/rules.yaml
 
 # الاستيراد من URL
-waf rules import https://example.com/rules/custom.yaml
+prx-waf rules import https://example.com/rules/custom.yaml
 
 # التحقق من ملف قاعدة
-waf rules validate /path/to/rules.yaml
+prx-waf rules validate /path/to/rules.yaml
 ```
 
 ### استيراد قواعد ModSecurity

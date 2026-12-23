@@ -4,12 +4,12 @@ description: PRX გეითვეის სრული REST API მითი�
 ---
 # API მითითება
 
-ეს გვერდი დოკუმენტირებს PRX გეითვეის მიერ გამოქვეყნებულ ყველა REST API ენდფოინთს. API Axum-ზეა აგებული და იყენებს JSON-ს მოთხოვნისა და პასუხის სხეულებისთვის. ყველა ენდფოინთს `/api/v1` პრეფიქსი აქვს.
+ეს გვერდი დოკუმენტირებს PRX გეითვეის მიერ გამოქვეყნებულ ყველა REST API ენდფოინთს. API Axum-ზეა აგებული და იყენებს JSON-ს მოთხოვნისა და პასუხის სხეულებისთვის. ყველა ენდფოინთს `/api` პრეფიქსი აქვს.
 
 ## საბაზისო URL
 
 ```
-http://127.0.0.1:3120/api/v1
+http://127.0.0.1:3120/api
 ```
 
 ჰოსტი და პორტი კონფიგურირებადია:
@@ -25,7 +25,7 @@ port = 3120
 ყველა API ენდფოინთი მოითხოვს bearer ტოკენს, თუ სხვაგვარად არ არის მითითებული.
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/status
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/status
 ```
 
 ტოკენის გენერაცია:
@@ -38,7 +38,7 @@ prx auth token
 
 აგენტის სესიების მართვა -- შექმნა, ჩამონათვალი, შემოწმება და შეწყვეტა.
 
-### POST /api/v1/sessions
+### POST /api/sessions
 
 ახალი აგენტის სესიის შექმნა.
 
@@ -69,7 +69,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/sessions
+### GET /api/sessions
 
 აქტიური სესიების ჩამონათვალი.
 
@@ -100,7 +100,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/sessions/:id
+### GET /api/sessions/:id
 
 კონკრეტული სესიის დეტალური ინფორმაციის მიღება.
 
@@ -125,7 +125,7 @@ prx auth token
 }
 ```
 
-### DELETE /api/v1/sessions/:id
+### DELETE /api/sessions/:id
 
 სესიის შეწყვეტა.
 
@@ -135,7 +135,7 @@ prx auth token
 
 მესენჯერის არხების კავშირების შეკითხვა და მართვა.
 
-### GET /api/v1/channels
+### GET /api/channels
 
 ყველა კონფიგურირებული არხისა და მათი კავშირის სტატუსის ჩამონათვალი.
 
@@ -159,7 +159,7 @@ prx auth token
 }
 ```
 
-### POST /api/v1/channels/:name/restart
+### POST /api/channels/:name/restart
 
 კონკრეტული არხის კავშირის გადატვირთვა.
 
@@ -172,7 +172,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/channels/:name/health
+### GET /api/channels/:name/health
 
 კონკრეტული არხის ჯანმრთელობის შემოწმება.
 
@@ -191,7 +191,7 @@ prx auth token
 
 webhook ენდფოინთების მართვა გარე ინტეგრაციებისთვის.
 
-### GET /api/v1/hooks
+### GET /api/hooks
 
 რეგისტრირებული webhook-ების ჩამონათვალი.
 
@@ -211,7 +211,7 @@ webhook ენდფოინთების მართვა გარე ი
 }
 ```
 
-### POST /api/v1/hooks
+### POST /api/hooks
 
 ახალი webhook-ის რეგისტრაცია.
 
@@ -237,7 +237,7 @@ webhook ენდფოინთების მართვა გარე ი
 }
 ```
 
-### DELETE /api/v1/hooks/:id
+### DELETE /api/hooks/:id
 
 webhook-ის წაშლა.
 
@@ -247,7 +247,7 @@ webhook-ის წაშლა.
 
 Model Context Protocol სერვერის კავშირების მართვა.
 
-### GET /api/v1/mcp
+### GET /api/mcp
 
 დაკავშირებული MCP სერვერების ჩამონათვალი.
 
@@ -267,7 +267,7 @@ Model Context Protocol სერვერის კავშირების �
 }
 ```
 
-### POST /api/v1/mcp/:name/reconnect
+### POST /api/mcp/:name/reconnect
 
 MCP სერვერთან ხელახლა დაკავშირება.
 
@@ -284,7 +284,7 @@ MCP სერვერთან ხელახლა დაკავშირ�
 
 WASM დანამატების მართვა.
 
-### GET /api/v1/plugins
+### GET /api/plugins
 
 დაყენებული დანამატებისა და მათი სტატუსის ჩამონათვალი.
 
@@ -304,7 +304,7 @@ WASM დანამატების მართვა.
 }
 ```
 
-### POST /api/v1/plugins/:name/reload
+### POST /api/plugins/:name/reload
 
 დანამატის ხელახლა ჩატვირთვა (გათიშვა და ხელახლა ჩატვირთვა).
 
@@ -318,7 +318,7 @@ WASM დანამატების მართვა.
 }
 ```
 
-### POST /api/v1/plugins/:name/disable
+### POST /api/plugins/:name/disable
 
 დანამატის გათიშვა გადმოტვირთვის გარეშე.
 
@@ -335,7 +335,7 @@ WASM დანამატების მართვა.
 
 რეგისტრირებული აგენტის უნარების შეკითხვა.
 
-### GET /api/v1/skills
+### GET /api/skills
 
 ყველა ხელმისაწვდომი უნარის ჩამონათვალი.
 
@@ -364,7 +364,7 @@ WASM დანამატების მართვა.
 
 სისტემის სტატუსისა და ჯანმრთელობის ინფორმაცია.
 
-### GET /api/v1/status
+### GET /api/status
 
 სისტემის ზოგადი სტატუსის მიღება.
 
@@ -395,7 +395,7 @@ WASM დანამატების მართვა.
 }
 ```
 
-### GET /api/v1/status/health
+### GET /api/status/health
 
 მსუბუქი ჯანმრთელობის შემოწმება (შესაფერისი დატვირთვის ბალანსერის პრობებისთვის).
 
@@ -411,7 +411,7 @@ WASM დანამატების მართვა.
 
 გაშვების კონფიგურაციის წაკითხვა და განახლება.
 
-### GET /api/v1/config
+### GET /api/config
 
 მიმდინარე გაშვების კონფიგურაციის მიღება (საიდუმლოებები დაფარულია).
 
@@ -436,7 +436,7 @@ WASM დანამატების მართვა.
 }
 ```
 
-### PATCH /api/v1/config
+### PATCH /api/config
 
 კონფიგურაციის მნიშვნელობების გაშვების დროს განახლება. ცვლილებები ცხელი გადატვირთვით გამოიყენება.
 
@@ -464,7 +464,7 @@ WASM დანამატების მართვა.
 
 აგენტის ლოგებისა და დიაგნოსტიკის შეკითხვა.
 
-### GET /api/v1/logs
+### GET /api/logs
 
 ბოლო ლოგ ჩანაწერების სტრიმინგი ან შეკითხვა.
 
@@ -495,13 +495,13 @@ WASM დანამატების მართვა.
 }
 ```
 
-### GET /api/v1/logs/stream
+### GET /api/logs/stream
 
 Server-Sent Events სტრიმი რეალურ დროში ლოგების თვალყურის დევნისთვის.
 
 ```bash
 curl -N -H "Authorization: Bearer <token>" \
-  http://localhost:3120/api/v1/logs/stream?level=info
+  http://localhost:3120/api/logs/stream?level=info
 ```
 
 ## შეცდომის პასუხები

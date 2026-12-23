@@ -29,7 +29,7 @@ graph LR
 
 ## Provider-Architektur
 
-Das `memory-embed`-Crate definiert ein Provider-Trait, das alle Embedding-Backends implementieren. Dieses Design ermöglicht den Wechsel zwischen Providern ohne Änderung des Anwendungscodes.
+Das `prx-memory-embed`-Crate definiert ein Provider-Trait, das alle Embedding-Backends implementieren. Dieses Design ermöglicht den Wechsel zwischen Providern ohne Änderung des Anwendungscodes.
 
 Unterstützte Provider:
 
@@ -83,7 +83,7 @@ Wenn `PRX_EMBED_API_KEY` nicht gesetzt ist, greift das System auf provider-spezi
 
 ## Unterstützte Embedding-Modelle {#embedding-models}
 
-Memory unterstützt drei Embedding-Provider-Familien. Jeder Provider verbindet sich über die einheitliche Adapter-Schnittstelle des `memory-embed`-Crates.
+Memory unterstützt drei Embedding-Provider-Familien. Jeder Provider verbindet sich über die einheitliche Adapter-Schnittstelle des `prx-memory-embed`-Crates.
 
 ### OpenAI-kompatibel
 
@@ -364,7 +364,7 @@ Recall funktioniert weiterhin mit lexikalischem Matching und Vektorähnlichkeit 
 
 ## Reranking-Modelle {#reranking-models}
 
-Memory unterstützt mehrere Reranking-Provider durch das `memory-rerank`-Crate. Jeder Provider implementiert dasselbe Adapter-Trait, was nahtloses Wechseln ermöglicht.
+Memory unterstützt mehrere Reranking-Provider durch das `prx-memory-rerank`-Crate. Jeder Provider implementiert dasselbe Adapter-Trait, was nahtloses Wechseln ermöglicht.
 
 ### Jina AI
 

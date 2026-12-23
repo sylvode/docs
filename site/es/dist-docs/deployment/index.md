@@ -19,7 +19,7 @@ docker run -d \
   -p 8000:8000 \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 ### Docker Compose
@@ -31,7 +31,7 @@ version: "3.8"
 
 services:
   dist:
-    image: dist/dist:latest
+    image: ghcr.io/sylvode/dist:latest
     container_name: dist
     restart: unless-stopped
     ports:
@@ -88,7 +88,7 @@ Monta un archivo de configuración para control total:
 ```yaml
 services:
   dist:
-    image: dist/dist:latest
+    image: ghcr.io/sylvode/dist:latest
     volumes:
       - dist-data:/data
       - dist-uploads:/app/uploads
@@ -385,7 +385,7 @@ version: "3.8"
 
 services:
   dist:
-    image: dist/dist:latest
+    image: ghcr.io/sylvode/dist:latest
     container_name: dist
     restart: unless-stopped
     ports:

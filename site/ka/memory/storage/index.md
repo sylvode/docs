@@ -4,7 +4,7 @@ description: "Memory შენახვის backend-ების მიმო�
 ---
 # შენახვის Backend-ები
 
-Memory მხარს უჭერს მრავალ შენახვის backend-ს მეხსიერებებისა და მათი ვექტორული embedding-ების შესანახად. `memory-storage` crate-ი ერთიან ინტერფეისს უზრუნველყოფს, რომელსაც ყველა backend-ი ახორციელებს.
+Memory მხარს უჭერს მრავალ შენახვის backend-ს მეხსიერებებისა და მათი ვექტორული embedding-ების შესანახად. `prx-memory-storage` crate-ი ერთიან ინტერფეისს უზრუნველყოფს, რომელსაც ყველა backend-ი ახორციელებს.
 
 ## ხელმისაწვდომი Backend-ები
 
@@ -53,7 +53,7 @@ PRX_MEMORY_DB=./data/memory.db
 LanceDB უზრუნველყოფს ნეიტიური approximate nearest neighbor (ANN) ვექტორულ ძიებას სვეტოვანი შენახვით. ჩართეთ `lancedb-backend` ფუნქციის ნიშნით:
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ```bash

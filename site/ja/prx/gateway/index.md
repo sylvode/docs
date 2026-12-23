@@ -62,7 +62,7 @@ PRX ゲートウェイは、エージェントセッションの管理、メッ�
 
 ### ベース URL
 
-デフォルトでは、API は `http://127.0.0.1:3120/api/v1` で利用可能です。
+デフォルトでは、API は `http://127.0.0.1:3120/api` で利用可能です。
 
 ### エンドポイント
 
@@ -95,7 +95,7 @@ PRX ゲートウェイは、エージェントセッションの管理、メッ�
 API リクエストにはベアラートークンが必要です:
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/sessions
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/sessions
 ```
 
 ### 関連ページ

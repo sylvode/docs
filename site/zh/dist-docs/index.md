@@ -92,7 +92,7 @@ graph LR
 ## 快速安装
 
 ```bash
-docker run -d --name dist -p 8000:8000 dist/dist:latest
+docker run -d --name dist -p 8000:8000 ghcr.io/sylvode/dist:latest
 ```
 
 访问 `http://localhost:8000/admin`，使用 Token `dev-admin-token` 登录。

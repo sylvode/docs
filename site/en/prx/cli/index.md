@@ -8,14 +8,12 @@ The `prx` binary is the single entry point for all PRX operations -- interactive
 
 ## Global Flags
 
-These flags are accepted by every subcommand.
+These flags are accepted by every subcommand (place them before the subcommand):
 
 | Flag | Short | Default | Description |
 |------|-------|---------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Path to the configuration file |
-| `--log-level` | `-l` | `info` | Log verbosity: `trace`, `debug`, `info`, `warn`, `error` |
-| `--no-color` | | `false` | Disable colored output |
-| `--quiet` | `-q` | `false` | Suppress non-essential output |
+| `--config-dir <PATH>` | | `~/.openprx` | Override the configuration directory (`~/.openprx` and `OPENPRX_*` env vars are preserved for compatibility) |
+| `--lang <TAG>` | | `auto` | UI language tag (`auto`, `en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `es`, `fr`, `de`, `pt-BR`, `ru`, `ar`, `hi`, `id`, `tr`, `it`) |
 | `--help` | `-h` | | Print help information |
 | `--version` | `-V` | | Print version |
 
@@ -23,41 +21,53 @@ These flags are accepted by every subcommand.
 
 | Command | Description |
 |---------|-------------|
-| [`prx agent`](#agent) | Single-turn LLM interaction (pipe-friendly) |
-| [`prx chat`](#chat) | Rich terminal chat with streaming and history |
-| [`prx daemon`](#daemon) | Start the full PRX runtime (gateway + channels + cron + evolution) |
-| [`prx gateway`](#gateway) | Standalone HTTP/WebSocket gateway server |
-| [`prx onboard`](#onboard) | Interactive setup wizard |
-| [`prx channel`](#channel) | Channel management (list, add, remove, start, doctor) |
-| [`prx cron`](#cron) | Cron task management (list, add, remove, pause, resume) |
-| [`prx evolution`](#evolution) | Self-evolution operations (status, history, config, trigger) |
-| [`prx auth`](#auth) | OAuth profile management (login, refresh, logout) |
-| [`prx config`](#config) | Configuration operations (schema, split, merge, get, set) |
+| [`prx init`](#onboard) | Initialize or repair `~/.openprx/config.toml`, channels, and agent identity (replaces removed `prx onboard`) |
+| [`prx go`](#go) | Zero-configuration instant start — provide an API key and chat immediately without writing config files |
+| [`prx chat`](#chat) | Interactive fullscreen TUI chat or single-turn query (`--message` / `-q`, replaces removed `prx agent`) |
+| [`prx daemon`](#daemon) | Start the full PRX runtime (gateway + channels + heartbeat + scheduler + evolution) |
+| [`prx gateway`](#gateway) | Standalone HTTP/WebSocket gateway server (`/api/*`, `/pair`, `/webhook`, `/mcp/v1/*`, `/a2a/v1/*`) |
+| [`prx tasks`](#tasks) | Inspect, steer, and terminate live work items, subagents, and `spawn_batch` fan-outs (`list`, `kill`, `send`, `pools`) |
+| [`prx memory`](#memory) | Memory index maintenance (`prx memory reindex [--json]`) |
+| [`prx research`](#research) | Scientific research pipeline (`plan`, `freeze`, `run`, `review`, `reproduce`, `report`, `revoke`, `verify-contracts`, `dashboard`, `joint-regression`) |
+| [`prx skydive`](#skydive) | Edge control contract (`mcp`, `replay-telemetry`, `probe-tv-tcp`, `status`) with `tv-tcp/v1`, `aura-companion/v1`, and 1M MCP initialize gate |
+| [`prx audit`](#audit) | EU AI Act attestation (`attest-eu-ai-act`), Article 47 declarations (`generate-eu-declaration`), and Article 73 incident lifecycle |
+| [`prx approval`](#approval) | Runtime approval grant management (`list`, `verify`, `revoke`) |
+| [`prx decision-engine`](#decision-engine) | Inspect and configure the advisory decision engine (`status`, `config`, etc.; replaces retired `prx causal`) |
+| [`prx a2a`](#a2a) | Manage pinned mTLS Agent-to-Agent identities and peers |
+| `prx status` | System status dashboard (`--json`) |
+| `prx providers` | List, inspect, configure, and test AI providers (`show`, `add`, `credential`, `test`) |
+| `prx models` | Manage provider model catalogs (`prx models refresh`, etc.) |
+| `prx routes` | Manage model routes (`hint:<name>` selections) |
+| [`prx channel`](#channel) | Channel management (`list`, `add`, `remove`, `start`, `doctor`) |
+| [`prx cron`](#cron) / `prx xin` | Scheduled tasks and durable Xin Goal/Step workflows |
+| [`prx evolution`](#evolution) | Self-evolution operations (`lessons`, `negatives`, `distill`, `replay`, `benchmark-gate`, `s8-loop`, `autopilot-tick`) |
+| [`prx auth`](#auth) / `prx token` | Provider auth profiles (`paste-token`, OAuth) and install-owner bearer token issuance |
+| [`prx config`](#config) | Configuration operations (`show`, `schema`, `split`, `merge`, `autonomy`, `brave-key`, `plan`) |
 | [`prx doctor`](#doctor) | System diagnostics (daemon health, channel status, model availability) |
-| [`prx service`](#service) | Systemd/OpenRC service management (install, start, stop, status) |
-| [`prx skills`](#skills) | Skill management (list, install, remove) |
-| `prx status` | System status dashboard |
-| `prx models refresh` | Refresh provider model catalogs |
-| `prx providers` | List all supported LLM providers |
-| `prx completions` | Generate shell completions (bash, zsh, fish) |
+| [`prx service`](#service) | OS service management (`systemd`, `launchd`, `openrc`) |
+| [`prx skills`](#skills) / `prx plugin` | User skills lifecycle and trusted WASM plugin management |
+| `prx cost` / `prx fitness` / `prx integrations` / `prx migrate` / `prx permissions` / `prx project` / `prx completions` | Cost reporting, daily fitness snapshots, integration catalog, migration, OS permissions, project trust, and shell completions |
 
 ## Quick Examples
 
 ```bash
-# First-time setup
-prx onboard
+# First-time setup (interactive wizard or quick mode)
+prx init --interactive
+prx init --provider tensvode --model <served-model-id> --native-tools
 
-# Start interactive chat
+# Zero-config instant chat
+prx go --from-env ANTHROPIC_API_KEY
+
+# Interactive fullscreen TUI chat or single-turn scriptable query
 prx chat
-
-# Single-turn query (scriptable)
-echo "Summarize this file" | prx agent -f report.pdf
+prx chat --message "Summarize this repository"
 
 # Start the daemon with all services
 prx daemon
 
-# Check system health
+# Check system health and live tasks
 prx doctor
+prx tasks list
 ```
 
 ## Shell Completions
@@ -77,16 +87,16 @@ prx completions fish > ~/.config/fish/completions/prx.fish
 
 ## Environment Variables
 
-PRX respects the following environment variables (these override config file values):
+PRX preserves `OPENPRX_*` environment variables and `~/.openprx` for backward compatibility:
 
 | Variable | Description |
 |----------|-------------|
-| `PRX_CONFIG` | Path to config file (same as `--config`) |
-| `PRX_LOG` | Log level (same as `--log-level`) |
-| `PRX_DATA_DIR` | Data directory (default: `~/.local/share/prx`) |
-| `ANTHROPIC_API_KEY` | Anthropic provider API key |
-| `OPENAI_API_KEY` | OpenAI provider API key |
-| `GOOGLE_API_KEY` | Google Gemini provider API key |
+| `OPENPRX_CONFIG_DIR` | Override configuration directory (same as `--config-dir`) |
+| `OPENPRX_WORKSPACE` | Override workspace directory (default: `~/.openprx/workspace`) |
+| `PRX_TENSVODE_BASE_URL` | Override local Tensvode base URL (default: `http://127.0.0.1:18080/v1`) |
+| `PRX_TUI` | Set to `0` to use the plain reedline fallback instead of the fullscreen TUI |
+| `RUST_LOG` | Control tracing verbosity (foreground commands default to `warn` on stderr; daemon/gateway default to `info`) |
+| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `GOOGLE_API_KEY` | Provider API keys |
 
 ## Related
 
@@ -96,194 +106,69 @@ PRX respects the following environment variables (these override config file val
 
 ---
 
-## prx onboard {#onboard}
+## prx init {#onboard}
 
-Run the setup wizard to configure PRX for first use. The wizard walks through provider selection, API key setup, channel configuration, and basic preferences.
+Initialize or repair `~/.openprx/config.toml`, channels, and agent identity. `prx init` replaced the removed `prx onboard` command.
 
 ### Usage
 
 ```bash
-prx onboard [OPTIONS]
+prx init [OPTIONS]
 ```
 
 ### Options
 
-| Flag | Short | Default | Description |
-|------|-------|---------|-------------|
-| `--quick` | `-q` | `false` | Quick mode -- minimal prompts, sensible defaults |
-| `--provider` | `-P` | | Pre-select a provider (skip provider selection step) |
-| `--config` | `-c` | `~/.config/prx/config.toml` | Config file output path |
-| `--force` | `-f` | `false` | Overwrite existing config file |
-| `--non-interactive` | | `false` | Non-interactive mode (requires `--provider` and env vars for keys) |
-
-### Wizard Steps
-
-The interactive wizard guides you through the following steps:
-
-1. **Provider selection** -- choose your primary LLM provider (Anthropic, OpenAI, Ollama, etc.)
-2. **API key configuration** -- enter and validate your API key
-3. **Model selection** -- pick a default model from the chosen provider
-4. **Channel setup** (optional) -- configure one or more messaging channels
-5. **Memory backend** -- choose where to store conversation memory (markdown, SQLite, PostgreSQL)
-6. **Security** -- set up pairing code and sandbox preferences
-7. **Config review** -- preview the generated config and confirm
+| Flag | Default | Description |
+|------|---------|-------------|
+| `--interactive` | `false` | Run the full interactive setup wizard (default is quick mode) |
+| `--spec <PRESET>` | `minimal` | Configuration preset |
+| `--dir <PATH>` / `--activate` | `~/.openprx` | Target configuration directory; `--activate` persists it to `~/.openprx/active_workspace.toml` |
+| `--provider <NAME>` | | Provider name (quick mode: `tensvode`, `anthropic`, `openai`, `ollama`, `openrouter`, etc.) |
+| `--model <ID>` (`-m`) | | Default model ID override |
+| `--from-env <VAR>` / `--from-stdin` | | Read the API key safely from an environment variable or stdin |
+| `--native-tools` / `--no-native-tools` | | Declare native tool calling for models outside the release catalog |
+| `--memory <BACKEND>` | `sqlite` | Memory backend (`sqlite`, `lucid`, `markdown`, `none`) |
+| `--decision-backend <KIND>` | | Advisory decision engine backend (`builtin`, `compatible_http`), paired with `--decision-enable` |
+| `--channels-only` | `false` | Reconfigure channels only (fast repair flow) |
+| `--force` | `false` | Repair existing configuration while preserving explicit operator settings |
 
 ### Examples
 
 ```bash
 # Full interactive wizard
-prx onboard
+prx init --interactive
 
-# Quick setup with Anthropic
-prx onboard --quick --provider anthropic
-
-# Non-interactive (API key from environment)
+# Quick setup using environment variable
 export ANTHROPIC_API_KEY="sk-ant-..."
-prx onboard --non-interactive --provider anthropic
+prx init --provider anthropic --from-env ANTHROPIC_API_KEY --model claude-sonnet-4-20250514
 
-# Write config to a custom path
-prx onboard --config /etc/prx/config.toml
+# Connect to a local Tensvode server
+prx init --provider tensvode --model <served-model-id> --native-tools
 
-# Re-run wizard (overwrite existing config)
-prx onboard --force
+# Initialize a custom config directory
+prx init --dir /etc/prx --provider ollama --model llama3.3
 ```
-
-### Quick Mode
-
-Quick mode (`--quick`) skips optional steps and uses sensible defaults:
-
-- Memory backend: SQLite
-- Security: sandbox enabled, no pairing required
-- Channels: none (add later with `prx channel add`)
-- Evolution: disabled (enable later in config)
-
-This is the fastest way to get a working config:
-
-```bash
-prx onboard --quick --provider ollama
-```
-
-### Post-Setup
-
-After onboarding completes, you can:
-
-```bash
-# Verify the config
-prx doctor
-
-# Start chatting
-prx chat
-
-# Add more channels
-prx channel add
-
-# Start the full daemon
-prx daemon
-```
-
-### Related
-
-- [Getting Started](/en/prx/getting-started/quickstart) -- quick start guide
-- [Configuration Overview](/en/prx/config/) -- config file format and options
-- [prx config](#config) -- modify config after initial setup
-- [prx channel](#channel) -- add channels after onboarding
 
 ---
 
-## prx agent {#agent}
+## prx go {#go}
 
-Execute a single-turn LLM interaction. The agent processes one prompt, returns the response, and exits. Designed for scripting, piping, and integration with other tools.
+Zero-configuration instant start. Uses an explicit key, existing auth-profiles, or `config.toml` in a temporary workspace without writing permanent config files.
 
-### Usage
-
-```bash
-prx agent [OPTIONS] [PROMPT]
-```
-
-If `PROMPT` is omitted, input is read from stdin.
-
-### Options
-
-| Flag | Short | Default | Description |
-|------|-------|---------|-------------|
-| `--provider` | `-P` | config default | LLM provider to use |
-| `--model` | `-m` | provider default | Model identifier |
-| `--system` | `-s` | | Custom system prompt |
-| `--file` | `-f` | | Attach a file to the prompt context |
-| `--no-tools` | | `false` | Disable tool usage |
-| `--no-memory` | | `false` | Disable memory reads and writes |
-| `--json` | `-j` | `false` | Output raw JSON response |
-| `--temperature` | `-t` | provider default | Sampling temperature (0.0 - 2.0) |
-| `--max-tokens` | | provider default | Maximum response tokens |
-| `--timeout` | | `120` | Timeout in seconds |
-
-### Examples
+### Usage & Examples
 
 ```bash
-# Simple question
-prx agent "What is the capital of France?"
-
-# Pipe content for analysis
-cat error.log | prx agent "Summarize these errors"
-
-# Attach a file
-prx agent -f report.pdf "Summarize the key findings"
-
-# Use a specific model
-prx agent -P anthropic -m claude-sonnet-4-20250514 "Explain quantum entanglement"
-
-# JSON output for scripting
-prx agent --json "List 5 programming languages" | jq '.content'
-
-# Chain with other commands
-git diff HEAD~1 | prx agent "Write a commit message for this diff"
+prx go --from-env ANTHROPIC_API_KEY
+prx go --from-env OPENAI_API_KEY --model gpt-4o --message "Summarize this diff"
+printf '%s\n' "$ANTHROPIC_API_KEY" | prx go --from-stdin --message "What is 6 * 7?"
+prx go --provider tensvode --model <served-model-id>
 ```
-
-### Stdin vs Argument
-
-The prompt can be provided as a positional argument or via stdin. When both are present, they are concatenated (stdin content first, then the argument as instructions).
-
-```bash
-# Argument only
-prx agent "Hello"
-
-# Stdin only
-echo "Hello" | prx agent
-
-# Both: stdin as context, argument as instruction
-cat data.csv | prx agent "Find anomalies in this dataset"
-```
-
-### File Attachments
-
-The `--file` flag adds file content to the prompt context. Multiple files can be attached:
-
-```bash
-prx agent -f src/main.rs -f src/lib.rs "Review this code for bugs"
-```
-
-Supported file types include text files, PDFs, images (for vision-capable models), and common document formats.
-
-### Exit Codes
-
-| Code | Meaning |
-|------|---------|
-| `0` | Success |
-| `1` | General error (invalid config, network failure) |
-| `2` | Timeout exceeded |
-| `3` | Provider error (rate limit, auth failure) |
-
-### Related
-
-- [prx chat](#chat) -- interactive multi-turn chat
-- [Providers Overview](/en/prx/providers/) -- supported LLM providers
-- [Tools Overview](/en/prx/tools/) -- available tools during agent execution
 
 ---
 
 ## prx chat {#chat}
 
-Start an interactive chat session in the terminal with streaming responses, conversation history, and full tool access.
+Start an interactive fullscreen Ratatui terminal session or execute a single-turn query (`--message` / `-q`, replacing the removed `prx agent` command).
 
 ### Usage
 
@@ -295,63 +180,113 @@ prx chat [OPTIONS]
 
 | Flag | Short | Default | Description |
 |------|-------|---------|-------------|
-| `--provider` | `-P` | config default | LLM provider to use (e.g., `anthropic`, `openai`, `ollama`) |
-| `--model` | `-m` | provider default | Model identifier (e.g., `claude-sonnet-4-20250514`, `gpt-4o`) |
-| `--system` | `-s` | | Custom system prompt (overrides config) |
-| `--session` | `-S` | new session | Resume a named session |
-| `--no-tools` | | `false` | Disable tool usage for this session |
-| `--no-memory` | | `false` | Disable memory reads and writes |
-| `--no-stream` | | `false` | Wait for full response instead of streaming |
-| `--max-turns` | | unlimited | Maximum conversation turns before auto-exit |
-| `--temperature` | `-t` | provider default | Sampling temperature (0.0 - 2.0) |
-
-### Interactive Controls
-
-Once inside the chat session, the following keyboard shortcuts are available:
-
-| Key | Action |
-|-----|--------|
-| `Enter` | Send message |
-| `Shift+Enter` or `\` then `Enter` | New line (multi-line input) |
-| `Up` / `Down` | Navigate message history |
-| `Ctrl+C` | Cancel current generation |
-| `Ctrl+D` | Exit chat session |
-| `Ctrl+L` | Clear screen |
-
-### Slash Commands
-
-Type these commands directly in the chat input:
-
-| Command | Description |
-|---------|-------------|
-| `/help` | Show available commands |
-| `/model <name>` | Switch model mid-session |
-| `/provider <name>` | Switch provider mid-session |
-| `/system <prompt>` | Update system prompt |
-| `/clear` | Clear conversation history |
-| `/save [name]` | Save current session |
-| `/load <name>` | Load a saved session |
-| `/sessions` | List saved sessions |
-| `/tools` | List available tools |
-| `/exit` | Exit the chat |
+| `--provider <NAME>` | `-p` | config default | LLM provider (`tensvode`, `anthropic`, `openai`, `ollama`, `openrouter`, etc.) |
+| `--model <ID>` | `-m` | provider default | Model identifier |
+| `--temperature <FLOAT>` | `-t` | `0.7` | Sampling temperature (`0.0` – `2.0`) |
+| `--plain` | | `false` | Plain text reedline fallback without fullscreen TUI (`PRX_TUI=0`) |
+| `--message <TEXT>` | `-q` | | Run a single turn, print only the reply on stdout, and exit (`0` answered, `2` policy refusal, `1` error) |
+| `--save` | | `false` | With `--message`, persist the turn as a resumable session |
+| `--detach` | | `false` | With `--message`, exit immediately instead of waiting for spawned Xin work |
+| `--session <ID>` | `-s` | | Resume a session by ID or `"last"` |
+| `--continue` | | `false` | Resume the most recent saved session |
+| `--list-sessions` | | `false` | List all saved sessions and exit |
+| `--transcript <SESSION>` | | | Print the stored JSON transcript of a session (`last`, ID, or `spawn:<run_id>`) and exit |
+| `--workdir <PATH>` | | current dir | Absolute existing working directory for shell, file, and git tools |
 
 ### Examples
 
 ```bash
-# Start with defaults
+# Fullscreen interactive session
 prx chat
 
-# Use a specific model
-prx chat --provider anthropic --model claude-sonnet-4-20250514
+# Single-turn scriptable query (clean stdout reply)
+prx chat --message "What is 2+2?"
+prx chat -q "Summarize recent changes" --save
 
-# Resume a previous session
-prx chat --session project-planning
+# Resume last session or export transcript JSON
+prx chat --continue
+prx chat --transcript last
+```
 
-# Quick question with local model
-prx chat --provider ollama --model llama3
+---
 
-# Limit to 10 turns (useful for scripted workflows)
-prx chat --max-turns 10
+## Live Runtime, Research, Edge Control & Compliance Subcommands
+
+### `prx tasks` {#tasks}
+
+Inspect, steer, and terminate live work items, subagents, and `spawn_batch` fan-outs owned by a running gateway/daemon:
+
+```bash
+prx tasks list [--json]
+prx tasks kill <run-id|work-id|batch-id> [--no-cascade]
+prx tasks send <run-id> "also check error handling"
+prx tasks pools
+```
+
+### `prx memory` {#memory}
+
+Rebuild memory/document indexes and backfill stale embeddings:
+
+```bash
+prx memory reindex [--json]
+```
+
+### `prx research` {#research}
+
+End-to-end scientific research workflow with preregistered frozen manifests, signed execution grants, Tensvode J1 FormalEval binding, versioned `tv.tune.event.v1` telemetry adaptation, clean-directory reproduction, and HTML reporting:
+
+```bash
+prx research plan --source sources.json --protocol draft.json --out plan.json
+prx research freeze --plan plan.json --out frozen.json
+prx research run --plan frozen.json --grant grant.json --tv-endpoint http://127.0.0.1:18080/v1 --out ./run_out
+prx research review --plan frozen.json --receipts ./run_out --out review.json
+prx research reproduce --review review.json --grant replay_grant.json --out ./repro_out
+prx research report --review review.json --repro ./repro_out --out ./report_out
+prx research dashboard --dir ./report_out --out ./dashboard.html
+prx research verify-contracts --dir ./contracts_dir
+prx research revoke --ledger ./report_out/claims_ledger.json --target <sha256> --reason "..." --out ./ledger_revoked.json
+```
+
+### `prx skydive` {#skydive}
+
+Decoupled edge perception, fail-closed `EnvelopeFence` safety control, Six-Clocks telemetry replay, `tv-tcp/v1` probe, `aura-companion/v1` envelope bridge, and 1M-context MCP initialize gate:
+
+```bash
+prx skydive mcp --mode dry-run --telemetry-path ./six_clocks.jsonl
+prx skydive probe-tv-tcp --addr 127.0.0.1:18080 --model <model-id>
+prx skydive replay-telemetry --path ./six_clocks.jsonl
+prx skydive status
+```
+
+### `prx audit` & `prx approval` {#audit}
+
+EU AI Act local implementation attestation, Article 47 / Annex V declarations, Article 73 serious-incident records, and runtime approval grants:
+
+```bash
+prx audit attest-eu-ai-act --format markdown --verbose
+prx audit generate-eu-declaration --signature-reference <ref>
+prx audit incident-create --input incident.json
+prx audit incident-export <incident-id> --output ./incident_bundle.json
+
+prx approval list
+prx approval verify --all
+prx approval revoke <grant-id> --reason "operator revoked"
+```
+
+### `prx decision-engine` & `prx a2a` {#decision-engine}
+
+```bash
+# Advisory decision engine (off by default; replaces retired `prx causal`)
+prx decision-engine status --json
+
+# Pinned mTLS Agent-to-Agent identity & peers
+prx a2a --help
+
+# Provider, model catalog, and route management
+prx providers
+prx providers test tensvode --live
+prx models refresh
+prx routes --help
 ```
 
 ### Session Management
@@ -397,7 +332,7 @@ prx chat --provider openai
 
 ### Related
 
-- [prx agent](#agent) -- non-interactive single-turn mode
+- [prx chat](#agent) -- non-interactive single-turn mode
 - [Providers Overview](/en/prx/providers/) -- supported LLM providers
 - [Memory Overview](/en/prx/memory/) -- how memory works in conversations
 - [Tools Overview](/en/prx/tools/) -- available tools during chat
@@ -418,7 +353,7 @@ prx daemon [OPTIONS]
 
 | Flag | Short | Default | Description |
 |------|-------|---------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Path to configuration file |
+| `--config-dir` | | `~/.openprx` | Path to configuration file |
 | `--port` | `-p` | `3120` | Gateway listen port |
 | `--host` | `-H` | `127.0.0.1` | Gateway bind address |
 | `--log-level` | `-l` | `info` | Log verbosity: `trace`, `debug`, `info`, `warn`, `error` |
@@ -454,7 +389,7 @@ prx daemon --log-level debug
 prx daemon --no-evolution
 
 # Use a custom config file
-prx daemon --config /etc/prx/production.toml
+prx daemon --config-dir /etc/prx
 ```
 
 ### Signals
@@ -487,7 +422,7 @@ Wants=network-online.target
 
 [Service]
 Type=notify
-ExecStart=/usr/local/bin/prx daemon --config /etc/prx/config.toml
+ExecStart=/usr/local/bin/prx daemon --config-dir /etc/prx
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
@@ -567,7 +502,7 @@ prx gateway [OPTIONS]
 
 | Flag | Short | Default | Description |
 |------|-------|---------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Path to configuration file |
+| `--config-dir` | | `~/.openprx` | Path to configuration file |
 | `--port` | `-p` | `3120` | Listen port |
 | `--host` | `-H` | `127.0.0.1` | Bind address |
 | `--log-level` | `-l` | `info` | Log verbosity: `trace`, `debug`, `info`, `warn`, `error` |
@@ -582,12 +517,12 @@ The gateway exposes the following endpoint groups:
 | Path | Method | Description |
 |------|--------|-------------|
 | `/health` | GET | Health check (returns `200 OK`) |
-| `/api/v1/chat` | POST | Send a chat message |
-| `/api/v1/chat/stream` | POST | Send a chat message (streaming SSE) |
-| `/api/v1/sessions` | GET, POST | Session management |
-| `/api/v1/sessions/:id` | GET, DELETE | Single session operations |
-| `/api/v1/tools` | GET | List available tools |
-| `/api/v1/memory` | GET, POST | Memory operations |
+| `/api/chat` | POST | Send a chat message |
+| `/api/chat/stream` | POST | Send a chat message (streaming SSE) |
+| `/api/sessions` | GET, POST | Session management |
+| `/api/sessions/:id` | GET, DELETE | Single session operations |
+| `/api/tools` | GET | List available tools |
+| `/api/memory` | GET, POST | Memory operations |
 | `/ws` | WS | WebSocket endpoint for real-time communication |
 | `/webhooks/:channel` | POST | Incoming webhook receiver for channels |
 
@@ -1227,7 +1162,7 @@ prx config get <KEY> [OPTIONS]
 
 | Flag | Short | Default | Description |
 |------|-------|---------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Config file path |
+| `--config-dir` | | `~/.openprx` | Config file path |
 | `--json` | `-j` | `false` | Output value as JSON |
 
 ```bash
@@ -1251,7 +1186,7 @@ prx config set <KEY> <VALUE> [OPTIONS]
 
 | Flag | Short | Default | Description |
 |------|-------|---------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Config file path |
+| `--config-dir` | | `~/.openprx` | Config file path |
 
 ```bash
 # Change the default provider
@@ -1285,7 +1220,7 @@ prx config schema [OPTIONS]
 prx config schema
 
 # Save schema for editor integration
-prx config schema --output ~/.config/prx/schema.json
+prx config schema --output ~/.openprx/schema.json
 ```
 
 #### `prx config split`
@@ -1298,14 +1233,14 @@ prx config split [OPTIONS]
 
 | Flag | Short | Default | Description |
 |------|-------|---------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Source config file |
-| `--output-dir` | `-o` | `~/.config/prx/config.d/` | Output directory |
+| `--config-dir` | | `~/.openprx` | Source config file |
+| `--output-dir` | `-o` | `~/.openprx/config.d/` | Output directory |
 
 ```bash
 prx config split
 
 # Result:
-# ~/.config/prx/config.d/
+# ~/.openprx/config.d/
 #   providers.toml
 #   channels.toml
 #   cron.toml
@@ -1325,8 +1260,8 @@ prx config merge [OPTIONS]
 
 | Flag | Short | Default | Description |
 |------|-------|---------|-------------|
-| `--input-dir` | `-i` | `~/.config/prx/config.d/` | Source directory |
-| `--output` | `-o` | `~/.config/prx/config.toml` | Output file |
+| `--input-dir` | `-i` | `~/.openprx/config.d/` | Source directory |
+| `--output` | `-o` | `~/.openprx/config.toml` | Output file |
 | `--force` | `-f` | `false` | Overwrite existing output file |
 
 ```bash
@@ -1343,14 +1278,14 @@ prx config get .  # print entire config
 prx config set providers.anthropic.api_key "sk-ant-..."
 
 # Generate schema for VS Code
-prx config schema --output ~/.config/prx/schema.json
+prx config schema --output ~/.openprx/schema.json
 # Then in VS Code settings.json:
 # "json.schemas": [{"fileMatch": ["**/prx/config.toml"], "url": "./schema.json"}]
 
 # Backup and split for version control
-cp ~/.config/prx/config.toml ~/.config/prx/config.toml.bak
+cp ~/.openprx/config.toml ~/.openprx/config.toml.bak
 prx config split
-cd ~/.config/prx/config.d && git init && git add . && git commit -m "initial config"
+cd ~/.openprx/config.d && git init && git add . && git commit -m "initial config"
 ```
 
 ### Related
@@ -1376,7 +1311,7 @@ prx doctor [SUBCOMMAND] [OPTIONS]
 
 | Flag | Short | Default | Description |
 |------|-------|---------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Config file path |
+| `--config-dir` | | `~/.openprx` | Config file path |
 | `--json` | `-j` | `false` | Output as JSON |
 | `--verbose` | `-v` | `false` | Show detailed check output |
 | `--fix` | | `false` | Attempt to auto-fix common issues |
@@ -1521,7 +1456,7 @@ prx service install [OPTIONS]
 
 | Flag | Short | Default | Description |
 |------|-------|---------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Config file path for the service |
+| `--config-dir` | | `~/.openprx` | Config file path for the service |
 | `--user` | `-u` | current user | User to run the service as |
 | `--group` | `-g` | current group | Group to run the service as |
 | `--bin-path` | | auto-detected | Path to the `prx` binary |
@@ -1536,7 +1471,7 @@ sudo prx service install --user prx --group prx --enable
 prx service install --user-service --enable
 
 # Install with a custom config path
-sudo prx service install --config /etc/prx/config.toml --user prx
+sudo prx service install --config-dir /etc/prx --user prx
 ```
 
 The install command:
@@ -1616,7 +1551,7 @@ Wants=network-online.target
 
 [Service]
 Type=notify
-ExecStart=/usr/local/bin/prx daemon --config /etc/prx/config.toml
+ExecStart=/usr/local/bin/prx daemon --config-dir /etc/prx
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
@@ -1640,7 +1575,7 @@ WantedBy=multi-user.target
 
 name="PRX AI Agent Daemon"
 command="/usr/local/bin/prx"
-command_args="daemon --config /etc/prx/config.toml"
+command_args="daemon --config-dir /etc/prx"
 command_user="prx:prx"
 pidfile="/run/prx.pid"
 start_stop_daemon_args="--background --make-pidfile"

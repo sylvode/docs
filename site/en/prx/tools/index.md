@@ -45,6 +45,36 @@ The complete tool set, assembled based on your configuration. Tools are conditio
 - **Always registered**: core tools, memory, cron, scheduling, git, vision, nodes, pushover, canvas, proxy config, schema
 - **Conditionally registered**: browser (requires `browser.enabled`), HTTP requests (requires `http_request.enabled`), web search (requires `web_search.enabled`), web fetch (requires `web_search.fetch_enabled` + `browser.allowed_domains`), MCP (requires `mcp.enabled`), Composio (requires API key), delegate/agents_list (requires agent definitions)
 
+## 1M-Context Deferred Tool Loading (`capability_search`)
+
+To keep initial prompts compact even on 1M-context models and local runtimes, PRX supports deferred tool publication controlled by `[tool_tiering]` in `~/.openprx/config.toml`:
+
+- **Automatic deferral (`defer_unlisted` unset, default)**: PRX estimates the tool schema token budget against the active model's context window (capping auto-deferral at `min(context_window / 4, 4096)` tokens, or `1536` tokens for local models). When schemas exceed the budget, only the core tool set plus `always_include` and `capability_search` are published initially; additional tools are discovered and admitted on demand via `capability_search`.
+- **Explicit deferral (`defer_unlisted = true`)**: Always publish only core tools + `always_include` + `capability_search`.
+- **Always publish (`defer_unlisted = false`)**: Publish every permitted tool upfront regardless of window size.
+
+```toml
+[tool_tiering]
+always_include = ["task_plan", "build_diagnostics"]
+always_exclude = []
+channel_exclude = []
+# defer_unlisted = true
+```
+
+## Autonomous Engineering Tools
+
+In addition to basic shell and file operations, PRX ships pure-Rust, read-only and atomic autonomous engineering tools (default read-only concurrency window: `8`):
+
+| Tool | Description |
+|------|-------------|
+| `task_plan` | Persistent in-session DAG planner (`<workspace>/self/plans/active_plan.json` or per-worker `plan_id`) supporting `depends_on`, `verify_cmd`, `action = "next"`, `parallel_batch`, and durable Xin bridging (`promote_to_xin`, `sync_from_xin`). |
+| `code_outline` | Pure-Rust structural symbol extractor (`fn`, `struct`, `enum`, `trait`, `impl`, `class`, `def`, `func`, `type`) with 1-based line numbers across Rust, TypeScript/JavaScript, Python, Go, and C-style codebases. |
+| `git_inspect` | Hardened, lock-free (`--no-optional-locks`) read-only Git inspection (`status`, `diff`, `log`, `show`, `branch`) with stripped environment and 32 KiB bounded output. |
+| `build_diagnostics` | Pure-Rust structured compiler and test diagnostic parser (`cargo_json`, `rustc`, `tsc`, `pytest`, `go`, `auto`) with tail-window truncation metadata on large logs. |
+| `code_search` / `find_files` | Pure-Rust regex/literal search and recursive file discovery that automatically skip `.git`, `target`, and `node_modules`. |
+| `file_edit` | Atomic CAS multi-edit tool (`edits: [...]`) with bounded fuzzy closest-match line hints on mismatch. |
+| `sessions_spawn` (`spawn_batch`) | Spawn isolated OS child processes for parallel DAG fan-out (`mode = "process"`), with per-worker plan isolation and live control via `prx tasks`. |
+
 ## Category Reference
 
 ### Core (3 tools) -- Always Available

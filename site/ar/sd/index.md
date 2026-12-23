@@ -79,7 +79,15 @@ curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash
 أو التثبيت عبر Cargo:
 
 ```bash
-cargo install sd
+# Homebrew (macOS/Linux)
+brew install sylvode/tap/sd
+
+# Scoop (Windows)
+scoop bucket add sylvode https://github.com/sylvode/scoop-bucket
+scoop install sd
+
+# Or build from source (do not use crates.io `sd`)
+git clone https://github.com/sylvode/sd.git && cd sd && cargo build --release
 ```
 
 ثم تحديث قاعدة بيانات التوقيعات:
@@ -111,5 +119,5 @@ sd update
 - **الرخصة:** MIT OR Apache-2.0
 - **اللغة:** Rust (إصدار 2024)
 - **المستودع:** [github.com/sylvode/sd](https://github.com/sylvode/sd)
-- **الحد الأدنى من Rust:** 1.85.0
+- **الحد الأدنى من Rust:** 1.98
 - **واجهة المستخدم الرسومية:** Tauri 2 + Vue 3

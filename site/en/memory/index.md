@@ -4,7 +4,7 @@ description: Memory is a local-first semantic memory engine for coding agents. I
 ---
 # Memory
 
-**Memory** is a local-first semantic memory engine designed for coding agents. It combines embedding-based retrieval, reranking, governance controls, and measurable evolution into a single MCP-compatible component. Memory ships as a standalone daemon (`memoryd`) that communicates over stdio or HTTP, making it compatible with Codex, Claude Code, OpenClaw, Sylvode, and any other MCP client.
+**Memory** is a local-first semantic memory engine designed for coding agents. It combines embedding-based retrieval, reranking, governance controls, and measurable evolution into a single MCP-compatible component. Memory ships as a standalone daemon (`prx-memoryd`) that communicates over stdio or HTTP, making it compatible with Codex, Claude Code, OpenClaw, Sylvode, and any other MCP client.
 
 Memory focuses on **reusable engineering knowledge**, not raw logs. The system stores structured memories with tags, scopes, and importance scores, then retrieves them using a combination of lexical search, vector similarity, and optional reranking -- all governed by quality and safety constraints.
 
@@ -84,17 +84,17 @@ graph TB
 Build and run the memory daemon:
 
 ```bash
-cargo build -p memory-mcp --bin memoryd
+cargo build -p prx-memory-mcp --bin prx-memoryd
 
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 Or install via Cargo:
 
 ```bash
-cargo install memory-mcp
+cargo install --git https://github.com/sylvode/memory.git prx-memory-mcp --bin prx-memoryd
 ```
 
 See the [Installation Guide](/en/memory/getting-started/installation) for all methods and configuration options.
@@ -103,13 +103,13 @@ See the [Installation Guide](/en/memory/getting-started/installation) for all me
 
 | Crate | Description |
 |-------|-------------|
-| `memory-core` | Core scoring and evolution domain primitives |
-| `memory-embed` | Embedding provider abstraction and adapters |
-| `memory-rerank` | Rerank provider abstraction and adapters |
-| `memory-ai` | Unified provider abstraction for embeddings and rerank |
-| `memory-skill` | Built-in governance skill payloads |
-| `memory-storage` | Local persistent storage engine (JSON, SQLite, LanceDB) |
-| `memory-mcp` | MCP server surface with stdio and HTTP transports |
+| `prx-memory-core` | Core scoring and evolution domain primitives |
+| `prx-memory-embed` | Embedding provider abstraction and adapters |
+| `prx-memory-rerank` | Rerank provider abstraction and adapters |
+| `prx-memory-ai` | Unified provider abstraction for embeddings and rerank |
+| `prx-memory-skill` | Built-in governance skill payloads |
+| `prx-memory-storage` | Local persistent storage engine (JSON, SQLite, LanceDB) |
+| `prx-memory-mcp` | MCP server surface with stdio and HTTP transports |
 
 ## Documentation Sections
 

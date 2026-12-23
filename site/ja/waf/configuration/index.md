@@ -7,7 +7,7 @@ description: "WAF設定の仕組み。TOMLコンフィグファイル構造、�
 WAFは`-c` / `--config`フラグで渡されるTOMLファイルを通じて設定されます。デフォルトパスは`configs/default.toml`です。
 
 ```bash
-waf -c /etc/waf/config.toml run
+prx-waf -c /etc/waf/config.toml run
 ```
 
 ## 設定ソース
@@ -114,10 +114,10 @@ WAFには必要なデータベーススキーマを作成する8つのマイグ�
 
 ```bash
 # Run migrations
-waf -c configs/default.toml migrate
+prx-waf -c configs/default.toml migrate
 
 # Create default admin user
-waf -c configs/default.toml seed-admin
+prx-waf -c configs/default.toml seed-admin
 ```
 
 マイグレーションはべき等で、複数回実行しても安全です。

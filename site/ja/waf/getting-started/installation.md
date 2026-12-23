@@ -16,7 +16,7 @@ WAFは3つのインストール方法をサポートしています。ワーク�
 |-------------|---------|-------|
 | オペレーティングシステム | Linux（x86_64、aarch64）、macOS（12+） | WindowsはWSL2経由 |
 | PostgreSQL | 16+ | Docker Composeに含まれる |
-| Rust（ソースビルドのみ） | 1.82.0 | Dockerインストールでは不要 |
+| Rust（ソースビルドのみ） | 1.95 | Dockerインストールでは不要 |
 | Node.js（管理UIビルドのみ） | 18+ | Dockerインストールでは不要 |
 | Docker | 20.10+ | またはPodman 3.0+ |
 | ディスクスペース | 500 MB | バイナリ約100 MB + PostgreSQLデータ約400 MB |
@@ -81,10 +81,10 @@ cd waf
 cargo build --release
 ```
 
-バイナリは`target/release/waf`に配置されます。PATHにコピー：
+バイナリは`target/release/prx-waf`に配置されます。PATHにコピー：
 
 ```bash
-sudo cp target/release/waf /usr/local/bin/waf
+sudo cp target/release/prx-waf /usr/local/bin/prx-waf
 ```
 
 ::: warning ビルド依存関係
@@ -108,16 +108,16 @@ createdb prx_waf
 createuser prx_waf
 
 # Run migrations
-./target/release/waf -c configs/default.toml migrate
+./target/release/prx-waf -c configs/default.toml migrate
 
 # Create default admin user (admin/admin)
-./target/release/waf -c configs/default.toml seed-admin
+./target/release/prx-waf -c configs/default.toml seed-admin
 ```
 
 ### サーバーの起動
 
 ```bash
-./target/release/waf -c configs/default.toml run
+./target/release/prx-waf -c configs/default.toml run
 ```
 
 これによりポート80/443でリバースプロキシが起動し、ポート9527で管理APIが起動します。
@@ -158,7 +158,7 @@ npm run build
 ベアメタルでの本番デプロイメントのために、systemdサービスを作成：
 
 ```ini
-# /etc/systemd/system/waf.service
+# /etc/systemd/system/prx-waf.service
 [Unit]
 Description=WAF Web Application Firewall
 After=network.target postgresql.service
@@ -166,7 +166,7 @@ After=network.target postgresql.service
 [Service]
 Type=simple
 User=waf
-ExecStart=/usr/local/bin/waf -c /etc/waf/config.toml run
+ExecStart=/usr/local/bin/prx-waf -c /etc/waf/config.toml run
 Restart=always
 RestartSec=5
 
@@ -175,8 +175,8 @@ WantedBy=multi-user.target
 ```
 
 ```bash
-sudo systemctl enable --now waf
-sudo systemctl status waf
+sudo systemctl enable --now prx-waf
+sudo systemctl status prx-waf
 ```
 
 ## インストールの確認

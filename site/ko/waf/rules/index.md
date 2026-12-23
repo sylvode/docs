@@ -53,7 +53,7 @@ reload_debounce_ms = 500    # 파일 변경 후 다시 로드 전 대기 시간
 수동으로 다시 로드를 트리거하려면:
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 또는 SIGHUP을 보냅니다:
@@ -66,19 +66,19 @@ kill -HUP $(pgrep waf)
 
 ```bash
 # 모든 로드된 규칙 나열
-waf rules list
+prx-waf rules list
 
 # 카테고리별 필터링
-waf rules list --category sqli
+prx-waf rules list --category sqli
 
 # 규칙 비활성화 (오탐 감소)
-waf rules disable CRS-942100
+prx-waf rules disable CRS-942100
 
 # 규칙 활성화
-waf rules enable CRS-942100
+prx-waf rules enable CRS-942100
 
 # 규칙 통계 보기
-waf rules stats
+prx-waf rules stats
 ```
 
 ## 규칙 디렉토리 구조
@@ -368,16 +368,16 @@ enable_builtin_scanner = true
 
 ```bash
 # 카테고리별 규칙 나열
-waf rules list --category sqli
+prx-waf rules list --category sqli
 
 # 특정 규칙 정보 조회
-waf rules info CRS-942100
+prx-waf rules info CRS-942100
 
 # 오탐을 일으키는 규칙 비활성화
-waf rules disable CRS-942100
+prx-waf rules disable CRS-942100
 
 # 규칙 통계 보기
-waf rules stats
+prx-waf rules stats
 ```
 
 ### 다음 단계
@@ -420,7 +420,7 @@ EOF
 규칙을 로드하려면:
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 ### 일반적인 사용자 정의 규칙 예제
@@ -534,13 +534,13 @@ request.host()                - 호스트 헤더
 기존 ModSecurity 규칙 파일을 WAF YAML 형식으로 가져옵니다:
 
 ```bash
-waf rules import /path/to/modsec_rules.conf
+prx-waf rules import /path/to/modsec_rules.conf
 ```
 
 또는 URL에서 직접 가져오기:
 
 ```bash
-waf rules import https://example.com/custom-rules.conf
+prx-waf rules import https://example.com/custom-rules.conf
 ```
 
 ::: tip
@@ -553,10 +553,10 @@ ModSecurity 가져오기는 SecRule 구문을 지원합니다. 복잡한 변환�
 
 ```bash
 # 단일 파일 검증
-waf rules validate rules/custom/myapp.yaml
+prx-waf rules validate rules/custom/myapp.yaml
 
 # 전체 디렉토리 검증
-waf rules validate rules/
+prx-waf rules validate rules/
 ```
 
 ### 모범 사례

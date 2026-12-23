@@ -11,7 +11,7 @@ description: გაუშვით PRX 5 წუთში. დააინსტ�
 დააინსტალირეთ უახლესი რელიზი:
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 შეამოწმეთ ინსტალაცია:
@@ -29,7 +29,7 @@ prx --version
 ონბორდინგის ოსტატი ინტერაქტიულად აკონფიგურირებს თქვენს LLM პროვაიდერს, API გასაღებს და საწყის პარამეტრებს:
 
 ```bash
-prx onboard
+prx init
 ```
 
 ოსტატი გაგატარებთ შემდეგ ეტაპებზე:
@@ -39,13 +39,13 @@ prx onboard
 3. **ნაგულისხმევი მოდელის არჩევა** -- ოსტატი იღებს ხელმისაწვდომ მოდელების სიას თქვენი პროვაიდერიდან
 4. **მეხსიერების ბექენდის დაყენება** -- Markdown (ნაგულისხმევი), SQLite ან PostgreSQL
 
-ოსტატის დასრულების შემდეგ თქვენი კონფიგურაცია შენახულია `~/.config/prx/prx.toml`-ში.
+ოსტატის დასრულების შემდეგ თქვენი კონფიგურაცია შენახულია `~/.openprx/config.toml`-ში.
 
 ::: info სწრაფი დაყენება
 თუ უკვე იცით თქვენი პროვაიდერი და მოდელი, გამოტოვეთ ინტერაქტიული ოსტატი:
 
 ```bash
-prx onboard --provider anthropic --api-key sk-ant-... --model claude-sonnet-4-20250514
+prx init --provider anthropic --api-key sk-ant-... --model claude-sonnet-4-20250514
 ```
 
 იხილეთ [ონბორდინგის ოსტატი](#onboarding) ყველა ვარიანტისთვის.
@@ -100,12 +100,12 @@ prx chat --provider ollama --model llama3.2
 
 ## ნაბიჯი 5: დააკავშირეთ არხი
 
-PRX მხარს უჭერს 19 შეტყობინებების არხს. დასაკავშირებლად, დაამატეთ მისი კონფიგურაცია თქვენს `~/.config/prx/prx.toml` ფაილში.
+PRX მხარს უჭერს 19 შეტყობინებების არხს. დასაკავშირებლად, დაამატეთ მისი კონფიგურაცია თქვენს `~/.openprx/config.toml` ფაილში.
 
 მაგალითად, Telegram ბოტის დასაკავშირებლად:
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "123456:ABC-DEF..."
 allowed_users = ["your_telegram_username"]
 ```
@@ -149,7 +149,7 @@ PRX Status
 
 Version:     0.3.0
 Workspace:   /home/user/.local/share/prx
-Config:      /home/user/.config/prx/prx.toml
+Config:      /home/user/.openprx/config.toml
 Provider:    anthropic (claude-sonnet-4-20250514)
 Memory:      markdown (/home/user/.local/share/prx/memory)
 Channels:    telegram (connected), cli (active)
@@ -175,18 +175,18 @@ Uptime:      2h 15m
 
 ## ონბორდინგის ოსტატი {#onboarding}
 
-`prx onboard` ბრძანება ქმნის თქვენს საწყის კონფიგურაციის ფაილს, გაგატარებთ პროვაიდერის არჩევაში, API გასაღების შეყვანაში, მოდელის არჩევაში და მეხსიერების ბექენდის დაყენებაში. ეს არის PRX-ის პირველად დაკონფიგურირების რეკომენდებული გზა.
+`prx init` ბრძანება ქმნის თქვენს საწყის კონფიგურაციის ფაილს, გაგატარებთ პროვაიდერის არჩევაში, API გასაღების შეყვანაში, მოდელის არჩევაში და მეხსიერების ბექენდის დაყენებაში. ეს არის PRX-ის პირველად დაკონფიგურირების რეკომენდებული გზა.
 
 ### რას აკეთებს ონბორდინგი
 
-როდესაც გაუშვებთ `prx onboard`-ს, ოსტატი ასრულებს შემდეგ ნაბიჯებს:
+როდესაც გაუშვებთ `prx init`-ს, ოსტატი ასრულებს შემდეგ ნაბიჯებს:
 
 1. **ირჩევს LLM პროვაიდერს** -- მოგთხოვთ აირჩიოთ 9 მხარდაჭერილი პროვაიდერიდან (Anthropic, OpenAI, Google Gemini, Ollama, OpenRouter და ა.შ.)
 2. **ინახავს თქვენს API გასაღებს** -- უსაფრთხოდ ჩაწერს თქვენს პროვაიდერის რწმუნებათა სიგელს კონფიგურაციის ფაილში
 3. **იღებს ხელმისაწვდომ მოდელებს** -- მიმართავს პროვაიდერის API-ს იმ მოდელების ჩამოთვლით, რომლებზეც გაქვთ წვდომა
 4. **აყენებს ნაგულისხმევ მოდელს** -- საშუალებას გაძლევთ აირჩიოთ ნაგულისხმევად გამოსაყენებელი მოდელი
 5. **აკონფიგურირებს მეხსიერების ბექენდს** -- ირჩევს Markdown-ს (ფაილზე დაფუძნებული), SQLite-ს ან PostgreSQL-ს შორის
-6. **წერს კონფიგურაციის ფაილს** -- ქმნის `~/.config/prx/prx.toml`-ს თქვენი პარამეტრებით
+6. **წერს კონფიგურაციის ფაილს** -- ქმნის `~/.openprx/config.toml`-ს თქვენი პარამეტრებით
 
 ონბორდინგის შემდეგ PRX მზადაა გასაშვებად `prx daemon` ან `prx chat` ბრძანებით.
 
@@ -195,7 +195,7 @@ Uptime:      2h 15m
 ნაგულისხმევი ონბორდინგის გამოცდილება არის სწრაფი დაყენება, რომელიც სვამს მხოლოდ არსებით კითხვებს. სრული ინტერაქტიული ოსტატისთვის, რომელიც კონფიგურაციის ყველა სექციას გაგატარებთ, გამოიყენეთ `--interactive` ფლაგი:
 
 ```bash
-prx onboard --interactive
+prx init --interactive
 ```
 
 ინტერაქტიული ოსტატი მოიცავს დამატებით კონფიგურაციას:
@@ -208,10 +208,10 @@ prx onboard --interactive
 
 ### სწრაფი დაყენება (ნაგულისხმევი)
 
-ნაგულისხმევი `prx onboard` აწარმოებს გამარტივებულ სწრაფ დაყენებას:
+ნაგულისხმევი `prx init` აწარმოებს გამარტივებულ სწრაფ დაყენებას:
 
 ```bash
-prx onboard
+prx init
 ```
 
 ეს ითხოვს თქვენს პროვაიდერს, API გასაღებს და მოდელს -- მეტს არაფერს. ყველა დანარჩენი პარამეტრი იყენებს გონივრულ ნაგულისხმევ მნიშვნელობებს.
@@ -221,7 +221,7 @@ prx onboard
 მთლიანად გამოტოვეთ ინტერაქტიული მოთხოვნები ფლაგების გადაცემით:
 
 ```bash
-prx onboard \
+prx init \
   --provider anthropic \
   --api-key sk-ant-api03-xxxxxxxxxxxx \
   --model claude-sonnet-4-20250514
@@ -243,25 +243,25 @@ prx onboard \
 **Anthropic Claude ნაგულისხმევი პარამეტრებით:**
 
 ```bash
-prx onboard --provider anthropic --api-key "$ANTHROPIC_API_KEY"
+prx init --provider anthropic --api-key "$ANTHROPIC_API_KEY"
 ```
 
 **ლოკალური Ollama (API გასაღები არ არის საჭირო):**
 
 ```bash
-prx onboard --provider ollama --model llama3.2
+prx init --provider ollama --model llama3.2
 ```
 
 **OpenRouter კონკრეტული მოდელით:**
 
 ```bash
-prx onboard --provider openrouter --api-key "$OPENROUTER_API_KEY" --model anthropic/claude-sonnet-4-20250514
+prx init --provider openrouter --api-key "$OPENROUTER_API_KEY" --model anthropic/claude-sonnet-4-20250514
 ```
 
 **OpenAI SQLite მეხსიერებით:**
 
 ```bash
-prx onboard --provider openai --api-key "$OPENAI_API_KEY" --model gpt-4o --memory sqlite
+prx init --provider openai --api-key "$OPENAI_API_KEY" --model gpt-4o --memory sqlite
 ```
 
 ### კონფიგურაციის ფაილი
@@ -269,18 +269,18 @@ prx onboard --provider openai --api-key "$OPENAI_API_KEY" --model gpt-4o --memor
 ონბორდინგის ოსტატი წერს კონფიგურაციას:
 
 ```
-~/.config/prx/prx.toml
+~/.openprx/config.toml
 ```
 
 Linux-ზე ეს მიჰყვება XDG Base Directory სპეციფიკაციას. macOS-ზე იყენებს `~/Library/Application Support/prx/prx.toml`-ს, თუ `XDG_CONFIG_HOME` არ არის დაყენებული.
 
 #### გენერირებული კონფიგურაციის მაგალითი
 
-`prx onboard --provider anthropic --model claude-sonnet-4-20250514`-ის გაშვების შემდეგ, გენერირებული კონფიგურაცია ასე გამოიყურება:
+`prx init --provider anthropic --model claude-sonnet-4-20250514`-ის გაშვების შემდეგ, გენერირებული კონფიგურაცია ასე გამოიყურება:
 
 ```toml
 # PRX Configuration
-# Generated by: prx onboard
+# Generated by: prx init
 
 # ── Provider ──────────────────────────────────────────────
 default_provider = "anthropic"
@@ -302,7 +302,7 @@ host = "127.0.0.1"
 port = 3120
 
 # ── Channels ──────────────────────────────────────────────
-[channels]
+[channels_config]
 cli = true
 
 # ── Security ──────────────────────────────────────────────
@@ -323,9 +323,9 @@ autonomy = "supervised"
 | `api_key` | პროვაიდერის API რწმუნებათა სიგელი |
 | `[memory]` | მეხსიერების ბექენდი და შენახვის პარამეტრები |
 | `[gateway]` | HTTP/WebSocket გეითვეის კონფიგურაცია |
-| `[channels]` | შეტყობინებების არხების კონფიგურაცია |
-| `[channels.telegram]` | Telegram ბოტის პარამეტრები |
-| `[channels.discord]` | Discord ბოტის პარამეტრები |
+| `[channels_config]` | შეტყობინებების არხების კონფიგურაცია |
+| `[channels_config.telegram]` | Telegram ბოტის პარამეტრები |
+| `[channels_config.discord]` | Discord ბოტის პარამეტრები |
 | `[security]` | ავტონომიის დონე, სენდბოქსი, პოლიტიკები |
 | `[router]` | LLM მარშრუტიზაციის სტრატეგია |
 | `[self_system]` | თვითევოლუციის პაიპლაინის პარამეტრები |
@@ -357,7 +357,7 @@ prx doctor
 ```
 PRX Doctor
 
-  Config file .............. OK  (~/.config/prx/prx.toml)
+  Config file .............. OK  (~/.openprx/config.toml)
   Provider (anthropic) ..... OK  (authenticated)
   Model .................... OK  (claude-sonnet-4-20250514)
   Memory (markdown) ........ OK  (writable)
@@ -385,14 +385,14 @@ prx doctor models --provider anthropic
 თუ უკვე დაასრულეთ ონბორდინგი და გსურთ არხების კონფიგურაციის დამატება ან შეკეთება, გამოიყენეთ `--channels-only` ფლაგი:
 
 ```bash
-prx onboard --channels-only
+prx init --channels-only
 ```
 
 ეს გამოტოვებს პროვაიდერისა და მოდელის დაყენებას და პირდაპირ გადადის არხების კონფიგურაციაზე.
 
 ### ონბორდინგის ხელახლა გაშვება
 
-`prx onboard` ნებისმიერ დროს შეგიძლიათ ხელახლა გაუშვათ. ოსტატი აღმოაჩენს თქვენს არსებულ კონფიგურაციას და შემოგთავაზებთ მის განახლებას, ნულიდან გადაწერის ნაცვლად. თქვენი არსებული არხების კონფიგურაცია, მეხსიერების მონაცემები და მორგებული პარამეტრები შენარჩუნდება.
+`prx init` ნებისმიერ დროს შეგიძლიათ ხელახლა გაუშვათ. ოსტატი აღმოაჩენს თქვენს არსებულ კონფიგურაციას და შემოგთავაზებთ მის განახლებას, ნულიდან გადაწერის ნაცვლად. თქვენი არსებული არხების კონფიგურაცია, მეხსიერების მონაცემები და მორგებული პარამეტრები შენარჩუნდება.
 
 ### შემდეგი ნაბიჯები
 

@@ -723,7 +723,7 @@ El icono de la bandeja del sistema está configurado a 32x32 píxeles. En pantal
 
 #### Requisitos Previos
 
-- **Rust** 1.85.0 o superior
+- **Rust** 1.98 o superior
 - **Node.js** 18+ con npm
 - **Dependencias del sistema** (Linux):
 

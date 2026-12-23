@@ -32,7 +32,7 @@ instantane → expansion → repetition → notation → selection → retour
 
 ## Demarrage rapide
 
-Ajoutez a votre fichier de configuration PRX (`~/.prx/config.toml`) :
+Ajoutez a votre fichier de configuration PRX (`~/.openprx/config.toml`) :
 
 ```toml
 [causal_tree]

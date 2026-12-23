@@ -46,7 +46,7 @@ WAF는 7개의 크레이트로 구성된 Cargo 워크스페이스로 구성됩�
 
 | 크레이트 | 역할 |
 |--------|------|
-| `waf` | CLI 진입점 |
+| `prx-waf` | CLI 진입점 |
 | `waf-core` | 핵심 WAF 엔진 및 파이프라인 |
 | `waf-rules` | 규칙 파서, YAML 스키마, 내장 규칙 |
 | `waf-gateway` | Pingora 리버스 프록시 레이어 |

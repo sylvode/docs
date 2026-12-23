@@ -8,7 +8,7 @@ description: "Sylvode ist eine Open-Source-Plattform für Projektmanagement mit 
 
 **Sylvode** ist eine selbst gehostete Open-Source-Plattform für Projektmanagement für Teams, die transparente Governance, KI-gestützte Abläufe und volle Kontrolle über ihre Projektdaten wollen. Sie verbindet Issue-Tracking, Sprints, ein Kanban-Board und ein Governance-Center -- Vorschläge, Abstimmungen, Vertrauenspunkte, Veto und Eskalation -- mit einer universellen Engine für Geschäftsformulare, WASM-Plugins und Flow, einem kollaborativen Raum aus Seiten, Navigatoren und Collections.
 
-Das Backend ist in **Rust** (Axum + SeaORM) geschrieben, das Frontend in **SvelteKit**, und die Daten liegen in **PostgreSQL**. Sylvode stellt eine REST-API unter `/api/v1` bereit sowie einen integrierten MCP-Server mit 140 Tools über drei Transporte (HTTP, stdio, SSE), sodass KI-Assistenten wie Claude, Codex oder Cursor direkt darin arbeiten können.
+Das Backend ist in **Rust** (Axum + SeaORM) geschrieben, das Frontend in **SvelteKit**, und die Daten liegen in **PostgreSQL**. Sylvode stellt eine REST-API unter `/api/v1` bereit sowie einen integrierten MCP-Server mit 189 Tools über drei Transporte (HTTP, stdio, SSE), sodass KI-Assistenten wie Claude, Codex oder Cursor direkt darin arbeiten können.
 
 ## Warum Sylvode?
 
@@ -25,7 +25,7 @@ Das Backend ist in **Rust** (Axum + SeaORM) geschrieben, das Frontend in **Svelt
 | **Governance** | Vorschläge, Abstimmungsregeln, Entscheidungsprotokolle, Veto und Eskalation, Vertrauenspunkte und Einsprüche, Vorschlagsvorlagen, Wirkungsprüfungen, Audit-Logs |
 | **Geschäftsdaten** | Universelle Formulare mit Datensätzen, Ansichten, Berechtigungen, Import/Export und Anhängen; Projekttypen und Szenariovorlagen; WASM-Plugins |
 | **Flow** | Kollaborative Seiten, Navigatoren und Collections mit Datensätzen, pro Arbeitsbereich aktivierbar |
-| **KI-Integration** | Bot-Tokens des Arbeitsbereichs (Präfix `opr_`), KI-Teilnehmer, KI-Aufgaben, MCP-Server (140 Tools, 3 Transporte), HMAC-signierte Webhooks |
+| **KI-Integration** | Bot-Tokens des Arbeitsbereichs (Präfix `opr_`), KI-Teilnehmer, KI-Aufgaben, MCP-Server (189 Tools, 3 Transporte), HMAC-signierte Webhooks |
 | **Authentifizierung** | JWT-Access- und Refresh-Tokens, Bot-Tokens, Systemrollen (`admin`, `user`), Arbeitsbereichsrollen (`owner`, `admin`, `member`) |
 | **Bereitstellung** | Docker Compose oder Podman, PostgreSQL 16, beliebiger Reverse-Proxy vor dem Frontend |
 
@@ -127,5 +127,5 @@ Alle Bereitstellungsmethoden finden Sie in der [Installationsanleitung](/de/sylv
 - **Lizenz:** MIT OR Apache-2.0
 - **Sprache:** Rust (Edition 2024)
 - **Repository:** [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
-- **Rust-Toolchain:** durch `rust-toolchain.toml` auf 1.97.1 festgelegt
+- **Rust-Toolchain:** durch `rust-toolchain.toml` auf 1.100.1 festgelegt
 - **Frontend:** SvelteKit, gebaut mit Bun

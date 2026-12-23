@@ -15,7 +15,7 @@ stdio ტრანსპორტი სტანდარტულ შეყვ
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 ### HTTP
@@ -26,7 +26,7 @@ HTTP ტრანსპორტი უზრუნველყოფს ქს�
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 HTTP-მხოლოდ endpoint-ები:
@@ -46,7 +46,7 @@ HTTP-მხოლოდ endpoint-ები:
 {
   "mcpServers": {
     "prx_memory": {
-      "command": "/path/to/memoryd",
+      "command": "/path/to/prx-memoryd",
       "env": {
         "PRX_MEMORYD_TRANSPORT": "stdio",
         "PRX_MEMORY_BACKEND": "json",
@@ -175,13 +175,13 @@ Memory ორგანიზებულია Rust workspace-ად შვი�
 
 ### Crate-ების მიმოხილვა
 
-#### memory-core
+#### prx-memory-core
 
 ძირითადი დომენის primitive-ები შეფასებისთვის, evolution-ისა და მეხსიერების ჩანაწერის წარმოდგენისთვის.
 
 ```toml
 [dependencies]
-memory-core = "0.1"
+prx-memory-core = "0.1"
 ```
 
 ძირითადი ტიპები:
@@ -189,13 +189,13 @@ memory-core = "0.1"
 - შეფასების primitive-ები შესაბამისობის რანჟირებისთვის.
 - Evolution ტიპები train/holdout მიღების ტესტირებისთვის.
 
-#### memory-embed
+#### prx-memory-embed
 
 Embedding პროვაიდერის abstraction და adapter-ები.
 
 ```toml
 [dependencies]
-memory-embed = "0.1"
+prx-memory-embed = "0.1"
 ```
 
 უზრუნველყოფს async trait-ს, რომელსაც ყველა embedding პროვაიდერი ახორციელებს:
@@ -213,13 +213,13 @@ pub trait EmbedProvider: Send + Sync {
 - `JinaProvider` -- Jina AI embedding-ები
 - `GeminiProvider` -- Google Gemini embedding-ები
 
-#### memory-rerank
+#### prx-memory-rerank
 
 Rerank პროვაიდერის abstraction და adapter-ები.
 
 ```toml
 [dependencies]
-memory-rerank = "0.1"
+prx-memory-rerank = "0.1"
 ```
 
 უზრუნველყოფს async trait-ს reranking-ისთვის:
@@ -241,39 +241,39 @@ pub trait RerankProvider: Send + Sync {
 - `CohereReranker`
 - `PineconeReranker`
 
-#### memory-ai
+#### prx-memory-ai
 
 ერთიანი პროვაიდერის abstraction, რომელიც embedding-ს და reranking-ს კომბინირებს.
 
 ```toml
 [dependencies]
-memory-ai = "0.1"
+prx-memory-ai = "0.1"
 ```
 
 ეს crate გარემოს ცვლადებიდან embedding-ისა და reranking პროვაიდერების კონფიგურაციის ერთ შესასვლელ წერტილს უზრუნველყოფს.
 
-#### memory-skill
+#### prx-memory-skill
 
 ჩაშენებული მმართველობის skill payload-ები MCP resource განაწილებისთვის.
 
 ```toml
 [dependencies]
-memory-skill = "0.1"
+prx-memory-skill = "0.1"
 ```
 
 უზრუნველყოფს სტატიკური skill განმარტებებს და payload template-ებს, MCP resource პროტოკოლის მეშვეობით აღმოჩენადს.
 
-#### memory-storage
+#### prx-memory-storage
 
 ლოკალური მდგრადი შენახვის ძრავა.
 
 ```toml
 [dependencies]
-memory-storage = "0.1"
+prx-memory-storage = "0.1"
 
 # With LanceDB support
 [dependencies]
-memory-storage = { version = "0.1", features = ["lancedb-backend"] }
+prx-memory-storage = { version = "0.1", features = ["lancedb-backend"] }
 ```
 
 უზრუნველყოფს storage trait-ის განხორციელებებს:
@@ -281,16 +281,16 @@ memory-storage = { version = "0.1", features = ["lancedb-backend"] }
 - SQLite ვექტორული სვეტებით
 - LanceDB (სურვილისამებრ, ფუნქციის ნიშნის მიღმა)
 
-#### memory-mcp
+#### prx-memory-mcp
 
 MCP სერვერის ზედაპირი, რომელიც ყველა სხვა crate-ს გამოსაშვებ daemon-ში აერთიანებს.
 
 ```toml
 [dependencies]
-memory-mcp = "0.1"
+prx-memory-mcp = "0.1"
 ```
 
-ეს crate ჩვეულებრივ ბიბლიოთეკური დამოკიდებულებად არ გამოიყენება -- ის `memoryd` binary-ს უზრუნველყოფს.
+ეს crate ჩვეულებრივ ბიბლიოთეკური დამოკიდებულებად არ გამოიყენება -- ის `prx-memoryd` binary-ს უზრუნველყოფს.
 
 ### შეცდომების დამუშავება
 

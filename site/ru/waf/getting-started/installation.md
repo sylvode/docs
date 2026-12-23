@@ -16,7 +16,7 @@ WAF поддерживает три метода установки. Выбер�
 |-----------|---------|------------|
 | Операционная система | Linux (x86_64, aarch64), macOS (12+) | Windows через WSL2 |
 | PostgreSQL | 16+ | Включён в Docker Compose |
-| Rust (только для сборки из исходного кода) | 1.82.0 | Не нужен для установки через Docker |
+| Rust (только для сборки из исходного кода) | 1.95 | Не нужен для установки через Docker |
 | Node.js (только для сборки Admin UI) | 18+ | Не нужен для установки через Docker |
 | Docker | 20.10+ | Или Podman 3.0+ |
 | Дисковое пространство | 500 МБ | ~100 МБ бинарный файл + ~400 МБ данные PostgreSQL |
@@ -81,10 +81,10 @@ cd waf
 cargo build --release
 ```
 
-Бинарный файл находится в `target/release/waf`. Скопируйте его в PATH:
+Бинарный файл находится в `target/release/prx-waf`. Скопируйте его в PATH:
 
 ```bash
-sudo cp target/release/waf /usr/local/bin/waf
+sudo cp target/release/prx-waf /usr/local/bin/prx-waf
 ```
 
 ::: warning Зависимости сборки
@@ -108,16 +108,16 @@ createdb prx_waf
 createuser prx_waf
 
 # Запустить миграции
-./target/release/waf -c configs/default.toml migrate
+./target/release/prx-waf -c configs/default.toml migrate
 
 # Создать пользователя admin по умолчанию (admin/admin)
-./target/release/waf -c configs/default.toml seed-admin
+./target/release/prx-waf -c configs/default.toml seed-admin
 ```
 
 ### Запуск сервера
 
 ```bash
-./target/release/waf -c configs/default.toml run
+./target/release/prx-waf -c configs/default.toml run
 ```
 
 Запускает reverse proxy на портах 80/443 и Admin API на порту 9527.
@@ -158,7 +158,7 @@ npm run build
 Для продакшен-развёртываний на серверах создайте сервис systemd:
 
 ```ini
-# /etc/systemd/system/waf.service
+# /etc/systemd/system/prx-waf.service
 [Unit]
 Description=WAF Web Application Firewall
 After=network.target postgresql.service
@@ -166,7 +166,7 @@ After=network.target postgresql.service
 [Service]
 Type=simple
 User=waf
-ExecStart=/usr/local/bin/waf -c /etc/waf/config.toml run
+ExecStart=/usr/local/bin/prx-waf -c /etc/waf/config.toml run
 Restart=always
 RestartSec=5
 
@@ -175,8 +175,8 @@ WantedBy=multi-user.target
 ```
 
 ```bash
-sudo systemctl enable --now waf
-sudo systemctl status waf
+sudo systemctl enable --now prx-waf
+sudo systemctl status prx-waf
 ```
 
 ## Проверка установки

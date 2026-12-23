@@ -73,7 +73,9 @@ Flow 及其他较新的端点会在错误包装中额外加入稳定的 `error_c
 | 搜索 | `/search` | 在 Issue、项目和评论中按子串搜索 |
 | 治理 | `/proposals/*`, `/decisions/*`, `/governance/*`, `/trust-scores/*`, `/vetoers`, `/impact-reviews/*`, `/proposal-templates/*` | 治理中心 |
 | AI | `/projects/{id}/ai-participants/*`, `/projects/{id}/ai/tasks`, `/ai/callbacks/*` | AI 参与者、任务和回调 |
-| 表单 | `/forms/*`, `/form-records/*`, `/form-views/*`, `/form-attachments/*` | 万能表单 |
+| 表单 (v2) | `/field-types`, `/forms/*`, `/forms/{id}/field-options`, `/form-records/*`, `/form-views/*`, `/form-attachments/*` | 通用表单 v2（`sv.field_contract.v2`，共 44 种字段类型，含 12 种行业类型与 `secret` 字段） |
+| 行业领域 | `/projects/{project_id}/industry`, `/projects/{project_id}/industry/preview`, `/projects/{project_id}/industry/requests`, `/projects/{project_id}/industry/commands/{idempotency_key}` | 行业配置描述、闭集动作预览/请求与幂等命令回执 |
+| 公开插件索引 | `/workspaces/{id}/market/index/*` | 官方插件索引（`sylvode/plugins`）检索、签名校验导入与审计事件 |
 | Flow | `/workspaces/{id}/features/flow`, `/flow/*`, `/collab/*` | Flow 对象与协作 |
 | 文件 | `/upload`, `/uploads/*` | 文件上传和下载 |
 | Webhook | `/workspaces/{id}/webhooks/*` | Webhook CRUD 和投递记录 |
@@ -121,7 +123,7 @@ curl http://localhost:8081/ready
 
 - [认证](#authentication) -- JWT 认证和 Bot Token
 - [端点参考](#endpoints) -- 端点列表
-- [MCP 服务器](/zh/sylvode/mcp-server/) -- 提供 140 个工具的 AI 友好接口
+- [MCP 服务器](/zh/sylvode/mcp-server/) -- 提供 189 个工具的 AI 友好接口
 
 ---
 
@@ -493,6 +495,51 @@ curl -H "Authorization: Bearer opr_abc123..." \
 | POST | `/api/v1/ai/callbacks/task/{task_id}/progress` | 上报任务进度 |
 | POST | `/api/v1/ai/callbacks/task/{task_id}/complete` | 完成任务 |
 | POST | `/api/v1/ai/callbacks/task/{task_id}/fail` | 标记任务失败 |
+
+### 通用表单 v2（`sv.field_contract.v2`）
+
+Sylvode 在字段契约 v2 下支持 **44 种字段类型**：32 种旧类型加 12 种行业扩展类型（`quantity`、`date_range`、`datetime_range`、`duration`、`coded_value`、`numeric_range`、`percentage`、`multi_currency`、`tree_select`、`resource`、`geometry`、`external_reference`），以及通过 `[forms.secrets]` 启用的只写加密 `secret` 字段。
+
+- **契约协商**：未声明契约的请求默认使用 `contract=1`（32 种旧类型）。在请求头中发送 `X-SV-Field-Contract: 2`（或在 `GET /api/v1/field-types` 上使用 `?contract=2`）可协商契约 v2；未协商 v2 即向 v2 Schema 写入会返回 `400 client_upgrade_required`。
+- **乐观锁**：在表单 Schema 和记录写入请求中传入 `expected_schema_version`，避免并发 Schema 变更覆盖。
+- **类型化导出**：导出记录时传入 `format=typed_json`，可保留 v2 类型化结构值（同时兼容 CSV/JSON 导出）。
+- **`secret` 字段**：只写字段，通过 `[forms.secrets]` 配置的密钥环以 AES-256-GCM 独立加密存储，不出现在记录正文、事件、导出或日志中。读取时只返回 `secrets.<key>` 状态标记（`set`、`updated_at`、`updated_by`、`unavailable`）；插件、导入、Flow 转换与公开站点均禁止写入 `secret` 字段。
+
+| 方法 | 端点 | 说明 |
+|--------|----------|-------------|
+| GET | `/api/v1/field-types?contract=1\|2` | 获取字段类型目录（`1` 返回 32 种旧类型，`2` 返回 44 种类型） |
+| POST | `/api/v1/forms/{form_id}/field-options` | 按租户范围分页查询表单字段可选项（强制执行 `.no_plugin()` 边界） |
+| POST | `/api/v1/forms/{form_id}/validate` | 按契约 1 或 2 预校验记录值（失败时 `validation_failed` 在 `details.errors[]` 中按 `field_id` + `code` 返回结构化错误） |
+| POST | `/api/v1/forms/{form_id}/records/query` | 执行契约 v2 类型化筛选、排序、`group_by` 和指标查询 |
+
+### 行业领域与内置包（`sv.industry.v1`）
+
+Sylvode 内置 **9 个 `v2.0.0` `sv.industry.v1` 行业包**，配套闭集预览/请求动作、事务性 Outbox 投递与 `industry_ref_connector` 参考连接器。
+
+| 方法 | 端点 | 说明 |
+|--------|----------|-------------|
+| GET | `/api/v1/projects/{project_id}/industry` | 查看项目已启用的行业配置与闭集动作 |
+| POST | `/api/v1/projects/{project_id}/industry/preview` | 预览行业动作并返回绑定的 `preview_digest` |
+| POST | `/api/v1/projects/{project_id}/industry/requests` | 提交已预览行业动作的执行或审批请求 |
+| GET | `/api/v1/projects/{project_id}/industry/commands/{idempotency_key}` | 查询行业动作的幂等命令回执 |
+| POST | `/api/v1/workspaces/{workspace_id}/installations/preview` | 预览将签名包安装到工作区或项目 |
+| POST | `/api/v1/workspaces/{workspace_id}/installations` | 提交签名包安装请求 |
+| POST | `/api/v1/installations/{installation_id}/generations` | 为已安装包请求新一代升级 |
+
+### 公开插件索引
+
+通过 `[packages]` 配置（默认指向官方 [sylvode/plugins](https://github.com/sylvode/plugins) 注册表），工作区所有者和管理员可以浏览并导入经过 SHA-256 摘要和发布者签名验证的插件包：
+
+| 方法 | 端点 | 说明 |
+|--------|----------|-------------|
+| GET | `/api/v1/workspaces/{workspace_id}/market/index/sources` | 列出已配置的公开索引源 |
+| GET | `/api/v1/workspaces/{workspace_id}/market/index/plugins` | 搜索与筛选索引中的插件 |
+| GET | `/api/v1/workspaces/{workspace_id}/market/index/plugins/{source}/{publisher}/{name}` | 读取索引插件详情与版本 |
+| GET | `/api/v1/workspaces/{workspace_id}/market/index/assets/{source}/{publisher}/{name}/{*asset_path}` | 提供已缓存的插件图标与截图 |
+| POST | `/api/v1/workspaces/{workspace_id}/market/index/import` | 导入已上架并通过校验的插件版本（仅限控制台所有者/管理员） |
+| POST | `/api/v1/workspaces/{workspace_id}/market/index/sources/{source}/refresh` | 手动刷新指定索引源（仅限所有者） |
+| PUT | `/api/v1/workspaces/{workspace_id}/market/index/sources/{source}/hidden` | 在工作区中隐藏或显示索引源（仅限所有者） |
+| GET | `/api/v1/workspaces/{workspace_id}/market/index/events` | 读取插件索引审计事件 |
 
 ### 文件上传
 

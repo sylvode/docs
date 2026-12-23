@@ -17,7 +17,7 @@ Le **script d'installation** est la méthode la plus rapide pour démarrer. Il d
 | Système d'exploitation | Linux (x86_64, aarch64), macOS (12+), Windows (WSL2) | Windows natif non supporté |
 | Espace disque | 200 Mo | ~50 Mo pour le binaire + ~150 Mo pour la base de signatures |
 | RAM | 512 Mo | 2 Go+ recommandé pour les scans de grands répertoires |
-| Rust (compilation depuis les sources uniquement) | 1.85.0 | Non requis pour le script ou l'installation Docker |
+| Rust (compilation depuis les sources uniquement) | 1.98 | Non requis pour le script ou l'installation Docker |
 | Git (compilation depuis les sources uniquement) | 2.30+ | Pour cloner le dépôt |
 | Docker (Docker uniquement) | 20.10+ | Ou Podman 3.0+ |
 
@@ -32,7 +32,7 @@ curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash
 Pour installer une version spécifique :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version 0.5.0
+curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version v0.3.0
 ```
 
 Le script supporte les variables d'environnement suivantes :
@@ -48,7 +48,15 @@ Le script supporte les variables d'environnement suivantes :
 Si vous avez Rust installé, vous pouvez installer directement depuis crates.io :
 
 ```bash
-cargo install sd
+# Homebrew (macOS/Linux)
+brew install sylvode/tap/sd
+
+# Scoop (Windows)
+scoop bucket add sylvode https://github.com/sylvode/scoop-bucket
+scoop install sd
+
+# Or build from source (do not use crates.io `sd`)
+git clone https://github.com/sylvode/sd.git && cd sd && cargo build --release
 ```
 
 Cela compile depuis les sources et place le binaire `sd` dans `~/.cargo/bin/`.
@@ -84,21 +92,21 @@ sudo cp target/release/sd /usr/local/bin/sd
 
 | Indicateur de fonctionnalité | Défaut | Description |
 |------------------------------|--------|-------------|
-| `yara` | activé | Moteur de règles YARA-X |
-| `ml` | désactivé | Moteur d'inférence ML ONNX |
-| `gui` | désactivé | Interface graphique Tauri + Vue 3 |
-| `virustotal` | désactivé | Intégration API VirusTotal |
+| *(default)* | enabled | YARA-X, hash/heuristic scan, `sd tui` terminal UI |
+| `ebpf` | optional (Linux) | eBPF kernel runtime monitoring (`--features ebpf`) |
 
 Pour compiler avec le support d'inférence ML :
 
 ```bash
-cargo build --release --features ml
+cargo build --release --features ebpf
+# Note: ONNX ML is a library feature in prx-sd-heuristic (`onnx`), not a CLI flag.
 ```
 
 Pour compiler l'interface graphique de bureau :
 
 ```bash
-cargo build --release --features gui
+# Terminal UI is built into the default `sd` binary:
+sd tui
 ```
 
 ## Méthode 4 : Docker
@@ -170,7 +178,7 @@ sd --version
 Sortie attendue :
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 Vérifiez l'état complet du système, y compris la base de données de signatures :
@@ -189,7 +197,7 @@ Cela affiche la version installée, le nombre de signatures, le nombre de règle
 # Supprimer le binaire
 sudo rm /usr/local/bin/sd
 # Ou si installé via Cargo
-cargo uninstall sd
+rm -f ~/.local/bin/sd
 
 # Supprimer la base de données de signatures et la configuration
 rm -rf ~/.config/sd
@@ -236,7 +244,7 @@ sd --version
 Vous devriez voir une sortie comme :
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 ### Étape 2 : Mettre à jour la base de données de signatures

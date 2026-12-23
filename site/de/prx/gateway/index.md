@@ -62,7 +62,7 @@ Das PRX-Gateway stellt eine RESTful-HTTP-API zur Verwaltung von Agenten-Sitzunge
 
 ### Basis-URL
 
-Standardmassig ist die API unter `http://127.0.0.1:3120/api/v1` verfugbar.
+Standardmassig ist die API unter `http://127.0.0.1:3120/api` verfugbar.
 
 ### Endpunkte
 
@@ -95,7 +95,7 @@ Standardmassig ist die API unter `http://127.0.0.1:3120/api/v1` verfugbar.
 API-Anfragen erfordern ein Bearer-Token:
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/sessions
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/sessions
 ```
 
 ### Verwandte Seiten

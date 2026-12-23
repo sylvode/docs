@@ -4,7 +4,7 @@ description: Memory 是面向编程 Agent 的本地优先语义记忆引擎，�
 ---
 # Memory
 
-**Memory** 是一个面向编程 Agent 的本地优先语义记忆引擎。它将基于嵌入的检索、重排序、治理控制和可度量的进化能力整合到一个 MCP 兼容组件中。Memory 以独立守护进程（`memoryd`）的形式运行，通过 stdio 或 HTTP 通信，兼容 Codex、Claude Code、OpenClaw、Sylvode 及其他任何 MCP 客户端。
+**Memory** 是一个面向编程 Agent 的本地优先语义记忆引擎。它将基于嵌入的检索、重排序、治理控制和可度量的进化能力整合到一个 MCP 兼容组件中。Memory 以独立守护进程（`prx-memoryd`）的形式运行，通过 stdio 或 HTTP 通信，兼容 Codex、Claude Code、OpenClaw、Sylvode 及其他任何 MCP 客户端。
 
 Memory 聚焦于**可复用的工程知识**，而非原始日志。系统以结构化格式存储记忆条目（包含标签、作用域和重要性评分），然后通过词法搜索、向量相似度和可选重排序的组合进行检索——所有操作都受质量和安全约束的治理。
 
@@ -84,17 +84,17 @@ graph TB
 构建并运行记忆守护进程：
 
 ```bash
-cargo build -p memory-mcp --bin memoryd
+cargo build -p prx-memory-mcp --bin prx-memoryd
 
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 或通过 Cargo 安装：
 
 ```bash
-cargo install memory-mcp
+cargo install --git https://github.com/sylvode/memory.git prx-memory-mcp --bin prx-memoryd
 ```
 
 详见[安装指南](/zh/memory/getting-started/installation)了解所有方法和配置选项。
@@ -103,13 +103,13 @@ cargo install memory-mcp
 
 | Crate | 说明 |
 |-------|------|
-| `memory-core` | 核心评分和进化领域原语 |
-| `memory-embed` | 嵌入供应商抽象和适配器 |
-| `memory-rerank` | 重排序供应商抽象和适配器 |
-| `memory-ai` | 嵌入和重排序的统一供应商抽象 |
-| `memory-skill` | 内置治理技能负载 |
-| `memory-storage` | 本地持久化存储引擎（JSON、SQLite、LanceDB） |
-| `memory-mcp` | 具有 stdio 和 HTTP 传输的 MCP 服务器表面 |
+| `prx-memory-core` | 核心评分和进化领域原语 |
+| `prx-memory-embed` | 嵌入供应商抽象和适配器 |
+| `prx-memory-rerank` | 重排序供应商抽象和适配器 |
+| `prx-memory-ai` | 嵌入和重排序的统一供应商抽象 |
+| `prx-memory-skill` | 内置治理技能负载 |
+| `prx-memory-storage` | 本地持久化存储引擎（JSON、SQLite、LanceDB） |
+| `prx-memory-mcp` | 具有 stdio 和 HTTP 传输的 MCP 服务器表面 |
 
 ## 文档目录
 

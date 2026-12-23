@@ -121,7 +121,7 @@ curl http://localhost:8081/ready
 
 - [Authentifizierung](#authentication) -- JWT-Authentifizierung und Bot-Tokens
 - [Endpunkt-Referenz](#endpoints) -- Liste der Endpunkte
-- [MCP-Server](/de/sylvode/mcp-server/) -- KI-freundliche Schnittstelle mit 140 Tools
+- [MCP-Server](/de/sylvode/mcp-server/) -- KI-freundliche Schnittstelle mit 189 Tools
 
 ---
 

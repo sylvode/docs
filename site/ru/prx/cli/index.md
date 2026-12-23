@@ -12,7 +12,7 @@ description: Полный справочник интерфейса команд
 
 | Флаг | Сокр. | По умолчанию | Описание |
 |------|-------|--------------|----------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Путь к файлу конфигурации |
+| `--config-dir` | | `~/.openprx` | Путь к файлу конфигурации |
 | `--log-level` | `-l` | `info` | Уровень детализации логов: `trace`, `debug`, `info`, `warn`, `error` |
 | `--no-color` | | `false` | Отключить цветной вывод |
 | `--quiet` | `-q` | `false` | Подавить несущественный вывод |
@@ -23,11 +23,11 @@ description: Полный справочник интерфейса команд
 
 | Команда | Описание |
 |---------|----------|
-| [`prx agent`](#agent) | Однократное взаимодействие с LLM (удобно для конвейеров) |
+| [`prx chat`](#agent) | Однократное взаимодействие с LLM (удобно для конвейеров) |
 | [`prx chat`](#chat) | Интерактивный терминальный чат с потоковым выводом и историей |
 | [`prx daemon`](#daemon) | Запуск полной среды выполнения PRX (шлюз + каналы + cron + эволюция) |
 | [`prx gateway`](#gateway) | Автономный HTTP/WebSocket шлюзовой сервер |
-| [`prx onboard`](#onboard) | Интерактивный мастер настройки |
+| [`prx init`](#onboard) | Интерактивный мастер настройки |
 | [`prx channel`](#channel) | Управление каналами (list, add, remove, start, doctor) |
 | [`prx cron`](#cron) | Управление задачами cron (list, add, remove, pause, resume) |
 | [`prx evolution`](#evolution) | Операции самоэволюции (status, history, config, trigger) |
@@ -45,13 +45,13 @@ description: Полный справочник интерфейса команд
 
 ```bash
 # Первоначальная настройка
-prx onboard
+prx init
 
 # Запуск интерактивного чата
 prx chat
 
 # Однократный запрос (удобно для скриптов)
-echo "Summarize this file" | prx agent -f report.pdf
+echo "Summarize this file" | prx chat -f report.pdf
 
 # Запуск демона со всеми сервисами
 prx daemon
@@ -81,7 +81,7 @@ PRX учитывает следующие переменные окружени�
 
 | Переменная | Описание |
 |------------|----------|
-| `PRX_CONFIG` | Путь к файлу конфигурации (аналогично `--config`) |
+| `OPENPRX_CONFIG_DIR` | Путь к файлу конфигурации (аналогично `--config`) |
 | `PRX_LOG` | Уровень логирования (аналогично `--log-level`) |
 | `PRX_DATA_DIR` | Каталог данных (по умолчанию: `~/.local/share/prx`) |
 | `ANTHROPIC_API_KEY` | API-ключ провайдера Anthropic |
@@ -96,14 +96,14 @@ PRX учитывает следующие переменные окружени�
 
 ---
 
-## prx onboard {#onboard}
+## prx init {#onboard}
 
 Запуск мастера настройки для конфигурации PRX при первом использовании. Мастер проводит через выбор провайдера, настройку API-ключа, конфигурацию каналов и базовые предпочтения.
 
 ### Использование
 
 ```bash
-prx onboard [OPTIONS]
+prx init [OPTIONS]
 ```
 
 ### Параметры
@@ -112,7 +112,7 @@ prx onboard [OPTIONS]
 |------|-------|--------------|----------|
 | `--quick` | `-q` | `false` | Быстрый режим — минимум вопросов, разумные значения по умолчанию |
 | `--provider` | `-P` | | Предварительный выбор провайдера (пропускает этап выбора провайдера) |
-| `--config` | `-c` | `~/.config/prx/config.toml` | Путь для записи файла конфигурации |
+| `--config-dir` | | `~/.openprx` | Путь для записи файла конфигурации |
 | `--force` | `-f` | `false` | Перезаписать существующий файл конфигурации |
 | `--non-interactive` | | `false` | Неинтерактивный режим (требуется `--provider` и переменные окружения для ключей) |
 
@@ -132,20 +132,20 @@ prx onboard [OPTIONS]
 
 ```bash
 # Полный интерактивный мастер
-prx onboard
+prx init
 
 # Быстрая настройка с Anthropic
-prx onboard --quick --provider anthropic
+prx init --provider anthropic
 
 # Неинтерактивный режим (API-ключ из переменной окружения)
 export ANTHROPIC_API_KEY="sk-ant-..."
-prx onboard --non-interactive --provider anthropic
+prx init --provider anthropic
 
 # Запись конфигурации по пользовательскому пути
-prx onboard --config /etc/prx/config.toml
+prx init --config-dir /etc/prx
 
 # Повторный запуск мастера (перезапись существующей конфигурации)
-prx onboard --force
+prx init --force
 ```
 
 ### Быстрый режим
@@ -160,7 +160,7 @@ prx onboard --force
 Это самый быстрый способ получить рабочую конфигурацию:
 
 ```bash
-prx onboard --quick --provider ollama
+prx init --provider ollama
 ```
 
 ### После настройки
@@ -190,14 +190,14 @@ prx daemon
 
 ---
 
-## prx agent {#agent}
+## prx chat {#agent}
 
 Выполнение однократного взаимодействия с LLM. Агент обрабатывает один промпт, возвращает ответ и завершает работу. Предназначен для скриптов, конвейеров и интеграции с другими инструментами.
 
 ### Использование
 
 ```bash
-prx agent [OPTIONS] [PROMPT]
+prx chat [OPTIONS] [PROMPT]
 ```
 
 Если `PROMPT` не указан, ввод считывается из stdin.
@@ -221,22 +221,22 @@ prx agent [OPTIONS] [PROMPT]
 
 ```bash
 # Простой вопрос
-prx agent "What is the capital of France?"
+prx chat "What is the capital of France?"
 
 # Передача содержимого по конвейеру для анализа
-cat error.log | prx agent "Summarize these errors"
+cat error.log | prx chat "Summarize these errors"
 
 # Прикрепление файла
-prx agent -f report.pdf "Summarize the key findings"
+prx chat -f report.pdf "Summarize the key findings"
 
 # Использование конкретной модели
-prx agent -P anthropic -m claude-sonnet-4-20250514 "Explain quantum entanglement"
+prx chat -P anthropic -m claude-sonnet-4-20250514 "Explain quantum entanglement"
 
 # JSON-вывод для скриптов
-prx agent --json "List 5 programming languages" | jq '.content'
+prx chat --json "List 5 programming languages" | jq '.content'
 
 # Цепочка с другими командами
-git diff HEAD~1 | prx agent "Write a commit message for this diff"
+git diff HEAD~1 | prx chat "Write a commit message for this diff"
 ```
 
 ### Stdin и аргумент
@@ -245,13 +245,13 @@ git diff HEAD~1 | prx agent "Write a commit message for this diff"
 
 ```bash
 # Только аргумент
-prx agent "Hello"
+prx chat "Hello"
 
 # Только stdin
-echo "Hello" | prx agent
+echo "Hello" | prx chat
 
 # Оба: stdin как контекст, аргумент как инструкция
-cat data.csv | prx agent "Find anomalies in this dataset"
+cat data.csv | prx chat "Find anomalies in this dataset"
 ```
 
 ### Файловые вложения
@@ -259,7 +259,7 @@ cat data.csv | prx agent "Find anomalies in this dataset"
 Флаг `--file` добавляет содержимое файла в контекст промпта. Можно прикрепить несколько файлов:
 
 ```bash
-prx agent -f src/main.rs -f src/lib.rs "Review this code for bugs"
+prx chat -f src/main.rs -f src/lib.rs "Review this code for bugs"
 ```
 
 Поддерживаемые типы файлов: текстовые файлы, PDF, изображения (для моделей с поддержкой vision) и распространённые форматы документов.
@@ -397,7 +397,7 @@ prx chat --provider openai
 
 ### См. также
 
-- [prx agent](#agent) — неинтерактивный однократный режим
+- [prx chat](#agent) — неинтерактивный однократный режим
 - [Обзор провайдеров](/ru/prx/providers/) — поддерживаемые LLM-провайдеры
 - [Обзор памяти](/ru/prx/memory/) — как работает память в разговорах
 - [Обзор инструментов](/ru/prx/tools/) — доступные инструменты во время чата
@@ -418,7 +418,7 @@ prx daemon [OPTIONS]
 
 | Флаг | Сокр. | По умолчанию | Описание |
 |------|-------|--------------|----------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Путь к файлу конфигурации |
+| `--config-dir` | | `~/.openprx` | Путь к файлу конфигурации |
 | `--port` | `-p` | `3120` | Порт прослушивания шлюза |
 | `--host` | `-H` | `127.0.0.1` | Адрес привязки шлюза |
 | `--log-level` | `-l` | `info` | Уровень детализации логов: `trace`, `debug`, `info`, `warn`, `error` |
@@ -454,7 +454,7 @@ prx daemon --log-level debug
 prx daemon --no-evolution
 
 # Использование пользовательского файла конфигурации
-prx daemon --config /etc/prx/production.toml
+prx daemon --config-dir /etc/prx
 ```
 
 ### Сигналы
@@ -487,7 +487,7 @@ Wants=network-online.target
 
 [Service]
 Type=notify
-ExecStart=/usr/local/bin/prx daemon --config /etc/prx/config.toml
+ExecStart=/usr/local/bin/prx daemon --config-dir /etc/prx
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
@@ -567,7 +567,7 @@ prx gateway [OPTIONS]
 
 | Флаг | Сокр. | По умолчанию | Описание |
 |------|-------|--------------|----------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Путь к файлу конфигурации |
+| `--config-dir` | | `~/.openprx` | Путь к файлу конфигурации |
 | `--port` | `-p` | `3120` | Порт прослушивания |
 | `--host` | `-H` | `127.0.0.1` | Адрес привязки |
 | `--log-level` | `-l` | `info` | Уровень детализации логов: `trace`, `debug`, `info`, `warn`, `error` |
@@ -582,12 +582,12 @@ prx gateway [OPTIONS]
 | Путь | Метод | Описание |
 |------|-------|----------|
 | `/health` | GET | Проверка состояния (возвращает `200 OK`) |
-| `/api/v1/chat` | POST | Отправка сообщения чата |
-| `/api/v1/chat/stream` | POST | Отправка сообщения чата (потоковый SSE) |
-| `/api/v1/sessions` | GET, POST | Управление сессиями |
-| `/api/v1/sessions/:id` | GET, DELETE | Операции с одной сессией |
-| `/api/v1/tools` | GET | Список доступных инструментов |
-| `/api/v1/memory` | GET, POST | Операции с памятью |
+| `/api/chat` | POST | Отправка сообщения чата |
+| `/api/chat/stream` | POST | Отправка сообщения чата (потоковый SSE) |
+| `/api/sessions` | GET, POST | Управление сессиями |
+| `/api/sessions/:id` | GET, DELETE | Операции с одной сессией |
+| `/api/tools` | GET | Список доступных инструментов |
+| `/api/memory` | GET, POST | Операции с памятью |
 | `/ws` | WS | WebSocket-эндпоинт для связи в реальном времени |
 | `/webhooks/:channel` | POST | Приёмник входящих вебхуков для каналов |
 
@@ -1227,7 +1227,7 @@ prx config get <KEY> [OPTIONS]
 
 | Флаг | Сокр. | По умолчанию | Описание |
 |------|-------|--------------|----------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Путь к файлу конфигурации |
+| `--config-dir` | | `~/.openprx` | Путь к файлу конфигурации |
 | `--json` | `-j` | `false` | Вывод значения в формате JSON |
 
 ```bash
@@ -1251,7 +1251,7 @@ prx config set <KEY> <VALUE> [OPTIONS]
 
 | Флаг | Сокр. | По умолчанию | Описание |
 |------|-------|--------------|----------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Путь к файлу конфигурации |
+| `--config-dir` | | `~/.openprx` | Путь к файлу конфигурации |
 
 ```bash
 # Изменить провайдера по умолчанию
@@ -1285,7 +1285,7 @@ prx config schema [OPTIONS]
 prx config schema
 
 # Сохранить схему для интеграции с редактором
-prx config schema --output ~/.config/prx/schema.json
+prx config schema --output ~/.openprx/schema.json
 ```
 
 #### `prx config split`
@@ -1298,14 +1298,14 @@ prx config split [OPTIONS]
 
 | Флаг | Сокр. | По умолчанию | Описание |
 |------|-------|--------------|----------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Исходный файл конфигурации |
-| `--output-dir` | `-o` | `~/.config/prx/config.d/` | Каталог вывода |
+| `--config-dir` | | `~/.openprx` | Исходный файл конфигурации |
+| `--output-dir` | `-o` | `~/.openprx/config.d/` | Каталог вывода |
 
 ```bash
 prx config split
 
 # Результат:
-# ~/.config/prx/config.d/
+# ~/.openprx/config.d/
 #   providers.toml
 #   channels.toml
 #   cron.toml
@@ -1325,8 +1325,8 @@ prx config merge [OPTIONS]
 
 | Флаг | Сокр. | По умолчанию | Описание |
 |------|-------|--------------|----------|
-| `--input-dir` | `-i` | `~/.config/prx/config.d/` | Исходный каталог |
-| `--output` | `-o` | `~/.config/prx/config.toml` | Файл вывода |
+| `--input-dir` | `-i` | `~/.openprx/config.d/` | Исходный каталог |
+| `--output` | `-o` | `~/.openprx/config.toml` | Файл вывода |
 | `--force` | `-f` | `false` | Перезаписать существующий файл вывода |
 
 ```bash
@@ -1343,14 +1343,14 @@ prx config get .  # вывод всей конфигурации
 prx config set providers.anthropic.api_key "sk-ant-..."
 
 # Генерация схемы для VS Code
-prx config schema --output ~/.config/prx/schema.json
+prx config schema --output ~/.openprx/schema.json
 # Затем в settings.json VS Code:
 # "json.schemas": [{"fileMatch": ["**/prx/config.toml"], "url": "./schema.json"}]
 
 # Резервное копирование и разбиение для контроля версий
-cp ~/.config/prx/config.toml ~/.config/prx/config.toml.bak
+cp ~/.openprx/config.toml ~/.openprx/config.toml.bak
 prx config split
-cd ~/.config/prx/config.d && git init && git add . && git commit -m "initial config"
+cd ~/.openprx/config.d && git init && git add . && git commit -m "initial config"
 ```
 
 ### См. также
@@ -1376,7 +1376,7 @@ prx doctor [SUBCOMMAND] [OPTIONS]
 
 | Флаг | Сокр. | По умолчанию | Описание |
 |------|-------|--------------|----------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Путь к файлу конфигурации |
+| `--config-dir` | | `~/.openprx` | Путь к файлу конфигурации |
 | `--json` | `-j` | `false` | Вывод в формате JSON |
 | `--verbose` | `-v` | `false` | Показать подробный вывод проверок |
 | `--fix` | | `false` | Попытаться автоматически исправить типичные проблемы |
@@ -1521,7 +1521,7 @@ prx service install [OPTIONS]
 
 | Флаг | Сокр. | По умолчанию | Описание |
 |------|-------|--------------|----------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Путь к файлу конфигурации для сервиса |
+| `--config-dir` | | `~/.openprx` | Путь к файлу конфигурации для сервиса |
 | `--user` | `-u` | текущий пользователь | Пользователь для запуска сервиса |
 | `--group` | `-g` | текущая группа | Группа для запуска сервиса |
 | `--bin-path` | | автоопределение | Путь к бинарнику `prx` |
@@ -1536,7 +1536,7 @@ sudo prx service install --user prx --group prx --enable
 prx service install --user-service --enable
 
 # Установка с пользовательским путём конфигурации
-sudo prx service install --config /etc/prx/config.toml --user prx
+sudo prx service install --config-dir /etc/prx --user prx
 ```
 
 Команда установки:
@@ -1616,7 +1616,7 @@ Wants=network-online.target
 
 [Service]
 Type=notify
-ExecStart=/usr/local/bin/prx daemon --config /etc/prx/config.toml
+ExecStart=/usr/local/bin/prx daemon --config-dir /etc/prx
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
@@ -1640,7 +1640,7 @@ WantedBy=multi-user.target
 
 name="PRX AI Agent Daemon"
 command="/usr/local/bin/prx"
-command_args="daemon --config /etc/prx/config.toml"
+command_args="daemon --config-dir /etc/prx"
 command_user="prx:prx"
 pidfile="/run/prx.pid"
 start_stop_daemon_args="--background --make-pidfile"

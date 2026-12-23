@@ -29,7 +29,7 @@ graph LR
 
 ## Architecture du fournisseur
 
-Le crate `memory-embed` définit un trait de fournisseur que tous les backends d'embedding implémentent. Cette conception permet de changer de fournisseur sans modifier le code de l'application.
+Le crate `prx-memory-embed` définit un trait de fournisseur que tous les backends d'embedding implémentent. Cette conception permet de changer de fournisseur sans modifier le code de l'application.
 
 Fournisseurs pris en charge :
 
@@ -83,7 +83,7 @@ Si `PRX_EMBED_API_KEY` n'est pas défini, le système revient aux clés spécifi
 
 ## Modèles d'embedding pris en charge {#embedding-models}
 
-Memory prend en charge trois familles de fournisseurs d'embedding. Chaque fournisseur se connecte via l'interface d'adaptateur unifiée du crate `memory-embed`.
+Memory prend en charge trois familles de fournisseurs d'embedding. Chaque fournisseur se connecte via l'interface d'adaptateur unifiée du crate `prx-memory-embed`.
 
 ### Compatible OpenAI
 
@@ -364,7 +364,7 @@ Le rappel fonctionne toujours en utilisant la correspondance lexicale et la simi
 
 ## Modèles de reranking {#reranking-models}
 
-Memory prend en charge plusieurs fournisseurs de reranking via le crate `memory-rerank`. Chaque fournisseur implémente le même trait d'adaptateur, permettant un changement transparent.
+Memory prend en charge plusieurs fournisseurs de reranking via le crate `prx-memory-rerank`. Chaque fournisseur implémente le même trait d'adaptateur, permettant un changement transparent.
 
 ### Jina AI
 

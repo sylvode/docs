@@ -4,12 +4,12 @@ description: Complete REST API reference for le PRX gateway -- sessions, channel
 ---
 # API Reference
 
-This page documents all endpoints API REST expose par le PRX gateway. L'API est construit sur Axum et uses JSON for request et response bodies. Tous les endpoints sont prefixes with `/api/v1`.
+This page documents all endpoints API REST expose par le PRX gateway. L'API est construit sur Axum et uses JSON for request et response bodies. Tous les endpoints sont prefixes with `/api`.
 
 ## Base URL
 
 ```
-http://127.0.0.1:3120/api/v1
+http://127.0.0.1:3120/api
 ```
 
 L'hote and port are configurable:
@@ -25,7 +25,7 @@ port = 3120
 All API endpoints require a bearer token unless otherwise noted.
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/status
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/status
 ```
 
 Generate a token with:
@@ -38,7 +38,7 @@ prx auth token
 
 Manage session d'agents -- create, list, inspect, and terminate.
 
-### POST /api/v1/sessions
+### POST /api/sessions
 
 Create un nouveau session d'agent.
 
@@ -69,7 +69,7 @@ Create un nouveau session d'agent.
 }
 ```
 
-### GET /api/v1/sessions
+### GET /api/sessions
 
 List active sessions.
 
@@ -100,7 +100,7 @@ List active sessions.
 }
 ```
 
-### GET /api/v1/sessions/:id
+### GET /api/sessions/:id
 
 Get detailed information about a specific session.
 
@@ -125,7 +125,7 @@ Get detailed information about a specific session.
 }
 ```
 
-### DELETE /api/v1/sessions/:id
+### DELETE /api/sessions/:id
 
 Terminate a session.
 
@@ -135,7 +135,7 @@ Terminate a session.
 
 Query and manage messaging channel connections.
 
-### GET /api/v1/channels
+### GET /api/channels
 
 List tous les configures channels and their connection status.
 
@@ -159,7 +159,7 @@ List tous les configures channels and their connection status.
 }
 ```
 
-### POST /api/v1/channels/:name/restart
+### POST /api/channels/:name/restart
 
 Restart a specific channel connection.
 
@@ -172,7 +172,7 @@ Restart a specific channel connection.
 }
 ```
 
-### GET /api/v1/channels/:name/health
+### GET /api/channels/:name/health
 
 Health check pour un specific channel.
 
@@ -191,7 +191,7 @@ Health check pour un specific channel.
 
 Manage webhook endpoints for external integrations.
 
-### GET /api/v1/hooks
+### GET /api/hooks
 
 List registered webhooks.
 
@@ -211,7 +211,7 @@ List registered webhooks.
 }
 ```
 
-### POST /api/v1/hooks
+### POST /api/hooks
 
 Register un nouveau webhook.
 
@@ -237,7 +237,7 @@ Register un nouveau webhook.
 }
 ```
 
-### DELETE /api/v1/hooks/:id
+### DELETE /api/hooks/:id
 
 Remove a webhook.
 
@@ -247,7 +247,7 @@ Remove a webhook.
 
 Manage Model Context Protocol server connections.
 
-### GET /api/v1/mcp
+### GET /api/mcp
 
 List connected MCP servers.
 
@@ -267,7 +267,7 @@ List connected MCP servers.
 }
 ```
 
-### POST /api/v1/mcp/:name/reconnect
+### POST /api/mcp/:name/reconnect
 
 Reconnect to an MCP server.
 
@@ -284,7 +284,7 @@ Reconnect to an MCP server.
 
 Manage WASM plugins.
 
-### GET /api/v1/plugins
+### GET /api/plugins
 
 List installed plugins and their status.
 
@@ -304,7 +304,7 @@ List installed plugins and their status.
 }
 ```
 
-### POST /api/v1/plugins/:name/reload
+### POST /api/plugins/:name/reload
 
 Reload a plugin (unload and load again).
 
@@ -318,7 +318,7 @@ Reload a plugin (unload and load again).
 }
 ```
 
-### POST /api/v1/plugins/:name/disable
+### POST /api/plugins/:name/disable
 
 Disable a plugin without unloading it.
 
@@ -335,7 +335,7 @@ Disable a plugin without unloading it.
 
 Query registered agent skills.
 
-### GET /api/v1/skills
+### GET /api/skills
 
 List tous les disponibles skills.
 
@@ -364,7 +364,7 @@ List tous les disponibles skills.
 
 System status and health information.
 
-### GET /api/v1/status
+### GET /api/status
 
 Get overall system status.
 
@@ -395,7 +395,7 @@ Get overall system status.
 }
 ```
 
-### GET /api/v1/status/health
+### GET /api/status/health
 
 Lightweight health check (suitable for load balancer probes).
 
@@ -411,7 +411,7 @@ Lightweight health check (suitable for load balancer probes).
 
 Read and update runtime configuration.
 
-### GET /api/v1/config
+### GET /api/config
 
 Get the current runtime configuration (secrets are redacted).
 
@@ -436,7 +436,7 @@ Get the current runtime configuration (secrets are redacted).
 }
 ```
 
-### PATCH /api/v1/config
+### PATCH /api/config
 
 Update configuration values a l'execution. Changes are applied via hot-reload.
 
@@ -464,7 +464,7 @@ Certains changements de configuration necessitent un redemarrage complet and ne 
 
 Query agent logs and diagnostics.
 
-### GET /api/v1/logs
+### GET /api/logs
 
 Stream or query recent log entries.
 
@@ -495,13 +495,13 @@ Stream or query recent log entries.
 }
 ```
 
-### GET /api/v1/logs/stream
+### GET /api/logs/stream
 
 Server-Sent Events stream for en temps reel log tailing.
 
 ```bash
 curl -N -H "Authorization: Bearer <token>" \
-  http://localhost:3120/api/v1/logs/stream?level=info
+  http://localhost:3120/api/logs/stream?level=info
 ```
 
 ## Error Responses

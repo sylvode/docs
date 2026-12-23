@@ -15,7 +15,7 @@ Sylvode-ს დაყენება შესაძლებელია Docker
 | მოთხოვნა | რისთვის არის საჭირო | შენიშვნები |
 |-------------|------------|-------|
 | Docker `docker compose` დანამატით, ან Podman | Compose-ით დაყენება | `scripts/start.sh` იძახებს `docker compose`-ს |
-| Rust toolchain | Compose-ით დაყენება და წყაროდან აწყობა | `scripts/start.sh` ჰოსტზე უშვებს `cargo build --workspace --release`-ს, `Dockerfile.prebuilt` კი ამ ბინარულებს იმიჯებში აკოპირებს. `rust-toolchain.toml` აფიქსირებს Rust 1.97.1-ს |
+| Rust toolchain | Compose-ით დაყენება და წყაროდან აწყობა | `scripts/start.sh` ჰოსტზე უშვებს `cargo build --workspace --release`-ს, `Dockerfile.prebuilt` კი ამ ბინარულებს იმიჯებში აკოპირებს. `rust-toolchain.toml` აფიქსირებს Rust 1.100.1-ს |
 | Python 3 `tomllib`-ით (3.11+) | Compose-ით დაყენება | `scripts/start.sh` მისი დახმარებით ამოწმებს გენერირებულ ფაილებს |
 | `curl` | Compose-ით დაყენება | გამოიყენება სერვისების პასუხის მოსალოდნელად |
 | Bun | Frontend-ის წყაროდან აწყობა | Compose-ის frontend იმიჯი Bun-ით კონტეინერის შიგნით იწყობა |

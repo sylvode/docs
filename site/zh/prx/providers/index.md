@@ -12,6 +12,7 @@ PRX 目前支持 **9 个原生提供商** 和一个 **OpenAI 兼容适配器**�
 
 | 提供商 | 代表模型 | 流式输出 | 视觉理解 | 工具调用 | OAuth 支持 | 自托管 |
 |--------|----------|:--------:|:--------:|:--------:|:----------:|:------:|
+| [Tensvode](#tensvode) | 本地 `tv serve` 模型（`Inkling-2`、`Qwen4`、`DeepSeek-V4.1`、GGUF/SafeTensors/`TVQPACK v5`） | 是 | 视模型 | 原生 | 否（本地） | 是 |
 | [Anthropic (Claude)](#anthropic) | claude-sonnet-4-6, claude-opus-4 | 是 | 是 | 原生 | 是 (Claude Code) | 否 |
 | [OpenAI](#openai) | gpt-4o, o3 | 是 | 是 | 原生 | 否 | 否 |
 | [Google Gemini](#google-gemini) | gemini-2.5-pro, gemini-2.5-flash | 是 | 是 | 原生 | 是 | 否 |
@@ -29,7 +30,7 @@ PRX 的 `ProviderCapabilities` 结构体统一声明 `native_tool_calling` 和 `
 
 ## 快速配置
 
-在 `~/.prx/config.toml` 中设置默认提供商和模型：
+在 `~/.openprx/config.toml` 中设置默认提供商和模型：
 
 ```toml
 # 默认提供商与模型
@@ -47,10 +48,24 @@ export OPENAI_API_KEY="sk-..."
 export GEMINI_API_KEY="AIza..."
 ```
 
-使用引导向导完成交互式配置：
+使用初始化命令完成配置：
 
 ```bash
-prx onboard
+prx init --interactive
+```
+
+### Tensvode 本地提供商 {#tensvode}
+
+PRX 内置一等 `tensvode` 提供商（`--provider tensvode`），用于直连本机或私有网格中的 [Tensvode](/zh/tensvode/)（`tv serve`）推理服务：
+
+- **端点解析优先级**：`api_url` > `PRX_TENSVODE_BASE_URL` > `TENSVODE_BASE_URL` > `http://127.0.0.1:18080/v1`。
+- **J1 模型身份握手校验**：通过 `/health`、`/v1/models` 与 `/v1/tensvode/receipt` 校验模型与适配器 SHA-256 摘要，并在正式评估阶段拒绝 demo/Tier0 静默回退。
+- **决策与科研联动**：支持对接 Tensvode `/v1/decisions` 决策头以及面向 `prx research` 的版本化 `tv.tune.event.v1` 事件契约。
+
+```bash
+tv serve --model /path/to/model --require-real-model --host 127.0.0.1 --port 18080
+prx init --provider tensvode --model <served-model-id> --native-tools
+prx chat
 ```
 
 ## 故障转移链 (ReliableProvider)
@@ -155,7 +170,7 @@ confidence_threshold = 0.7
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中设置：
+在 `~/.openprx/config.toml` 中设置：
 
 ```toml
 default_provider = "anthropic"
@@ -251,7 +266,7 @@ prx status
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中设置：
+在 `~/.openprx/config.toml` 中设置：
 
 ```toml
 default_provider = "openai"
@@ -334,7 +349,7 @@ prx status
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中设置：
+在 `~/.openprx/config.toml` 中设置：
 
 ```toml
 default_provider = "gemini"
@@ -433,7 +448,7 @@ export AWS_DEFAULT_REGION="us-east-1"
 
 #### 3. 编辑配置
 
-在 `~/.config/prx/config.toml` 中设置：
+在 `~/.openprx/config.toml` 中设置：
 
 ```toml
 default_provider = "bedrock"
@@ -704,7 +719,7 @@ export ZAI_API_KEY="your-zai-api-key"
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中设置：
+在 `~/.openprx/config.toml` 中设置：
 
 ```toml
 default_provider = "openrouter"

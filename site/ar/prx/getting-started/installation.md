@@ -13,7 +13,7 @@ description: تثبيت PRX على Linux أو macOS أو Windows WSL2 باستخ
 | المتطلب | التفاصيل |
 |---------|----------|
 | **نظام التشغيل** | Linux (x86_64, aarch64)، macOS (Apple Silicon, Intel)، أو Windows عبر WSL2 |
-| **Rust** | 1.92.0+ (إصدار 2024) -- مطلوب فقط للتثبيت عبر Cargo أو البناء من المصدر |
+| **Rust** | 1.100.1+ (إصدار 2024) -- مطلوب فقط للتثبيت عبر Cargo أو البناء من المصدر |
 | **حزم النظام** | `pkg-config` (Linux، للبناء من المصدر فقط) |
 | **مساحة القرص** | ~50 ميجابايت للملف التنفيذي، ~200 ميجابايت مع بيئة تشغيل إضافات WASM |
 | **الذاكرة العشوائية** | 64 ميجابايت كحد أدنى للخادم (بدون استدلال النماذج اللغوية) |
@@ -27,7 +27,7 @@ description: تثبيت PRX على Linux أو macOS أو Windows WSL2 باستخ
 أسرع طريقة للبدء. يكتشف السكربت نظام التشغيل والبنية تلقائيًا، ويحمّل أحدث إصدار من الملف التنفيذي، ويضعه في مسار `PATH` الخاص بك.
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 يثبّت السكربت `prx` في `~/.local/bin/` افتراضيًا. تأكد من أن هذا المجلد موجود في مسار `PATH`:
@@ -39,13 +39,13 @@ export PATH="$HOME/.local/bin:$PATH"
 لتثبيت إصدار محدد:
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash -s -- --version 0.3.0
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash -s -- --version v0.9.28
 ```
 
 للتثبيت في مجلد مخصص:
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash -s -- --prefix /usr/local
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash -s -- --install-dir /usr/local/bin
 ```
 
 ## الطريقة 2: التثبيت عبر Cargo
@@ -53,7 +53,7 @@ curl -fsSL https://sylvode.org/install.sh | bash -s -- --prefix /usr/local
 إذا كانت أدوات Rust مثبتة لديك، يمكنك تثبيت PRX مباشرة من crates.io:
 
 ```bash
-cargo install prx
+cargo install openprx
 ```
 
 يبني هذا الأمر الملف التنفيذي بنمط الإصدار مع الميزات الافتراضية ويضعه في `~/.cargo/bin/prx`.
@@ -61,7 +61,7 @@ cargo install prx
 للتثبيت مع جميع الميزات الاختيارية (تشفير Matrix من طرف لطرف، WhatsApp Web، إلخ):
 
 ```bash
-cargo install prx --all-features
+cargo install openprx --all-features
 ```
 
 ::: info رايات الميزات
@@ -69,7 +69,9 @@ cargo install prx --all-features
 
 | الميزة | الوصف |
 |--------|-------|
-| `channel-matrix` | قناة Matrix مع دعم التشفير من طرف لطرف |
+| `llm-router` | Adaptive model-routing support (enabled by default) |
+| `wasm-plugins` | WebAssembly Component Model plugin host (enabled by default) |
+| `terminal-tui` | Fullscreen Ratatui chat interface (enabled by default) |
 | `whatsapp-web` | قناة WhatsApp Web متعددة الأجهزة |
 | **الافتراضي** | جميع القنوات المستقرة مفعّلة |
 :::
@@ -128,7 +130,7 @@ docker pull ghcr.io/sylvode/prx:latest
 ```bash
 docker run -d \
   --name prx \
-  -v ~/.config/prx:/home/prx/.config/prx \
+  -v ~/.openprx:/home/prx/.openprx \
   -p 3120:3120 \
   ghcr.io/sylvode/prx:latest \
   daemon
@@ -145,7 +147,7 @@ services:
     ports:
       - "3120:3120"
     volumes:
-      - ./config:/home/prx/.config/prx
+      - ./config:/home/prx/.openprx
       - ./data:/home/prx/.local/share/prx
     command: daemon
 ```
@@ -165,7 +167,7 @@ prx --version
 المخرج المتوقع:
 
 ```
-prx 0.3.0
+prx 0.9.28
 ```
 
 شغّل فحص السلامة:
@@ -217,7 +219,7 @@ wsl --install -d Ubuntu
 ثم داخل WSL2:
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 ::: warning
@@ -233,10 +235,10 @@ curl -fsSL https://sylvode.org/install.sh | bash
 rm ~/.local/bin/prx
 
 # إذا ثُبّت عبر Cargo
-cargo uninstall prx
+cargo uninstall openprx
 
 # إزالة الإعدادات والبيانات (اختياري)
-rm -rf ~/.config/prx
+rm -rf ~/.openprx
 rm -rf ~/.local/share/prx
 ```
 

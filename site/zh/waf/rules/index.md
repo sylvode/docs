@@ -85,7 +85,7 @@ WAF 监控 `rules/` 目录的文件变化，当文件被创建、修改或删除
 
 ```bash
 # 通过 CLI
-waf rules reload
+prx-waf rules reload
 
 # 通过 SIGHUP（仅 Unix）
 kill -HUP $(pgrep waf)
@@ -413,7 +413,7 @@ python rules/tools/sync.py --source owasp-crs --output rules/owasp-crs/ --tag v4
 python rules/tools/sync.py --source owasp-crs --output rules/owasp-crs/
 
 # 更新后热重载
-waf rules reload
+prx-waf rules reload
 ```
 
 ### 规则统计
@@ -421,7 +421,7 @@ waf rules reload
 通过 CLI 查看当前规则统计：
 
 ```bash
-waf rules stats
+prx-waf rules stats
 ```
 
 示例输出：
@@ -475,7 +475,7 @@ python rules/tools/validate.py rules/custom/myapp.yaml
 4. 规则会自动热重载，或手动触发重载：
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 ### 示例：拦截内部路径访问
@@ -623,13 +623,13 @@ python rules/tools/validate.py rules/custom/
 
 ```bash
 # 从本地文件导入
-waf rules import /path/to/rules.yaml
+prx-waf rules import /path/to/rules.yaml
 
 # 从 URL 导入
-waf rules import https://example.com/rules/custom.yaml
+prx-waf rules import https://example.com/rules/custom.yaml
 
 # 验证规则文件
-waf rules validate /path/to/rules.yaml
+prx-waf rules validate /path/to/rules.yaml
 ```
 
 ### 导入 ModSecurity 规则

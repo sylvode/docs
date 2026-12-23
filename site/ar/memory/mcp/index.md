@@ -15,7 +15,7 @@ Memory مبني كخادم MCP (Model Context Protocol) أصلي. يعرض عم�
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 ### HTTP
@@ -26,7 +26,7 @@ memoryd
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 نقاط نهاية HTTP فقط:
@@ -46,7 +46,7 @@ memoryd
 {
   "mcpServers": {
     "prx_memory": {
-      "command": "/path/to/memoryd",
+      "command": "/path/to/prx-memoryd",
       "env": {
         "PRX_MEMORYD_TRANSPORT": "stdio",
         "PRX_MEMORY_BACKEND": "json",
@@ -175,13 +175,13 @@ PRX_MEMORY_DEFAULT_DOMAIN_TAG=backend
 
 ### نظرة عامة على الحزم
 
-#### memory-core
+#### prx-memory-core
 
 البدائيات الجوهرية للنطاق: التقييم والتطور وتمثيل إدخال الذاكرة.
 
 ```toml
 [dependencies]
-memory-core = "0.1"
+prx-memory-core = "0.1"
 ```
 
 الأنواع الرئيسية:
@@ -189,13 +189,13 @@ memory-core = "0.1"
 - بدائيات التقييم لترتيب الصلة.
 - أنواع التطور لاختبار قبول التدريب/الاحتجاز.
 
-#### memory-embed
+#### prx-memory-embed
 
 تجريد مزوّد التضمين والمحوّلات.
 
 ```toml
 [dependencies]
-memory-embed = "0.1"
+prx-memory-embed = "0.1"
 ```
 
 يوفر سمة غير متزامنة تنفّذها جميع مزودي التضمين:
@@ -213,13 +213,13 @@ pub trait EmbedProvider: Send + Sync {
 - `JinaProvider` -- تضمينات Jina AI
 - `GeminiProvider` -- تضمينات Google Gemini
 
-#### memory-rerank
+#### prx-memory-rerank
 
 تجريد مزوّد إعادة الترتيب والمحوّلات.
 
 ```toml
 [dependencies]
-memory-rerank = "0.1"
+prx-memory-rerank = "0.1"
 ```
 
 يوفر سمة غير متزامنة لإعادة الترتيب:
@@ -241,39 +241,39 @@ pub trait RerankProvider: Send + Sync {
 - `CohereReranker`
 - `PineconeReranker`
 
-#### memory-ai
+#### prx-memory-ai
 
 تجريد مزوّد موحد يؤلف التضمين وإعادة الترتيب.
 
 ```toml
 [dependencies]
-memory-ai = "0.1"
+prx-memory-ai = "0.1"
 ```
 
 توفر هذه الحزمة نقطة دخول واحدة لإعداد مزودَي التضمين وإعادة الترتيب من متغيرات البيئة.
 
-#### memory-skill
+#### prx-memory-skill
 
 حمولات مهارات الحوكمة المدمجة لتوزيع موارد MCP.
 
 ```toml
 [dependencies]
-memory-skill = "0.1"
+prx-memory-skill = "0.1"
 ```
 
 توفر تعريفات مهارات ثابتة وقوالب حمولة قابلة للاكتشاف من خلال بروتوكول موارد MCP.
 
-#### memory-storage
+#### prx-memory-storage
 
 محرك التخزين المستمر المحلي.
 
 ```toml
 [dependencies]
-memory-storage = "0.1"
+prx-memory-storage = "0.1"
 
 # With LanceDB support
 [dependencies]
-memory-storage = { version = "0.1", features = ["lancedb-backend"] }
+prx-memory-storage = { version = "0.1", features = ["lancedb-backend"] }
 ```
 
 يوفر تطبيقات سمة التخزين لـ:
@@ -281,16 +281,16 @@ memory-storage = { version = "0.1", features = ["lancedb-backend"] }
 - SQLite مع أعمدة المتجهات
 - LanceDB (اختياري، خلف علامة ميزة)
 
-#### memory-mcp
+#### prx-memory-mcp
 
 سطح خادم MCP الذي يجمع جميع الحزم الأخرى في خادم قابل للتشغيل.
 
 ```toml
 [dependencies]
-memory-mcp = "0.1"
+prx-memory-mcp = "0.1"
 ```
 
-عادةً لا تُستخدم هذه الحزمة كاعتمادية مكتبة -- إنها توفر ثنائي `memoryd`.
+عادةً لا تُستخدم هذه الحزمة كاعتمادية مكتبة -- إنها توفر ثنائي `prx-memoryd`.
 
 ### معالجة الأخطاء
 

@@ -17,7 +17,7 @@ description: تثبيت SD على لينكس أو ماك أو إس أو ويند
 | نظام التشغيل | لينكس (x86_64، aarch64)، ماك أو إس (12+)، ويندوز (WSL2) | لينكس الأصلي غير مدعوم |
 | مساحة القرص | 200 MB | ~50 MB ملف ثنائي + ~150 MB قاعدة بيانات التوقيعات |
 | الذاكرة العشوائية | 512 MB | يُوصى بـ 2 GB+ لفحص الأدلة الكبيرة |
-| Rust (للبناء من المصدر فقط) | 1.85.0 | غير مطلوب للسكريبت أو تثبيت Docker |
+| Rust (للبناء من المصدر فقط) | 1.98 | غير مطلوب للسكريبت أو تثبيت Docker |
 | Git (للبناء من المصدر فقط) | 2.30+ | لاستنساخ المستودع |
 | Docker (لـ Docker فقط) | 20.10+ | أو Podman 3.0+ |
 
@@ -32,7 +32,7 @@ curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash
 لتثبيت إصدار محدد:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version 0.5.0
+curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version v0.3.0
 ```
 
 يدعم السكريبت متغيرات البيئة التالية:
@@ -48,7 +48,15 @@ curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -
 إذا كان Rust مثبتاً، يمكنك التثبيت مباشرةً من crates.io:
 
 ```bash
-cargo install sd
+# Homebrew (macOS/Linux)
+brew install sylvode/tap/sd
+
+# Scoop (Windows)
+scoop bucket add sylvode https://github.com/sylvode/scoop-bucket
+scoop install sd
+
+# Or build from source (do not use crates.io `sd`)
+git clone https://github.com/sylvode/sd.git && cd sd && cargo build --release
 ```
 
 هذا يُجمع من المصدر ويضع الملف الثنائي `sd` في `~/.cargo/bin/`.
@@ -84,21 +92,21 @@ sudo cp target/release/sd /usr/local/bin/sd
 
 | علم الميزة | الافتراضي | الوصف |
 |-------------|---------|-------------|
-| `yara` | مفعّل | محرك قواعد YARA-X |
-| `ml` | معطّل | محرك استنتاج ONNX للتعلم الآلي |
-| `gui` | معطّل | واجهة رسومية Tauri + Vue 3 |
-| `virustotal` | معطّل | تكامل VirusTotal API |
+| *(default)* | enabled | YARA-X, hash/heuristic scan, `sd tui` terminal UI |
+| `ebpf` | optional (Linux) | eBPF kernel runtime monitoring (`--features ebpf`) |
 
 للبناء مع دعم استنتاج التعلم الآلي:
 
 ```bash
-cargo build --release --features ml
+cargo build --release --features ebpf
+# Note: ONNX ML is a library feature in prx-sd-heuristic (`onnx`), not a CLI flag.
 ```
 
 لبناء واجهة المستخدم الرسومية:
 
 ```bash
-cargo build --release --features gui
+# Terminal UI is built into the default `sd` binary:
+sd tui
 ```
 
 ## الطريقة 4: Docker
@@ -170,7 +178,7 @@ sd --version
 المخرجات المتوقعة:
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 تحقق من حالة النظام الكاملة بما فيها قاعدة بيانات التوقيعات:
@@ -189,7 +197,7 @@ sd info
 # إزالة الملف الثنائي
 sudo rm /usr/local/bin/sd
 # أو إذا ثُبِّت عبر Cargo
-cargo uninstall sd
+rm -f ~/.local/bin/sd
 
 # إزالة قاعدة بيانات التوقيعات والإعدادات
 rm -rf ~/.config/sd
@@ -236,7 +244,7 @@ sd --version
 يجب أن ترى مخرجات مثل:
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 ### الخطوة 2: تحديث قاعدة بيانات التوقيعات

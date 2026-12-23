@@ -14,6 +14,7 @@ PRX supports 19 messaging channels spanning consumer platforms, enterprise tools
 
 | Channel | DM | Group | Media | Voice | E2EE | Platform | Status |
 |---------|:--:|:-----:|:-----:|:-----:|:----:|----------|:------:|
+| [Ramflux](#ramflux) | Yes | Yes | Yes | No | Yes | Local Unix socket (E2EE) | Stable |
 | [Telegram](/en/prx/channels/messaging#telegram) | Yes | Yes | Yes | No | No | Cross-platform | Stable |
 | [Discord](/en/prx/channels/messaging#discord) | Yes | Yes | Yes | No | No | Cross-platform | Stable |
 | [Slack](/en/prx/channels/messaging#slack) | Yes | Yes | Yes | No | No | Cross-platform | Stable |
@@ -41,12 +42,12 @@ PRX supports 19 messaging channels spanning consumer platforms, enterprise tools
 
 ## Common Configuration Pattern
 
-All channels are configured under the `[channels]` section of `~/.config/prx/prx.toml`. Each channel has its own subsection with platform-specific settings.
+All channels are configured under the `[channels_config]` section of `~/.openprx/config.toml`. Each channel has its own subsection with platform-specific settings.
 
 ### Basic Structure
 
 ```toml
-[channels]
+[channels_config]
 # Enable the built-in CLI channel (default: true)
 cli = true
 
@@ -54,14 +55,14 @@ cli = true
 message_timeout_secs = 300
 
 # ── Telegram ──────────────────────────────────────────────
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "123456789:ABCdefGHIjklMNOpqrsTUVwxyz"
 allowed_users = ["alice", "bob"]
 stream_mode = "edit"            # "edit" | "append" | "none"
 mention_only = false
 
 # ── Discord ───────────────────────────────────────────────
-[channels.discord]
+[channels_config.discord]
 bot_token = "MTIzNDU2Nzg5.XXXXXX.XXXXXXXXXX"
 guild_id = "1234567890"         # optional: restrict to one server
 allowed_users = []              # empty = allow all
@@ -69,7 +70,7 @@ listen_to_bots = false
 mention_only = false
 
 # ── Slack ─────────────────────────────────────────────────
-[channels.slack]
+[channels_config.slack]
 bot_token = "xoxb-..."
 app_token = "xapp-..."
 allowed_users = []
@@ -78,10 +79,23 @@ mention_only = true
 
 ### Channel-Specific Examples
 
+**Ramflux (E2EE Agent-Host Bridge):** {#ramflux}
+
+PRX connects to [Ramflux](https://ramflux.org) over a local same-user Unix domain socket (`<workspace>/ramflux/run/<sha256(account_id)>.sock`, mode `0700`) for end-to-end encrypted direct and group messaging, paginated `group.peers` member rosters, `@mention` coordination, and rich A2UI interactive surfaces:
+
+```toml
+[channels_config.ramflux]
+authorization_mode = "full"
+max_in_flight_per_conversation = 1
+max_bot_hops = 3
+on_new_message = "queue"
+encrypt_at_rest = true
+```
+
 **Lark / Feishu:**
 
 ```toml
-[channels.lark]
+[channels_config.lark]
 app_id = "cli_xxxxxxxxxxxx"
 app_secret = "xxxxxxxxxxxxxxxxxxxxxxxx"
 allowed_users = []
@@ -93,7 +107,7 @@ mention_only = false
 **Signal:**
 
 ```toml
-[channels.signal]
+[channels_config.signal]
 phone_number = "+1234567890"
 signal_cli_path = "/usr/local/bin/signal-cli"
 allowed_users = ["+1987654321"]
@@ -102,7 +116,7 @@ allowed_users = ["+1987654321"]
 **Matrix (with E2EE):**
 
 ```toml
-[channels.matrix]
+[channels_config.matrix]
 homeserver_url = "https://matrix.org"
 username = "@prx-bot:matrix.org"
 password = "secure-password"
@@ -112,7 +126,7 @@ allowed_users = ["@alice:matrix.org"]
 **Email (IMAP/SMTP):**
 
 ```toml
-[channels.email]
+[channels_config.email]
 imap_host = "imap.gmail.com"
 imap_port = 993
 smtp_host = "smtp.gmail.com"
@@ -125,7 +139,7 @@ allowed_from = ["alice@example.com"]
 **DingTalk:**
 
 ```toml
-[channels.dingtalk]
+[channels_config.dingtalk]
 app_key = "dingxxxxxxxxxxxxxxxx"
 app_secret = "xxxxxxxxxxxxxxxxxxxxxxxx"
 robot_code = "dingxxxxxxxxx"
@@ -150,14 +164,14 @@ PRX provides fine-grained control over who can send direct messages to your agen
 DM policies are set at the top level of the channels config:
 
 ```toml
-[channels]
+[channels_config]
 dm_policy = "allowlist"         # "pairing" | "allowlist" | "open" | "disabled"
 ```
 
 Each channel's `allowed_users` array is the allowlist for that channel:
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 allowed_users = ["alice", "bob"]  # Only these users can DM
 ```
@@ -175,10 +189,10 @@ Similar to DM policies, PRX controls which group conversations the agent partici
 | `disabled` | All group messages are ignored. |
 
 ```toml
-[channels]
+[channels_config]
 group_policy = "allowlist"
 
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 # Group allowlist is configured per-channel
 ```
@@ -188,7 +202,7 @@ bot_token = "..."
 Most channels support a `mention_only` flag. When enabled, the agent only responds to messages that explicitly mention it (via @mention, reply, or platform-specific trigger). This is useful in group chats to avoid the agent responding to every message.
 
 ```toml
-[channels.discord]
+[channels_config.discord]
 bot_token = "..."
 mention_only = true   # Only respond when @mentioned
 ```
@@ -204,7 +218,7 @@ Some channels support streaming LLM responses in real-time. The `stream_mode` se
 | `none` | Waits for the full response before sending |
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 stream_mode = "edit"
 draft_update_interval_ms = 1000   # How often to update the draft (ms)

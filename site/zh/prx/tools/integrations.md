@@ -733,13 +733,13 @@ PRX 的消息工具使 Agent 能够通过各种通信渠道发送消息。`messa
 
 ```toml
 # Telegram 渠道
-[channels.telegram]
+[channels_config.telegram]
 enabled = true
 bot_token = "123456:ABC-DEF..."
 allowed_chat_ids = [12345678, -1001234567890]
 
 # Discord 渠道
-[channels.discord]
+[channels_config.discord]
 enabled = true
 bot_token = "MTIzNDU2..."
 guild_id = "123456789"
@@ -934,7 +934,7 @@ message_send 调用
 通过 `allowed_chat_ids`（Telegram）等渠道级配置限制消息接收者：
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 allowed_chat_ids = [12345678]  # 仅允许向指定聊天发送
 ```
 

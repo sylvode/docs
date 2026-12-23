@@ -25,7 +25,7 @@ PRX поставляется с 9 встроенными провайдерам�
 
 ## Быстрая конфигурация
 
-Провайдеры настраиваются в `~/.config/prx/config.toml` (или `~/.prx/config.toml`). Как минимум, укажите провайдера по умолчанию и API-ключ:
+Провайдеры настраиваются в `~/.openprx/config.toml` (или `~/.openprx/config.toml`). Как минимум, укажите провайдера по умолчанию и API-ключ:
 
 ```toml
 # Выбор провайдера и модели по умолчанию
@@ -491,7 +491,7 @@ PRX не смог найти никакой аутентификации. Вар
 1. Задайте переменную окружения `GEMINI_API_KEY`
 2. Запустите CLI `gemini` для аутентификации (токены будут автоматически переиспользованы)
 3. Получите API-ключ на [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
-4. Выполните `prx onboard` для интерактивной настройки
+4. Выполните `prx init` для интерактивной настройки
 
 #### «400 Bad Request: API key not valid» с Gemini CLI
 
@@ -950,7 +950,7 @@ OpenRouter является провайдером PRX по умолчанию. 
 
 #### «OpenRouter API key not set»
 
-Задайте переменную окружения `OPENROUTER_API_KEY` или добавьте `api_key` в секцию `[providers.openrouter]` вашего `config.toml`. Вы также можете выполнить `prx onboard` для интерактивной настройки.
+Задайте переменную окружения `OPENROUTER_API_KEY` или добавьте `api_key` в секцию `[providers.openrouter]` вашего `config.toml`. Вы также можете выполнить `prx init` для интерактивной настройки.
 
 #### 402 Payment Required
 

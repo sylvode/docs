@@ -10,11 +10,12 @@ description: PRX 命令行工具完整参考手册，涵盖所有子命令、全
 
 | 参数 | 缩写 | 默认值 | 说明 |
 |------|------|--------|------|
-| `--config-dir <PATH>` | — | `~/.prx` | 指定配置目录，覆盖默认路径 |
+| `--config-dir <PATH>` | — | `~/.openprx` | 指定配置目录，覆盖默认路径（保留 `~/.openprx` 与 `OPENPRX_*` 兼容旧版） |
+| `--lang <TAG>` | — | `auto` | 界面语言标签（`auto`、`en`、`zh-CN`、`zh-TW`、`ja`、`ko` 等） |
 | `--version` | `-V` | — | 显示版本号并退出 |
 | `--help` | `-h` | — | 显示帮助信息 |
 
-`--config-dir` 为全局选项，可放在任何子命令之前：
+`--config-dir` 与 `--lang` 为全局选项，可放在任何子命令之前：
 
 ```bash
 prx --config-dir /etc/prx daemon
@@ -22,59 +23,58 @@ prx --config-dir /etc/prx daemon
 
 ## 命令总览
 
-### 交互与对话
+### 初始化与对话
 
 | 命令 | 说明 | 文档 |
 |------|------|------|
-| [`prx agent`](#agent) | 启动 Agent 循环，支持交互式会话和单轮查询 | [详情](#agent) |
-| [`prx chat`](#chat) | 富终端对话，流式输出 + 会话历史管理 | [详情](#chat) |
+| [`prx init`](#onboard) | 初始化或修复 `~/.openprx/config.toml`、渠道与身份（取代已移除的 `prx onboard`） | [详情](#onboard) |
+| [`prx go`](#go) | 零配置即时启动，传入 API Key 即可直接对话而不写入永久配置 | [详情](#go) |
+| [`prx chat`](#chat) | 全屏 Ratatui 终端对话，并支持 `--message` (`-q`) 单轮模式（取代已移除的 `prx agent`） | [详情](#chat) |
 
-### 运行时
+### 运行时与任务控制
 
 | 命令 | 说明 | 文档 |
 |------|------|------|
-| [`prx daemon`](#daemon) | 启动完整守护进程：网关 + 渠道 + 心跳 + 调度 | [详情](#daemon) |
-| [`prx gateway`](#gateway) | 启动独立 HTTP/WebSocket 网关 | [详情](#gateway) |
+| [`prx daemon`](#daemon) | 启动完整守护进程：网关 + 渠道 + 心跳 + 调度 + 自进化 | [详情](#daemon) |
+| [`prx gateway`](#gateway) | 启动独立 HTTP/WebSocket 网关（`/api/*`、`/pair`、`/webhook`、`/mcp/v1/*`、`/a2a/v1/*`） | [详情](#gateway) |
+| [`prx tasks`](#tasks) | 查看、中途引导或终止运行中的工具调用、子进程与 `spawn_batch`（`list`/`kill`/`send`/`pools`） | [详情](#tasks) |
 | [`prx service`](#service) | 管理 OS 系统服务（systemd/launchd/OpenRC） | [详情](#service) |
-| `prx status` | 显示系统状态（版本、提供商、渠道、安全配置等） | 见下文 |
+| `prx status` | 显示系统状态（支持 `--json`） | 见下文 |
 
-### 渠道与调度
+### 渠道、记忆与调度
 
 | 命令 | 说明 | 文档 |
 |------|------|------|
 | [`prx channel`](#channel) | 管理消息渠道（添加/删除/列出/诊断/启动） | [详情](#channel) |
-| [`prx cron`](#cron) | 管理定时任务（cron/一次性/固定间隔） | [详情](#cron) |
+| [`prx memory`](#memory) | 记忆与文档索引维护（`prx memory reindex [--json]`） | [详情](#memory) |
+| [`prx cron`](#cron) / `prx xin` | 管理定时任务与持久化 Xin Goal/Step 工作流 | [详情](#cron) |
 
-### 自进化
-
-| 命令 | 说明 | 文档 |
-|------|------|------|
-| [`prx evolution`](#evolution) | 自进化仪表盘和操作（状态/历史/配置/触发） | [详情](#evolution) |
-
-### 认证与配置
+### 自进化、科研与边缘控制
 
 | 命令 | 说明 | 文档 |
 |------|------|------|
-| [`prx auth`](#auth) | 管理 OAuth/Token 认证配置 | [详情](#auth) |
-| [`prx config`](#config) | 配置操作（Schema 导出/拆分/合并） | [详情](#config) |
-| [`prx onboard`](#onboard) | 安装引导向导（快速设置/交互式向导/渠道修复） | [详情](#onboard) |
+| [`prx evolution`](#evolution) | 自进化操作（`lessons`、`negatives`、`distill`、`replay`、`benchmark-gate`、`s8-loop`、`autopilot-tick`） | [详情](#evolution) |
+| [`prx research`](#research) | 科学实验流水线（`plan`/`freeze`/`run`/`review`/`reproduce`/`report`/`revoke`/`verify-contracts`/`dashboard`/`joint-regression`） | [详情](#research) |
+| [`prx skydive`](#skydive) | 边缘控制与安全状态机（`mcp`/`replay-telemetry`/`probe-tv-tcp`/`status`，支持 `tv-tcp/v1`、`aura-companion/v1` 与 1M MCP 初始化门禁） | [详情](#skydive) |
 
-### 诊断与技能
+### 治理、合规与互联
 
 | 命令 | 说明 | 文档 |
 |------|------|------|
-| [`prx doctor`](#doctor) | 运行诊断检查（系统环境/模型可用性） | [详情](#doctor) |
-| [`prx skills`](#skills) | 管理用户自定义技能（安装/列出/删除） | [详情](#skills) |
+| [`prx audit`](#audit) | EU AI Act 实施证明（`attest-eu-ai-act`）、第 47 条声明与第 73 条事件记录 | [详情](#audit) |
+| [`prx approval`](#approval) | 运行时审批授权管理（`list`/`verify`/`revoke`） | [详情](#approval) |
+| [`prx decision-engine`](#decision-engine) | 检查和配置顾问决策引擎（取代已退役的 `prx causal`） | [详情](#decision-engine) |
+| [`prx a2a`](#a2a) | 管理固定 mTLS 的 A2A 节点身份与对等体 | [详情](#a2a) |
 
-### 其他
+### 提供商、配置与扩展
 
 | 命令 | 说明 |
 |------|------|
-| `prx providers` | 列出所有支持的 LLM 提供商 |
-| `prx models refresh` | 刷新并缓存提供商模型目录 |
-| `prx integrations info <NAME>` | 查看集成详情 |
-| `prx migrate openclaw` | 从 OpenClaw 迁移数据 |
-| `prx completions <SHELL>` | 生成 Shell 补全脚本（bash/zsh/fish/powershell/elvish） |
+| `prx providers` / `prx models` / `prx routes` | 管理提供商凭据与连通测试、刷新模型目录、管理 `hint:<name>` 路由 |
+| [`prx auth`](#auth) / `prx token` | OAuth/Token 凭据管理与 install-owner bearer 签发 |
+| [`prx config`](#config) | 配置操作（`show`/`schema`/`split`/`merge`/`autonomy`/`brave-key`/`plan`） |
+| [`prx doctor`](#doctor) / [`prx skills`](#skills) / `prx plugin` | 系统诊断、技能生命周期与可信 WASM 插件管理 |
+| `prx cost` / `prx fitness` / `prx integrations` / `prx migrate` / `prx permissions` / `prx project` / `prx completions` | 成本、每日适应度、集成目录、迁移、系统权限、项目信任与 Shell 补全 |
 
 ## prx status
 
@@ -90,8 +90,8 @@ prx status
 PRX Status
 
 Version:     0.2.1
-Workspace:   /home/user/.prx/workspace
-Config:      /home/user/.prx/config.toml
+Workspace:   /home/user/.openprx/workspace
+Config:      /home/user/.openprx/config.toml
 
 Provider:      openrouter
    Model:         (default)
@@ -140,7 +140,7 @@ prx completions powershell >> $PROFILE
 
 | 变量 | 说明 |
 |------|------|
-| `PRX_CONFIG_DIR` | 等效于 `--config-dir`，指定配置目录 |
+| `OPENPRX_CONFIG_DIR` | 等效于 `--config-dir`，指定配置目录 |
 | `PRX_EVOLUTION_CONFIG` | 覆盖自进化配置文件路径 |
 | `PRX_AUTOSTART_CHANNELS` | 设为 `1` 时，onboard 完成后自动启动渠道 |
 | `RUST_LOG` | 控制日志级别，默认 `info`，支持 `debug`/`trace`/模块级过滤 |
@@ -154,199 +154,144 @@ prx completions powershell >> $PROFILE
 
 ---
 
-## prx onboard {#onboard}
+## prx init {#onboard}
 
-初始化 PRX 工作区和配置。首次安装后运行此命令完成基础设置。提供三种模式：
-
-- **快速设置**（默认） — 传入 API Key 等参数，自动生成配置文件
-- **交互式向导** (`--interactive`) — 逐步引导完成全部配置
-- **渠道修复** (`--channels-only`) — 仅重新配置消息渠道
-
-### 用法
+初始化或修复 `~/.openprx/config.toml`、工作区与渠道配置。`prx init` 已取代旧版 `prx onboard`。
 
 ```bash
-prx onboard [OPTIONS]
+# 完整交互式向导
+prx init --interactive
+
+# 快速设置（通过环境变量或标准输入安全传入密钥）
+prx init --provider anthropic --from-env ANTHROPIC_API_KEY --model claude-sonnet-4-20250514 --memory sqlite
+
+# 连接本地 Tensvode 服务
+prx init --provider tensvode --model <served-model-id> --native-tools
+
+# 仅重新配置渠道
+prx init --channels-only
 ```
 
-### 选项
-
-| 参数 | 缩写 | 默认值 | 说明 |
-|------|------|--------|------|
-| `--interactive` | — | `false` | 运行完整交互式向导 |
-| `--channels-only` | — | `false` | 仅重新配置渠道（快速修复流程） |
-| `--api-key <KEY>` | — | — | API Key（快速模式，`--interactive` 时忽略） |
-| `--provider <NAME>` | — | `openrouter` | 提供商名称（快速模式） |
-| `--model <ID>` | — | — | 模型 ID 覆盖（快速模式） |
-| `--memory <BACKEND>` | — | `sqlite` | 记忆后端：sqlite/lucid/markdown/none（快速模式） |
-
-### 示例
-
-#### 快速设置（推荐首次使用）
-
-```bash
-prx onboard --api-key sk-xxxx --provider openrouter
-```
-
-使用 OpenRouter 作为提供商，自动生成配置文件并完成初始化。
-
-#### 指定模型和记忆后端
-
-```bash
-prx onboard --api-key sk-xxxx --provider anthropic --model claude-sonnet-4-20250514 --memory sqlite
-```
-
-#### 完整交互式向导
-
-```bash
-prx onboard --interactive
-```
-
-向导会逐步引导你完成：
-
-1. 选择 LLM 提供商并配置 API Key
-2. 选择默认模型
-3. 配置记忆后端
-4. 配置消息渠道（Telegram/Discord/Slack 等）
-5. 设置安全参数
-
-#### 渠道修复
-
-```bash
-prx onboard --channels-only
-```
-
-仅重新运行渠道配置流程，不修改提供商和其他设置。适用于渠道 Token 过期或需要添加新渠道的场景。
-
-### 互斥约束
-
-- `--interactive` 和 `--channels-only` 不可同时使用
-- `--channels-only` 不接受 `--api-key`、`--provider`、`--model`、`--memory` 参数
-
-### 自动启动渠道
-
-设置环境变量 `PRX_AUTOSTART_CHANNELS=1` 后，onboard 完成时会自动启动所有已配置的渠道，无需再手动运行 `prx channel start`。
-
-```bash
-PRX_AUTOSTART_CHANNELS=1 prx onboard --api-key sk-xxxx
-```
-
-### 配置文件位置
-
-onboard 完成后，配置文件默认写入 `~/.prx/config.toml`。可通过全局选项 `--config-dir` 或环境变量 `PRX_CONFIG_DIR` 修改。
-
-### 相关链接
-
-- [安装指南](/zh/prx/getting-started/installation) — 安装 PRX 二进制
-- [快速开始](/zh/prx/getting-started/quickstart) — 从零到对话
-- [prx config](#config) — 配置管理
-- [prx channel](#channel) — 渠道管理
+主要选项：`--interactive`、`--spec <PRESET>`、`--dir <PATH>`、`--activate`、`--force`、`--channels-only`、`--provider <NAME>`、`--model <ID>`、`--from-env <VAR>`、`--from-stdin`、`--native-tools`、`--no-native-tools`、`--memory <sqlite|lucid|markdown|none>`、`--decision-backend <builtin|compatible_http>`、`--decision-enable`。
 
 ---
 
-## prx agent {#agent}
+## prx go {#go}
 
-启动 AI Agent 循环。默认进入交互式会话，使用 `--message` 可发送单轮查询后立即退出。
-
-### 用法
+零配置即时启动。在临时工作区中直接使用传入的密钥、已有 `auth-profiles` 或 `config.toml` 对话，不写入永久配置文件：
 
 ```bash
-prx agent [OPTIONS]
+prx go --from-env ANTHROPIC_API_KEY
+prx go --from-env OPENAI_API_KEY -m gpt-4o --message "总结这段日志"
+prx go --provider tensvode --model <served-model-id>
 ```
-
-### 选项
-
-| 参数 | 缩写 | 默认值 | 说明 |
-|------|------|--------|------|
-| `--message <TEXT>` | `-m` | — | 单轮消息模式，发送后不进入交互 |
-| `--provider <NAME>` | `-p` | 配置文件值 | 指定 LLM 提供商（openrouter/anthropic/openai/openai-codex/ollama 等） |
-| `--model <ID>` | — | 配置文件值 | 指定模型 ID |
-| `--temperature <FLOAT>` | `-t` | `0.7` | 采样温度，范围 0.0 - 2.0 |
-
-### 示例
-
-#### 交互式会话
-
-```bash
-prx agent
-```
-
-进入交互式 Agent 循环，可连续发送消息，输入 `exit` 或 `Ctrl+C` 退出。
-
-#### 单轮查询
-
-```bash
-prx agent -m "总结今天的系统日志"
-```
-
-发送单条消息，获取回复后自动退出。适合脚本调用和管道操作。
-
-#### 指定提供商和模型
-
-```bash
-prx agent -p anthropic --model claude-sonnet-4-20250514
-```
-
-#### 调整温度
-
-```bash
-prx agent -t 0.0 -m "精确计算 2^32 的值"
-```
-
-温度设为 0 可获取最确定性的回复。
-
-#### 配合管道使用
-
-```bash
-cat error.log | prx agent -m "分析这个错误日志，找出根因"
-```
-
-### 工作原理
-
-`prx agent` 使用完整的 Agent 管道处理每条消息：
-
-1. 加载配置和记忆系统
-2. 根据 `--provider` 和 `--model` 选择 LLM（未指定时使用配置默认值）
-3. 执行 Agent 循环：记忆检索 -> LLM 推理 -> 工具调用 -> 结果返回
-4. 交互模式下循环等待输入；单轮模式下输出后退出
-
-### 与 prx chat 的区别
-
-| 特性 | `prx agent` | `prx chat` |
-|------|-------------|------------|
-| 流式输出 | 否 | 是 |
-| 会话持久化 | 否 | 是（可恢复历史会话） |
-| ANSI 富文本 | 基础 | 丰富（工具执行展示等） |
-| 单轮模式 | 支持 (`-m`) | 不支持 |
-| 适用场景 | 脚本/自动化/快速查询 | 人机交互/长对话 |
-
-### 相关链接
-
-- [prx chat](#chat) — 富终端对话
-- [prx daemon](#daemon) — 守护进程（后台运行 Agent）
-- [LLM 提供商](/zh/prx/providers/) — 支持的提供商列表
 
 ---
 
 ## prx chat {#chat}
 
-启动富终端交互式对话。支持流式响应、工具执行过程实时显示和会话历史持久化。使用完整的 Agent 管道：记忆检索、LLM 路由、内置工具和所有已配置的提供商。
+启动全屏 Ratatui 终端交互式对话，或使用 `--message`（`-q`）执行单轮无交互查询（取代已移除的 `prx agent`）。
 
-### 用法
+### 用法与核心选项
 
 ```bash
 prx chat [OPTIONS]
 ```
 
-### 选项
-
 | 参数 | 缩写 | 默认值 | 说明 |
 |------|------|--------|------|
-| `--provider <NAME>` | `-p` | 配置文件值 | 指定 LLM 提供商 |
-| `--model <ID>` | — | 配置文件值 | 指定模型 ID |
-| `--temperature <FLOAT>` | `-t` | `0.7` | 采样温度，范围 0.0 - 2.0 |
-| `--plain` | — | `false` | 纯文本输出，禁用 ANSI 转义序列（适合管道输出） |
-| `--session <ID>` | `-s` | — | 恢复指定会话（传 `last` 恢复最近一次会话） |
-| `--list-sessions` | — | `false` | 列出所有已保存的会话后退出 |
+| `--provider <NAME>` | `-p` | 配置文件值 | 指定 LLM 提供商（`tensvode`/`anthropic`/`openai`/`ollama`/`openrouter` 等） |
+| `--model <ID>` | `-m` | 配置文件值 | 指定模型 ID |
+| `--temperature <FLOAT>` | `-t` | `0.7` | 采样温度（`0.0` – `2.0`） |
+| `--plain` | — | `false` | 纯文本 reedline 回退模式（等效于 `PRX_TUI=0`） |
+| `--message <TEXT>` | `-q` | — | 单轮查询，仅在 stdout 输出回复后退出（`0` 成功、`2` 策略拒绝、`1` 错误） |
+| `--save` | — | `false` | 搭配 `--message` 保存为可恢复会话 |
+| `--detach` | — | `false` | 搭配 `--message` 立即退出而不等待派生的 Xin 任务完成 |
+| `--session <ID>` | `-s` | — | 恢复指定会话（传 `last` 恢复最近会话） |
+| `--continue` | — | `false` | 恢复最近一次已保存会话 |
+| `--list-sessions` | — | `false` | 列出所有已保存会话后退出 |
+| `--transcript <SESSION>` | — | — | 以 JSON 输出指定会话（`last`、ID 或 `spawn:<run_id>`）的完整记录并退出 |
+| `--workdir <PATH>` | — | 当前目录 | 指定 Shell、文件与 Git 工具的工作目录 |
+
+---
+
+## 运行时控制、科研、边缘与合规子命令
+
+### `prx tasks` {#tasks}
+
+通过运行中的网关查看、中途引导或终止任务、子 Agent 与 `spawn_batch` 扇出：
+
+```bash
+prx tasks list [--json]
+prx tasks kill <run-id|work-id|batch-id> [--no-cascade]
+prx tasks send <run-id> "同时检查边界错误"
+prx tasks pools
+```
+
+### `prx memory` {#memory}
+
+重建记忆/文档索引并回填过期向量：
+
+```bash
+prx memory reindex [--json]
+```
+
+### `prx research` {#research}
+
+面向科学研究的预注册实验流水线（支持 Tensvode J1 正式评估绑定、`tv.tune.event.v1` 事件契约、隔离目录复现、契约链校验与 HTML 仪表盘）：
+
+```bash
+prx research plan --source sources.json --protocol draft.json --out plan.json
+prx research freeze --plan plan.json --out frozen.json
+prx research run --plan frozen.json --grant grant.json --tv-endpoint http://127.0.0.1:18080/v1 --out ./run_out
+prx research review --plan frozen.json --receipts ./run_out --out review.json
+prx research reproduce --review review.json --grant replay_grant.json --out ./repro_out
+prx research report --review review.json --repro ./repro_out --out ./report_out
+prx research dashboard --dir ./report_out --out ./dashboard.html
+prx research verify-contracts --dir ./contracts_dir
+```
+
+### `prx skydive` {#skydive}
+
+解耦的边缘感知与安全控制桥接（支持 `tv-tcp/v1`、`aura-companion/v1`、Six-Clocks 遥测回放与 1M 上下文 MCP 初始化门禁）：
+
+```bash
+prx skydive mcp --mode dry-run --telemetry-path ./six_clocks.jsonl
+prx skydive probe-tv-tcp --addr 127.0.0.1:18080 --model <model-id>
+prx skydive replay-telemetry --path ./six_clocks.jsonl
+prx skydive status
+```
+
+### `prx audit` 与 `prx approval` {#audit}
+
+EU AI Act 本地合规证明、第 47 条声明生成、第 73 条严重事件记录与运行时审批授权管理：
+
+```bash
+prx audit attest-eu-ai-act --format markdown --verbose
+prx audit generate-eu-declaration --signature-reference <ref>
+prx audit incident-create --input incident.json
+prx audit incident-export <incident-id> --output ./incident_bundle.json
+
+prx approval list
+prx approval verify --all
+prx approval revoke <grant-id> --reason "operator revoked"
+```
+
+### `prx decision-engine`、`prx a2a` 与提供商路由 {#decision-engine}
+
+```bash
+# 顾问决策引擎（默认关闭，取代已退役的 `prx causal`）
+prx decision-engine status --json
+
+# 固定 mTLS 的 A2A 身份与对等节点
+prx a2a --help
+
+# 提供商、模型目录与路由管理
+prx providers
+prx providers test tensvode --live
+prx models refresh
+prx routes --help
+```
 
 ### 示例
 
@@ -418,7 +363,7 @@ prx chat --list-sessions
 
 ### 相关链接
 
-- [prx agent](#agent) — 轻量级单轮交互
+- [prx chat](#agent) — 轻量级单轮交互
 - [LLM 提供商](/zh/prx/providers/) — 支持的提供商列表
 - [工具](/zh/prx/tools/) — 内置工具文档
 - [记忆系统](/zh/prx/memory/) — 会话记忆与持久化
@@ -767,7 +712,7 @@ prx channel bind-telegram 123456789
 
 - [消息渠道](/zh/prx/channels/) — 19 个渠道的详细配置指南
 - [prx daemon](#daemon) — 守护进程（自动启动渠道）
-- [prx onboard](#onboard) — 通过向导配置渠道
+- [prx init](#onboard) — 通过向导配置渠道
 - [prx doctor](#doctor) — 系统诊断
 
 ---
@@ -1386,7 +1331,7 @@ prx auth status
 
 - [LLM 提供商](/zh/prx/providers/) — 支持的提供商列表
 - [安全](/zh/prx/security/) — 密钥管理与加密
-- [prx onboard](#onboard) — 安装向导（含认证配置）
+- [prx init](#onboard) — 安装向导（含认证配置）
 
 ---
 
@@ -1458,7 +1403,7 @@ prx config split
 拆分后的目录结构示例：
 
 ```
-~/.prx/
+~/.openprx/
   config.toml          # 保留基础配置
   config.d/
     gateway.toml       # 网关配置
@@ -1502,7 +1447,7 @@ PRX 加载配置的优先级（从低到高）：
 ### 相关链接
 
 - [配置参考](/zh/prx/config/) — 完整配置项文档
-- [prx onboard](#onboard) — 通过向导生成初始配置
+- [prx init](#onboard) — 通过向导生成初始配置
 - [prx doctor](#doctor) — 配置健康检查
 
 ---
@@ -1695,7 +1640,7 @@ prx service uninstall
 
 ```bash
 # 1. 完成初始配置
-prx onboard --api-key sk-xxxx --provider openrouter
+prx init --api-key sk-xxxx --provider openrouter
 
 # 2. 安装为系统服务
 prx service install
@@ -1828,4 +1773,4 @@ prx skills remove web-search
 
 - [插件 (WASM)](/zh/prx/plugins/) — WebAssembly 插件开发指南
 - [工具](/zh/prx/tools/) — 内置工具文档
-- [prx agent](#agent) — Agent 交互（使用已安装的技能）
+- [prx chat](#agent) — Agent 交互（使用已安装的技能）

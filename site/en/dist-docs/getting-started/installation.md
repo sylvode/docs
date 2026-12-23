@@ -27,7 +27,7 @@ Pull and run the official image:
 docker run -d \
   --name dist \
   -p 8000:8000 \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 Visit `http://localhost:8000/admin` and log in with the default token `dev-admin-token`.
@@ -47,7 +47,7 @@ docker run -d \
   -p 8000:8000 \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 ### With Custom Configuration
@@ -62,7 +62,7 @@ docker run -d \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
   -v ./config.json:/app/config.json:ro \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 See [Configuration Reference](/en/dist/deployment/#configuration) for all available options.
@@ -80,7 +80,7 @@ docker run -d \
   -e DIST_PRIMARY_DOMAIN=https://dist.example.com \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 | Variable | Description | Default |
@@ -99,7 +99,7 @@ Create a `docker-compose.yml`:
 version: "3.8"
 services:
   dist:
-    image: dist/dist:latest
+    image: ghcr.io/sylvode/dist:latest
     container_name: dist
     restart: unless-stopped
     ports:
@@ -193,7 +193,7 @@ This guide walks you through starting Dist, creating a product, uploading a buil
 ### Step 1: Start Dist
 
 ```bash
-docker run -d --name dist -p 8000:8000 dist/dist:latest
+docker run -d --name dist -p 8000:8000 ghcr.io/sylvode/dist:latest
 ```
 
 Open `http://localhost:8000/admin` in your browser. Log in with the default admin token: `dev-admin-token`.

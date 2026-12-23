@@ -31,7 +31,7 @@ graph LR
 | **レイヤー1** | LMDBハッシュマッチング | ~1マイクロ秒/ファイル | 既知のマルウェア（完全一致） | はい（デフォルト） |
 | **レイヤー2** | YARA-Xルールスキャン | ~0.3ミリ秒/ファイル | パターンベース（38,800以上のルール） | はい（デフォルト） |
 | **レイヤー3** | ヒューリスティック分析 | ~1〜5ミリ秒/ファイル | ファイルタイプ別の動作指標 | はい（デフォルト） |
-| **レイヤー4** | ONNX ML推論 | ~10〜50ミリ秒/ファイル | 新規/多態性マルウェア | オプション（`--features ml`） |
+| **レイヤー4** | ONNX ML推論 | ~10〜50ミリ秒/ファイル | 新規/多態性マルウェア | オプション（`prx-sd-heuristic` (`onnx`)） |
 | **レイヤー5** | VirusTotal API | ~200〜500ミリ秒/ファイル | 70以上のベンダーコンセンサス | オプション（`--features virustotal`） |
 
 ## レイヤー1: ハッシュマッチング
@@ -94,7 +94,8 @@ YARAルールマッチングは`MALICIOUS`判定を生成し、レポートに�
 
 ```bash
 # MLサポートでビルド
-cargo build --release --features ml
+cargo build --release --features ebpf
+# Note: ONNX ML is a library feature in prx-sd-heuristic (`onnx`), not a CLI flag.
 ```
 
 MLモデルはONNX Runtimeを使用してローカルで実行されます。クラウド接続は不要です。

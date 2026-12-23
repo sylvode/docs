@@ -34,6 +34,8 @@ $EDITOR config/sylvode.toml
 | `[migrations]` | api | `replay`（`false`）、`continue_on_error`（`false`）；迁移执行器的应急开关，需有意开启并在用完后关闭 |
 | `[outbound]` | api, worker | `allowed_hosts` -- 由 `"host"` 或 `"host:port"` 字符串组成的数组（`[]`）、`allow_private`（`false`） |
 | `[flow]` | api, worker | `dispatch_max_attempts`（`10`）、`collab_allowed_origins` -- 允许发起实时协作会话的 `scheme://host[:port]` 源组成的数组（`[]`） |
+| `[forms.secrets]` | api, worker | 可选的只写 `secret` 表单字段密钥环：`active_key`、`keys`（密钥 ID 到 64 位十六进制 32 字节密钥的映射）、`allow_plain_http`（`false`）、`allow_missing_keys`（`false`） |
+| `[packages]` | api | 可选的包存储与公开插件索引：`builtin_public_key`、`builtin_dir`、`index_sources`（默认指向官方 `https://github.com/sylvode/plugins`）、`index_refresh_secs`（`3600`）、`index_download_hosts`（`[]`） |
 | `[mcp]` | mcp-server, sylvode | `api_url`（`http://localhost:8081`）、`bot_token`（`opr_` 前缀；stdio 传输和 CLI **必填**，`http` 和 `sse` 不使用）、`workspace_id`（**必填**；真实且非 nil 的 UUID）、`transport` -- `stdio`、`http` 或 `sse`（`stdio`）、`bind_addr`（`127.0.0.1:8090`） |
 
 生成签名密钥：
@@ -80,6 +82,39 @@ workspace_id = "..."
 
 `mcp.api_url` 必须能从 MCP 服务器运行的位置访问：在宿主机上是 `http://localhost:8081`，在 compose 网络内部是 `http://api:8080`。
 
+### 加密表单字段密钥环（`[forms.secrets]`） {#forms-secrets}
+
+未配置 `[forms.secrets]` 时，表单 Schema 无法添加 `secret` 字段。配置后，`secret` 字段值通过按密钥 ID 派生的 HKDF-SHA256 数据密钥进行 AES-256-GCM 封装，独立于记录正文保存，不会出现在记录读取、事件、导出或日志中。
+
+```toml
+[forms.secrets]
+active_key = "k2026a"
+keys = { k2026a = "<openssl rand -hex 32 生成的 64 位十六进制密钥>" }
+allow_plain_http = false
+allow_missing_keys = false
+```
+
+- 每个密钥必须是 64 位十六进制字符表示的 32 字节随机数，且不能与 `auth.jwt_secret` 相同。请与 PostgreSQL 分开备份密钥环，密钥丢失将导致对应加密值无法解密。
+- `allow_plain_http` 默认为 `false`：除本地/测试环境显式开启外，写入和查看 `secret` 字段要求 HTTPS（或受信任代理传入的 `X-Forwarded-Proto: https`）。
+- `allow_missing_keys` 默认为 `false`：若数据库中的记录引用了 `keys` 中缺失的密钥 ID，API 启动时会直接拒绝。
+
+### 公开插件索引（`[packages]`） {#packages}
+
+`[packages]` 用于配置内置包验签和公开插件索引（默认指向官方 [sylvode/plugins](https://github.com/sylvode/plugins) 仓库）：
+
+```toml
+[packages]
+# builtin_public_key = "<base64url Ed25519 公钥>"
+# builtin_dir = "/etc/sylvode/packages"
+index_sources = [{ id = "official", url = "https://raw.githubusercontent.com/sylvode/plugins/main/index.json" }]
+index_refresh_secs = 3600
+index_download_hosts = []
+```
+
+- 设置 `index_sources = []` 可关闭公开插件索引。每个索引源经由 `[outbound]` 规则通过 HTTPS 拉取（最长 15 秒、不跟随重定向、最大 8 MiB）。
+- `index_refresh_secs` 控制刷新间隔（`300` 至 `86400`，默认 `3600`）。
+- `index_download_hosts` 可选，用于将插件包下载限制在指定的精确 DNS 主机名列表内。
+
 ### 出站请求 {#outbound-requests}
 
 Webhook 和 AI 任务投递会在配置端点时校验一次，并在每次投递前再次校验。主机解析到回环、私有、链路本地或其他内部地址的端点会被拒绝，且不会跟随重定向。`outbound.allowed_hosts` 列出豁免项，按字面且不区分大小写匹配；通配符、URL 和路径会在启动时被拒绝。`outbound.allow_private = true` 会关闭该检查，仅适用于你自己掌控的封闭网络。
@@ -98,7 +133,7 @@ allow_private = false
 |--------|-------|
 | `api` | `--config`、`--build-info`（以 JSON 打印构建来源信息后退出） |
 | `worker` | `--config`、`--concurrency`（默认 `4`；每次轮询的批量大小倍数） |
-| `mcp-server` | `--config`、`--api-url`、`--bot-token`、`--workspace-id`、`--format`；`serve` 另加 `--transport`、`--bind-addr` |
+| `mcp-server` | `--config`、`--api-url`、`--bot-token`、`--workspace-id`、`--format`；`serve` 另加 `--transport`、`--bind-addr`；`doctor` 检查宿主机前置条件；`service` 管理 `systemd`/`launchd` 服务 |
 | `sylvode` | `--config`、`--api-url`、`--bot-token`、`--format`；工作区命令另加 `--workspace-id` |
 
 在命令行上传入的令牌可被本机其他进程读取；请把密钥保存在文件中。

@@ -31,8 +31,8 @@ graph LR
 | **第 1 层** | LMDB 哈希匹配 | 每文件约 1 微秒 | 已知恶意软件（精确匹配） | 是（默认） |
 | **第 2 层** | YARA-X 规则扫描 | 每文件约 0.3 毫秒 | 基于模式（38,800+ 规则） | 是（默认） |
 | **第 3 层** | 启发式分析 | 每文件约 1-5 毫秒 | 按文件类型的行为指标 | 是（默认） |
-| **第 4 层** | ONNX ML 推理 | 每文件约 10-50 毫秒 | 新型/多态恶意软件 | 可选（`--features ml`） |
-| **第 5 层** | VirusTotal API | 每文件约 200-500 毫秒 | 70+ 厂商共识 | 可选（`--features virustotal`） |
+| **第 4 层** | ONNX ML 推理 | 每文件约 10-50 毫秒 | 新型/多态恶意软件 | 可选库 crate 特性（`prx-sd-heuristic` `onnx`） |
+| **第 5 层** | VirusTotal API | 每文件约 200-500 毫秒 | 70+ 厂商共识 | 可选（配置 API 密钥；仅用于单文件及非递归扫描） |
 
 ## 第 1 层：哈希匹配
 
@@ -88,29 +88,27 @@ YARA 规则命中会产生 `MALICIOUS` 检测结论，并在报告中附带规�
 
 详情请参阅[启发式分析](#heuristics)。
 
-## 第 4 层：ML 推理（可选）
+## 第 4 层：ML 推理（可选库特性）
 
-使用 `ml` 特性编译后，SD 可以通过基于数百万恶意软件样本训练的 ONNX 机器学习模型处理文件。这一层对于检测绕过签名检测的新型和多态恶意软件尤为有效。
+基于 ONNX 的机器学习推理通过 `prx-sd-heuristic` 库 crate 的可选特性 `onnx`（基于 `tract`）提供，并不是 `sd` CLI 的编译特性标志，也不包含在默认发行版二进制文件中。
 
-```bash
-# 构建带 ML 支持的版本
-cargo build --release --features ml
+```toml
+# 在下游 Rust 项目中使用该库特性：
+[dependencies]
+prx-sd-heuristic = { git = "https://github.com/sylvode/sd.git", features = ["onnx"] }
 ```
 
-ML 模型使用 ONNX Runtime 在本地运行，无需云连接。
+ML 模型在本地运行，无需云连接。
 
 ::: tip 何时使用 ML
-ML 推理会增加延迟（每文件约 10-50 毫秒）。建议在对可疑文件或目录进行针对性扫描时启用，而非全盘扫描——前三层已能提供足够的覆盖。
+ML 推理会增加延迟（每文件约 10-50 毫秒）。建议在自定义库集成中针对可疑样本启用，而非全盘扫描——前三层已能提供高速覆盖。
 :::
 
 ## 第 5 层：VirusTotal（可选）
 
-使用 `virustotal` 特性编译并配置 API 密钥后，SD 可以将文件哈希提交到 VirusTotal，获取 70+ 杀毒厂商的共识结果。
+配置 VirusTotal API 密钥后，SD 可对单文件和非递归扫描中本地未命中的文件哈希发起 VirusTotal 查询以获取 70+ 杀毒厂商的共识结果（递归目录扫描不会调用 VirusTotal）：
 
 ```bash
-# 构建带 VirusTotal 支持的版本
-cargo build --release --features virustotal
-
 # 配置 API 密钥
 sd config set virustotal.api_key "YOUR_API_KEY"
 ```

@@ -70,7 +70,7 @@ WASM 플러그인을 사용하면 Email이 PRX 런타임 내에서 샌드박스 
 ### WASM 플러그인 빌드
 
 ```bash
-cd prx_email
+cd email
 
 # WASM 타겟 추가
 rustup target add wasm32-wasip1

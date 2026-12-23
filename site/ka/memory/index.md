@@ -4,7 +4,7 @@ description: Memory კოდირების agent-ებისთვის �
 ---
 # Memory
 
-**Memory** კოდირების agent-ებისთვის შექმნილი ლოკალ-პირველი სემანტიკური მეხსიერების ძრავაა. ის embedding-ზე დაფუძნებულ მოძიებას, reranking-ს, მმართველობის კონტროლებს და გაზომვადი evolution-ს აერთიანებს ერთ MCP-თავსებად კომპონენტში. Memory ავტონომიური daemon-ის (`memoryd`) სახით გამოდის, რომელიც stdio ან HTTP-ზე ახდენს კომუნიკაციას, რაც მას Codex-თან, Claude Code-თან, OpenClaw-თან, Sylvode-თან და ნებისმიერ სხვა MCP კლიენტთან თავსებადს ხდის.
+**Memory** კოდირების agent-ებისთვის შექმნილი ლოკალ-პირველი სემანტიკური მეხსიერების ძრავაა. ის embedding-ზე დაფუძნებულ მოძიებას, reranking-ს, მმართველობის კონტროლებს და გაზომვადი evolution-ს აერთიანებს ერთ MCP-თავსებად კომპონენტში. Memory ავტონომიური daemon-ის (`prx-memoryd`) სახით გამოდის, რომელიც stdio ან HTTP-ზე ახდენს კომუნიკაციას, რაც მას Codex-თან, Claude Code-თან, OpenClaw-თან, Sylvode-თან და ნებისმიერ სხვა MCP კლიენტთან თავსებადს ხდის.
 
 Memory ყურადღებას ამახვილებს **გამოყენებად ინჟინერიულ ცოდნაზე**, ნედლ ლოგებზე არა. სისტემა ინახავს სტრუქტურირებულ მეხსიერებებს tag-ებით, scope-ებითა და მნიშვნელობის ქულებით, შემდეგ კი მათ იძიებს ლექსიკური ძიების, ვექტორული მსგავსებისა და სურვილისამებრ reranking-ის კომბინაციით -- ყველაფერი ხარისხისა და უსაფრთხოების შეზღუდვებით მართული.
 
@@ -80,17 +80,17 @@ graph TB
 მეხსიერების daemon-ის build-ი და გაშვება:
 
 ```bash
-cargo build -p memory-mcp --bin memoryd
+cargo build -p prx-memory-mcp --bin prx-memoryd
 
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 ან Cargo-ს მეშვეობით ინსტალაცია:
 
 ```bash
-cargo install memory-mcp
+cargo install --git https://github.com/sylvode/memory.git prx-memory-mcp --bin prx-memoryd
 ```
 
 იხილეთ [ინსტალაციის სახელმძღვანელო](/ka/memory/getting-started/installation) ყველა მეთოდისა და კონფიგურაციის პარამეტრებისთვის.
@@ -99,13 +99,13 @@ cargo install memory-mcp
 
 | Crate | აღწერა |
 |-------|--------|
-| `memory-core` | ძირითადი შეფასებისა და evolution-ის დომენის primitive-ები |
-| `memory-embed` | Embedding პროვაიდერის abstraction და adapter-ები |
-| `memory-rerank` | Rerank პროვაიდერის abstraction და adapter-ები |
-| `memory-ai` | Embedding-ისა და rerank-ის ერთიანი პროვაიდერის abstraction |
-| `memory-skill` | ჩაშენებული მმართველობის skill payload-ები |
-| `memory-storage` | ლოკალური მდგრადი შენახვის ძრავა (JSON, SQLite, LanceDB) |
-| `memory-mcp` | MCP სერვერის ზედაპირი stdio და HTTP ტრანსპორტებით |
+| `prx-memory-core` | ძირითადი შეფასებისა და evolution-ის დომენის primitive-ები |
+| `prx-memory-embed` | Embedding პროვაიდერის abstraction და adapter-ები |
+| `prx-memory-rerank` | Rerank პროვაიდერის abstraction და adapter-ები |
+| `prx-memory-ai` | Embedding-ისა და rerank-ის ერთიანი პროვაიდერის abstraction |
+| `prx-memory-skill` | ჩაშენებული მმართველობის skill payload-ები |
+| `prx-memory-storage` | ლოკალური მდგრადი შენახვის ძრავა (JSON, SQLite, LanceDB) |
+| `prx-memory-mcp` | MCP სერვერის ზედაპირი stdio და HTTP ტრანსპორტებით |
 
 ## დოკუმენტაციის სექციები
 

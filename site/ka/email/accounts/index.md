@@ -624,7 +624,7 @@ Email Outlook/Office 365 OAuth-ისთვის bootstrap სკრიპტ�
 #### 2. Bootstrap სკრიპტის გაშვება
 
 ```bash
-cd /path/to/prx_email
+cd /path/to/email
 chmod +x scripts/outlook_oauth_bootstrap.sh
 
 CLIENT_ID='your-azure-client-id' \

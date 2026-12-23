@@ -17,7 +17,7 @@ SD поддерживает четыре метода установки. Выб
 | Операционная система | Linux (x86_64, aarch64), macOS (12+), Windows (WSL2) | Нативный Windows не поддерживается |
 | Дисковое пространство | 200 МБ | ~50 МБ бинарный файл + ~150 МБ база данных сигнатур |
 | ОЗУ | 512 МБ | 2 ГБ+ рекомендуется для сканирования больших каталогов |
-| Rust (только для сборки из исходников) | 1.85.0 | Не нужен для скрипта или Docker |
+| Rust (только для сборки из исходников) | 1.98 | Не нужен для скрипта или Docker |
 | Git (только для сборки из исходников) | 2.30+ | Для клонирования репозитория |
 | Docker (только для Docker) | 20.10+ | Или Podman 3.0+ |
 
@@ -32,7 +32,7 @@ curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash
 Для установки конкретной версии:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version 0.5.0
+curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version v0.3.0
 ```
 
 Скрипт поддерживает следующие переменные окружения:
@@ -48,7 +48,15 @@ curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -
 Если у вас установлен Rust, можно установить напрямую с crates.io:
 
 ```bash
-cargo install sd
+# Homebrew (macOS/Linux)
+brew install sylvode/tap/sd
+
+# Scoop (Windows)
+scoop bucket add sylvode https://github.com/sylvode/scoop-bucket
+scoop install sd
+
+# Or build from source (do not use crates.io `sd`)
+git clone https://github.com/sylvode/sd.git && cd sd && cargo build --release
 ```
 
 Это компилирует из исходников и помещает бинарный файл `sd` в `~/.cargo/bin/`.
@@ -84,21 +92,21 @@ sudo cp target/release/sd /usr/local/bin/sd
 
 | Флаг функции | По умолчанию | Описание |
 |-------------|-------------|----------|
-| `yara` | включён | Движок правил YARA-X |
-| `ml` | отключён | Движок вывода ML ONNX |
-| `gui` | отключён | Настольный GUI Tauri + Vue 3 |
-| `virustotal` | отключён | Интеграция с API VirusTotal |
+| *(default)* | enabled | YARA-X, hash/heuristic scan, `sd tui` terminal UI |
+| `ebpf` | optional (Linux) | eBPF kernel runtime monitoring (`--features ebpf`) |
 
 Сборка с поддержкой вывода ML:
 
 ```bash
-cargo build --release --features ml
+cargo build --release --features ebpf
+# Note: ONNX ML is a library feature in prx-sd-heuristic (`onnx`), not a CLI flag.
 ```
 
 Сборка настольного GUI:
 
 ```bash
-cargo build --release --features gui
+# Terminal UI is built into the default `sd` binary:
+sd tui
 ```
 
 ## Метод 4: Docker
@@ -170,7 +178,7 @@ sd --version
 Ожидаемый вывод:
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 Проверьте полный статус системы, включая базу данных сигнатур:
@@ -189,7 +197,7 @@ sd info
 # Удалить бинарный файл
 sudo rm /usr/local/bin/sd
 # Или если установлено через Cargo
-cargo uninstall sd
+rm -f ~/.local/bin/sd
 
 # Удалить базу данных сигнатур и конфигурацию
 rm -rf ~/.config/sd
@@ -236,7 +244,7 @@ sd --version
 Вы должны увидеть вывод вида:
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 ### Шаг 2: Обновление базы данных сигнатур

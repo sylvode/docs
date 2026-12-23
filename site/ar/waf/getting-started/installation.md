@@ -16,7 +16,7 @@ description: "تثبيت WAF باستخدام Docker Compose أو Cargo أو ا�
 |-------------|---------|-------|
 | نظام التشغيل | Linux (x86_64, aarch64)، macOS (12+) | Windows عبر WSL2 |
 | PostgreSQL | 16+ | مضمَّن في Docker Compose |
-| Rust (البناء من المصدر فقط) | 1.82.0 | غير مطلوب لتثبيت Docker |
+| Rust (البناء من المصدر فقط) | 1.95 | غير مطلوب لتثبيت Docker |
 | Node.js (بناء واجهة المستخدم الإدارية فقط) | 18+ | غير مطلوب لتثبيت Docker |
 | Docker | 20.10+ | أو Podman 3.0+ |
 | مساحة القرص | 500 ميغابايت | ~100 ميغابايت ثنائي + ~400 ميغابايت بيانات PostgreSQL |
@@ -81,10 +81,10 @@ cd waf
 cargo build --release
 ```
 
-الملف الثنائي موجود في `target/release/waf`. انسخه إلى PATH:
+الملف الثنائي موجود في `target/release/prx-waf`. انسخه إلى PATH:
 
 ```bash
-sudo cp target/release/waf /usr/local/bin/waf
+sudo cp target/release/prx-waf /usr/local/bin/prx-waf
 ```
 
 ::: warning تبعيات البناء
@@ -108,16 +108,16 @@ createdb prx_waf
 createuser prx_waf
 
 # تشغيل الترحيلات
-./target/release/waf -c configs/default.toml migrate
+./target/release/prx-waf -c configs/default.toml migrate
 
 # إنشاء مستخدم المسؤول الافتراضي (admin/admin)
-./target/release/waf -c configs/default.toml seed-admin
+./target/release/prx-waf -c configs/default.toml seed-admin
 ```
 
 ### بدء تشغيل الخادم
 
 ```bash
-./target/release/waf -c configs/default.toml run
+./target/release/prx-waf -c configs/default.toml run
 ```
 
 يُشغِّل هذا الوكيل العكسي على المنفذين 80/443 وواجهة برمجة الإدارة على المنفذ 9527.
@@ -158,7 +158,7 @@ npm run build
 للنشرات الإنتاجية على المعدن المجرد، أنشئ خدمة systemd:
 
 ```ini
-# /etc/systemd/system/waf.service
+# /etc/systemd/system/prx-waf.service
 [Unit]
 Description=WAF Web Application Firewall
 After=network.target postgresql.service
@@ -166,7 +166,7 @@ After=network.target postgresql.service
 [Service]
 Type=simple
 User=waf
-ExecStart=/usr/local/bin/waf -c /etc/waf/config.toml run
+ExecStart=/usr/local/bin/prx-waf -c /etc/waf/config.toml run
 Restart=always
 RestartSec=5
 
@@ -175,8 +175,8 @@ WantedBy=multi-user.target
 ```
 
 ```bash
-sudo systemctl enable --now waf
-sudo systemctl status waf
+sudo systemctl enable --now prx-waf
+sudo systemctl status prx-waf
 ```
 
 ## التحقق من التثبيت

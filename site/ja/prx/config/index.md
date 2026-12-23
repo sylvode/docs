@@ -11,17 +11,17 @@ PRX はホットリロード対応の TOML ベースの設定システムを使�
 主要な設定ファイルは以下の場所にあります：
 
 ```
-~/.prx/config.toml
+~/.openprx/config.toml
 ```
 
 PRX は以下の順序で設定ディレクトリを解決します：
 
-1. `PRX_CONFIG_DIR` 環境変数（設定されている場合）
-2. `PRX_WORKSPACE` 環境変数（設定されている場合）
-3. アクティブワークスペースマーカー（`~/.prx/active_workspace.toml`）
-4. `~/.prx/`（デフォルト）
+1. `OPENPRX_CONFIG_DIR` 環境変数（設定されている場合）
+2. `OPENPRX_WORKSPACE` 環境変数（設定されている場合）
+3. アクティブワークスペースマーカー（`~/.openprx/active_workspace.toml`）
+4. `~/.openprx/`（デフォルト）
 
-ワークスペースディレクトリ（メモリ、セッション、データが保存される場所）はデフォルトで `~/.prx/workspace/` です。
+ワークスペースディレクトリ（メモリ、セッション、データが保存される場所）はデフォルトで `~/.openprx/workspace/` です。
 
 ## TOML フォーマット
 
@@ -85,7 +85,7 @@ host = "127.0.0.1"
 複雑なデプロイメントの場合、PRX は `config.toml` の隣にある `config.d/` ディレクトリ内のフラグメントファイルへの設定分割をサポートしています：
 
 ```
-~/.prx/
+~/.openprx/
   config.toml          # メイン設定（トップレベル + オーバーライド）
   config.d/
     channels.toml      # [channels_config] セクション
@@ -106,7 +106,7 @@ host = "127.0.0.1"
 オンボーディングウィザードがプロバイダー選択、チャネルセットアップ、メモリ設定を案内します：
 
 ```bash
-prx onboard
+prx init
 ```
 
 ### CLI 設定コマンド
@@ -127,7 +127,7 @@ prx config reload
 
 ### 直接編集
 
-任意のテキストエディターで `~/.prx/config.toml` を開きます。変更はファイルウォッチャーによって自動的に検出され、1 秒以内に適用されます（[ホットリロード](#hot-reload)を参照）。
+任意のテキストエディターで `~/.openprx/config.toml` を開きます。変更はファイルウォッチャーによって自動的に検出され、1 秒以内に適用されます（[ホットリロード](#hot-reload)を参照）。
 
 ### スキーマエクスポート
 
@@ -270,17 +270,17 @@ PRX は API キー、設定パス、ランタイムオーバーライドのた�
 
 | 変数 | デフォルト | 説明 |
 |----------|---------|-------------|
-| `PRX_CONFIG_DIR` | `~/.prx` | 設定ディレクトリをオーバーライド。PRX はこのディレクトリ内の `config.toml` と `config.d/` を参照 |
-| `PRX_WORKSPACE` | `~/.prx/workspace` | ワークスペースディレクトリ（メモリ、セッション、データ）をオーバーライド |
+| `OPENPRX_CONFIG_DIR` | `~/.openprx` | 設定ディレクトリをオーバーライド。PRX はこのディレクトリ内の `config.toml` と `config.d/` を参照 |
+| `OPENPRX_WORKSPACE` | `~/.openprx/workspace` | ワークスペースディレクトリ（メモリ、セッション、データ）をオーバーライド |
 
-`PRX_CONFIG_DIR` が設定されている場合、`PRX_WORKSPACE` とアクティブワークスペースマーカーより優先されます。
+`OPENPRX_CONFIG_DIR` が設定されている場合、`OPENPRX_WORKSPACE` とアクティブワークスペースマーカーより優先されます。
 
 設定ディレクトリの解決順序：
 
-1. `PRX_CONFIG_DIR`（最高優先度）
-2. `PRX_WORKSPACE`
-3. アクティブワークスペースマーカー（`~/.prx/active_workspace.toml`）
-4. `~/.prx/`（デフォルト）
+1. `OPENPRX_CONFIG_DIR`（最高優先度）
+2. `OPENPRX_WORKSPACE`
+3. アクティブワークスペースマーカー（`~/.openprx/active_workspace.toml`）
+4. `~/.openprx/`（デフォルト）
 
 ### プロバイダー API キー
 
@@ -382,7 +382,7 @@ default_model = "anthropic/claude-sonnet-4-6"
 `envsubst` などを使用してテンプレートから `config.toml` を生成：
 
 ```bash
-envsubst < config.toml.template > ~/.prx/config.toml
+envsubst < config.toml.template > ~/.openprx/config.toml
 ```
 
 #### 3. シークレット付き分割設定を使用
@@ -391,7 +391,7 @@ envsubst < config.toml.template > ~/.prx/config.toml
 
 ```bash
 # シークレットフラグメントを生成
-cat > ~/.prx/config.d/secrets.toml << EOF
+cat > ~/.openprx/config.d/secrets.toml << EOF
 api_key = "$ANTHROPIC_API_KEY"
 
 [channels_config.telegram]
@@ -441,4 +441,4 @@ export TELEGRAM_BOT_TOKEN="123456:ABC-DEF..."
 - PRX の `[secrets]` サブシステムは `config.toml` 内の機密フィールドを ChaCha20-Poly1305 で暗号化します。`[secrets] encrypt = true` で有効化します（デフォルトで有効）。
 - PRX に同梱される `.dockerignore` はコンテナビルドから `.env` と `.env.*` ファイルを除外します。
 - 監査ログは API キーとトークンを自動的に秘匿化します。
-- `PRX_CONFIG_DIR` を共有ディレクトリに向ける場合、適切なファイルパーミッション（`chmod 600 config.toml`）を確認してください。
+- `OPENPRX_CONFIG_DIR` を共有ディレクトリに向ける場合、適切なファイルパーミッション（`chmod 600 config.toml`）を確認してください。

@@ -29,7 +29,7 @@ graph LR
 
 ## 프로바이더 아키텍처
 
-`memory-embed` 크레이트는 모든 임베딩 백엔드가 구현하는 프로바이더 트레이트를 정의합니다. 이 설계를 통해 애플리케이션 코드를 변경하지 않고 프로바이더를 전환할 수 있습니다.
+`prx-memory-embed` 크레이트는 모든 임베딩 백엔드가 구현하는 프로바이더 트레이트를 정의합니다. 이 설계를 통해 애플리케이션 코드를 변경하지 않고 프로바이더를 전환할 수 있습니다.
 
 지원 프로바이더:
 
@@ -83,7 +83,7 @@ PRX_EMBED_BASE_URL=https://api.jina.ai  # optional, for custom endpoints
 
 ## 지원 임베딩 모델 {#embedding-models}
 
-Memory는 세 가지 임베딩 프로바이더 패밀리를 지원합니다. 각 프로바이더는 `memory-embed` 크레이트의 통합 어댑터 인터페이스를 통해 연결됩니다.
+Memory는 세 가지 임베딩 프로바이더 패밀리를 지원합니다. 각 프로바이더는 `prx-memory-embed` 크레이트의 통합 어댑터 인터페이스를 통해 연결됩니다.
 
 ### OpenAI 호환
 
@@ -364,7 +364,7 @@ PRX_RERANK_PROVIDER=none
 
 ## 리랭킹 모델 {#reranking-models}
 
-Memory는 `memory-rerank` 크레이트를 통해 여러 리랭킹 프로바이더를 지원합니다. 각 프로바이더는 동일한 어댑터 트레이트를 구현하여 원활한 전환을 허용합니다.
+Memory는 `prx-memory-rerank` 크레이트를 통해 여러 리랭킹 프로바이더를 지원합니다. 각 프로바이더는 동일한 어댑터 트레이트를 구현하여 원활한 전환을 허용합니다.
 
 ### Jina AI
 

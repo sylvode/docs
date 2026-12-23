@@ -15,7 +15,7 @@ stdio 传输通过标准输入/输出通信，非常适合与 Claude Code、Code
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 ### HTTP
@@ -26,7 +26,7 @@ HTTP 传输提供可通过网络访问的服务器，附带额外的运维端点
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 HTTP 专用端点：
@@ -46,7 +46,7 @@ HTTP 专用端点：
 {
   "mcpServers": {
     "prx_memory": {
-      "command": "/path/to/memoryd",
+      "command": "/path/to/prx-memoryd",
       "env": {
         "PRX_MEMORYD_TRANSPORT": "stdio",
         "PRX_MEMORY_BACKEND": "json",
@@ -175,13 +175,13 @@ Memory 组织为一个包含七个 crate 的 Rust 工作区。每个 crate 提�
 
 ### Crate 概览
 
-#### memory-core
+#### prx-memory-core
 
 核心领域原语，用于评分、进化和记忆条目表示。
 
 ```toml
 [dependencies]
-memory-core = "0.1"
+prx-memory-core = "0.1"
 ```
 
 关键类型：
@@ -189,13 +189,13 @@ memory-core = "0.1"
 - 用于相关性排序的评分原语。
 - 用于训练集/保留集接受测试的进化类型。
 
-#### memory-embed
+#### prx-memory-embed
 
 嵌入供应商抽象和适配器。
 
 ```toml
 [dependencies]
-memory-embed = "0.1"
+prx-memory-embed = "0.1"
 ```
 
 提供所有嵌入供应商都实现的异步 trait：
@@ -213,13 +213,13 @@ pub trait EmbedProvider: Send + Sync {
 - `JinaProvider` -- Jina AI 嵌入
 - `GeminiProvider` -- Google Gemini 嵌入
 
-#### memory-rerank
+#### prx-memory-rerank
 
 重排序供应商抽象和适配器。
 
 ```toml
 [dependencies]
-memory-rerank = "0.1"
+prx-memory-rerank = "0.1"
 ```
 
 提供重排序的异步 trait：
@@ -241,39 +241,39 @@ pub trait RerankProvider: Send + Sync {
 - `CohereReranker`
 - `PineconeReranker`
 
-#### memory-ai
+#### prx-memory-ai
 
 组合嵌入和重排序的统一供应商抽象。
 
 ```toml
 [dependencies]
-memory-ai = "0.1"
+prx-memory-ai = "0.1"
 ```
 
 此 crate 提供单一入口点，用于从环境变量配置嵌入和重排序供应商。
 
-#### memory-skill
+#### prx-memory-skill
 
 内置治理技能负载，用于 MCP 资源分发。
 
 ```toml
 [dependencies]
-memory-skill = "0.1"
+prx-memory-skill = "0.1"
 ```
 
 提供静态技能定义和负载模板，可通过 MCP 资源协议发现。
 
-#### memory-storage
+#### prx-memory-storage
 
 本地持久化存储引擎。
 
 ```toml
 [dependencies]
-memory-storage = "0.1"
+prx-memory-storage = "0.1"
 
 # 启用 LanceDB 支持
 [dependencies]
-memory-storage = { version = "0.1", features = ["lancedb-backend"] }
+prx-memory-storage = { version = "0.1", features = ["lancedb-backend"] }
 ```
 
 提供以下存储 trait 实现：
@@ -281,16 +281,16 @@ memory-storage = { version = "0.1", features = ["lancedb-backend"] }
 - SQLite 带向量列
 - LanceDB（可选，需特性标志）
 
-#### memory-mcp
+#### prx-memory-mcp
 
 结合所有其他 crate 的 MCP 服务器表面，生成可运行的守护进程。
 
 ```toml
 [dependencies]
-memory-mcp = "0.1"
+prx-memory-mcp = "0.1"
 ```
 
-此 crate 通常不作为库依赖使用——它提供 `memoryd` 二进制文件。
+此 crate 通常不作为库依赖使用——它提供 `prx-memoryd` 二进制文件。
 
 ### 错误处理
 

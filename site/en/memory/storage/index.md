@@ -4,7 +4,7 @@ description: Memory storage backend overview, including JSON file-based storage,
 ---
 # Storage Backends
 
-Memory supports multiple storage backends for persisting memories and their vector embeddings. The `memory-storage` crate provides a unified interface that all backends implement.
+Memory supports multiple storage backends for persisting memories and their vector embeddings. The `prx-memory-storage` crate provides a unified interface that all backends implement.
 
 ## Available Backends
 
@@ -53,7 +53,7 @@ See [SQLite Storage](#sqlite) for detailed configuration.
 LanceDB provides native approximate nearest neighbor (ANN) vector search with columnar storage. Enable it with the `lancedb-backend` feature flag:
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ```bash

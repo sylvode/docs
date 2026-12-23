@@ -85,7 +85,7 @@ WAF следит за каталогом `rules/` на предмет измен
 
 ```bash
 # Через CLI
-waf rules reload
+prx-waf rules reload
 
 # Через SIGHUP (только Unix)
 kill -HUP $(pgrep waf)
@@ -413,7 +413,7 @@ python rules/tools/sync.py --source owasp-crs --output rules/owasp-crs/ --tag v4
 python rules/tools/sync.py --source owasp-crs --output rules/owasp-crs/
 
 # Горячая перезагрузка после обновления
-waf rules reload
+prx-waf rules reload
 ```
 
 ### Статистика правил
@@ -421,7 +421,7 @@ waf rules reload
 Просматривайте текущую статистику правил через CLI:
 
 ```bash
-waf rules stats
+prx-waf rules stats
 ```
 
 Пример вывода:
@@ -475,7 +475,7 @@ python rules/tools/validate.py rules/custom/myapp.yaml
 4. Правила перезагружаются автоматически, или запустите перезагрузку вручную:
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 ### Пример: Блокировка доступа к внутренним путям
@@ -640,13 +640,13 @@ python rules/tools/validate.py rules/custom/
 
 ```bash
 # Импортировать из локального файла
-waf rules import /path/to/rules.yaml
+prx-waf rules import /path/to/rules.yaml
 
 # Импортировать из URL
-waf rules import https://example.com/rules/custom.yaml
+prx-waf rules import https://example.com/rules/custom.yaml
 
 # Проверить файл правил
-waf rules validate /path/to/rules.yaml
+prx-waf rules validate /path/to/rules.yaml
 ```
 
 ### Импорт правил ModSecurity

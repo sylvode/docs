@@ -4,7 +4,7 @@ description: "نظرة عامة على واجهات تخزين Memory، بما �
 ---
 # واجهات التخزين
 
-يدعم Memory واجهات تخزين متعددة للاحتفاظ بالذكريات ومتجهات التضمين الخاصة بها. توفر حزمة `memory-storage` واجهة موحدة تنفّذها جميع الواجهات.
+يدعم Memory واجهات تخزين متعددة للاحتفاظ بالذكريات ومتجهات التضمين الخاصة بها. توفر حزمة `prx-memory-storage` واجهة موحدة تنفّذها جميع الواجهات.
 
 ## الواجهات المتاحة
 
@@ -53,7 +53,7 @@ PRX_MEMORY_DB=./data/memory.db
 يوفر LanceDB بحثاً أصلياً تقريبياً للجار الأقرب (ANN) بتخزين عمودي. فعّله بعلامة ميزة `lancedb-backend`:
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ```bash

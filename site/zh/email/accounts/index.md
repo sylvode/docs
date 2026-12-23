@@ -598,7 +598,7 @@ Email 包含一个 Outlook/Office 365 OAuth 引导脚本，处理完整的授权
 #### 2. 运行引导脚本
 
 ```bash
-cd /path/to/prx_email
+cd /path/to/email
 chmod +x scripts/outlook_oauth_bootstrap.sh
 
 CLIENT_ID='your-azure-client-id' \

@@ -15,7 +15,7 @@ Sylvode peut être installé avec Docker Compose via `scripts/start.sh`, avec Po
 | Exigence | Nécessaire pour | Notes |
 |-------------|------------|-------|
 | Docker avec le plugin `docker compose`, ou Podman | Installation compose | `scripts/start.sh` appelle `docker compose` |
-| Chaîne d'outils Rust | Installation compose et build depuis les sources | `scripts/start.sh` exécute `cargo build --workspace --release` sur l'hôte, et `Dockerfile.prebuilt` copie ces binaires dans les images. `rust-toolchain.toml` fixe Rust 1.97.1 |
+| Chaîne d'outils Rust | Installation compose et build depuis les sources | `scripts/start.sh` exécute `cargo build --workspace --release` sur l'hôte, et `Dockerfile.prebuilt` copie ces binaires dans les images. `rust-toolchain.toml` fixe Rust 1.100.1 |
 | Python 3 avec `tomllib` (3.11+) | Installation compose | `scripts/start.sh` s'en sert pour valider les fichiers générés |
 | `curl` | Installation compose | Sert à attendre que les services répondent |
 | Bun | Build du frontend depuis les sources | L'image compose du frontend se construit avec Bun à l'intérieur du conteneur |

@@ -1,12 +1,12 @@
 ---
 title: MCP Server
-description: The Sylvode MCP server exposes 140 tools, 4 static resources and 22 resource templates over HTTP, stdio and SSE. Every HTTP and SSE request acts as the caller's own workspace bot.
+description: The Sylvode MCP server exposes 189 tools, 4 static resources and 22 resource templates over HTTP, stdio and SSE. Every HTTP and SSE request acts as the caller's own workspace bot.
 ---
 # MCP Server
 
-Sylvode includes a built-in **MCP (Model Context Protocol) server** that lets AI assistants work with projects, issues, sprints, labels, comments, proposals, forms, plugins, Flow objects and more. It exposes **140 tools**; the count and a hash of the sorted tool names are pinned in `apps/mcp-server/tool-registry-baseline.json` and checked against the live registry.
+Sylvode includes a built-in **MCP (Model Context Protocol) server** that lets AI assistants work with projects, issues, sprints, labels, comments, proposals, forms, industry actions, plugins, Spaces, Flow objects and more. It exposes **189 tools**; the count and a hash of the sorted tool names are pinned in `apps/mcp-server/tool-registry-baseline.json` and checked against the live registry.
 
-The server is the `mcp-server` binary started with `serve`. It holds no database connection and no signing key: it forwards every call to the Sylvode API.
+The server is the `mcp-server` binary started with `serve` (and managed on hosts with `mcp-server doctor` and `mcp-server service`). It holds no database connection and no signing key: it forwards every call to the Sylvode API.
 
 ## Transports
 
@@ -136,29 +136,22 @@ mcp-server:
 
 Its configuration file carries only `[logging]` and `[mcp]`, with no database URL and no signing key.
 
-## Tools (140)
+## Tools (189)
 
-Per-domain counts of the registry:
+The live `v0.7.0` registry exposes **189 tools** across Sylvode's domains, including:
 
-| Domain | Count | Example tools |
-|--------|------:|---------------|
-| Flow: objects, Collections, records, collaboration, deliveries, feature flag | 38 | `objects.create`, `objects.reference`, `collections.query`, `records.create`, `collab.status`, `flow.feature_get` |
-| Universal forms (forms, records, views, permissions, schema versions, attachments) | 33 | `forms.create`, `forms.update_schema`, `form_records.create`, `form_attachments.list` |
-| Work items | 11 | `work_items.create`, `work_items.get_by_identifier`, `work_items.search` |
-| Scenario tools | 9 | `code.change_proposal.create`, `documents.review_risk`, `approval.request` |
-| Projects | 5 | `projects.list`, `projects.create` |
-| Labels | 5 | `labels.create`, `labels.list_by_project` |
-| Plugins | 5 | `plugins.install`, `plugins.invoke`, `plugin_invocations.list` |
-| Proposals and check results | 5 | `proposals.create`, `check_results.create` |
-| Project types and resources | 6 | `project_types.get`, `project_resources.create` |
-| Legacy page import | 4 | `legacy_pages.inventory`, `legacy_pages.import_preview` |
-| Sprints | 4 | `sprints.create`, `sprints.update` |
-| Comments | 3 | `comments.create`, `comments.list`, `comments.delete` |
-| Context | 3 | `context.get_project`, `context.get_agent_policy` |
-| Scenario templates | 3 | `scenario_templates.list`, `scenario_templates.install` |
-| Single tools | 6 | `events.tail`, `files.upload`, `members.list`, `search.all`, `release.readiness.get`, `bot_operation_logs.list` |
+| Domain | Example tools |
+|--------|---------------|
+| Flow (objects, Collections, records, collaboration, social, deliveries, feature flag) | `objects.create`, `objects.reference`, `collections.query`, `records.create`, `collab.status`, `flow.feature_get` |
+| Universal Forms v2 (forms, field contracts, options, validation, typed queries, records, views, permissions, attachments, drafts) | `forms.create`, `forms.field_types`, `forms.field_options`, `form_records.validate`, `form_records.query`, `form_records.transition` |
+| Industry actions & package installations | `industry.describe`, `industry.preview`, `industry.request`, `installations.preview`, `installations.request`, `installations.upgrade` |
+| Composable Spaces & App Assembly | `spaces.*`, `assembly.list`, `assembly.propose` |
+| Projects, Work items, Sprints, Milestones & Labels | `projects.list`, `work_items.create`, `sprints.create`, `milestones.create`, `labels.create` |
+| Governance, Scenario tools & Context | `proposals.create`, `check_results.create`, `approval.request`, `context.get_project`, `context.get_agent_policy` |
+| Plugins, Packages & Layouts | `plugins.install`, `plugins.invoke`, `packages.upload`, `layouts.validate` |
+| Agent tasks, Comments, Files, Search & Logs | `comments.create`, `files.upload`, `members.list`, `search.all`, `bot_operation_logs.list` |
 
-The full list with exact parameter schemas is generated from the code; do not rely on a transcription. Get it with the `list-tools` binary (no running API needed) or a `tools/list` call:
+The full 189-tool catalog with exact parameter schemas is generated directly from code; do not rely on a manual transcription. Inspect it with the `list-tools` binary (no running API needed) or a `tools/list` call:
 
 ```bash
 cargo run --bin list-tools

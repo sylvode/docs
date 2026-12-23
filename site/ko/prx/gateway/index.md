@@ -62,7 +62,7 @@ PRX 게이트웨이는 에이전트 세션 관리, 메시지 전송, 시스템 �
 
 ### 기본 URL
 
-기본적으로 API는 `http://127.0.0.1:3120/api/v1`에서 사용할 수 있습니다.
+기본적으로 API는 `http://127.0.0.1:3120/api`에서 사용할 수 있습니다.
 
 ### 엔드포인트
 
@@ -95,7 +95,7 @@ PRX 게이트웨이는 에이전트 세션 관리, 메시지 전송, 시스템 �
 API 요청은 Bearer 토큰이 필요합니다:
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/sessions
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/sessions
 ```
 
 ### 관련 페이지

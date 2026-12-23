@@ -4,7 +4,7 @@ description: "Installer Memory depuis les sources avec Cargo, ou compiler le bin
 ---
 # Installation
 
-Memory est distribué comme un workspace Rust. L'artefact principal est le binaire démon `memoryd` du crate `memory-mcp`.
+Memory est distribué comme un workspace Rust. L'artefact principal est le binaire démon `prx-memoryd` du crate `prx-memory-mcp`.
 
 ::: tip Recommandé
 Compiler depuis les sources vous donne les dernières fonctionnalités et vous permet d'activer des backends optionnels comme LanceDB.
@@ -27,13 +27,13 @@ Clonez le dépôt et compilez en mode release :
 ```bash
 git clone https://github.com/sylvode/memory.git
 cd memory
-cargo build --release -p memory-mcp --bin memoryd
+cargo build --release -p prx-memory-mcp --bin prx-memoryd
 ```
 
-Le binaire se trouve à `target/release/memoryd`. Copiez-le dans votre PATH :
+Le binaire se trouve à `target/release/prx-memoryd`. Copiez-le dans votre PATH :
 
 ```bash
-sudo cp target/release/memoryd /usr/local/bin/memoryd
+sudo cp target/release/prx-memoryd /usr/local/bin/prx-memoryd
 ```
 
 ### Options de compilation
@@ -45,7 +45,7 @@ sudo cp target/release/memoryd /usr/local/bin/memoryd
 Pour compiler avec le support LanceDB :
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ::: warning Dépendances de compilation
@@ -64,10 +64,10 @@ xcode-select --install
 Si Rust est installé, vous pouvez installer directement :
 
 ```bash
-cargo install memory-mcp
+cargo install --git https://github.com/sylvode/memory.git prx-memory-mcp --bin prx-memoryd
 ```
 
-Cela compile depuis les sources et place le binaire `memoryd` dans `~/.cargo/bin/`.
+Cela compile depuis les sources et place le binaire `prx-memoryd` dans `~/.cargo/bin/`.
 
 ## Méthode 3 : Utilisation comme bibliothèque
 
@@ -75,10 +75,10 @@ Pour utiliser les crates Memory comme dépendances dans votre propre projet Rust
 
 ```toml
 [dependencies]
-memory-core = "0.1"
-memory-embed = "0.1"
-memory-rerank = "0.1"
-memory-storage = "0.1"
+prx-memory-core = "0.1"
+prx-memory-embed = "0.1"
+prx-memory-rerank = "0.1"
+prx-memory-storage = "0.1"
 ```
 
 ## Vérifier l'installation
@@ -86,7 +86,7 @@ memory-storage = "0.1"
 Après la compilation, vérifiez que le binaire fonctionne :
 
 ```bash
-memoryd --help
+prx-memoryd --help
 ```
 
 Testez une session stdio de base :
@@ -94,7 +94,7 @@ Testez une session stdio de base :
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 Testez une session HTTP :
@@ -103,7 +103,7 @@ Testez une session HTTP :
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 Vérifiez le point de terminaison de santé :
@@ -134,9 +134,9 @@ cargo check --all-targets --all-features
 
 ```bash
 # Supprimer le binaire
-sudo rm /usr/local/bin/memoryd
+sudo rm /usr/local/bin/prx-memoryd
 # Ou si installé via Cargo
-cargo uninstall memory-mcp
+cargo uninstall prx-memory-mcp
 
 # Supprimer les fichiers de données
 rm -rf ./data/memory-db.json
@@ -159,7 +159,7 @@ Ce guide vous accompagne dans la compilation de Memory, l'exécution du démon e
 ```bash
 git clone https://github.com/sylvode/memory.git
 cd memory
-cargo build -p memory-mcp --bin memoryd
+cargo build -p prx-memory-mcp --bin prx-memoryd
 ```
 
 ### 2. Démarrer le serveur
@@ -171,7 +171,7 @@ Pour une intégration directe avec un client MCP :
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 #### Option B : Transport HTTP
@@ -182,7 +182,7 @@ Pour un accès réseau avec vérifications de santé et métriques :
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 Vérifiez que le serveur est en cours d'exécution :
@@ -199,7 +199,7 @@ Ajoutez Memory à la configuration de votre client MCP. Par exemple, dans Claude
 {
   "mcpServers": {
     "prx_memory": {
-      "command": "/path/to/memory/target/release/memoryd",
+      "command": "/path/to/memory/target/release/prx-memoryd",
       "env": {
         "PRX_MEMORYD_TRANSPORT": "stdio",
         "PRX_MEMORY_BACKEND": "json",
@@ -266,7 +266,7 @@ PRX_EMBED_API_KEY=your_jina_api_key \
 PRX_EMBED_MODEL=jina-embeddings-v3 \
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 Avec les embeddings activés, les requêtes de rappel utilisent la similarité vectorielle en plus de la correspondance lexicale, améliorant significativement la qualité de récupération pour les requêtes en langage naturel.
@@ -284,7 +284,7 @@ PRX_RERANK_API_KEY=your_cohere_key \
 PRX_RERANK_MODEL=rerank-v3.5 \
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 ### Outils MCP disponibles

@@ -21,13 +21,13 @@ Most AI agent frameworks focus on a single integration point or require extensiv
 
 <div class="vp-features">
 
-- **19 Messaging Channels** -- Telegram, Discord, Slack, WhatsApp, Signal, iMessage, Matrix, Email, Lark, DingTalk, QQ, IRC, Mattermost, Nextcloud Talk, LINQ, CLI, and more.
+- **20+ Messaging Channels** -- Ramflux E2EE bridge (`group.peers`, `@mention`, A2UI surfaces), Telegram, Discord, Slack, WhatsApp, Signal, iMessage, Matrix, Email, Lark, DingTalk, QQ, IRC, Mattermost, Nextcloud Talk, LINQ, Wacli, CLI, and Terminal.
 
-- **9 LLM Providers** -- Anthropic Claude, OpenAI, Google Gemini, GitHub Copilot, Ollama, AWS Bedrock, GLM (Zhipu), OpenAI Codex, OpenRouter, plus any OpenAI-compatible endpoint.
+- **10+ LLM Providers** -- Local **Tensvode** (`tv` / `tv-train`), Anthropic Claude, OpenAI, Google Gemini, GitHub Copilot, Ollama, AWS Bedrock, GLM (Zhipu), OpenAI Codex, OpenRouter, plus any OpenAI-compatible endpoint.
 
-- **46+ Built-in Tools** -- Shell execution, file I/O, browser automation, web search, HTTP requests, git operations, memory management, cron scheduling, MCP integration, sub-agents, and more.
+- **60+ Built-in Tools & 1M-Context Deferred Loading** -- Autonomous engineering toolchain (`task_plan`, `code_outline`, `git_inspect`, `build_diagnostics`, `code_search`, `find_files`, `sessions_spawn` / `spawn_batch`), shell, browser automation, MCP, and `capability_search` deferred tool discovery for 1M-context efficiency.
 
-- **3-Layer Self-Evolution** -- L1 memory evolution, L2 prompt evolution, L3 strategy evolution -- each with safety bounds and automatic rollback.
+- **3-Layer Self-Evolution & Auto-Distill** -- L1 memory, L2 prompt, and L3 strategy evolution alongside hands-free turn-end `auto-distill`, `prx evolution autopilot-tick`, scientific `prx research`, and `prx skydive` edge control.
 
 - **WASM Plugin System** -- Extend PRX with WebAssembly components across 6 plugin worlds: tool, middleware, hook, cron, provider, and storage. Full PDK with 47 host functions.
 
@@ -126,20 +126,26 @@ graph TB
 
 ## Quick Install
 
+Install the verified prebuilt release binary (recommended):
+
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | sh
 ```
 
-Or install via Cargo:
+Or install via Cargo (the `openprx` crate name is preserved for backward compatibility):
 
 ```bash
-cargo install prx
+cargo install openprx
 ```
 
-Then run the onboarding wizard:
+Initialize configuration or start chatting immediately:
 
 ```bash
-prx onboard
+# Interactive setup wizard
+prx init --interactive
+
+# Or zero-config instant start
+prx go --from-env ANTHROPIC_API_KEY
 ```
 
 See the [Installation Guide](/en/prx/getting-started/installation) for all methods including Docker and building from source.
@@ -150,7 +156,7 @@ See the [Installation Guide](/en/prx/getting-started/installation) for all metho
 |---------|-------------|
 | [Installation](/en/prx/getting-started/installation) | Install PRX on Linux, macOS, or Windows WSL2 |
 | [Quick Start](/en/prx/getting-started/quickstart) | Get PRX running in 5 minutes |
-| [Onboarding Wizard](/en/prx/getting-started/quickstart#onboarding) | Configure your LLM provider and initial settings |
+| [Initial Setup](/en/prx/getting-started/quickstart#onboarding) | Configure your LLM provider and initial settings (`prx init`) |
 | [Channels](/en/prx/channels/) | Connect to Telegram, Discord, Slack, and 16 more platforms |
 | [Providers](/en/prx/providers/) | Configure Anthropic, OpenAI, Gemini, Ollama, and more |
 | [Tools](/en/prx/tools/) | 46+ built-in tools for shell, browser, git, memory, and more |
@@ -165,4 +171,4 @@ See the [Installation Guide](/en/prx/getting-started/installation) for all metho
 - **License:** MIT OR Apache-2.0
 - **Language:** Rust (2024 edition)
 - **Repository:** [github.com/sylvode/prx](https://github.com/sylvode/prx)
-- **Minimum Rust:** 1.92.0
+- **Minimum Rust:** 1.100.1

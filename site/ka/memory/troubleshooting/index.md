@@ -131,7 +131,7 @@ PRX_ALERT_TOOL_ERROR_RATIO_CRIT=0.30
 **გადაწყვეტა:** ახლიდან build-ი ფუნქციის ნიშნით:
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ### კომპილაციის შეცდომები Linux-ზე

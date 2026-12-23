@@ -31,8 +31,8 @@ graph LR
 | **Layer 1** | LMDB Hash Matching | ~1 microsecond/file | Known malware (exact match) | Yes (default) |
 | **Layer 2** | YARA-X Rule Scan | ~0.3 ms/file | Pattern-based (38,800+ rules) | Yes (default) |
 | **Layer 3** | Heuristic Analysis | ~1-5 ms/file | Behavioral indicators by file type | Yes (default) |
-| **Layer 4** | ONNX ML Inference | ~10-50 ms/file | Novel/polymorphic malware | Optional (`--features ml`) |
-| **Layer 5** | VirusTotal API | ~200-500 ms/file | 70+ vendor consensus | Optional (`--features virustotal`) |
+| **Layer 4** | ONNX ML Inference | ~10-50 ms/file | Novel/polymorphic malware | Optional library crate feature (`prx-sd-heuristic` `onnx`) |
+| **Layer 5** | VirusTotal API | ~200-500 ms/file | 70+ vendor consensus | Optional (API key configuration; single-file and non-recursive scans) |
 
 ## Layer 1: Hash Matching
 
@@ -88,29 +88,27 @@ Each check contributes to a cumulative score:
 
 See [Heuristic Analysis](#heuristics) for details.
 
-## Layer 4: ML Inference (Optional)
+## Layer 4: ML Inference (Optional Library Feature)
 
-When compiled with the `ml` feature, SD can run files through an ONNX machine learning model trained on millions of malware samples. This layer is particularly effective at detecting novel and polymorphic malware that evades signature-based detection.
+ONNX-based machine learning inference is provided as an optional feature (`onnx`) in the `prx-sd-heuristic` library crate (using `tract`). It is not a CLI Cargo feature flag on `sd` and is not included in the default `sd` release binaries.
 
-```bash
-# Build with ML support
-cargo build --release --features ml
+```toml
+# In a downstream Rust application using the library crate:
+[dependencies]
+prx-sd-heuristic = { git = "https://github.com/sylvode/sd.git", features = ["onnx"] }
 ```
 
-The ML model runs locally using ONNX Runtime. No cloud connection is required.
+The ML model runs locally without cloud connectivity.
 
 ::: tip When to Use ML
-ML inference adds latency (~10-50 ms per file). Enable it for targeted scans of suspicious files or directories, rather than full-disk scans where the first three layers provide sufficient coverage.
+ML inference adds latency (~10-50 ms per file). Enable it in custom library integrations for targeted analysis of suspicious samples rather than full-disk scans where hash matching, YARA-X, and heuristics provide fast coverage.
 :::
 
 ## Layer 5: VirusTotal (Optional)
 
-When compiled with the `virustotal` feature and configured with an API key, SD can submit file hashes to VirusTotal for consensus from 70+ antivirus vendors.
+When configured with a VirusTotal API key, SD can query file hashes against VirusTotal for consensus from 70+ antivirus vendors on single files and non-recursive scans (recursive directory scans skip VirusTotal lookups):
 
 ```bash
-# Build with VirusTotal support
-cargo build --release --features virustotal
-
 # Configure API key
 sd config set virustotal.api_key "YOUR_API_KEY"
 ```

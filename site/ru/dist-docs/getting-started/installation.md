@@ -19,7 +19,7 @@ docker run -d \
   -e DIST_ADMIN_TOKEN=your-secret-admin-token \
   -e DIST_UPLOAD_TOKEN=your-secret-upload-token \
   -e DIST_PRIMARY_DOMAIN=https://dist.example.com \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 Откройте `http://localhost:8000/admin` для доступа к панели управления.
@@ -31,7 +31,7 @@ docker run -d \
 ```yaml
 services:
   dist:
-    image: dist/dist:latest
+    image: ghcr.io/sylvode/dist:latest
     ports:
       - "8000:8000"
     volumes:
@@ -131,7 +131,7 @@ docker run -d \
   -e DIST_ADMIN_TOKEN=admin-secret \
   -e DIST_UPLOAD_TOKEN=upload-secret \
   -e DIST_PRIMARY_DOMAIN=http://localhost:8000 \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 ### Шаг 2: Создайте продукт

@@ -15,7 +15,7 @@ Sylvode can be installed with Docker Compose through `scripts/start.sh`, with Po
 | Requirement | Needed for | Notes |
 |-------------|------------|-------|
 | Docker with the `docker compose` plugin, or Podman | Compose install | `scripts/start.sh` calls `docker compose` |
-| Rust toolchain | Compose install and source build | `scripts/start.sh` runs `cargo build --workspace --release` on the host, and `Dockerfile.prebuilt` copies those binaries into the images. `rust-toolchain.toml` pins Rust 1.97.1 |
+| Rust toolchain | Compose install and source build | `scripts/start.sh` runs `cargo build --workspace --release` on the host, and `Dockerfile.prebuilt` copies those binaries into the images. `rust-toolchain.toml` pins Rust 1.100.1 |
 | Python 3 with `tomllib` (3.11+) | Compose install | `scripts/start.sh` validates the generated files with it |
 | `curl` | Compose install | Used to wait for the services to answer |
 | Bun | Source build of the frontend | The compose frontend image builds with Bun inside the container |
@@ -66,7 +66,7 @@ The script also accepts one of these options:
 |--------|--------|
 | `--check-config` | Generate missing files, validate the configuration files and `.env`, then exit without starting anything |
 | `--pull` | Run `docker compose pull` before building |
-| `--no-build` | Skip `cargo build` and use binaries already present in `target/release` (`api`, `worker`, `mcp-server`) |
+| `--no-build` | Skip `cargo build` and use binaries already present in `target/release` (`api`, `collab-isolated-apply-worker`, `worker`, `mcp-server`) |
 
 ::: warning First account
 The web UI has no sign-up page. The first account is created with `POST /api/v1/auth/register` while the database has no users, and it becomes the system administrator. Do this before the API is reachable by others; see the [Quick Start](#quickstart).
@@ -99,10 +99,14 @@ cargo build --workspace --release
 The binaries are placed in `target/release/`:
 
 - `api` -- REST API server
+- `collab-isolated-apply-worker` -- Flow collaborative write helper; **must remain in the same directory as `api`**
 - `worker` -- background worker
-- `mcp-server` -- MCP server (and the legacy CLI name)
+- `mcp-server` -- MCP server (plus `doctor`, `service`, and the legacy CLI commands)
 - `sylvode` -- the command-line tool
+- `sylvode-runner` -- optional AI agent task runner (also published as `ghcr.io/sylvode/sylvode-runner:<version>` and `sylvode-runner-<platform>.tar.gz`)
 - `list-tools` -- prints the MCP tool registry
+
+Prebuilt release archives (`sylvode-linux-amd64.tar.gz`, `sylvode-linux-arm64.tar.gz`) bundle `api`, `collab-isolated-apply-worker`, `worker`, `mcp-server`, and `sylvode` together so `collab-isolated-apply-worker` stays beside `api`.
 
 ### Database
 

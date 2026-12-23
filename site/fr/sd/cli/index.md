@@ -723,7 +723,7 @@ L'icône de la barre système est configurée à 32x32 pixels. Sur les écrans h
 
 #### Prérequis
 
-- **Rust** 1.85.0 ou ultérieur
+- **Rust** 1.98 ou ultérieur
 - **Node.js** 18+ avec npm
 - **Dépendances système** (Linux) :
 

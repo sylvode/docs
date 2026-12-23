@@ -7,9 +7,9 @@ description: The sylvode command-line tool -- Flow commands and workspace comman
 `sylvode` is the Sylvode command-line tool. It carries two families of commands:
 
 - **Flow commands** -- `features`, `objects`, `collections`, `records`, `collab`, `deliveries` -- for Flow objects, Collections, records and collaboration diagnostics.
-- **Workspace commands** -- `projects`, `work-items`, `comments`, `labels`, `sprints`, `search`, `files`, `operation-logs`, `tools` -- for projects, issues and the rest of the workspace.
+- **Workspace commands** -- `projects`, `work-items`, `comments`, `labels`, `sprints`, `search`, `files`, `operation-logs`, `forms`, `industry`, `tools` (11 command groups) -- for projects, issues, Universal Forms v2, industry actions and the rest of the workspace.
 
-Every command connects to a running Sylvode API; the CLI keeps no local state. `sylvode` has no `serve` command: the MCP server is started with `mcp-server serve` (see [MCP Server](/en/sylvode/mcp-server/)).
+Every command connects to a running Sylvode API; the CLI keeps no local state. `sylvode` has no `serve`, `doctor`, or `service` command: those live on `mcp-server` (see [MCP Server](#mcp-server-operations) and [MCP Server](/en/sylvode/mcp-server/)).
 
 ## Installation
 
@@ -104,6 +104,16 @@ Flow command exit codes:
 | `search <QUERY>` | Global workspace search |
 | `files upload --file <FILE>` | Upload a file from disk |
 | `operation-logs list [--bot-id <ID>] [--tool-name <NAME>] [--outcome <OUTCOME>] [--cursor <CURSOR>] [--limit <N>]` | List metadata-only bot operation records, newest first (`--limit` defaults to 50) |
+| `forms types [--contract 1\|2] [--json]` | Fetch the Universal Forms field-type catalog (32 legacy types on contract 1, 44 types on contract 2) |
+| `forms options --form-id <ID> [--field-id <FID>] [-q <QUERY>] [--parent-id <PID>] [--cursor <N>] [--limit <N>] [--contract 1\|2] [--input <PATH\|->] [--json]` | Query paginated selectable options for a form field |
+| `forms records validate --form-id <ID> [--contract 1\|2] [--input <PATH\|->] [--require-valid] [--json]` | Dry-run validate form record values without writing |
+| `forms records query --form-id <ID> [--contract 2] [--input <PATH\|->] [--json]` | Run a contract v2 typed filter, sort, `group_by`, and metrics query |
+| `industry describe --project-id <ID> [--form-id <FID>] [--json]` | Describe enabled industry profiles and closed-set actions for a project |
+| `industry preview --project-id <ID> [--input <PATH\|->] [--json]` | Preview a closed-set industry action and obtain a bound `preview_digest` |
+| `industry request --project-id <ID> [--input <PATH\|->] [--json]` | Request execution or approval of a closed-set industry action |
+| `industry install-preview [--workspace-id <ID>] [--input <PATH\|->] [--json]` | Preview installing a signed package into a workspace or project scope |
+| `industry install-request [--workspace-id <ID>] [--input <PATH\|->] [--json]` | Submit a package installation request for human admin approval |
+| `industry upgrade-request [--installation-id <ID>] [--input <PATH\|->] [--json]` | Request a new generation upgrade for an existing package installation |
 | `tools call --name <NAME> [--args-json <JSON>]` | Call any MCP tool by name with a JSON object of arguments (default `{}`) |
 
 `tools call` reaches every MCP tool, so it covers anything that has no dedicated subcommand. It goes through the same schema validation, policy and audit as any other tool call.
@@ -116,6 +126,9 @@ sylvode work-items get API-42
 sylvode comments create --work-item <work-item-uuid> --content "Fixed in commit abc123"
 sylvode files upload --file ./report.pdf
 sylvode operation-logs list --outcome error --limit 50
+sylvode forms types --contract 2 --json
+sylvode forms options --form-id <form-uuid> --field-id <field-id>
+sylvode industry describe --project-id <project-uuid>
 sylvode tools call --name forms.list --args-json '{"project_id":"<project-uuid>"}'
 ```
 
@@ -160,15 +173,26 @@ Commands that change state take a required `--idempotency-key`; repeating a comm
 
 The `--help` output of each command is the authoritative list of its arguments.
 
+## `mcp-server` Operations {#mcp-server-operations}
+
+In addition to `mcp-server serve`, the `mcp-server` binary provides two host-side operational commands:
+
+| Command | Synopsis |
+|---------|----------|
+| `mcp-server doctor [--json] [--cli <CLI>...] [--as-service]` | Check configuration, `tmux`, registered agent CLIs, runner availability, and API reachability |
+| `mcp-server service install [--transport http\|sse] [--working-dir <DIR>] [--name <INST>] [--scope user\|system] [--user <USER>] [--no-start] [--dry-run]` | Render, enable, and start an OS-native service (`systemd` on Linux, `launchd` on macOS) |
+| `mcp-server service uninstall\|start\|stop\|restart\|status [--name <INST>] [--scope user\|system]` | Manage the installed OS service |
+| `mcp-server service logs [--name <INST>] [--scope user\|system] [-f] [-n <LINES>]` | Inspect or follow service logs |
+
 ## Legacy `mcp-server` CLI
 
-The `mcp-server` executable still accepts the nine workspace commands -- the same command definitions and handlers as `sylvode`, with byte-identical standard output and exit codes -- and prints one deprecation line on stderr per process:
+The `mcp-server` executable still accepts the eleven workspace commands -- the same command definitions and handlers as `sylvode`, with byte-identical standard output and exit codes -- and prints one deprecation line on stderr per process:
 
 ```
 warning: `mcp-server projects list` is deprecated; use `sylvode projects list` instead (the mcp-server CLI subcommands are not removed before Sylvode v2.0)
 ```
 
-`mcp-server serve` does not warn. The Flow commands exist only under `sylvode`. The legacy CLI names are not removed before Sylvode v2.0; see [Migrating from OpenPR](/en/sylvode/getting-started/installation#migrating-from-openpr).
+`mcp-server serve`, `mcp-server doctor`, and `mcp-server service` do not warn. The Flow commands exist only under `sylvode`. The legacy CLI names are not removed before Sylvode v2.0; see [Migrating from OpenPR](/en/sylvode/getting-started/installation#migrating-from-openpr).
 
 ## Scripting Example
 

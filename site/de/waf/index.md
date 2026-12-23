@@ -45,7 +45,7 @@ WAF ist als 7-Crate Cargo-Workspace organisiert:
 
 | Crate | Rolle |
 |-------|-------|
-| `waf` | Binärdatei: CLI-Einstiegspunkt, Server-Bootstrap |
+| `prx-waf` | Binärdatei: CLI-Einstiegspunkt, Server-Bootstrap |
 | `gateway` | Pingora-Proxy, HTTP/3, SSL-Automatisierung, Caching, Tunnel |
 | `waf-engine` | Erkennungspipeline, Regel-Engine, Prüfungen, Plugins, CrowdSec |
 | `waf-storage` | PostgreSQL-Schicht (sqlx), Migrationen, Modelle |
@@ -136,6 +136,6 @@ Weitere Methoden, einschließlich Cargo-Installation und Erstellen aus dem Quell
 - **Lizenz:** MIT OR Apache-2.0
 - **Sprache:** Rust (2024-Edition)
 - **Repository:** [github.com/sylvode/waf](https://github.com/sylvode/waf)
-- **Mindest-Rust:** 1.82.0
+- **Mindest-Rust:** 1.95
 - **Admin-UI:** Vue 3 + Tailwind CSS
 - **Datenbank:** PostgreSQL 16+

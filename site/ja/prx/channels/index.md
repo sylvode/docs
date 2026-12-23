@@ -41,12 +41,12 @@ PRX は、コンシューマープラットフォーム、エンタープライ�
 
 ## 共通設定パターン
 
-すべてのチャネルは `~/.config/prx/prx.toml` の `[channels]` セクションで設定します。各チャネルにはプラットフォーム固有の設定を持つ独自のサブセクションがあります。
+すべてのチャネルは `~/.openprx/config.toml` の `[channels_config]` セクションで設定します。各チャネルにはプラットフォーム固有の設定を持つ独自のサブセクションがあります。
 
 ### 基本構造
 
 ```toml
-[channels]
+[channels_config]
 # 組み込み CLI チャネルを有効化（デフォルト: true）
 cli = true
 
@@ -54,14 +54,14 @@ cli = true
 message_timeout_secs = 300
 
 # ── Telegram ──────────────────────────────────────────────
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "123456789:ABCdefGHIjklMNOpqrsTUVwxyz"
 allowed_users = ["alice", "bob"]
 stream_mode = "edit"            # "edit" | "append" | "none"
 mention_only = false
 
 # ── Discord ───────────────────────────────────────────────
-[channels.discord]
+[channels_config.discord]
 bot_token = "MTIzNDU2Nzg5.XXXXXX.XXXXXXXXXX"
 guild_id = "1234567890"         # オプション: 1 つのサーバーに制限
 allowed_users = []              # 空 = すべて許可
@@ -69,7 +69,7 @@ listen_to_bots = false
 mention_only = false
 
 # ── Slack ─────────────────────────────────────────────────
-[channels.slack]
+[channels_config.slack]
 bot_token = "xoxb-..."
 app_token = "xapp-..."
 allowed_users = []
@@ -81,7 +81,7 @@ mention_only = true
 **Lark / 飛書：**
 
 ```toml
-[channels.lark]
+[channels_config.lark]
 app_id = "cli_xxxxxxxxxxxx"
 app_secret = "xxxxxxxxxxxxxxxxxxxxxxxx"
 allowed_users = []
@@ -93,7 +93,7 @@ mention_only = false
 **Signal：**
 
 ```toml
-[channels.signal]
+[channels_config.signal]
 phone_number = "+1234567890"
 signal_cli_path = "/usr/local/bin/signal-cli"
 allowed_users = ["+1987654321"]
@@ -102,7 +102,7 @@ allowed_users = ["+1987654321"]
 **Matrix（E2EE 付き）：**
 
 ```toml
-[channels.matrix]
+[channels_config.matrix]
 homeserver_url = "https://matrix.org"
 username = "@prx-bot:matrix.org"
 password = "secure-password"
@@ -112,7 +112,7 @@ allowed_users = ["@alice:matrix.org"]
 **Email（IMAP/SMTP）：**
 
 ```toml
-[channels.email]
+[channels_config.email]
 imap_host = "imap.gmail.com"
 imap_port = 993
 smtp_host = "smtp.gmail.com"
@@ -125,7 +125,7 @@ allowed_from = ["alice@example.com"]
 **DingTalk：**
 
 ```toml
-[channels.dingtalk]
+[channels_config.dingtalk]
 app_key = "dingxxxxxxxxxxxxxxxx"
 app_secret = "xxxxxxxxxxxxxxxxxxxxxxxx"
 robot_code = "dingxxxxxxxxx"
@@ -150,14 +150,14 @@ PRX は、エージェントにダイレクトメッセージを送信できる�
 DM ポリシーはチャネル設定のトップレベルで設定します：
 
 ```toml
-[channels]
+[channels_config]
 dm_policy = "allowlist"         # "pairing" | "allowlist" | "open" | "disabled"
 ```
 
 各チャネルの `allowed_users` 配列がそのチャネルの許可リストになります：
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 allowed_users = ["alice", "bob"]  # これらのユーザーのみ DM 可能
 ```
@@ -175,10 +175,10 @@ DM ポリシーと同様に、PRX はエージェントが参加するグルー�
 | `disabled` | すべてのグループメッセージを無視。 |
 
 ```toml
-[channels]
+[channels_config]
 group_policy = "allowlist"
 
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 # グループの許可リストはチャネルごとに設定
 ```
@@ -188,7 +188,7 @@ bot_token = "..."
 ほとんどのチャネルは `mention_only` フラグをサポートしています。有効にすると、エージェントは明示的にメンションされたメッセージ（@メンション、リプライ、プラットフォーム固有のトリガー）にのみ応答します。グループチャットで全メッセージに応答するのを避けるのに便利です。
 
 ```toml
-[channels.discord]
+[channels_config.discord]
 bot_token = "..."
 mention_only = true   # @メンション時のみ応答
 ```
@@ -204,7 +204,7 @@ mention_only = true   # @メンション時のみ応答
 | `none` | 完全なレスポンスを待ってから送信 |
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 stream_mode = "edit"
 draft_update_interval_ms = 1000   # ドラフト更新の頻度（ms）

@@ -4,7 +4,7 @@ description: Memory-ის ინსტალაცია source-დან Cargo
 ---
 # ინსტალაცია
 
-Memory Rust workspace-ად გამოდის. ძირითადი artifact-ია `memoryd` daemon binary `memory-mcp` crate-დან.
+Memory Rust workspace-ად გამოდის. ძირითადი artifact-ია `prx-memoryd` daemon binary `prx-memory-mcp` crate-დან.
 
 ::: tip სასურველია
 Source-დან build-ი გაძლევთ უახლეს ფუნქციებს და საშუალებას გაძლევთ ჩართოთ სურვილისამებრ backend-ები, მაგ. LanceDB.
@@ -27,13 +27,13 @@ Source-დან build-ი გაძლევთ უახლეს ფუნქ
 ```bash
 git clone https://github.com/sylvode/memory.git
 cd memory
-cargo build --release -p memory-mcp --bin memoryd
+cargo build --release -p prx-memory-mcp --bin prx-memoryd
 ```
 
-Binary მდებარეობს `target/release/memoryd`-ში. გადაიტანეთ PATH-ში:
+Binary მდებარეობს `target/release/prx-memoryd`-ში. გადაიტანეთ PATH-ში:
 
 ```bash
-sudo cp target/release/memoryd /usr/local/bin/memoryd
+sudo cp target/release/prx-memoryd /usr/local/bin/prx-memoryd
 ```
 
 ### Build-ის პარამეტრები
@@ -45,7 +45,7 @@ sudo cp target/release/memoryd /usr/local/bin/memoryd
 LanceDB მხარდაჭერით build-ი:
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ::: warning Build-ის დეპენდენციები
@@ -64,10 +64,10 @@ xcode-select --install
 Rust-ის ინსტალაციის შემთხვევაში პირდაპირ დაინსტალირება შეგიძლიათ:
 
 ```bash
-cargo install memory-mcp
+cargo install --git https://github.com/sylvode/memory.git prx-memory-mcp --bin prx-memoryd
 ```
 
-ეს source-დან compile-ს აკეთებს და `memoryd` binary-ს `~/.cargo/bin/`-ში ათავსებს.
+ეს source-დან compile-ს აკეთებს და `prx-memoryd` binary-ს `~/.cargo/bin/`-ში ათავსებს.
 
 ## მეთოდი 3: ბიბლიოთეკად გამოყენება
 
@@ -75,10 +75,10 @@ Memory crate-ების საკუთარ Rust პროექტში �
 
 ```toml
 [dependencies]
-memory-core = "0.1"
-memory-embed = "0.1"
-memory-rerank = "0.1"
-memory-storage = "0.1"
+prx-memory-core = "0.1"
+prx-memory-embed = "0.1"
+prx-memory-rerank = "0.1"
+prx-memory-storage = "0.1"
 ```
 
 ## ინსტალაციის გადამოწმება
@@ -86,7 +86,7 @@ memory-storage = "0.1"
 Build-ის შემდეგ გადაამოწმეთ binary-ი გაიშვება:
 
 ```bash
-memoryd --help
+prx-memoryd --help
 ```
 
 ბაზისური stdio სესიის ტესტი:
@@ -94,7 +94,7 @@ memoryd --help
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 HTTP სესიის ტესტი:
@@ -103,7 +103,7 @@ HTTP სესიის ტესტი:
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 ჯანმრთელობის endpoint-ის შემოწმება:
@@ -134,9 +134,9 @@ cargo check --all-targets --all-features
 
 ```bash
 # Remove the binary
-sudo rm /usr/local/bin/memoryd
+sudo rm /usr/local/bin/prx-memoryd
 # Or if installed via Cargo
-cargo uninstall memory-mcp
+cargo uninstall prx-memory-mcp
 
 # Remove data files
 rm -rf ./data/memory-db.json
@@ -159,7 +159,7 @@ rm -rf ./data/memory-db.json
 ```bash
 git clone https://github.com/sylvode/memory.git
 cd memory
-cargo build -p memory-mcp --bin memoryd
+cargo build -p prx-memory-mcp --bin prx-memoryd
 ```
 
 ### 2. სერვერის გაშვება
@@ -171,7 +171,7 @@ MCP კლიენტთან პირდაპირი ინტეგრ�
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 #### ვარიანტი B: HTTP ტრანსპორტი
@@ -182,7 +182,7 @@ PRX_MEMORY_DB=./data/memory-db.json \
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 სერვერის გაშვების გადამოწმება:
@@ -199,7 +199,7 @@ curl -sS http://127.0.0.1:8787/health
 {
   "mcpServers": {
     "prx_memory": {
-      "command": "/path/to/memory/target/release/memoryd",
+      "command": "/path/to/memory/target/release/prx-memoryd",
       "env": {
         "PRX_MEMORYD_TRANSPORT": "stdio",
         "PRX_MEMORY_BACKEND": "json",
@@ -266,7 +266,7 @@ PRX_EMBED_API_KEY=your_jina_api_key \
 PRX_EMBED_MODEL=jina-embeddings-v3 \
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 embedding-ების ჩართვისას, გამოძახების შეკითხვები ვექტორული მსგავსებასაც იყენებს ლექსიკური შეწყობის გარდა, მოძიების ხარისხს მნიშვნელოვნად აუმჯობესებს ბუნებრივი ენის შეკითხვებისთვის.
@@ -284,7 +284,7 @@ PRX_RERANK_API_KEY=your_cohere_key \
 PRX_RERANK_MODEL=rerank-v3.5 \
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 ### ხელმისაწვდომი MCP ინსტრუმენტები

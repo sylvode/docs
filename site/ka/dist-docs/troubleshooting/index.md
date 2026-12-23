@@ -103,7 +103,7 @@ docker logs dist
 docker run -d --name dist -p 8000:8000 \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
-  dist/dist:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 ### Mount-ებულ Volume-ებზე Permission Denied

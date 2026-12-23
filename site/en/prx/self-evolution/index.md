@@ -37,6 +37,16 @@ Self-evolution is organized into three layers, each operating at a different lev
 └───────────────────────────────────────┘
 ```
 
+## Hands-Free Turn-End `auto-distill` & `autopilot-tick`
+
+Alongside the L1/L2/L3 evolution layers, PRX runs lightweight turn-end and daemon-scheduled operational learning:
+
+- **Turn-End `auto-distill`**: At turn completion, `maybe_distill_turn_outcome` inspects bounded in-turn tool failure and recovery sequences. Secrets are redacted before truncation, task fingerprints are derived from un-enriched canonical user messages for idempotent deduplication, and results are persisted into:
+  - **Unified Operational Lessons** (`<workspace>/self/evolve/lessons.json`, inspected via `prx evolution lessons {list,add,feedback,context}`)
+  - **Negative-Result Ledger** (`<workspace>/self/evolve/negative_results.jsonl`, inspected via `prx evolution negatives {list,add}`)
+- **Daemon Autopilot (`prx evolution autopilot-tick`)**: Scans recurring failure clusters in the `NegativeResultLedger`, runs isolated holdout `benchmark-gate` suites pinned strictly to previously passing baselines (`gate_passed == true`), optionally stages detached git-worktree `s8-loop` proposals (`--use-model --repo`), and records `autopilot_last.json` and `autopilot_history.jsonl`.
+- **Private Local Weight Distillation**: Verified PRX trajectories and `auto-distill` recovery records can be exported directly into [Tensvode `tv-train`](/en/tensvode/cli-and-server) for local LoRA / 4-bit NF4 QLoRA fine-tuning.
+
 ## Safety First
 
 Every evolution proposal passes through a safety pipeline before execution. See [Safety](/en/prx/self-evolution/pipeline#safety) for details on rollback protection and sanity checks.

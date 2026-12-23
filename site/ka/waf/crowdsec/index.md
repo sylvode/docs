@@ -170,7 +170,7 @@ api_key = "abc123def456..."
 
 ```bash
 # Using the CLI
-waf crowdsec test
+prx-waf crowdsec test
 
 # Or via the API
 curl http://localhost:9527/api/crowdsec/test -X POST \
@@ -212,7 +212,7 @@ pusher_password = "your-secure-password"
 გამართვ-გამოცდილებისთვის CLI wizard-ის გამოყენება:
 
 ```bash
-waf crowdsec setup
+prx-waf crowdsec setup
 ```
 
 Wizard LAPI URL-კონფ, API გასაღებ-შეყვანის, რეჟიმ-შერჩევისა და კავშირ-ტესტირების გავლით გგვიყვანს.
@@ -221,16 +221,16 @@ Wizard LAPI URL-კონფ, API გასაღებ-შეყვანის
 
 ```bash
 # Check integration status
-waf crowdsec status
+prx-waf crowdsec status
 
 # List active block/captcha decisions
-waf crowdsec decisions
+prx-waf crowdsec decisions
 
 # Test connectivity to CrowdSec LAPI
-waf crowdsec test
+prx-waf crowdsec test
 
 # Run the setup wizard
-waf crowdsec setup
+prx-waf crowdsec setup
 ```
 
 ## განასახების შაბლონები

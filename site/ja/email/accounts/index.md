@@ -624,7 +624,7 @@ EmailにはOutlook/Office 365 OAuthのブートストラップスクリプトが
 #### 2. ブートストラップスクリプトを実行する
 
 ```bash
-cd /path/to/prx_email
+cd /path/to/email
 chmod +x scripts/outlook_oauth_bootstrap.sh
 
 CLIENT_ID='your-azure-client-id' \

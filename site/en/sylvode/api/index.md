@@ -73,7 +73,9 @@ All paths are relative to `/api/v1`:
 | Search | `/search` | Substring search over issues, projects and comments |
 | Governance | `/proposals/*`, `/decisions/*`, `/governance/*`, `/trust-scores/*`, `/vetoers`, `/impact-reviews/*`, `/proposal-templates/*` | Governance center |
 | AI | `/projects/{id}/ai-participants/*`, `/projects/{id}/ai/tasks`, `/ai/callbacks/*` | AI participants, tasks and callbacks |
-| Forms | `/forms/*`, `/form-records/*`, `/form-views/*`, `/form-attachments/*` | Universal forms |
+| Forms (v2) | `/field-types`, `/forms/*`, `/forms/{id}/field-options`, `/form-records/*`, `/form-views/*`, `/form-attachments/*` | Universal Forms v2 (`sv.field_contract.v2`, 44 field types including 12 industry types and `secret` fields) |
+| Industry | `/projects/{project_id}/industry`, `/projects/{project_id}/industry/preview`, `/projects/{project_id}/industry/requests`, `/projects/{project_id}/industry/commands/{idempotency_key}` | Industry domain profiles, closed-set action preview/request, and command receipts |
+| Public Plugin Index | `/workspaces/{id}/market/index/*` | Official plugin index (`sylvode/plugins`) browsing, verified imports, and audit events |
 | Flow | `/workspaces/{id}/features/flow`, `/flow/*`, `/collab/*` | Flow objects and collaboration |
 | Files | `/upload`, `/uploads/*` | File upload and download |
 | Webhooks | `/workspaces/{id}/webhooks/*` | Webhook CRUD and delivery records |
@@ -121,7 +123,7 @@ curl http://localhost:8081/ready
 
 - [Authentication](#authentication) -- JWT authentication and bot tokens
 - [Endpoints Reference](#endpoints) -- Endpoint list
-- [MCP Server](/en/sylvode/mcp-server/) -- AI-friendly interface with 140 tools
+- [MCP Server](/en/sylvode/mcp-server/) -- AI-friendly interface with 189 tools
 
 ---
 
@@ -493,6 +495,51 @@ Path parameters are written as `{name}`.
 | POST | `/api/v1/ai/callbacks/task/{task_id}/progress` | Report task progress |
 | POST | `/api/v1/ai/callbacks/task/{task_id}/complete` | Complete a task |
 | POST | `/api/v1/ai/callbacks/task/{task_id}/fail` | Fail a task |
+
+### Universal Forms v2 (`sv.field_contract.v2`)
+
+Sylvode supports **44 field types** under contract v2: 32 legacy types plus 12 industry types (`quantity`, `date_range`, `datetime_range`, `duration`, `coded_value`, `numeric_range`, `percentage`, `multi_currency`, `tree_select`, `resource`, `geometry`, `external_reference`), alongside write-only encrypted `secret` fields (configured via `[forms.secrets]`).
+
+- **Contract negotiation**: Requests default to `contract=1` (32 legacy types). Send header `X-SV-Field-Contract: 2` (or `?contract=2` on `GET /api/v1/field-types`) for contract v2; writing to a v2 schema without negotiating contract 2 fails with `400 client_upgrade_required`.
+- **Optimistic locking**: Pass `expected_schema_version` on form schema and record write requests to guard against concurrent schema changes.
+- **Typed export**: Export form records with `format=typed_json` to preserve v2 typed values alongside legacy CSV/JSON exports.
+- **`secret` fields**: Write-only fields encrypted outside the record payload with AES-256-GCM under `[forms.secrets]`. Reads return `secrets.<key>` status markers (`set`, `updated_at`, `updated_by`, `unavailable`) rather than plaintext values; plugins, imports, Flow conversions, and public sites cannot write `secret` fields.
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/v1/field-types?contract=1\|2` | Retrieve the field type catalog (32 legacy types for `1`, 44 types for `2`) |
+| POST | `/api/v1/forms/{form_id}/field-options` | Query paginated, tenant-scoped selectable options for a form field (enforces `.no_plugin()` boundary) |
+| POST | `/api/v1/forms/{form_id}/validate` | Dry-run validate record values against contract 1 or 2 (`validation_failed` returns structured `details.errors[]` keyed by `field_id` + `code`) |
+| POST | `/api/v1/forms/{form_id}/records/query` | Run typed contract v2 filters, sorting, `group_by`, and metrics queries |
+
+### Industry Domain & Packages (`sv.industry.v1`)
+
+Sylvode ships **9 built-in `v2.0.0` industry packages** (`sv.industry.v1` contracts) with closed-set preview/request actions, transactional outbox execution, and the `industry_ref_connector` reference connector.
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/v1/projects/{project_id}/industry` | Describe enabled industry profiles and closed-set actions for a project |
+| POST | `/api/v1/projects/{project_id}/industry/preview` | Preview an industry action and receive a bound `preview_digest` |
+| POST | `/api/v1/projects/{project_id}/industry/requests` | Request execution or human approval of a previewed industry action |
+| GET | `/api/v1/projects/{project_id}/industry/commands/{idempotency_key}` | Fetch the idempotent command receipt for an industry action |
+| POST | `/api/v1/workspaces/{workspace_id}/installations/preview` | Preview installing a signed package into a workspace or project |
+| POST | `/api/v1/workspaces/{workspace_id}/installations` | Submit a signed package installation request |
+| POST | `/api/v1/installations/{installation_id}/generations` | Request a generation upgrade for an installed package |
+
+### Public Plugin Index
+
+Configured via `[packages]` (defaulting to the official [sylvode/plugins](https://github.com/sylvode/plugins) registry), workspace owners and admins can browse and import signed packages with verified SHA-256 digests and publisher keys:
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/v1/workspaces/{workspace_id}/market/index/sources` | List configured public index sources |
+| GET | `/api/v1/workspaces/{workspace_id}/market/index/plugins` | Search and filter indexed plugins |
+| GET | `/api/v1/workspaces/{workspace_id}/market/index/plugins/{source}/{publisher}/{name}` | Read indexed plugin metadata and versions |
+| GET | `/api/v1/workspaces/{workspace_id}/market/index/assets/{source}/{publisher}/{name}/{*asset_path}` | Serve cached plugin icons and screenshots |
+| POST | `/api/v1/workspaces/{workspace_id}/market/index/import` | Import a listed, verified plugin version (console owner/admin only) |
+| POST | `/api/v1/workspaces/{workspace_id}/market/index/sources/{source}/refresh` | Trigger an index source refresh (owner only) |
+| PUT | `/api/v1/workspaces/{workspace_id}/market/index/sources/{source}/hidden` | Hide or show a source in the workspace (owner only) |
+| GET | `/api/v1/workspaces/{workspace_id}/market/index/events` | Read package index audit events |
 
 ### File Upload
 

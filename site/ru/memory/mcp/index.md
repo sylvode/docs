@@ -15,7 +15,7 @@ Memory создан как нативный MCP-сервер (Model Context Prot
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 ### HTTP
@@ -26,7 +26,7 @@ HTTP-транспорт предоставляет сетево доступны
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 Эндпоинты, доступные только через HTTP:
@@ -46,7 +46,7 @@ memoryd
 {
   "mcpServers": {
     "prx_memory": {
-      "command": "/path/to/memoryd",
+      "command": "/path/to/prx-memoryd",
       "env": {
         "PRX_MEMORYD_TRANSPORT": "stdio",
         "PRX_MEMORY_BACKEND": "json",
@@ -175,13 +175,13 @@ Memory организован как Rust-воркспейс с семью кр�
 
 ### Обзор крейтов
 
-#### memory-core
+#### prx-memory-core
 
 Основные доменные примитивы для оценки, эволюции и представления записей памяти.
 
 ```toml
 [dependencies]
-memory-core = "0.1"
+prx-memory-core = "0.1"
 ```
 
 Ключевые типы:
@@ -189,13 +189,13 @@ memory-core = "0.1"
 - Примитивы оценки для ранжирования релевантности.
 - Типы эволюции для train/holdout-приёмочного тестирования.
 
-#### memory-embed
+#### prx-memory-embed
 
 Абстракция провайдера эмбеддингов и адаптеры.
 
 ```toml
 [dependencies]
-memory-embed = "0.1"
+prx-memory-embed = "0.1"
 ```
 
 Предоставляет async-трейт, который реализуют все провайдеры эмбеддингов:
@@ -213,13 +213,13 @@ pub trait EmbedProvider: Send + Sync {
 - `JinaProvider` — эмбеддинги Jina AI
 - `GeminiProvider` — эмбеддинги Google Gemini
 
-#### memory-rerank
+#### prx-memory-rerank
 
 Абстракция провайдера реранкинга и адаптеры.
 
 ```toml
 [dependencies]
-memory-rerank = "0.1"
+prx-memory-rerank = "0.1"
 ```
 
 Предоставляет async-трейт для реранкинга:
@@ -241,39 +241,39 @@ pub trait RerankProvider: Send + Sync {
 - `CohereReranker`
 - `PineconeReranker`
 
-#### memory-ai
+#### prx-memory-ai
 
 Унифицированная абстракция провайдера, объединяющая эмбеддинги и реранкинг.
 
 ```toml
 [dependencies]
-memory-ai = "0.1"
+prx-memory-ai = "0.1"
 ```
 
 Этот крейт предоставляет единую точку входа для настройки как провайдеров эмбеддингов, так и реранкинга из переменных окружения.
 
-#### memory-skill
+#### prx-memory-skill
 
 Встроенные payload навыков управления для распространения через MCP-ресурсы.
 
 ```toml
 [dependencies]
-memory-skill = "0.1"
+prx-memory-skill = "0.1"
 ```
 
 Предоставляет статические определения навыков и шаблоны payload, обнаруживаемые через ресурсный протокол MCP.
 
-#### memory-storage
+#### prx-memory-storage
 
 Локальный постоянный движок хранения.
 
 ```toml
 [dependencies]
-memory-storage = "0.1"
+prx-memory-storage = "0.1"
 
 # С поддержкой LanceDB
 [dependencies]
-memory-storage = { version = "0.1", features = ["lancedb-backend"] }
+prx-memory-storage = { version = "0.1", features = ["lancedb-backend"] }
 ```
 
 Предоставляет реализации трейта хранения для:
@@ -281,16 +281,16 @@ memory-storage = { version = "0.1", features = ["lancedb-backend"] }
 - SQLite с векторными столбцами
 - LanceDB (опционально, за флагом функции)
 
-#### memory-mcp
+#### prx-memory-mcp
 
 Поверхность MCP-сервера, объединяющая все остальные крейты в запускаемый демон.
 
 ```toml
 [dependencies]
-memory-mcp = "0.1"
+prx-memory-mcp = "0.1"
 ```
 
-Этот крейт обычно не используется как зависимость библиотеки — он предоставляет бинарный файл `memoryd`.
+Этот крейт обычно не используется как зависимость библиотеки — он предоставляет бинарный файл `prx-memoryd`.
 
 ### Обработка ошибок
 

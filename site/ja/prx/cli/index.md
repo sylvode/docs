@@ -12,7 +12,7 @@ description: prx コマンドラインインターフェースの完全なリフ
 
 | フラグ | 短縮形 | デフォルト | 説明 |
 |------|-------|---------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | 設定ファイルのパス |
+| `--config-dir` | | `~/.openprx` | 設定ファイルのパス |
 | `--log-level` | `-l` | `info` | ログの詳細度: `trace`, `debug`, `info`, `warn`, `error` |
 | `--no-color` | | `false` | カラー出力を無効化 |
 | `--quiet` | `-q` | `false` | 重要でない出力を抑制 |
@@ -23,11 +23,11 @@ description: prx コマンドラインインターフェースの完全なリフ
 
 | コマンド | 説明 |
 |---------|-------------|
-| [`prx agent`](#agent) | シングルターン LLM インタラクション（パイプ対応） |
+| [`prx chat`](#agent) | シングルターン LLM インタラクション（パイプ対応） |
 | [`prx chat`](#chat) | ストリーミングと履歴機能付きのリッチなターミナルチャット |
 | [`prx daemon`](#daemon) | 完全な PRX ランタイムの起動（ゲートウェイ + チャネル + cron + 進化） |
 | [`prx gateway`](#gateway) | スタンドアロン HTTP/WebSocket ゲートウェイサーバー |
-| [`prx onboard`](#onboard) | 対話型セットアップウィザード |
+| [`prx init`](#onboard) | 対話型セットアップウィザード |
 | [`prx channel`](#channel) | チャネル管理（一覧、追加、削除、起動、診断） |
 | [`prx cron`](#cron) | cron タスク管理（一覧、追加、削除、一時停止、再開） |
 | [`prx evolution`](#evolution) | 自己進化操作（ステータス、履歴、設定、トリガー） |
@@ -45,13 +45,13 @@ description: prx コマンドラインインターフェースの完全なリフ
 
 ```bash
 # 初回セットアップ
-prx onboard
+prx init
 
 # 対話型チャットの開始
 prx chat
 
 # シングルターンクエリ（スクリプト対応）
-echo "Summarize this file" | prx agent -f report.pdf
+echo "Summarize this file" | prx chat -f report.pdf
 
 # すべてのサービスを含むデーモンの起動
 prx daemon
@@ -81,7 +81,7 @@ PRX は以下の環境変数を認識します（設定ファイルの値をオ�
 
 | 変数 | 説明 |
 |----------|-------------|
-| `PRX_CONFIG` | 設定ファイルのパス（`--config` と同等） |
+| `OPENPRX_CONFIG_DIR` | 設定ファイルのパス（`--config` と同等） |
 | `PRX_LOG` | ログレベル（`--log-level` と同等） |
 | `PRX_DATA_DIR` | データディレクトリ（デフォルト: `~/.local/share/prx`） |
 | `ANTHROPIC_API_KEY` | Anthropic プロバイダーの API キー |
@@ -96,14 +96,14 @@ PRX は以下の環境変数を認識します（設定ファイルの値をオ�
 
 ---
 
-## prx onboard {#onboard}
+## prx init {#onboard}
 
 セットアップウィザードを実行して PRX を初回設定します。ウィザードはプロバイダーの選択、API キーの設定、チャネルの設定、基本的な環境設定を案内します。
 
 ### 使い方
 
 ```bash
-prx onboard [OPTIONS]
+prx init [OPTIONS]
 ```
 
 ### オプション
@@ -112,7 +112,7 @@ prx onboard [OPTIONS]
 |------|-------|---------|-------------|
 | `--quick` | `-q` | `false` | クイックモード -- 最小限のプロンプト、適切なデフォルト値 |
 | `--provider` | `-P` | | プロバイダーを事前選択（プロバイダー選択ステップをスキップ） |
-| `--config` | `-c` | `~/.config/prx/config.toml` | 設定ファイルの出力パス |
+| `--config-dir` | | `~/.openprx` | 設定ファイルの出力パス |
 | `--force` | `-f` | `false` | 既存の設定ファイルを上書き |
 | `--non-interactive` | | `false` | 非対話型モード（`--provider` と環境変数のキーが必要） |
 
@@ -132,20 +132,20 @@ prx onboard [OPTIONS]
 
 ```bash
 # 完全な対話型ウィザード
-prx onboard
+prx init
 
 # Anthropic でクイックセットアップ
-prx onboard --quick --provider anthropic
+prx init --provider anthropic
 
 # 非対話型（環境変数から API キー）
 export ANTHROPIC_API_KEY="sk-ant-..."
-prx onboard --non-interactive --provider anthropic
+prx init --provider anthropic
 
 # カスタムパスに設定を書き込み
-prx onboard --config /etc/prx/config.toml
+prx init --config-dir /etc/prx
 
 # ウィザードを再実行（既存の設定を上書き）
-prx onboard --force
+prx init --force
 ```
 
 ### クイックモード
@@ -160,7 +160,7 @@ prx onboard --force
 動作する設定を最も手早く取得する方法です：
 
 ```bash
-prx onboard --quick --provider ollama
+prx init --provider ollama
 ```
 
 ### セットアップ後
@@ -190,14 +190,14 @@ prx daemon
 
 ---
 
-## prx agent {#agent}
+## prx chat {#agent}
 
 シングルターンの LLM インタラクションを実行します。エージェントは 1 つのプロンプトを処理し、レスポンスを返して終了します。スクリプト、パイプ、他のツールとの統合向けに設計されています。
 
 ### 使い方
 
 ```bash
-prx agent [OPTIONS] [PROMPT]
+prx chat [OPTIONS] [PROMPT]
 ```
 
 `PROMPT` を省略すると、stdin から入力を読み取ります。
@@ -221,22 +221,22 @@ prx agent [OPTIONS] [PROMPT]
 
 ```bash
 # 簡単な質問
-prx agent "What is the capital of France?"
+prx chat "What is the capital of France?"
 
 # 分析のためにコンテンツをパイプ
-cat error.log | prx agent "Summarize these errors"
+cat error.log | prx chat "Summarize these errors"
 
 # ファイルを添付
-prx agent -f report.pdf "Summarize the key findings"
+prx chat -f report.pdf "Summarize the key findings"
 
 # 特定のモデルを使用
-prx agent -P anthropic -m claude-sonnet-4-20250514 "Explain quantum entanglement"
+prx chat -P anthropic -m claude-sonnet-4-20250514 "Explain quantum entanglement"
 
 # スクリプト用の JSON 出力
-prx agent --json "List 5 programming languages" | jq '.content'
+prx chat --json "List 5 programming languages" | jq '.content'
 
 # 他のコマンドとの連携
-git diff HEAD~1 | prx agent "Write a commit message for this diff"
+git diff HEAD~1 | prx chat "Write a commit message for this diff"
 ```
 
 ### stdin と引数
@@ -245,13 +245,13 @@ git diff HEAD~1 | prx agent "Write a commit message for this diff"
 
 ```bash
 # 引数のみ
-prx agent "Hello"
+prx chat "Hello"
 
 # stdin のみ
-echo "Hello" | prx agent
+echo "Hello" | prx chat
 
 # 両方: stdin がコンテキスト、引数が指示
-cat data.csv | prx agent "Find anomalies in this dataset"
+cat data.csv | prx chat "Find anomalies in this dataset"
 ```
 
 ### ファイル添付
@@ -259,7 +259,7 @@ cat data.csv | prx agent "Find anomalies in this dataset"
 `--file` フラグはプロンプトコンテキストにファイルの内容を追加します。複数のファイルを添付できます：
 
 ```bash
-prx agent -f src/main.rs -f src/lib.rs "Review this code for bugs"
+prx chat -f src/main.rs -f src/lib.rs "Review this code for bugs"
 ```
 
 サポートされるファイルタイプには、テキストファイル、PDF、画像（ビジョン対応モデルの場合）、一般的なドキュメント形式が含まれます。
@@ -397,7 +397,7 @@ prx chat --provider openai
 
 ### 関連ドキュメント
 
-- [prx agent](#agent) -- 非対話型シングルターンモード
+- [prx chat](#agent) -- 非対話型シングルターンモード
 - [プロバイダーの概要](/ja/prx/providers/) -- サポートされている LLM プロバイダー
 - [メモリの概要](/ja/prx/memory/) -- 会話でのメモリの動作
 - [ツールの概要](/ja/prx/tools/) -- チャット中に使用可能なツール
@@ -418,7 +418,7 @@ prx daemon [OPTIONS]
 
 | フラグ | 短縮形 | デフォルト | 説明 |
 |------|-------|---------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | 設定ファイルのパス |
+| `--config-dir` | | `~/.openprx` | 設定ファイルのパス |
 | `--port` | `-p` | `3120` | ゲートウェイのリッスンポート |
 | `--host` | `-H` | `127.0.0.1` | ゲートウェイのバインドアドレス |
 | `--log-level` | `-l` | `info` | ログの詳細度: `trace`, `debug`, `info`, `warn`, `error` |
@@ -454,7 +454,7 @@ prx daemon --log-level debug
 prx daemon --no-evolution
 
 # カスタム設定ファイルを使用
-prx daemon --config /etc/prx/production.toml
+prx daemon --config-dir /etc/prx
 ```
 
 ### シグナル
@@ -487,7 +487,7 @@ Wants=network-online.target
 
 [Service]
 Type=notify
-ExecStart=/usr/local/bin/prx daemon --config /etc/prx/config.toml
+ExecStart=/usr/local/bin/prx daemon --config-dir /etc/prx
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
@@ -567,7 +567,7 @@ prx gateway [OPTIONS]
 
 | フラグ | 短縮形 | デフォルト | 説明 |
 |------|-------|---------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | 設定ファイルのパス |
+| `--config-dir` | | `~/.openprx` | 設定ファイルのパス |
 | `--port` | `-p` | `3120` | リッスンポート |
 | `--host` | `-H` | `127.0.0.1` | バインドアドレス |
 | `--log-level` | `-l` | `info` | ログの詳細度: `trace`, `debug`, `info`, `warn`, `error` |
@@ -582,12 +582,12 @@ prx gateway [OPTIONS]
 | パス | メソッド | 説明 |
 |------|--------|-------------|
 | `/health` | GET | ヘルスチェック（`200 OK` を返す） |
-| `/api/v1/chat` | POST | チャットメッセージの送信 |
-| `/api/v1/chat/stream` | POST | チャットメッセージの送信（ストリーミング SSE） |
-| `/api/v1/sessions` | GET, POST | セッション管理 |
-| `/api/v1/sessions/:id` | GET, DELETE | 単一セッション操作 |
-| `/api/v1/tools` | GET | 使用可能なツールの一覧 |
-| `/api/v1/memory` | GET, POST | メモリ操作 |
+| `/api/chat` | POST | チャットメッセージの送信 |
+| `/api/chat/stream` | POST | チャットメッセージの送信（ストリーミング SSE） |
+| `/api/sessions` | GET, POST | セッション管理 |
+| `/api/sessions/:id` | GET, DELETE | 単一セッション操作 |
+| `/api/tools` | GET | 使用可能なツールの一覧 |
+| `/api/memory` | GET, POST | メモリ操作 |
 | `/ws` | WS | リアルタイム通信用 WebSocket エンドポイント |
 | `/webhooks/:channel` | POST | チャネル用受信 Webhook レシーバー |
 
@@ -1227,7 +1227,7 @@ prx config get <KEY> [OPTIONS]
 
 | フラグ | 短縮形 | デフォルト | 説明 |
 |------|-------|---------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | 設定ファイルのパス |
+| `--config-dir` | | `~/.openprx` | 設定ファイルのパス |
 | `--json` | `-j` | `false` | JSON で値を出力 |
 
 ```bash
@@ -1251,7 +1251,7 @@ prx config set <KEY> <VALUE> [OPTIONS]
 
 | フラグ | 短縮形 | デフォルト | 説明 |
 |------|-------|---------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | 設定ファイルのパス |
+| `--config-dir` | | `~/.openprx` | 設定ファイルのパス |
 
 ```bash
 # デフォルトプロバイダーを変更
@@ -1285,7 +1285,7 @@ prx config schema [OPTIONS]
 prx config schema
 
 # エディター統合用にスキーマを保存
-prx config schema --output ~/.config/prx/schema.json
+prx config schema --output ~/.openprx/schema.json
 ```
 
 #### `prx config split`
@@ -1298,14 +1298,14 @@ prx config split [OPTIONS]
 
 | フラグ | 短縮形 | デフォルト | 説明 |
 |------|-------|---------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | ソース設定ファイル |
-| `--output-dir` | `-o` | `~/.config/prx/config.d/` | 出力ディレクトリ |
+| `--config-dir` | | `~/.openprx` | ソース設定ファイル |
+| `--output-dir` | `-o` | `~/.openprx/config.d/` | 出力ディレクトリ |
 
 ```bash
 prx config split
 
 # 結果:
-# ~/.config/prx/config.d/
+# ~/.openprx/config.d/
 #   providers.toml
 #   channels.toml
 #   cron.toml
@@ -1325,8 +1325,8 @@ prx config merge [OPTIONS]
 
 | フラグ | 短縮形 | デフォルト | 説明 |
 |------|-------|---------|-------------|
-| `--input-dir` | `-i` | `~/.config/prx/config.d/` | ソースディレクトリ |
-| `--output` | `-o` | `~/.config/prx/config.toml` | 出力ファイル |
+| `--input-dir` | `-i` | `~/.openprx/config.d/` | ソースディレクトリ |
+| `--output` | `-o` | `~/.openprx/config.toml` | 出力ファイル |
 | `--force` | `-f` | `false` | 既存の出力ファイルを上書き |
 
 ```bash
@@ -1343,14 +1343,14 @@ prx config get .  # 設定全体を出力
 prx config set providers.anthropic.api_key "sk-ant-..."
 
 # VS Code 用のスキーマ生成
-prx config schema --output ~/.config/prx/schema.json
+prx config schema --output ~/.openprx/schema.json
 # VS Code の settings.json に:
 # "json.schemas": [{"fileMatch": ["**/prx/config.toml"], "url": "./schema.json"}]
 
 # バージョン管理のためにバックアップと分割
-cp ~/.config/prx/config.toml ~/.config/prx/config.toml.bak
+cp ~/.openprx/config.toml ~/.openprx/config.toml.bak
 prx config split
-cd ~/.config/prx/config.d && git init && git add . && git commit -m "initial config"
+cd ~/.openprx/config.d && git init && git add . && git commit -m "initial config"
 ```
 
 ### 関連ドキュメント
@@ -1376,7 +1376,7 @@ prx doctor [SUBCOMMAND] [OPTIONS]
 
 | フラグ | 短縮形 | デフォルト | 説明 |
 |------|-------|---------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | 設定ファイルのパス |
+| `--config-dir` | | `~/.openprx` | 設定ファイルのパス |
 | `--json` | `-j` | `false` | JSON で出力 |
 | `--verbose` | `-v` | `false` | 詳細なチェック出力を表示 |
 | `--fix` | | `false` | 一般的な問題の自動修正を試行 |
@@ -1521,7 +1521,7 @@ prx service install [OPTIONS]
 
 | フラグ | 短縮形 | デフォルト | 説明 |
 |------|-------|---------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | サービス用の設定ファイルパス |
+| `--config-dir` | | `~/.openprx` | サービス用の設定ファイルパス |
 | `--user` | `-u` | 現在のユーザー | サービスを実行するユーザー |
 | `--group` | `-g` | 現在のグループ | サービスを実行するグループ |
 | `--bin-path` | | 自動検出 | `prx` バイナリのパス |
@@ -1536,7 +1536,7 @@ sudo prx service install --user prx --group prx --enable
 prx service install --user-service --enable
 
 # カスタム設定パスでインストール
-sudo prx service install --config /etc/prx/config.toml --user prx
+sudo prx service install --config-dir /etc/prx --user prx
 ```
 
 install コマンドの動作：
@@ -1616,7 +1616,7 @@ Wants=network-online.target
 
 [Service]
 Type=notify
-ExecStart=/usr/local/bin/prx daemon --config /etc/prx/config.toml
+ExecStart=/usr/local/bin/prx daemon --config-dir /etc/prx
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
@@ -1640,7 +1640,7 @@ WantedBy=multi-user.target
 
 name="PRX AI Agent Daemon"
 command="/usr/local/bin/prx"
-command_args="daemon --config /etc/prx/config.toml"
+command_args="daemon --config-dir /etc/prx"
 command_user="prx:prx"
 pidfile="/run/prx.pid"
 start_stop_daemon_args="--background --make-pidfile"

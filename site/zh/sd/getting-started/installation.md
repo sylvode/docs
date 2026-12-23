@@ -1,38 +1,45 @@
 ---
 title: 安装
-description: 通过安装脚本、Cargo、源码构建或 Docker 在 Linux、macOS 或 Windows WSL2 上安装 SD。
+description: 通过安装脚本、Homebrew、Scoop、源码构建或 Docker 在 Linux、macOS 或 Windows 上安装 SD v0.3.0。
 ---
 # 安装
 
-SD 支持四种安装方式，请选择最适合你工作流程的方法。
+SD（`v0.3.0`）支持五种安装方式，请选择最适合你工作流程的方法。
 
 ::: tip 推荐
-**安装脚本**是最快的上手方式。它会自动检测平台、下载对应的二进制文件并放入 PATH。
+**安装脚本**是最快的上手方式。在 Linux 上使用 `sudo bash` 会进行系统级安装并在 `/etc/prx-sd` 启用默认系统防护；不使用 `sudo` 则仅安装扫描器到 `~/.local/bin`。
 :::
 
 ## 前置条件
 
 | 要求 | 最低配置 | 说明 |
 |------|----------|------|
-| 操作系统 | Linux（x86_64、aarch64）、macOS（12+）、Windows（WSL2） | 不支持原生 Windows |
+| 操作系统 | Linux（x86_64、aarch64）、macOS（12+）、Windows（x86_64） | Windows 可通过 Scoop 安装；Linux 独占特性见下方说明 |
 | 磁盘空间 | 200 MB | 二进制文件约 50 MB + 签名数据库约 150 MB |
 | 内存 | 512 MB | 扫描大目录建议 2 GB 以上 |
-| Rust（仅源码构建） | 1.85.0 | 脚本或 Docker 安装不需要 |
+| Rust（仅源码构建） | 1.98 | Edition 2024；脚本、Homebrew、Scoop 或 Docker 安装不需要 |
 | Git（仅源码构建） | 2.30+ | 用于克隆仓库 |
 | Docker（仅 Docker 安装） | 20.10+ | 或 Podman 3.0+ |
 
 ## 方式一：安装脚本（推荐）
 
-安装脚本会下载适用于你平台的最新发行版二进制文件，并放入 `/usr/local/bin`。
+在 Linux 上使用 `sudo bash` 会执行系统级安装并开启默认系统防护（配置位于 `/etc/prx-sd`）；传入 `--no-protection` 可安装但默认关闭系统防护。非 root 直接使用 `bash` 运行仅会将扫描器安装到 `~/.local/bin`：
 
 ```bash
+# Linux 系统级安装并开启默认防护（/etc/prx-sd）
+curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | sudo bash
+
+# Linux 系统级安装但关闭默认防护
+curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | sudo bash -s -- --no-protection
+
+# 非 root 用户安装（仅扫描器，安装到 ~/.local/bin）
 curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash
 ```
 
 安装指定版本：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version 0.5.0
+curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version v0.3.0
 ```
 
 脚本支持以下环境变量：
@@ -43,30 +50,30 @@ curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -
 | `VERSION` | `latest` | 指定发行版本号 |
 | `ARCH` | 自动检测 | 覆盖架构（`x86_64`、`aarch64`） |
 
-## 方式二：Cargo 安装
+## 方式二：Homebrew（macOS / Linux）
 
-如果你已安装 Rust，可以直接从 crates.io 安装：
+使用 Sylvode 官方 Tap 安装：
 
 ```bash
-cargo install sd
+brew install sylvode/tap/sd
 ```
 
-这会从源码编译，并将 `sd` 二进制文件放入 `~/.cargo/bin/`。
+## 方式三：Scoop（Windows）
 
-::: warning 构建依赖
-Cargo 安装需要编译原生依赖。在 Debian/Ubuntu 上可能需要：
-```bash
-sudo apt install -y build-essential pkg-config libssl-dev
+在 Windows 上添加 Sylvode Scoop bucket 并安装：
+
+```powershell
+scoop bucket add sylvode https://github.com/sylvode/scoop-bucket
+scoop install sd
 ```
-在 macOS 上需要 Xcode Command Line Tools：
-```bash
-xcode-select --install
-```
+
+## 方式四：源码构建
+
+::: warning 请勿从 crates.io 安装 `sd`
+crates.io 上的 `sd` 是无关的文本替换工具（`chmln/sd`），并非 Sylvode SD。请始终通过 `install.sh`、Homebrew（`sylvode/tap/sd`）、Scoop（`sylvode/scoop-bucket`）或克隆 `github.com/sylvode/sd` 源码构建安装。
 :::
 
-## 方式三：源码构建
-
-克隆仓库并以 release 模式构建：
+克隆仓库并以 release 模式构建（需要 Rust `1.98+`）：
 
 ```bash
 git clone https://github.com/sylvode/sd.git
@@ -80,28 +87,36 @@ cargo build --release
 sudo cp target/release/sd /usr/local/bin/sd
 ```
 
+::: warning 构建依赖
+在 Debian/Ubuntu 上可能需要：
+```bash
+sudo apt install -y build-essential pkg-config libssl-dev
+```
+在 macOS 上需要 Xcode Command Line Tools：
+```bash
+xcode-select --install
+```
+:::
+
 ### 构建选项
 
 | Feature 标志 | 默认 | 说明 |
 |-------------|------|------|
-| `yara` | 启用 | YARA-X 规则引擎 |
-| `ml` | 禁用 | ONNX ML 推理引擎 |
-| `gui` | 禁用 | Tauri + Vue 3 桌面 GUI |
-| `virustotal` | 禁用 | VirusTotal API 集成 |
+| *（默认）* | 启用 | 哈希匹配、YARA-X、启发式分析、AI 模型静态检查、`sd tui` 终端界面 |
+| `ebpf` | 禁用 | Linux eBPF 内核级运行时监控（`--features ebpf`） |
 
-构建带 ML 推理支持的版本：
+在 Linux 上启用 eBPF 运行时遥测支持进行构建：
 
 ```bash
-cargo build --release --features ml
+cargo build --release --features ebpf
 ```
 
-构建桌面 GUI：
+::: info 可选 ML 推理与终端界面说明
+- **交互界面：** `sd tui` 已内置于默认 `sd` 二进制文件中，不存在单独的桌面 GUI 编译选项。
+- **ONNX ML 推理：** ONNX 推理是 `prx-sd-heuristic` 库 crate 的可选特性（`onnx`），而非 `sd` CLI 的编译特性标志。
+:::
 
-```bash
-cargo build --release --features gui
-```
-
-## 方式四：Docker
+## 方式五：Docker
 
 拉取官方 Docker 镜像：
 
@@ -170,7 +185,7 @@ sd --version
 预期输出：
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 查看完整的系统状态，包括签名数据库信息：
@@ -183,17 +198,15 @@ sd info
 
 ## 卸载
 
-### 脚本 / Cargo 安装
+### 脚本 / 源码安装
 
 ```bash
 # 删除二进制文件
-sudo rm /usr/local/bin/sd
-# 或者如果通过 Cargo 安装
-cargo uninstall sd
+sudo rm -f /usr/local/bin/sd
+rm -f ~/.local/bin/sd
 
 # 删除签名数据库和配置
-rm -rf ~/.config/sd
-rm -rf ~/.local/share/sd
+rm -rf ~/.prx-sd ~/.sd
 ```
 
 ### Docker
@@ -236,7 +249,7 @@ sd --version
 你应该看到如下输出：
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 ### 第 2 步：更新签名数据库

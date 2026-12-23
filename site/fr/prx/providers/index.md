@@ -25,7 +25,7 @@ PRX est livre avec 9 fournisseurs integres, un endpoint compatible OpenAI pour l
 
 ## Configuration rapide
 
-Les fournisseurs sont configures dans `~/.config/prx/config.toml` (ou `~/.prx/config.toml`). Au minimum, definissez le fournisseur par defaut et fournissez une cle API :
+Les fournisseurs sont configures dans `~/.openprx/config.toml` (ou `~/.openprx/config.toml`). Au minimum, definissez le fournisseur par defaut et fournissez une cle API :
 
 ```toml
 # Select the default provider and model
@@ -491,7 +491,7 @@ PRX n'a trouve aucune authentification. Options :
 1. Definir la variable d'environnement `GEMINI_API_KEY`
 2. Lancer le CLI `gemini` pour s'authentifier (les tokens seront reutilises automatiquement)
 3. Obtenir une cle API depuis [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
-4. Executer `prx onboard` pour configurer de maniere interactive
+4. Executer `prx init` pour configurer de maniere interactive
 
 #### "400 Bad Request: API key not valid" avec Gemini CLI
 
@@ -950,7 +950,7 @@ OpenRouter est le fournisseur par defaut de PRX. Si aucun `provider` n'est speci
 
 #### "OpenRouter API key not set"
 
-Definissez la variable d'environnement `OPENROUTER_API_KEY` ou ajoutez `api_key` sous `[providers.openrouter]` dans votre `config.toml`. Vous pouvez aussi executer `prx onboard` pour une configuration interactive.
+Definissez la variable d'environnement `OPENROUTER_API_KEY` ou ajoutez `api_key` sous `[providers.openrouter]` dans votre `config.toml`. Vous pouvez aussi executer `prx init` pour une configuration interactive.
 
 #### 402 Payment Required
 

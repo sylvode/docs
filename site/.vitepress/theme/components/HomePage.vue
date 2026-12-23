@@ -85,32 +85,32 @@ const products = computed(() => {
         ka: 'AI აგენტის გაშვების გარემო',
       }),
       description: t({
-        en: 'Independent Rust AI agent runtime connecting LLMs and local Tensvode models to messaging channels, MCP servers, tools, and WASM plugins.',
-        zh: '用 Rust 编写的独立 AI 智能体运行时，对接主流与本地 Tensvode 模型、多消息渠道、MCP 工具与 WASM 插件。',
-        ja: 'LLMやローカルTensvodeモデルをメッセージングチャネル、MCPサーバー、ツール、WASMプラグインに接続する独立AIエージェントランタイム。',
-        ko: 'LLM과 로컬 Tensvode 모델을 메시징 채널, MCP 서버, 도구, WASM 플러그인에 연결하는 독립 AI 에이전트 런타임.',
-        es: 'Runtime independiente de agentes IA en Rust que conecta LLMs y modelos locales Tensvode con canales, MCP y plugins WASM.',
-        fr: 'Runtime independant d\'agents IA en Rust reliant LLMs et modeles locaux Tensvode aux canaux, MCP et plugins WASM.',
-        de: 'Unabhangige KI-Agenten-Runtime in Rust fur LLMs, lokale Tensvode-Modelle, Messaging-Kanale, MCP und WASM-Plugins.',
-        ar: 'بيئة تشغيل مستقلة لوكلاء الذكاء الاصطناعي بلغة Rust تربط نماذج اللغة و Tensvode بالقنوات و MCP وإضافات WASM.',
-        ru: 'Независимая среда выполнения AI-агентов на Rust, соединяющая LLM и локальные модели Tensvode с каналами, MCP и WASM-плагинами.',
-        ka: 'დამოუკიდებელი AI აგენტის გაშვების გარემო Rust-ზე, რომელიც LLM-ებსა და Tensvode-ს აკავშირებს არხებთან, MCP-თან და WASM პლაგინებთან.',
+        en: 'Independent Rust AI agent runtime connecting cloud LLMs and local Tensvode models to messaging channels including Ramflux E2EE, 1M-context deferred tools, MCP servers, and WASM plugins.',
+        zh: '用 Rust 编写的独立 AI 智能体运行时，支持云端 LLM 与本地 Tensvode 模型、含 Ramflux 端到端加密在内的多消息渠道、1M 上下文延迟工具加载、MCP 与 WASM 插件。',
+        ja: 'クラウドLLMやローカルTensvodeモデルをRamflux E2EEを含むメッセージングチャネル、1Mコンテキスト遅延ツール読み込み、MCPサーバー、WASMプラグインに接続する独立AIエージェントランタイム。',
+        ko: '클라우드 LLM과 로컬 Tensvode 모델을 Ramflux E2EE 포함 메시징 채널, 1M 컨텍스트 지연 도구 로딩, MCP 서버, WASM 플러그인에 연결하는 독립 AI 에이전트 런타임.',
+        es: 'Runtime independiente de agentes IA en Rust que conecta LLMs y modelos locales Tensvode con canales incluido Ramflux E2EE, carga diferida de herramientas en contexto 1M, MCP y plugins WASM.',
+        fr: 'Runtime independant d\'agents IA en Rust reliant LLMs et modeles locaux Tensvode aux canaux dont Ramflux E2EE, au chargement differe d\'outils sur contexte 1M, MCP et plugins WASM.',
+        de: 'Unabhangige KI-Agenten-Runtime in Rust fur Cloud-LLMs, lokale Tensvode-Modelle, Messaging-Kanale inkl. Ramflux E2EE, 1M-Kontext-Tool-Deferral, MCP und WASM-Plugins.',
+        ar: 'بيئة تشغيل مستقلة لوكلاء الذكاء الاصطناعي بلغة Rust تربط نماذج اللغة و Tensvode المحلي بالقنوات بما فيها Ramflux E2EE وتحميل الأدوات المؤجل بسياق 1M و MCP وإضافات WASM.',
+        ru: 'Независимая среда выполнения AI-агентов на Rust, соединяющая LLM и локальные модели Tensvode с каналами (включая Ramflux E2EE), отложенной загрузкой инструментов на контексте 1M, MCP и WASM-плагинами.',
+        ka: 'დამოუკიდებელი AI აგენტის გაშვების გარემო Rust-ზე, რომელიც ღრუბლოვან LLM-ებსა და ლოკალურ Tensvode-ს აკავშირებს Ramflux E2EE არხთან, 1M კონტექსტის ინსტრუმენტებთან, MCP-თან და WASM პლაგინებთან.',
       }),
       status: 'Stable',
       statusClass: 'stable',
       docsLink: `${prefix}/prx/`,
       repoLink: 'https://github.com/sylvode/prx',
       highlights: t({
-        en: '19 Channels,9 Providers,MCP & Tools,WASM Plugins',
-        zh: '19 个渠道,9 个提供商,MCP 与工具,WASM 插件',
-        ja: '19チャンネル,9プロバイダー,MCP & ツール,WASMプラグイン',
-        ko: '19 채널,9 제공자,MCP & 도구,WASM 플러그인',
-        es: '19 Canales,9 Proveedores,MCP y Herramientas,Plugins WASM',
-        fr: '19 Canaux,9 Fournisseurs,MCP et Outils,Plugins WASM',
-        de: '19 Kanale,9 Anbieter,MCP & Werkzeuge,WASM-Plugins',
-        ar: '19 قناة,9 مزودين,MCP وأدوات,إضافات WASM',
-        ru: '19 каналов,9 провайдеров,MCP и инструменты,WASM-плагины',
-        ka: '19 არხი,9 პროვაიდერი,MCP და ხელსაწყოები,WASM პლაგინები',
+        en: 'Ramflux E2EE & Channels,Tensvode Local Provider,1M Deferred Tools,MCP & WASM',
+        zh: '多渠道与 Ramflux E2EE,Tensvode 本地推理,1M 延迟工具加载,MCP 与 WASM',
+        ja: 'Ramflux E2EE・多チャンネル,Tensvodeローカル対応,1M遅延ツール読込,MCP & WASM',
+        ko: 'Ramflux E2EE 및 채널,Tensvode 로컬 프로바이더,1M 지연 도구 로딩,MCP & WASM',
+        es: 'Canales y Ramflux E2EE,Proveedor local Tensvode,Herramientas 1M,MCP y WASM',
+        fr: 'Canaux & Ramflux E2EE,Fournisseur local Tensvode,Outils 1M differes,MCP & WASM',
+        de: 'Kanale & Ramflux E2EE,Tensvode Lokal-Provider,1M Tool-Deferral,MCP & WASM',
+        ar: 'القنوات و Ramflux E2EE,مزود Tensvode المحلي,أدوات مؤجلة 1M,MCP و WASM',
+        ru: 'Каналы и Ramflux E2EE,Локальный Tensvode,Инструменты 1M,MCP и WASM',
+        ka: 'არხები და Ramflux E2EE,Tensvode ლოკალური,1M ინსტრუმენტები,MCP და WASM',
       }).split(','),
     },
     {
@@ -122,32 +122,32 @@ const products = computed(() => {
         ka: 'მოდელების ლოკალური გაშვება და მორგება',
       }),
       description: t({
-        en: 'Rust inference and post-training engine: run local chat, OpenAI-compatible serving and quantization with tv, and LoRA fine-tuning with tv-train.',
-        zh: '基于 Rust 的本地模型推理与后训练引擎：通过 tv 提供本地对话、兼容 API 服务与量化，通过 tv-train 进行 LoRA 微调。',
-        ja: 'Rust製ローカル推論・事後学習エンジン。tvでチャット・APIサービング・量子化、tv-trainでLoRA微調整を実行。',
-        ko: 'Rust 기반 추론 및 사후 학습 엔진: tv로 로컬 채팅·서빙·양자화, tv-train으로 LoRA 미세 조정 수행.',
-        es: 'Motor en Rust para inferencia y post-entrenamiento: tv para chat, servicio y cuantizacion, y tv-train para ajuste LoRA.',
-        fr: 'Moteur Rust d\'inference et de post-entrainement : tv pour le chat, le service et la quantification, et tv-train pour LoRA.',
-        de: 'Rust-Engine fur Inferenz und Post-Training: tv fur lokalen Chat, Serving und Quantisierung sowie tv-train fur LoRA.',
-        ar: 'محرك بلغة Rust للاستدلال وما بعد التدريب: tv للدردشة والخدمة والتكميم و tv-train لضبط LoRA.',
-        ru: 'Движок на Rust для инференса и дообучения: tv для чата, сервинга и квантизации, tv-train для LoRA.',
-        ka: 'Rust-ის ინფერენსისა და შემდგომი სწავლების ძრავა: tv ჩატისთვის, სერვისისთვის და კვანტიზაციისთვის, tv-train LoRA-სთვის.',
+        en: 'Rust inference and post-training engine (v0.6.5) with a 1M-token context baseline, TVQPACK v5 quantization, JEV-v2 /v1/decisions and /v1/forecasts endpoints, OpenAI/Anthropic serving, and tv-train post-training.',
+        zh: '基于 Rust 的本地模型推理与后训练引擎（v0.6.5）：支持 1M 上下文基线、TVQPACK v5 量化、JEV-v2 /v1/decisions 与 /v1/forecasts 接口、兼容 API 服务与 tv-train 后训练。',
+        ja: 'Rust製ローカル推論・事後学習エンジン（v0.6.5）。1Mコンテキスト基盤、TVQPACK v5量子化、JEV-v2 /v1/decisions・/v1/forecasts、APIサービング、tv-train事後学習に対応。',
+        ko: 'Rust 기반 로컬 추론 및 사후 학습 엔진(v0.6.5): 1M 컨텍스트 기준, TVQPACK v5 양자화, JEV-v2 /v1/decisions 및 /v1/forecasts, API 서빙과 tv-train 지원.',
+        es: 'Motor en Rust para inferencia y post-entrenamiento (v0.6.5) con contexto base de 1M, cuantizacion TVQPACK v5, endpoints JEV-v2 /v1/decisions y /v1/forecasts, y tv-train.',
+        fr: 'Moteur Rust d\'inference et post-entrainement (v0.6.5) avec contexte de base 1M, quantification TVQPACK v5, endpoints JEV-v2 /v1/decisions et /v1/forecasts, et tv-train.',
+        de: 'Rust-Engine fur Inferenz und Post-Training (v0.6.5) mit 1M-Kontext-Baseline, TVQPACK v5 Quantisierung, JEV-v2 /v1/decisions & /v1/forecasts sowie tv-train.',
+        ar: 'محرك Rust للاستدلال وما بعد التدريب (v0.6.5) بسياق أساسي 1M وتكميم TVQPACK v5 ونقاط JEV-v2 /v1/decisions و /v1/forecasts و tv-train.',
+        ru: 'Движок на Rust для инференса и дообучения (v0.6.5) с базовым контекстом 1M, квантизацией TVQPACK v5, эндпоинтами JEV-v2 /v1/decisions и /v1/forecasts и tv-train.',
+        ka: 'Rust-ის ინფერენსისა და შემდგომი სწავლების ძრავა (v0.6.5) 1M კონტექსტის ბაზით, TVQPACK v5 კვანტიზაციით, JEV-v2 /v1/decisions და /v1/forecasts API-ით და tv-train-ით.',
       }),
       status: 'Beta',
       statusClass: 'beta',
       docsLink: `${prefix}/tensvode/`,
       repoLink: 'https://github.com/sylvode/tensvode',
       highlights: t({
-        en: 'tv CLI,OpenAI API,Quantization,LoRA tv-train',
-        zh: 'tv 命令行,OpenAI 兼容 API,量化,LoRA 微调',
-        ja: 'tv CLI,OpenAI API,量子化,LoRA tv-train',
-        ko: 'tv CLI,OpenAI API,양자화,LoRA tv-train',
-        es: 'tv CLI,API OpenAI,Cuantizacion,LoRA tv-train',
-        fr: 'tv CLI,API OpenAI,Quantification,LoRA tv-train',
-        de: 'tv CLI,OpenAI API,Quantisierung,LoRA tv-train',
-        ar: 'tv CLI,واجهة OpenAI,تكميم,LoRA tv-train',
-        ru: 'tv CLI,OpenAI API,Квантизация,LoRA tv-train',
-        ka: 'tv CLI,OpenAI API,კვანტიზაცია,LoRA tv-train',
+        en: '1M Context Baseline,JEV-v2 Decisions & Forecasts,TVQPACK v5,tv & tv-train',
+        zh: '1M 上下文基线,JEV-v2 决策与预测,TVQPACK v5,tv 与 tv-train',
+        ja: '1Mコンテキスト基盤,JEV-v2 意思決定・予測,TVQPACK v5,tv & tv-train',
+        ko: '1M 컨텍스트 기준,JEV-v2 결정·예측,TVQPACK v5,tv & tv-train',
+        es: 'Contexto base 1M,JEV-v2 Decisiones y Pronosticos,TVQPACK v5,tv y tv-train',
+        fr: 'Contexte 1M,JEV-v2 Decisions & Previsions,TVQPACK v5,tv & tv-train',
+        de: '1M-Kontext-Baseline,JEV-v2 Decisions & Forecasts,TVQPACK v5,tv & tv-train',
+        ar: 'سياق 1M أساسي,JEV-v2 قرارات وتوقعات,TVQPACK v5,tv و tv-train',
+        ru: 'Контекст 1M,JEV-v2 Решения и прогнозы,TVQPACK v5,tv и tv-train',
+        ka: '1M კონტექსტი,JEV-v2 გადაწყვეტილებები,TVQPACK v5,tv და tv-train',
       }).split(','),
     },
     {
@@ -196,32 +196,32 @@ const products = computed(() => {
         ka: 'ჰოსტის საფრთხის აღმოჩენა',
       }),
       description: t({
-        en: 'Cross-platform malware scanner combining hash signatures, YARA rules, heuristics, real-time monitoring, quarantine, CLI, and desktop GUI.',
-        zh: '跨平台反恶意软件引擎，融合哈希特征、YARA 规则、启发式检测、实时监控、隔离、CLI 与桌面界面。',
-        ja: 'ハッシュシグネチャ、YARAルール、ヒューリスティック、リアルタイム監視、隔離、CLI/GUIを備えたマルウェアスキャナー。',
-        ko: '해시 서명, YARA 규칙, 휴리스틱, 실시간 모니터링, 격리, CLI 및 데스크톱 GUI를 결합한 맬웨어 스캐너.',
-        es: 'Escaner de malware multiplataforma con firmas hash, reglas YARA, heuristica, monitoreo en tiempo real, cuarentena, CLI y GUI.',
-        fr: 'Scanner de malware multiplateforme combinant signatures hash, regles YARA, heuristique, surveillance temps reel, quarantaine, CLI et GUI.',
-        de: 'Plattformubergreifender Malware-Scanner mit Hash-Signaturen, YARA-Regeln, Heuristik, Echtzeituberwachung, Quarantane, CLI und GUI.',
-        ar: 'ماسح برمجيات خبيثة متعدد المنصات يجمع بين توقيعات الهاش وقواعد YARA والتحليل الاستكشافي والمراقبة الفورية والحجر.',
-        ru: 'Кроссплатформенный антивирусный движок с хэш-сигнатурами, правилами YARA, эвристикой, мониторингом, карантином, CLI и GUI.',
-        ka: 'მავნე პროგრამების სკანერი ჰეშ-სიგნატურებით, YARA წესებით, ევრისტიკით, რეალურ დროში მონიტორინგით, კარანტინით, CLI-ითა და GUI-ით.',
+        en: 'Cross-platform malware scanner combining hash signatures, YARA rules, heuristics, static AI model inspection (sd model scan), real-time monitoring, quarantine, CLI, and terminal UI (sd tui).',
+        zh: '跨平台反恶意软件引擎，融合哈希特征、YARA 规则、启发式检测、静态 AI 模型检查（sd model scan）、实时监控、隔离、CLI 与终端界面（sd tui）。',
+        ja: 'ハッシュシグネチャ、YARAルール、ヒューリスティック、静的AIモデル検査（sd model scan）、リアルタイム監視、隔離、CLI、ターミナルUI（sd tui）を備えたマルウェアスキャナー。',
+        ko: '해시 서명, YARA 규칙, 휴리스틱, 정적 AI 모델 검사(sd model scan), 실시간 모니터링, 격리, CLI 및 터미널 UI(sd tui)를 결합한 맬웨어 스캐너.',
+        es: 'Escaner de malware multiplataforma con firmas hash, reglas YARA, heuristica, inspeccion de modelos IA (sd model scan), monitoreo en tiempo real, cuarentena, CLI e interfaz de terminal (sd tui).',
+        fr: 'Scanner de malware multiplateforme combinant signatures hash, regles YARA, heuristique, inspection de modeles IA (sd model scan), surveillance temps reel, quarantaine, CLI et interface terminal (sd tui).',
+        de: 'Plattformubergreifender Malware-Scanner mit Hash-Signaturen, YARA-Regeln, Heuristik, statischer KI-Modellprufung (sd model scan), Echtzeituberwachung, Quarantane, CLI und Terminal-UI (sd tui).',
+        ar: 'ماسح برمجيات خبيثة متعدد المنصات يجمع بين توقيعات الهاش وقواعد YARA والتحليل الاستكشافي وفحص نماذج الذكاء الاصطناعي (sd model scan) والمراقبة الفورية وواجهة الطرفية (sd tui).',
+        ru: 'Кроссплатформенный антивирусный движок с хэш-сигнатурами, правилами YARA, эвристикой, проверкой AI-моделей (sd model scan), мониторингом, карантином, CLI и терминальным интерфейсом (sd tui).',
+        ka: 'მავნე პროგრამების სკანერი ჰეშ-სიგნატურებით, YARA წესებით, ევრისტიკით, AI მოდელების სკანირებით (sd model scan), მონიტორინგით, კარანტინით, CLI-ითა და ტერმინალის UI-ით (sd tui).',
       }),
       status: 'Beta',
       statusClass: 'beta',
       docsLink: `${prefix}/sd/`,
       repoLink: 'https://github.com/sylvode/sd',
       highlights: t({
-        en: 'YARA Rules,Hash Matching,Heuristics,Real-time Monitor',
-        zh: 'YARA 规则,哈希匹配,启发式分析,实时监控',
-        ja: 'YARAルール,ハッシュ照合,ヒューリスティック,リアルタイム監視',
-        ko: 'YARA 규칙,해시 매칭,휴리스틱,실시간 모니터',
-        es: 'Reglas YARA,Hash,Heuristica,Tiempo real',
-        fr: 'Regles YARA,Hash,Heuristique,Temps reel',
-        de: 'YARA-Regeln,Hash-Abgleich,Heuristik,Echtzeit',
-        ar: 'قواعد YARA,مطابقة الهاش,تحليل استكشافي,مراقبة فورية',
-        ru: 'Правила YARA,Хэши,Эвристика,Мониторинг',
-        ka: 'YARA წესები,ჰეშები,ევრისტიკა,მონიტორინგი',
+        en: 'YARA & Heuristics,sd model scan,sd tui,Real-time Monitor',
+        zh: 'YARA 与启发式,sd model scan,sd tui 终端界面,实时监控',
+        ja: 'YARA・ヒューリスティック,sd model scan,sd tui,リアルタイム監視',
+        ko: 'YARA·휴리스틱,sd model scan,sd tui,실시간 모니터',
+        es: 'YARA y Heuristica,sd model scan,sd tui,Tiempo real',
+        fr: 'YARA & Heuristique,sd model scan,sd tui,Temps reel',
+        de: 'YARA & Heuristik,sd model scan,sd tui,Echtzeit',
+        ar: 'YARA والتحليل الاستكشافي,sd model scan,sd tui,مراقبة فورية',
+        ru: 'YARA и эвристика,sd model scan,sd tui,Мониторинг',
+        ka: 'YARA და ევრისტიკა,sd model scan,sd tui,მონიტორინგი',
       }).split(','),
     },
     {
@@ -260,6 +260,139 @@ const products = computed(() => {
         ru: 'iOS OTA,Android APK,Десктоп,Один бинарник',
         ka: 'iOS OTA,Android APK,დესკტოპი,ერთი ფაილი',
       }).split(','),
+    },
+  ]
+})
+
+const ecosystemItems = computed(() => {
+  const prefix = prefixMap[currentLang.value]
+
+  return [
+    {
+      name: 'Memory',
+      badge: 'Docs',
+      external: false,
+      href: `${prefix}/memory/`,
+      description: t({
+        en: 'Local-first MCP memory daemon (prx-memoryd) with hybrid vector and full-text retrieval.',
+        zh: '本地优先的 MCP 记忆守护进程（prx-memoryd），支持混合向量与全文检索。',
+        ja: 'ハイブリッドベクトル・全文検索を備えたローカルファーストMCPメモリ（prx-memoryd）。',
+        ko: '하이브리드 벡터 및 전문 검색을 지원하는 로컬 우선 MCP 메모리 데몬(prx-memoryd).',
+        es: 'Demonio de memoria MCP local-first (prx-memoryd) con busqueda vectorial y de texto completo.',
+        fr: 'Demon memoire MCP local-first (prx-memoryd) avec recherche vectorielle et plein texte.',
+        de: 'Local-first MCP-Speicherdaemon (prx-memoryd) mit Vektor- und Volltextsuche.',
+        ar: 'ذاكرة MCP محلية أولاً (prx-memoryd) مع بحث متجهي ونصي كامل.',
+        ru: 'Локальный MCP-демон памяти (prx-memoryd) с векторным и полнотекстовым поиском.',
+        ka: 'ლოკალური MCP მეხსიერების სერვისი (prx-memoryd) ვექტორული და ტექსტური ძიებით.',
+      }),
+    },
+    {
+      name: 'Email',
+      badge: 'Docs',
+      external: false,
+      href: `${prefix}/email/`,
+      description: t({
+        en: 'Rust email engine and WASM plugin for IMAP/SMTP accounts and OAuth authentication.',
+        zh: '基于 Rust 的邮件引擎与 WASM 插件，支持 IMAP/SMTP 账户与 OAuth 认证。',
+        ja: 'IMAP/SMTPアカウントとOAuth認証に対応するRustメールエンジン・WASMプラグイン。',
+        ko: 'IMAP/SMTP 계정 및 OAuth 인증을 지원하는 Rust 이메일 엔진과 WASM 플러그인.',
+        es: 'Motor de correo en Rust y plugin WASM para cuentas IMAP/SMTP y autenticacion OAuth.',
+        fr: 'Moteur e-mail Rust et plugin WASM pour comptes IMAP/SMTP et authentification OAuth.',
+        de: 'Rust-E-Mail-Engine und WASM-Plugin fur IMAP/SMTP-Konten und OAuth.',
+        ar: 'محرك بريد Rust وإضافة WASM لحسابات IMAP/SMTP ومصادقة OAuth.',
+        ru: 'Почтовый движок на Rust и WASM-плагин для IMAP/SMTP и OAuth.',
+        ka: 'Rust ელფოსტის ძრავა და WASM პლაგინი IMAP/SMTP და OAuth მხარდაჭერით.',
+      }),
+    },
+    {
+      name: 'Voice',
+      badge: 'GitHub',
+      external: true,
+      href: 'https://github.com/sylvode/voice',
+      description: t({
+        en: 'Real-time Rust voice orchestration engine with REST, gRPC, and WebSocket APIs.',
+        zh: '基于 Rust 的实时语音编排引擎，提供 REST、gRPC 与 WebSocket 接口。',
+        ja: 'REST・gRPC・WebSocket APIを備えたRust製リアルタイム音声オーケストレーション。',
+        ko: 'REST, gRPC, WebSocket API를 제공하는 Rust 실시간 음성 오케스트레이션 엔진.',
+        es: 'Motor de orquestacion de voz en tiempo real en Rust con APIs REST, gRPC y WebSocket.',
+        fr: 'Moteur d\'orchestration vocale temps reel en Rust avec API REST, gRPC et WebSocket.',
+        de: 'Echtzeit-Sprachorchestrierung in Rust mit REST-, gRPC- und WebSocket-APIs.',
+        ar: 'محرك تنسيق صوتي فوري بلغة Rust بواجهات REST و gRPC و WebSocket.',
+        ru: 'Движок голосовой оркестрации на Rust с REST, gRPC и WebSocket API.',
+        ka: 'რეალურ დროში ხმოვანი ორკესტრაციის ძრავა Rust-ზე REST, gRPC და WebSocket API-ით.',
+      }),
+    },
+    {
+      name: 'Voice Realtime',
+      badge: 'GitHub',
+      external: true,
+      href: 'https://github.com/sylvode/voice-realtime',
+      description: t({
+        en: 'Browser WASM and PRX signaling plugin for low-latency realtime voice sessions.',
+        zh: '面向低延迟实时语音会话的浏览器 WASM 与 PRX 信令插件。',
+        ja: '低遅延リアルタイム音声セッション向けのブラウザWASM・PRXシグナリングプラグイン。',
+        ko: '저지연 실시간 음성 세션을 위한 브라우저 WASM 및 PRX 시그널링 플러그인.',
+        es: 'WASM para navegador y plugin de senalizacion PRX para sesiones de voz en tiempo real.',
+        fr: 'WASM navigateur et plugin de signalisation PRX pour sessions vocales temps reel.',
+        de: 'Browser-WASM und PRX-Signaling-Plugin fur Echtzeit-Sprachsitzungen.',
+        ar: 'إضافة WASM للمتصفح وإشارات PRX لجلسات الصوت الفوري.',
+        ru: 'Браузерный WASM и сигнальный плагин PRX для голосовых сессий в реальном времени.',
+        ka: 'ბრაუზერის WASM და PRX სიგნალინგის პლაგინი რეალურ დროში ხმოვანი სესიებისთვის.',
+      }),
+    },
+    {
+      name: 'Plugins',
+      badge: 'Registry',
+      external: true,
+      href: 'https://github.com/sylvode/plugins',
+      description: t({
+        en: 'Official Sylvode public plugin index for signed, verifiable workspace packages.',
+        zh: 'Sylvode 官方公开插件索引，提供经过签名校验的工作区扩展包。',
+        ja: '署名検証済みワークスペースパッケージ向けのSylvode公式プラグインインデックス。',
+        ko: '서명 검증된 워크스페이스 패키지를 위한 Sylvode 공식 플러그인 인덱스.',
+        es: 'Indice oficial publico de plugins de Sylvode para paquetes verificados y firmados.',
+        fr: 'Index public officiel des plugins Sylvode pour paquets signes et verifies.',
+        de: 'Offizieller offentlicher Sylvode-Plugin-Index fur signierte, prufbare Pakete.',
+        ar: 'فهرس إضافات Sylvode الرسمي للحزم الموقعة والقابلة للتحقق.',
+        ru: 'Официальный публичный индекс плагинов Sylvode для подписанных пакетов.',
+        ka: 'Sylvode-ის ოფიციალური პლაგინების ინდექსი ხელმოწერილი პაკეტებისთვის.',
+      }),
+    },
+    {
+      name: 'Ramflux Docs',
+      badge: 'External',
+      external: true,
+      href: 'https://ramflux.org/docs',
+      description: t({
+        en: 'End-to-end encrypted MLS messaging platform and PRX E2EE channel documentation.',
+        zh: '基于 MLS 的端到端加密通讯平台及 PRX 加密渠道官方文档。',
+        ja: 'MLSベースのエンドツーエンド暗号化メッセージングおよびPRX連携ドキュメント。',
+        ko: 'MLS 기반 종단간 암호화 메시징 플랫폼 및 PRX E2EE 채널 문서.',
+        es: 'Documentacion de mensajeria cifrada MLS de extremo a extremo y canal E2EE para PRX.',
+        fr: 'Documentation de messagerie chiffree MLS de bout en bout et canal E2EE PRX.',
+        de: 'Dokumentation fur Ende-zu-Ende-verschlusseltes MLS-Messaging und den PRX-E2EE-Kanal.',
+        ar: 'توثيق منصة المراسلة المشفرة MLS من طرف إلى طرف وقناة PRX المشفرة.',
+        ru: 'Документация E2EE-мессенджера на базе MLS и защищённого канала PRX.',
+        ka: 'MLS ბოლომდე დაშიფრული შეტყობინებების პლატფორმისა და PRX არხის დოკუმენტაცია.',
+      }),
+    },
+    {
+      name: 'Fluxpeer',
+      badge: 'External',
+      external: true,
+      href: 'https://fluxpeer.org',
+      description: t({
+        en: 'Peer-to-peer private mesh networking for servers, desktops, mobile devices, and routers.',
+        zh: '面向服务器、桌面、移动端与路由器的点对点私有组网平台。',
+        ja: 'サーバー、デスクトップ、モバイル、ルーター向けのP2Pプライベートメッシュネットワーク。',
+        ko: '서버, 데스크톱, 모바일 및 라우터를 위한 P2P 프라이빗 메시 네트워킹.',
+        es: 'Red mesh privada peer-to-peer para servidores, escritorio, moviles y routers.',
+        fr: 'Reseau maille prive pair-a-pair pour serveurs, postes, mobiles et routeurs.',
+        de: 'Peer-to-Peer-Mesh-Netzwerk fur Server, Desktops, Mobilgerate und Router.',
+        ar: 'شبكة متداخلة خاصة ند-لند للخوادم وسطح المكتب والهواتف والموجهات.',
+        ru: 'Одноранговая приватная mesh-сеть для серверов, десктопов, мобильных устройств и роутеров.',
+        ka: 'P2P კერძო mesh ქსელი სერვერებისთვის, დესკტოპებისთვის, მობილურებისთვის და როუტერებისთვის.',
+      }),
     },
   ]
 })
@@ -384,6 +517,11 @@ const sectionProducts = computed(() => t({
   es: 'Proyectos', fr: 'Projets', de: 'Projekte',
   ar: 'المشاريع', ru: 'Проекты', ka: 'პროექტები',
 }))
+const sectionEcosystem = computed(() => t({
+  en: 'Ecosystem', zh: '生态与扩展', ja: 'エコシステム', ko: '에코시스템',
+  es: 'Ecosistema', fr: 'Ecosysteme', de: 'Okosystem',
+  ar: 'المنظومة', ru: 'Экосистема', ka: 'ეკოსისტემა',
+}))
 const sectionWhy = computed(() => t({
   en: 'Why Sylvode', zh: '为什么选择 Sylvode', ja: 'なぜ Sylvode か', ko: '왜 Sylvode인가',
   es: 'Por que Sylvode', fr: 'Pourquoi Sylvode', de: 'Warum Sylvode',
@@ -431,6 +569,28 @@ const sectionWhy = computed(() => t({
             <div class="product-highlights">
               <span v-for="h in product.highlights" :key="h" class="highlight-tag">{{ h }}</span>
             </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ecosystem-section">
+      <div class="section-inner">
+        <h2 class="section-title">{{ sectionEcosystem }}</h2>
+        <div class="ecosystem-grid">
+          <a
+            v-for="item in ecosystemItems"
+            :key="item.name"
+            :href="item.href"
+            :target="item.external ? '_blank' : undefined"
+            :rel="item.external ? 'noopener' : undefined"
+            class="ecosystem-card"
+          >
+            <div class="ecosystem-header">
+              <span class="ecosystem-name">{{ item.name }}</span>
+              <span class="ecosystem-badge">{{ item.badge }}</span>
+            </div>
+            <p class="ecosystem-description">{{ item.description }}</p>
           </a>
         </div>
       </div>
@@ -630,6 +790,61 @@ const sectionWhy = computed(() => t({
   border-radius: 999px;
   background: var(--vp-c-bg-mute);
   color: var(--vp-c-text-2);
+}
+
+.ecosystem-section {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.ecosystem-card {
+  display: block;
+  padding: 18px 20px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-elv);
+  text-decoration: none;
+  transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+}
+.ecosystem-card:hover {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 4px 16px rgba(31, 107, 69, 0.08);
+  transform: translateY(-2px);
+}
+
+.ecosystem-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.ecosystem-name {
+  font-size: 0.98rem;
+  font-weight: 650;
+  color: var(--vp-c-text-1);
+}
+
+.ecosystem-badge {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--vp-c-bg-mute);
+  color: var(--vp-c-text-2);
+}
+
+.ecosystem-description {
+  font-size: 0.85rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.5;
+  margin: 0;
 }
 
 .values-section {

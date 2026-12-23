@@ -34,6 +34,8 @@ Values that still contain `replace_with_`, empty strings and unexpanded `${...}`
 | `[migrations]` | api | `replay` (`false`), `continue_on_error` (`false`); escape hatches of the migration runner, to be turned on deliberately and off again |
 | `[outbound]` | api, worker | `allowed_hosts` -- array of `"host"` or `"host:port"` strings (`[]`), `allow_private` (`false`) |
 | `[flow]` | api, worker | `dispatch_max_attempts` (`10`), `collab_allowed_origins` -- array of `scheme://host[:port]` origins allowed to open a real-time collaboration session (`[]`) |
+| `[forms.secrets]` | api, worker | Optional key ring for write-only `secret` form fields: `active_key`, `keys` (map of key IDs to 64-hex 32-byte keys), `allow_plain_http` (`false`), `allow_missing_keys` (`false`) |
+| `[packages]` | api | Optional package store and public plugin index: `builtin_public_key`, `builtin_dir`, `index_sources` (defaults to official `https://github.com/sylvode/plugins`), `index_refresh_secs` (`3600`), `index_download_hosts` (`[]`) |
 | `[mcp]` | mcp-server, sylvode | `api_url` (`http://localhost:8081`), `bot_token` (`opr_` prefix; **required** for the stdio transport and the CLI, unused by `http` and `sse`), `workspace_id` (**required**; a real, non-nil UUID), `transport` -- `stdio`, `http` or `sse` (`stdio`), `bind_addr` (`127.0.0.1:8090`) |
 
 Generate a signing key with:
@@ -80,6 +82,39 @@ workspace_id = "..."
 
 `mcp.api_url` must be reachable from where the MCP server runs: `http://localhost:8081` from the host, `http://api:8080` from inside the compose network.
 
+### Secret Form Field Key Ring (`[forms.secrets]`) {#forms-secrets}
+
+Without `[forms.secrets]`, schemas cannot add `secret` fields. When configured, `secret` field values are sealed with AES-256-GCM using a per-key HKDF-SHA256 data key stored separately from record payloads and never emitted in record reads, events, exports, or logs.
+
+```toml
+[forms.secrets]
+active_key = "k2026a"
+keys = { k2026a = "<64 hex characters from openssl rand -hex 32>" }
+allow_plain_http = false
+allow_missing_keys = false
+```
+
+- Each key must be 32 random bytes encoded as 64 hex characters and must differ from `auth.jwt_secret`. Back up the key ring separately from PostgreSQL; losing a key makes values encrypted under it unreadable.
+- `allow_plain_http` defaults to `false`: secret writes and reveals require HTTPS (or `X-Forwarded-Proto: https` from a trusted proxy) unless enabled for local/QA use.
+- `allow_missing_keys` defaults to `false`: the API refuses to start if stored records reference a key ID missing from `keys`.
+
+### Public Plugin Index (`[packages]`) {#packages}
+
+`[packages]` configures built-in package verification and the public plugin index (defaulting to the official [sylvode/plugins](https://github.com/sylvode/plugins) repository):
+
+```toml
+[packages]
+# builtin_public_key = "<base64url Ed25519 public key>"
+# builtin_dir = "/etc/sylvode/packages"
+index_sources = [{ id = "official", url = "https://raw.githubusercontent.com/sylvode/plugins/main/index.json" }]
+index_refresh_secs = 3600
+index_download_hosts = []
+```
+
+- Set `index_sources = []` to disable the public plugin index. Each source is fetched over HTTPS through `[outbound]` rules (at most 15 s, no redirects, 8 MiB max).
+- `index_refresh_secs` sets the refresh interval (`300` to `86400`, default `3600`).
+- `index_download_hosts` optionally restricts package downloads to an explicit list of DNS host names.
+
 ### Outbound requests {#outbound-requests}
 
 Webhook and AI-task deliveries are validated when an endpoint is configured and again before every delivery. An endpoint whose host resolves to a loopback, private, link-local or otherwise internal address is refused, and redirects are not followed. `outbound.allowed_hosts` lists exemptions, matched literally and case-insensitively; wildcards, URLs and paths are rejected at startup. `outbound.allow_private = true` disables the check and is only for a closed network you control.
@@ -98,7 +133,7 @@ The configuration file is the only source of settings, but a few command-line fl
 |--------|-------|
 | `api` | `--config`, `--build-info` (print build provenance as JSON and exit) |
 | `worker` | `--config`, `--concurrency` (default `4`; a batch-size multiplier per poll) |
-| `mcp-server` | `--config`, `--api-url`, `--bot-token`, `--workspace-id`, `--format`; `serve` adds `--transport`, `--bind-addr` |
+| `mcp-server` | `--config`, `--api-url`, `--bot-token`, `--workspace-id`, `--format`; `serve` adds `--transport`, `--bind-addr`; `doctor` checks host prerequisites; `service` manages `systemd`/`launchd` units |
 | `sylvode` | `--config`, `--api-url`, `--bot-token`, `--format`; workspace commands add `--workspace-id` |
 
 A token passed on the command line is readable by other local processes; keep secrets in the file.

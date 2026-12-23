@@ -13,10 +13,10 @@ WAF는 두 레이어 설정 시스템을 사용합니다:
 
 ```bash
 # 특정 설정 파일 사용
-waf -c configs/production.toml run
+prx-waf -c configs/production.toml run
 
 # 기본 위치: configs/default.toml
-waf run
+prx-waf run
 ```
 
 ## 최소 설정
@@ -109,7 +109,7 @@ jwt_secret = "${SV_WAF_JWT_SECRET}"
 서버를 시작하기 전에 설정 파일을 검증합니다:
 
 ```bash
-waf -c configs/production.toml validate
+prx-waf -c configs/production.toml validate
 ```
 
 ## 다음 단계

@@ -45,6 +45,36 @@ PRX 使用双层注册表系统：
 - **始终注册**：核心工具、记忆、定时任务、调度、Git、视觉、节点、推送通知、画布、代理配置、模式处理
 - **条件注册**：浏览器（需 `browser.enabled`）、HTTP 请求（需 `http_request.enabled`）、网页搜索（需 `web_search.enabled`）、网页获取（需 `web_search.fetch_enabled` + `browser.allowed_domains`）、MCP（需 `mcp.enabled`）、Composio（需 API 密钥）、委托/Agent 列表（需定义 Agent 配置）
 
+## 1M 上下文延迟工具加载（`capability_search`）
+
+为在 1M 上下文模型与本地推理引擎上保持首轮提示词精简，PRX 通过 `~/.openprx/config.toml` 中的 `[tool_tiering]` 支持延迟工具发布：
+
+- **自动延迟（默认，未设置 `defer_unlisted`）**：当可用工具 Schema 总量超过模型上下文窗口预算（自动延迟阈值上限为 `min(context_window / 4, 4096)` token，本地模型为 `1536` token）时，首轮仅发布核心工具、`always_include` 以及 `capability_search`，其余工具按需检索后动态注入后续回合。
+- **强制延迟（`defer_unlisted = true`）**：始终仅暴露核心工具 + `always_include` + `capability_search`。
+- **全量直出（`defer_unlisted = false`）**：无论上下文大小均直接发布所有已授权工具。
+
+```toml
+[tool_tiering]
+always_include = ["task_plan", "build_diagnostics"]
+always_exclude = []
+channel_exclude = []
+# defer_unlisted = true
+```
+
+## 自主工程工具链
+
+除基础 Shell 与文件读写外，PRX 内置了一组纯 Rust 实现、支持并行只读调度（默认只读并发窗口 `8`）的工程工具：
+
+| 工具 | 说明 |
+|------|------|
+| `task_plan` | 跨上下文压缩持久化的 DAG 任务规划器（`<workspace>/self/plans/active_plan.json` 或按子进程隔离的 `plan_id`），支持 `depends_on`、`verify_cmd`、`next`、`parallel_batch` 以及与 `xin` 的双向同步（`promote_to_xin` / `sync_from_xin`）。 |
+| `code_outline` | 纯 Rust 结构化符号大纲提取（`fn`、`struct`、`enum`、`trait`、`impl`、`class`、`def`、`func`、`type`），返回精确 1-based 行号，自动跳过 `.git`、`target`、`node_modules`。 |
+| `git_inspect` | 加固只读无锁（`--no-optional-locks`）Git 检查工具（`status`、`diff`、`log`、`show`、`branch`），剥离环境变量并限制输出在 32 KiB 内。 |
+| `build_diagnostics` | 纯 Rust 编译器与测试诊断结构化解析器（支持 `cargo_json`、`rustc`、`tsc`、`pytest`、`go`、`auto`），对超大日志自动追踪尾部窗口并标注截断元信息。 |
+| `code_search` / `find_files` | 纯 Rust 正则/字面量搜索与递归文件发现。 |
+| `file_edit` | 原子 CAS 批量编辑（`edits: [...]`），不匹配时返回最接近行号窗口提示。 |
+| `sessions_spawn`（`spawn_batch`） | 启动操作系统级隔离的子进程执行并行 DAG 扇出（`mode = "process"`），可通过 `prx tasks` 实时查看、引导或终止。 |
+
 ## 分类参考
 
 ### 核心（3 个工具）— 始终可用
@@ -804,7 +834,7 @@ file_read 请求
   └─ 读取文件并返回内容
 ```
 
-记忆文件（通常存储在 `~/.prx/memory/` 下的 `.md` 文件）包含 Agent 的长期记忆数据。ACL 机制确保 Agent 只能通过 `memory_get`、`memory_search` 等专用工具访问记忆，而不能绕过访问控制直接读取原始文件。
+记忆文件（通常存储在 `~/.openprx/memory/` 下的 `.md` 文件）包含 Agent 的长期记忆数据。ACL 机制确保 Agent 只能通过 `memory_get`、`memory_search` 等专用工具访问记忆，而不能绕过访问控制直接读取原始文件。
 
 这防止了以下攻击场景：
 
@@ -842,7 +872,7 @@ file_write = "supervised"   # 写操作建议监督审批
 ```
 [2024-01-15T10:30:45Z] tool=file_read path=/home/user/src/main.rs status=success bytes=1024
 [2024-01-15T10:30:47Z] tool=file_write path=/home/user/src/config.rs status=success bytes=256
-[2024-01-15T10:30:50Z] tool=file_read path=/home/user/.prx/memory/core.md status=denied reason=acl
+[2024-01-15T10:30:50Z] tool=file_read path=/home/user/.openprx/memory/core.md status=denied reason=acl
 ```
 
 #### 委托 Agent 权限隔离
@@ -1172,7 +1202,7 @@ PRX 的记忆系统采用分类架构，将记忆划分为 `core`（核心/永�
 backend = "markdown"
 
 # 记忆文件路径（markdown 后端）
-path = "~/.prx/memory"
+path = "~/.openprx/memory"
 
 # ACL 访问控制
 acl_enabled = false       # 启用后限制跨 Agent 记忆访问
@@ -1325,7 +1355,7 @@ memory_search = "allow"
 以 Markdown 后端为例，记忆按分类存储在不同文件中：
 
 ```
-~/.prx/memory/
+~/.openprx/memory/
 ├── core.md            # 永久记忆
 ├── daily.md           # 会话记忆
 ├── conversation.md    # 对话记忆
@@ -1357,7 +1387,7 @@ ACL 禁用 `memory_recall` 的原因：语义相似度搜索的模糊性使其�
 
 ```
 # 以下操作会被拒绝
-file_read: ~/.prx/memory/core.md  → 拒绝（ACL 保护）
+file_read: ~/.openprx/memory/core.md  → 拒绝（ACL 保护）
 
 # Agent 必须通过记忆工具访问
 memory_get: key="user_preference"  → 允许（经过 ACL 检查）
@@ -1732,7 +1762,7 @@ Xin 调度引擎是 PRX 的高级调度器，支持任务之间的依赖关系�
 [cron]
 enabled = true
 storage = "sqlite"            # 任务存储后端："memory" | "sqlite" | "file"
-storage_path = "~/.prx/cron.db"
+storage_path = "~/.openprx/cron.db"
 
 # 执行配置
 max_concurrent_jobs = 5       # 最大并发执行任务数

@@ -4,12 +4,12 @@ description: Referencia completa de la API REST del gateway de PRX -- sesiones, 
 ---
 # Referencia de API
 
-Esta pagina documenta todos los endpoints de la API REST expuestos por el gateway de PRX. La API esta construida sobre Axum y usa JSON para los cuerpos de solicitud y respuesta. Todos los endpoints tienen el prefijo `/api/v1`.
+Esta pagina documenta todos los endpoints de la API REST expuestos por el gateway de PRX. La API esta construida sobre Axum y usa JSON para los cuerpos de solicitud y respuesta. Todos los endpoints tienen el prefijo `/api`.
 
 ## URL base
 
 ```
-http://127.0.0.1:3120/api/v1
+http://127.0.0.1:3120/api
 ```
 
 El host y puerto son configurables:
@@ -25,7 +25,7 @@ port = 3120
 Todos los endpoints de la API requieren un token bearer a menos que se indique lo contrario.
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/status
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/status
 ```
 
 Genera un token con:
@@ -38,7 +38,7 @@ prx auth token
 
 Gestionar sesiones del agente -- crear, listar, inspeccionar y terminar.
 
-### POST /api/v1/sessions
+### POST /api/sessions
 
 Crear una nueva sesion de agente.
 
@@ -69,7 +69,7 @@ Crear una nueva sesion de agente.
 }
 ```
 
-### GET /api/v1/sessions
+### GET /api/sessions
 
 Listar sesiones activas.
 
@@ -100,7 +100,7 @@ Listar sesiones activas.
 }
 ```
 
-### GET /api/v1/sessions/:id
+### GET /api/sessions/:id
 
 Obtener informacion detallada sobre una sesion especifica.
 
@@ -125,7 +125,7 @@ Obtener informacion detallada sobre una sesion especifica.
 }
 ```
 
-### DELETE /api/v1/sessions/:id
+### DELETE /api/sessions/:id
 
 Terminar una sesion.
 
@@ -135,7 +135,7 @@ Terminar una sesion.
 
 Consultar y gestionar conexiones de canales de mensajeria.
 
-### GET /api/v1/channels
+### GET /api/channels
 
 Listar todos los canales configurados y su estado de conexion.
 
@@ -159,7 +159,7 @@ Listar todos los canales configurados y su estado de conexion.
 }
 ```
 
-### POST /api/v1/channels/:name/restart
+### POST /api/channels/:name/restart
 
 Reiniciar una conexion de canal especifica.
 
@@ -172,7 +172,7 @@ Reiniciar una conexion de canal especifica.
 }
 ```
 
-### GET /api/v1/channels/:name/health
+### GET /api/channels/:name/health
 
 Verificacion de salud para un canal especifico.
 
@@ -191,7 +191,7 @@ Verificacion de salud para un canal especifico.
 
 Gestionar endpoints de webhooks para integraciones externas.
 
-### GET /api/v1/hooks
+### GET /api/hooks
 
 Listar webhooks registrados.
 
@@ -211,7 +211,7 @@ Listar webhooks registrados.
 }
 ```
 
-### POST /api/v1/hooks
+### POST /api/hooks
 
 Registrar un nuevo webhook.
 
@@ -237,7 +237,7 @@ Registrar un nuevo webhook.
 }
 ```
 
-### DELETE /api/v1/hooks/:id
+### DELETE /api/hooks/:id
 
 Eliminar un webhook.
 
@@ -247,7 +247,7 @@ Eliminar un webhook.
 
 Gestionar conexiones de servidores de Model Context Protocol.
 
-### GET /api/v1/mcp
+### GET /api/mcp
 
 Listar servidores MCP conectados.
 
@@ -267,7 +267,7 @@ Listar servidores MCP conectados.
 }
 ```
 
-### POST /api/v1/mcp/:name/reconnect
+### POST /api/mcp/:name/reconnect
 
 Reconectar a un servidor MCP.
 
@@ -284,7 +284,7 @@ Reconectar a un servidor MCP.
 
 Gestionar plugins WASM.
 
-### GET /api/v1/plugins
+### GET /api/plugins
 
 Listar plugins instalados y su estado.
 
@@ -304,7 +304,7 @@ Listar plugins instalados y su estado.
 }
 ```
 
-### POST /api/v1/plugins/:name/reload
+### POST /api/plugins/:name/reload
 
 Recargar un plugin (descargar y cargar de nuevo).
 
@@ -318,7 +318,7 @@ Recargar un plugin (descargar y cargar de nuevo).
 }
 ```
 
-### POST /api/v1/plugins/:name/disable
+### POST /api/plugins/:name/disable
 
 Deshabilitar un plugin sin descargarlo.
 
@@ -335,7 +335,7 @@ Deshabilitar un plugin sin descargarlo.
 
 Consultar skills del agente registrados.
 
-### GET /api/v1/skills
+### GET /api/skills
 
 Listar todos los skills disponibles.
 
@@ -364,7 +364,7 @@ Listar todos los skills disponibles.
 
 Informacion de estado y salud del sistema.
 
-### GET /api/v1/status
+### GET /api/status
 
 Obtener el estado general del sistema.
 
@@ -395,7 +395,7 @@ Obtener el estado general del sistema.
 }
 ```
 
-### GET /api/v1/status/health
+### GET /api/status/health
 
 Verificacion de salud ligera (adecuada para sondas de balanceador de carga).
 
@@ -411,7 +411,7 @@ Verificacion de salud ligera (adecuada para sondas de balanceador de carga).
 
 Leer y actualizar la configuracion en tiempo de ejecucion.
 
-### GET /api/v1/config
+### GET /api/config
 
 Obtener la configuracion actual del runtime (los secretos estan redactados).
 
@@ -436,7 +436,7 @@ Obtener la configuracion actual del runtime (los secretos estan redactados).
 }
 ```
 
-### PATCH /api/v1/config
+### PATCH /api/config
 
 Actualizar valores de configuracion en tiempo de ejecucion. Los cambios se aplican via recarga en caliente.
 
@@ -464,7 +464,7 @@ Algunos cambios de configuracion requieren un reinicio completo y no pueden reca
 
 Consultar logs del agente y diagnosticos.
 
-### GET /api/v1/logs
+### GET /api/logs
 
 Transmitir o consultar entradas de log recientes.
 
@@ -495,13 +495,13 @@ Transmitir o consultar entradas de log recientes.
 }
 ```
 
-### GET /api/v1/logs/stream
+### GET /api/logs/stream
 
 Stream de Server-Sent Events para seguimiento de logs en tiempo real.
 
 ```bash
 curl -N -H "Authorization: Bearer <token>" \
-  http://localhost:3120/api/v1/logs/stream?level=info
+  http://localhost:3120/api/logs/stream?level=info
 ```
 
 ## Respuestas de error

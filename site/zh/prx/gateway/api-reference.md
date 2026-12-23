@@ -8,7 +8,7 @@ description: PRX 网关所有 REST API 端点的完整参考，包含请求/响�
 
 ## 基础信息
 
-- **Base URL**: `http://127.0.0.1:16830/api/v1`
+- **Base URL**: `http://127.0.0.1:16830/api`
 - **认证**: 除 `/health` 外，所有端点需要 Bearer Token
 - **内容类型**: `application/json`
 - **字符编码**: UTF-8
@@ -16,7 +16,7 @@ description: PRX 网关所有 REST API 端点的完整参考，包含请求/响�
 ### 认证方式
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:16830/api/v1/...
+curl -H "Authorization: Bearer <token>" http://localhost:16830/api/...
 ```
 
 ### 通用错误响应
@@ -39,6 +39,27 @@ curl -H "Authorization: Bearer <token>" http://localhost:16830/api/v1/...
 | `429` | 请求速率超限 |
 | `500` | 服务器内部错误 |
 
+## 顶层网关与协议端点
+
+除挂载在 `/api`（不含 `/v1` 前缀）下的认证 REST API 外，PRX 网关还在根路径直接暴露健康检查、配对、Webhook、MCP 与 A2A 端点：
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| `GET` | `/health` | 非阻塞网关存活与组件健康检查 |
+| `GET` | `/metrics` | Prometheus 监控指标抓取端点 |
+| `POST` | `/pair` | 配对握手以签发 Bearer Token |
+| `POST` | `/webhook` | 入站通用 Webhook（另提供 `/whatsapp`、`/linq`、`/nextcloud-talk`） |
+| `GET` / `POST` | `/mcp/v1/initialize` | MCP 初始化握手 |
+| `GET` / `POST` | `/mcp/v1/list_servers` | 列出已配置 MCP 服务器 |
+| `GET` / `POST` | `/mcp/v1/tools/list` | 列出暴露的 MCP 工具清单 |
+| `POST` | `/mcp/v1/tools/call` | 调用 MCP 工具 |
+| `GET` / `POST` | `/a2a/v1/identity` | 返回固定 A2A Agent 身份信息 |
+| `GET` / `POST` | `/a2a/v1/discover` | 发现 A2A 对等节点与能力 |
+| `GET` | `/a2a/v1/.well-known/jwks.json` | A2A JSON Web Key Set 公钥集 |
+| `GET` | `/.well-known/agent.json` | 公开 A2A Agent Card 发现文档 |
+
+其他 `/api/*` 管理与运行时端点包括 `/api/providers`、`/api/models`、`/api/routes`、`/api/decision-engine/*`、`/api/runtime/tasks`、`/api/runtime/pools`、`/api/console/bootstrap`、`/api/console/diy/*`、`/api/awareness/ws` 与 `/api/connectors`。
+
 ## 会话 (Sessions)
 
 ### POST /sessions
@@ -48,7 +69,7 @@ curl -H "Authorization: Bearer <token>" http://localhost:16830/api/v1/...
 **请求**
 
 ```bash
-curl -X POST http://localhost:16830/api/v1/sessions \
+curl -X POST http://localhost:16830/api/sessions \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -82,7 +103,7 @@ curl -X POST http://localhost:16830/api/v1/sessions \
 列出活跃会话。
 
 ```bash
-curl http://localhost:16830/api/v1/sessions \
+curl http://localhost:16830/api/sessions \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -114,7 +135,7 @@ curl http://localhost:16830/api/v1/sessions \
 获取会话详情。
 
 ```bash
-curl http://localhost:16830/api/v1/sessions/ses_abc123def456 \
+curl http://localhost:16830/api/sessions/ses_abc123def456 \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -137,7 +158,7 @@ curl http://localhost:16830/api/v1/sessions/ses_abc123def456 \
 终止会话。
 
 ```bash
-curl -X DELETE http://localhost:16830/api/v1/sessions/ses_abc123def456 \
+curl -X DELETE http://localhost:16830/api/sessions/ses_abc123def456 \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -148,7 +169,7 @@ curl -X DELETE http://localhost:16830/api/v1/sessions/ses_abc123def456 \
 向 Agent 发送消息。
 
 ```bash
-curl -X POST http://localhost:16830/api/v1/sessions/ses_abc123def456/messages \
+curl -X POST http://localhost:16830/api/sessions/ses_abc123def456/messages \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -180,7 +201,7 @@ curl -X POST http://localhost:16830/api/v1/sessions/ses_abc123def456/messages \
 获取消息历史。
 
 ```bash
-curl http://localhost:16830/api/v1/sessions/ses_abc123def456/messages \
+curl http://localhost:16830/api/sessions/ses_abc123def456/messages \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -196,7 +217,7 @@ curl http://localhost:16830/api/v1/sessions/ses_abc123def456/messages \
 列出已配置的渠道及其状态。
 
 ```bash
-curl http://localhost:16830/api/v1/channels \
+curl http://localhost:16830/api/channels \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -226,7 +247,7 @@ curl http://localhost:16830/api/v1/channels \
 测试渠道连通性。
 
 ```bash
-curl -X POST http://localhost:16830/api/v1/channels/telegram/test \
+curl -X POST http://localhost:16830/api/channels/telegram/test \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -237,7 +258,7 @@ curl -X POST http://localhost:16830/api/v1/channels/telegram/test \
 列出已注册的 Webhook。
 
 ```bash
-curl http://localhost:16830/api/v1/hooks \
+curl http://localhost:16830/api/hooks \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -246,7 +267,7 @@ curl http://localhost:16830/api/v1/hooks \
 注册新的 Webhook。
 
 ```bash
-curl -X POST http://localhost:16830/api/v1/hooks \
+curl -X POST http://localhost:16830/api/hooks \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -261,7 +282,7 @@ curl -X POST http://localhost:16830/api/v1/hooks \
 删除 Webhook。
 
 ```bash
-curl -X DELETE http://localhost:16830/api/v1/hooks/hook_123 \
+curl -X DELETE http://localhost:16830/api/hooks/hook_123 \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -272,7 +293,7 @@ curl -X DELETE http://localhost:16830/api/v1/hooks/hook_123 \
 列出已配置的 MCP 服务器。
 
 ```bash
-curl http://localhost:16830/api/v1/mcp/servers \
+curl http://localhost:16830/api/mcp/servers \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -295,7 +316,7 @@ curl http://localhost:16830/api/v1/mcp/servers \
 列出所有可用的 MCP 工具。
 
 ```bash
-curl http://localhost:16830/api/v1/mcp/tools \
+curl http://localhost:16830/api/mcp/tools \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -306,7 +327,7 @@ curl http://localhost:16830/api/v1/mcp/tools \
 列出已安装的插件。
 
 ```bash
-curl http://localhost:16830/api/v1/plugins \
+curl http://localhost:16830/api/plugins \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -341,7 +362,7 @@ curl http://localhost:16830/api/v1/plugins \
 列出 Agent 可用的 Skills。
 
 ```bash
-curl http://localhost:16830/api/v1/skills \
+curl http://localhost:16830/api/skills \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -366,7 +387,7 @@ curl http://localhost:16830/api/v1/skills \
 健康检查（无需认证）。
 
 ```bash
-curl http://localhost:16830/api/v1/health
+curl http://localhost:16830/api/health
 ```
 
 **响应** `200 OK`
@@ -384,7 +405,7 @@ curl http://localhost:16830/api/v1/health
 系统详细信息。
 
 ```bash
-curl http://localhost:16830/api/v1/info \
+curl http://localhost:16830/api/info \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -409,7 +430,7 @@ curl http://localhost:16830/api/v1/info \
 Prometheus 格式指标端点。
 
 ```bash
-curl http://localhost:16830/api/v1/metrics
+curl http://localhost:16830/api/metrics
 ```
 
 **响应** `200 OK` (text/plain)
@@ -431,7 +452,7 @@ prx_requests_total{method="POST",path="/sessions"} 142
 获取当前运行时配置（敏感字段已脱敏）。
 
 ```bash
-curl http://localhost:16830/api/v1/config \
+curl http://localhost:16830/api/config \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -440,7 +461,7 @@ curl http://localhost:16830/api/v1/config \
 触发配置热重载。
 
 ```bash
-curl -X POST http://localhost:16830/api/v1/config/reload \
+curl -X POST http://localhost:16830/api/config/reload \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -460,7 +481,7 @@ curl -X POST http://localhost:16830/api/v1/config/reload \
 查询系统日志。
 
 ```bash
-curl "http://localhost:16830/api/v1/logs?level=warn&limit=50" \
+curl "http://localhost:16830/api/logs?level=warn&limit=50" \
   -H "Authorization: Bearer <token>"
 ```
 

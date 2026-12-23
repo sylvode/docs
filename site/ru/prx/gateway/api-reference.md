@@ -4,12 +4,12 @@ description: Полный справочник REST API шлюза PRX -- сес
 ---
 # Справочник API
 
-На этой странице документированы все эндпоинты REST API, предоставляемые шлюзом PRX. API построен на Axum и использует JSON для тел запросов и ответов. Все эндпоинты имеют префикс `/api/v1`.
+На этой странице документированы все эндпоинты REST API, предоставляемые шлюзом PRX. API построен на Axum и использует JSON для тел запросов и ответов. Все эндпоинты имеют префикс `/api`.
 
 ## Базовый URL
 
 ```
-http://127.0.0.1:3120/api/v1
+http://127.0.0.1:3120/api
 ```
 
 Хост и порт настраиваются:
@@ -25,7 +25,7 @@ port = 3120
 Все эндпоинты API требуют bearer-токен, если не указано иное.
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/status
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/status
 ```
 
 Генерация токена:
@@ -38,7 +38,7 @@ prx auth token
 
 Управление сессиями агента -- создание, список, просмотр и завершение.
 
-### POST /api/v1/sessions
+### POST /api/sessions
 
 Создание новой сессии агента.
 
@@ -69,7 +69,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/sessions
+### GET /api/sessions
 
 Список активных сессий.
 
@@ -100,7 +100,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/sessions/:id
+### GET /api/sessions/:id
 
 Получение подробной информации о конкретной сессии.
 
@@ -125,7 +125,7 @@ prx auth token
 }
 ```
 
-### DELETE /api/v1/sessions/:id
+### DELETE /api/sessions/:id
 
 Завершение сессии.
 
@@ -135,7 +135,7 @@ prx auth token
 
 Запрос и управление подключениями каналов сообщений.
 
-### GET /api/v1/channels
+### GET /api/channels
 
 Список всех настроенных каналов и их статус подключения.
 
@@ -159,7 +159,7 @@ prx auth token
 }
 ```
 
-### POST /api/v1/channels/:name/restart
+### POST /api/channels/:name/restart
 
 Перезапуск подключения конкретного канала.
 
@@ -172,7 +172,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/channels/:name/health
+### GET /api/channels/:name/health
 
 Проверка здоровья конкретного канала.
 
@@ -191,7 +191,7 @@ prx auth token
 
 Управление эндпоинтами вебхуков для внешних интеграций.
 
-### GET /api/v1/hooks
+### GET /api/hooks
 
 Список зарегистрированных вебхуков.
 
@@ -211,7 +211,7 @@ prx auth token
 }
 ```
 
-### POST /api/v1/hooks
+### POST /api/hooks
 
 Регистрация нового вебхука.
 
@@ -237,7 +237,7 @@ prx auth token
 }
 ```
 
-### DELETE /api/v1/hooks/:id
+### DELETE /api/hooks/:id
 
 Удаление вебхука.
 
@@ -247,7 +247,7 @@ prx auth token
 
 Управление подключениями серверов Model Context Protocol.
 
-### GET /api/v1/mcp
+### GET /api/mcp
 
 Список подключённых MCP-серверов.
 
@@ -267,7 +267,7 @@ prx auth token
 }
 ```
 
-### POST /api/v1/mcp/:name/reconnect
+### POST /api/mcp/:name/reconnect
 
 Переподключение к MCP-серверу.
 
@@ -284,7 +284,7 @@ prx auth token
 
 Управление WASM-плагинами.
 
-### GET /api/v1/plugins
+### GET /api/plugins
 
 Список установленных плагинов и их статус.
 
@@ -304,7 +304,7 @@ prx auth token
 }
 ```
 
-### POST /api/v1/plugins/:name/reload
+### POST /api/plugins/:name/reload
 
 Перезагрузка плагина (выгрузка и повторная загрузка).
 
@@ -318,7 +318,7 @@ prx auth token
 }
 ```
 
-### POST /api/v1/plugins/:name/disable
+### POST /api/plugins/:name/disable
 
 Отключение плагина без выгрузки.
 
@@ -335,7 +335,7 @@ prx auth token
 
 Запрос зарегистрированных навыков агента.
 
-### GET /api/v1/skills
+### GET /api/skills
 
 Список всех доступных навыков.
 
@@ -364,7 +364,7 @@ prx auth token
 
 Информация о статусе и здоровье системы.
 
-### GET /api/v1/status
+### GET /api/status
 
 Получение общего статуса системы.
 
@@ -395,7 +395,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/status/health
+### GET /api/status/health
 
 Облегчённая проверка здоровья (подходит для проб балансировщика нагрузки).
 
@@ -411,7 +411,7 @@ prx auth token
 
 Чтение и обновление конфигурации времени выполнения.
 
-### GET /api/v1/config
+### GET /api/config
 
 Получение текущей конфигурации времени выполнения (секреты маскируются).
 
@@ -436,7 +436,7 @@ prx auth token
 }
 ```
 
-### PATCH /api/v1/config
+### PATCH /api/config
 
 Обновление значений конфигурации во время выполнения. Изменения применяются через горячую перезагрузку.
 
@@ -464,7 +464,7 @@ prx auth token
 
 Запрос журналов агента и диагностики.
 
-### GET /api/v1/logs
+### GET /api/logs
 
 Потоковая передача или запрос недавних записей журнала.
 
@@ -495,13 +495,13 @@ prx auth token
 }
 ```
 
-### GET /api/v1/logs/stream
+### GET /api/logs/stream
 
 Поток Server-Sent Events для отслеживания журналов в реальном времени.
 
 ```bash
 curl -N -H "Authorization: Bearer <token>" \
-  http://localhost:3120/api/v1/logs/stream?level=info
+  http://localhost:3120/api/logs/stream?level=info
 ```
 
 ## Ответы об ошибках

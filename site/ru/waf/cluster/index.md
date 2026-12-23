@@ -257,7 +257,7 @@ docker compose -f docker-compose.cluster.yml up -d
 
 ```bash
 # На каждом узле
-waf -c /etc/waf/config.toml run
+prx-waf -c /etc/waf/config.toml run
 ```
 
 ### Шаг 5: Верификация кластера

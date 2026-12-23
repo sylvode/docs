@@ -4,7 +4,7 @@ description: "Установка Memory из исходного кода с по
 ---
 # Установка
 
-Memory распространяется как Rust-воркспейс. Основной артефакт — бинарный файл демона `memoryd` из крейта `memory-mcp`.
+Memory распространяется как Rust-воркспейс. Основной артефакт — бинарный файл демона `prx-memoryd` из крейта `prx-memory-mcp`.
 
 ::: tip Рекомендуется
 Сборка из исходного кода даёт доступ к последним функциям и позволяет включить опциональные бэкенды, такие как LanceDB.
@@ -27,13 +27,13 @@ Memory распространяется как Rust-воркспейс. Осно
 ```bash
 git clone https://github.com/sylvode/memory.git
 cd memory
-cargo build --release -p memory-mcp --bin memoryd
+cargo build --release -p prx-memory-mcp --bin prx-memoryd
 ```
 
-Бинарный файл находится по адресу `target/release/memoryd`. Скопируйте его в PATH:
+Бинарный файл находится по адресу `target/release/prx-memoryd`. Скопируйте его в PATH:
 
 ```bash
-sudo cp target/release/memoryd /usr/local/bin/memoryd
+sudo cp target/release/prx-memoryd /usr/local/bin/prx-memoryd
 ```
 
 ### Опции сборки
@@ -45,7 +45,7 @@ sudo cp target/release/memoryd /usr/local/bin/memoryd
 Для сборки с поддержкой LanceDB:
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ::: warning Зависимости сборки
@@ -64,10 +64,10 @@ xcode-select --install
 Если у вас установлен Rust, вы можете установить напрямую:
 
 ```bash
-cargo install memory-mcp
+cargo install --git https://github.com/sylvode/memory.git prx-memory-mcp --bin prx-memoryd
 ```
 
-Это компилирует из исходного кода и помещает бинарный файл `memoryd` в `~/.cargo/bin/`.
+Это компилирует из исходного кода и помещает бинарный файл `prx-memoryd` в `~/.cargo/bin/`.
 
 ## Метод 3: Использование как библиотеки
 
@@ -75,10 +75,10 @@ cargo install memory-mcp
 
 ```toml
 [dependencies]
-memory-core = "0.1"
-memory-embed = "0.1"
-memory-rerank = "0.1"
-memory-storage = "0.1"
+prx-memory-core = "0.1"
+prx-memory-embed = "0.1"
+prx-memory-rerank = "0.1"
+prx-memory-storage = "0.1"
 ```
 
 ## Проверка установки
@@ -86,7 +86,7 @@ memory-storage = "0.1"
 После сборки убедитесь, что бинарный файл запускается:
 
 ```bash
-memoryd --help
+prx-memoryd --help
 ```
 
 Тестирование базовой stdio-сессии:
@@ -94,7 +94,7 @@ memoryd --help
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 Тестирование HTTP-сессии:
@@ -103,7 +103,7 @@ memoryd
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 Проверьте эндпоинт работоспособности:
@@ -134,9 +134,9 @@ cargo check --all-targets --all-features
 
 ```bash
 # Удалить бинарный файл
-sudo rm /usr/local/bin/memoryd
+sudo rm /usr/local/bin/prx-memoryd
 # Или если установлен через Cargo
-cargo uninstall memory-mcp
+cargo uninstall prx-memory-mcp
 
 # Удалить файлы данных
 rm -rf ./data/memory-db.json
@@ -159,7 +159,7 @@ rm -rf ./data/memory-db.json
 ```bash
 git clone https://github.com/sylvode/memory.git
 cd memory
-cargo build -p memory-mcp --bin memoryd
+cargo build -p prx-memory-mcp --bin prx-memoryd
 ```
 
 ### 2. Запустите сервер
@@ -171,7 +171,7 @@ cargo build -p memory-mcp --bin memoryd
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 #### Вариант B: HTTP-транспорт
@@ -182,7 +182,7 @@ PRX_MEMORY_DB=./data/memory-db.json \
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 Убедитесь, что сервер запущен:
@@ -199,7 +199,7 @@ curl -sS http://127.0.0.1:8787/health
 {
   "mcpServers": {
     "prx_memory": {
-      "command": "/path/to/memory/target/release/memoryd",
+      "command": "/path/to/memory/target/release/prx-memoryd",
       "env": {
         "PRX_MEMORYD_TRANSPORT": "stdio",
         "PRX_MEMORY_BACKEND": "json",
@@ -266,7 +266,7 @@ PRX_EMBED_API_KEY=your_jina_api_key \
 PRX_EMBED_MODEL=jina-embeddings-v3 \
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 При включённых эмбеддингах запросы извлечения используют векторное сходство в дополнение к лексическому сопоставлению, значительно улучшая качество извлечения для запросов на естественном языке.
@@ -284,7 +284,7 @@ PRX_RERANK_API_KEY=your_cohere_key \
 PRX_RERANK_MODEL=rerank-v3.5 \
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/debug/memoryd
+./target/debug/prx-memoryd
 ```
 
 ### Доступные MCP-инструменты

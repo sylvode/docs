@@ -11,17 +11,18 @@ PRX uses a TOML-based configuration system with hot-reload support. All settings
 The primary configuration file is:
 
 ```
-~/.prx/config.toml
+~/.openprx/config.toml
 ```
 
-PRX resolves the configuration directory in the following order:
+PRX resolves the configuration directory in the following order (preserving `~/.openprx` and `OPENPRX_*` environment variables for backward compatibility):
 
-1. `PRX_CONFIG_DIR` environment variable (if set)
-2. `PRX_WORKSPACE` environment variable (if set)
-3. Active workspace marker (`~/.prx/active_workspace.toml`)
-4. `~/.prx/` (default)
+1. Global `--config-dir <path>` flag
+2. `OPENPRX_CONFIG_DIR` environment variable (if set)
+3. `OPENPRX_WORKSPACE` environment variable (if set)
+4. Active workspace marker (`~/.openprx/active_workspace.toml`)
+5. `~/.openprx/` (default)
 
-The workspace directory (where memory, sessions, and data are stored) defaults to `~/.prx/workspace/`.
+The workspace directory (where memory, sessions, and data are stored) defaults to `~/.openprx/workspace/`.
 
 ## TOML Format
 
@@ -55,9 +56,12 @@ The configuration is organized into these top-level sections:
 |---------|---------|
 | *(top-level)* | Default provider, model, temperature, API key |
 | `[gateway]` | HTTP gateway: host, port, pairing, rate limits |
-| `[channels_config]` | Messaging channels: Telegram, Discord, Slack, etc. |
+| `[channels_config]` | Messaging channels: Ramflux E2EE, Telegram, Discord, Slack, etc. |
+| `[channels_config.ramflux]` | Local Ramflux E2EE agent-host bridge (`max_bot_hops`, `encrypt_at_rest`, A2UI limits) |
 | `[channels_config.telegram]` | Telegram bot configuration |
 | `[channels_config.discord]` | Discord bot configuration |
+| `[tool_tiering]` | 1M-context deferred tool loading (`defer_unlisted`, `always_include`, `always_exclude`, `channel_exclude`) |
+| `[decision_engine]` | Advisory decision engine (`enabled = false` by default; replaces retired `[causal_tree]`) |
 | `[memory]` | Memory backend and embedding settings |
 | `[router]` | Heuristic LLM router and Automix |
 | `[security]` | Sandbox, resource limits, audit logging |
@@ -85,7 +89,7 @@ See [Configuration Reference](/en/prx/config/reference) for the full field-by-fi
 For complex deployments, PRX supports splitting configuration into fragment files under a `config.d/` directory next to `config.toml`:
 
 ```
-~/.prx/
+~/.openprx/
   config.toml          # Main config (top-level + overrides)
   config.d/
     channels.toml      # [channels_config] section
@@ -106,7 +110,7 @@ Fragment files are merged on top of `config.toml` (fragments take precedence). F
 The onboarding wizard walks through provider selection, channel setup, and memory configuration:
 
 ```bash
-prx onboard
+prx init
 ```
 
 ### CLI Config Commands
@@ -127,7 +131,7 @@ prx config reload
 
 ### Direct Editing
 
-Open `~/.prx/config.toml` in any text editor. Changes are detected automatically by the file watcher and applied within 1 second (see [Hot Reload](#hot-reload)).
+Open `~/.openprx/config.toml` in any text editor. Changes are detected automatically by the file watcher and applied within 1 second (see [Hot Reload](#hot-reload)).
 
 ### Schema Export
 
@@ -139,12 +143,6 @@ prx config schema
 
 This outputs a JSON Schema document that can be used with VS Code, IntelliJ, or any editor that supports TOML schema validation.
 
-## Hot Reload
-
-Most configuration changes are applied immediately without restarting PRX. The file watcher uses a 1-second debounce window and atomically swaps the live configuration on successful parse. If the new file has syntax errors, the previous configuration is retained and a warning is logged.
-
-See [Hot Reload](#hot-reload) for details on what requires a restart.
-
 ## Next Steps
 
 - [Configuration Reference](/en/prx/config/reference) -- full field-by-field documentation
@@ -154,7 +152,7 @@ See [Hot Reload](#hot-reload) for details on what requires a restart.
 
 ---
 
-## Hot Reload
+## Hot Reload {#hot-reload}
 
 PRX supports hot-reloading most configuration changes. When you edit `config.toml` (or any fragment in `config.d/`), the changes are detected and applied within seconds -- no restart required.
 
@@ -270,17 +268,17 @@ PRX reads environment variables for API keys, configuration paths, and runtime o
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `PRX_CONFIG_DIR` | `~/.prx` | Override the configuration directory. PRX looks for `config.toml` and `config.d/` inside this directory |
-| `PRX_WORKSPACE` | `~/.prx/workspace` | Override the workspace directory (memory, sessions, data) |
+| `OPENPRX_CONFIG_DIR` | `~/.openprx` | Override the configuration directory. PRX looks for `config.toml` and `config.d/` inside this directory |
+| `OPENPRX_WORKSPACE` | `~/.openprx/workspace` | Override the workspace directory (memory, sessions, data) |
 
-When `PRX_CONFIG_DIR` is set, it takes precedence over `PRX_WORKSPACE` and the active workspace marker.
+When `OPENPRX_CONFIG_DIR` is set, it takes precedence over `OPENPRX_WORKSPACE` and the active workspace marker.
 
 Resolution order for the config directory:
 
-1. `PRX_CONFIG_DIR` (highest priority)
-2. `PRX_WORKSPACE`
-3. Active workspace marker (`~/.prx/active_workspace.toml`)
-4. `~/.prx/` (default)
+1. `OPENPRX_CONFIG_DIR` (highest priority)
+2. `OPENPRX_WORKSPACE`
+3. Active workspace marker (`~/.openprx/active_workspace.toml`)
+4. `~/.openprx/` (default)
 
 ### Provider API Keys
 
@@ -382,7 +380,7 @@ default_model = "anthropic/claude-sonnet-4-6"
 Generate `config.toml` from a template using `envsubst` or similar:
 
 ```bash
-envsubst < config.toml.template > ~/.prx/config.toml
+envsubst < config.toml.template > ~/.openprx/config.toml
 ```
 
 #### 3. Use Split Config with Secrets
@@ -391,7 +389,7 @@ Keep secrets in a separate file that is generated from environment variables at 
 
 ```bash
 # Generate secrets fragment
-cat > ~/.prx/config.d/secrets.toml << EOF
+cat > ~/.openprx/config.d/secrets.toml << EOF
 api_key = "$ANTHROPIC_API_KEY"
 
 [channels_config.telegram]
@@ -441,4 +439,4 @@ export TELEGRAM_BOT_TOKEN="123456:ABC-DEF..."
 - PRX's `[secrets]` subsystem encrypts sensitive fields in `config.toml` with ChaCha20-Poly1305. Enable it with `[secrets] encrypt = true` (enabled by default).
 - The `.dockerignore` shipped with PRX excludes `.env` and `.env.*` files from container builds.
 - Audit logs redact API keys and tokens automatically.
-- When using `PRX_CONFIG_DIR` to point to a shared directory, ensure proper file permissions (`chmod 600 config.toml`).
+- When using `OPENPRX_CONFIG_DIR` to point to a shared directory, ensure proper file permissions (`chmod 600 config.toml`).

@@ -44,13 +44,13 @@ Memory está organizado como un workspace de Rust con 7 crates:
 
 | Crate | Descripción |
 |-------|-------------|
-| `memory-core` | Primitivos de dominio, puntuación y tipos de evolución |
-| `memory-embed` | Abstracción de proveedores de embedding y adaptadores |
-| `memory-rerank` | Abstracción de proveedores de reranking y adaptadores |
-| `memory-ai` | Punto de entrada unificado para embedding + reranking |
-| `memory-skill` | Payloads de habilidades de gobernanza para distribución MCP |
-| `memory-storage` | Motor de almacenamiento persistente local |
-| `memory-mcp` | Servidor MCP que compone todos los demás crates |
+| `prx-memory-core` | Primitivos de dominio, puntuación y tipos de evolución |
+| `prx-memory-embed` | Abstracción de proveedores de embedding y adaptadores |
+| `prx-memory-rerank` | Abstracción de proveedores de reranking y adaptadores |
+| `prx-memory-ai` | Punto de entrada unificado para embedding + reranking |
+| `prx-memory-skill` | Payloads de habilidades de gobernanza para distribución MCP |
+| `prx-memory-storage` | Motor de almacenamiento persistente local |
+| `prx-memory-mcp` | Servidor MCP que compone todos los demás crates |
 
 ## Características Principales
 
@@ -79,12 +79,12 @@ Métricas Prometheus integradas, resumen JSON de métricas y controles de cardin
 
 ```bash
 # Build
-cargo build --release -p memory-mcp --bin memoryd
+cargo build --release -p prx-memory-mcp --bin prx-memoryd
 
 # Start with stdio transport (for MCP clients)
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/release/memoryd
+./target/release/prx-memoryd
 ```
 
 ## Siguientes Pasos

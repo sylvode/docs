@@ -38,7 +38,7 @@ database_url = "postgresql://prx_waf:prx_waf@127.0.0.1:5432/prx_waf"
 4. **მიგრაციების გაშვება** მონაცემ-ბაზ-არსებობისას, მაგრამ ცხრილ-არარსებობის შემთხვევაში:
 
 ```bash
-waf -c configs/default.toml migrate
+prx-waf -c configs/default.toml migrate
 ```
 
 ## წესები არ იტვირთება
@@ -50,7 +50,7 @@ waf -c configs/default.toml migrate
 1. **წეს-სტატისტიკის შემოწმება:**
 
 ```bash
-waf rules stats
+prx-waf rules stats
 ```
 
 გამოსავლენი 0 წეს-ს აჩვენებს -- წეს-დირექტორია შეიძლება ცარიელი ან არასწორად კონფიგურირებული იყოს.
@@ -101,7 +101,7 @@ reload_debounce_ms = 500
 2. **ხელით გადატვირთვის გამოძახება:**
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 3. **SIGHUP-ის გაგზავნა:**
@@ -136,7 +136,7 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:9527/api/security-events
 2. **კონკრეტული წეს-ის გამორთვა:**
 
 ```bash
-waf rules disable CRS-942100
+prx-waf rules disable CRS-942100
 ```
 
 3. **პარანოიის დონის შემცირება.** პარანოიის 2+ დონეზე მუშაობისას 1-ზე დაწევა:
@@ -150,7 +150,7 @@ waf rules disable CRS-942100
 წეს-ფაილის რედაქტირება და `action: "block"`-ის `action: "log"`-ად შეცვლა, შემდეგ გადატვირთვა:
 
 ```bash
-waf rules reload
+prx-waf rules reload
 ```
 
 5. **IP allowlist-ის დამატება** სანდო წყაროებისთვის:
@@ -225,7 +225,7 @@ seeds = ["node-a:16851"]   # Must resolve to the main node
 5. **ლოგ-ების გადახედვა** debug-სიხშირით:
 
 ```bash
-waf -c config.toml run 2>&1 | grep -i "cluster\|quic\|peer"
+prx-waf -c config.toml run 2>&1 | grep -i "cluster\|quic\|peer"
 ```
 
 ## მაღალი მეხსიერება-მოხმარება
@@ -270,7 +270,7 @@ ps aux | grep waf
 1. **LAPI-კავშირ-ტესტი:**
 
 ```bash
-waf crowdsec test
+prx-waf crowdsec test
 ```
 
 2. **API გასაღების გადამოწმება:**

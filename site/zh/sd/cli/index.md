@@ -1,10 +1,10 @@
 ---
 title: CLI 命令参考
-description: 全部 27 个 sd CLI 子命令的完整参考，按类别组织，包含全局选项和快速使用示例。
+description: sd v0.3.0 全部 CLI 子命令的完整参考，涵盖文件扫描、AI 模型静态检查、默认防护信任索引、实时监控、eBPF 运行时、隔离区迁移与终端界面。
 ---
 # CLI 命令参考
 
-`sd` 命令行界面提供 27 个子命令，分为 10 个类别。本页作为快速参考索引，每个命令都链接到其详细文档页面（如有）。
+`sd` 命令行界面（`v0.3.0`）提供文件与系统扫描、AI 模型静态检查、实时监控、默认系统防护信任管理、隔离区操作以及交互式终端界面（`sd tui`）。
 
 ## 全局选项
 
@@ -32,73 +32,130 @@ sd --data-dir /opt/sd scan /home
 | 命令 | 说明 |
 |------|------|
 | `sd scan <PATH>` | 扫描文件或目录以检测威胁 |
+| `sd model scan <PATH>` | 静态检查 AI 模型文件或仓库（GGUF、SafeTensors、ONNX、PyTorch、Keras/TF），不执行任何模型代码；加 `--json` 输出 `sd.model-report/1` |
 | `sd scan-memory` | 扫描运行中的进程内存（仅 Linux，需要 root） |
 | `sd scan-usb [DEVICE]` | 扫描 USB/可移动设备 |
 | `sd check-rootkit` | 检查 rootkit 指标（仅 Linux） |
+
+### 常用 `sd scan` 选项
+
+| 选项 | 说明 |
+|------|------|
+| `-r, --recursive` / `--no-recursive` | 控制目录递归扫描（目录默认递归；`--no-recursive` 仅扫描顶层文件） |
+| `--json` / `--json-object` | 输出 JSON 结果（`--json-object` 输出单个 JSON 对象，包含结果与跳过文件数统计摘要） |
+| `--strict-exit` | 发现威胁退出 `1`、扫描不完整退出 `3`、命令出错退出 `2`（默认除命令失败外均退出 `0`） |
+| `--no-default-exclusions` | 本次扫描不排除 SD 自身数据目录（规则文件、审计日志、更新暂存区、Apple 规则库） |
+| `--auto-quarantine` / `--remediate` | 自动隔离检测到的威胁，或执行自动处置（终止进程、隔离文件、报告持久化项） |
+| `-t, --threads <N>` / `-e, --exclude <GLOB>` / `--report <PATH>` | 扫描线程数、排除通配符与 HTML 报告路径 |
 
 ```bash
 # 递归扫描目录并自动隔离
 sd scan /home --auto-quarantine
 
-# 以 JSON 格式输出，便于自动化处理
-sd scan /tmp --json
+# 仅扫描顶层文件（不递归子目录）
+sd scan /downloads --no-recursive
+
+# CI 友好单 JSON 对象输出并启用严格退出码（1=威胁，3=不完整，2=错误）
+sd scan /srv/app --json-object --strict-exit
+
+# 扫描时包含 SD 自身数据目录
+sd scan /etc/prx-sd --no-default-exclusions
 
 # 使用 4 线程扫描并生成 HTML 报告
 sd scan /var --threads 4 --report /tmp/report.html
 
-# 排除特定模式
-sd scan /home --exclude "*.log" --exclude "/home/user/.cache"
+# 静态检查 AI 模型文件或仓库（输出 sd.model-report/1）
+sd model scan ./model.gguf --profile standard --json
+sd model scan ./hf-model-repo --profile deep --verify-content --json
 
-# 扫描并自动修复（终止进程、隔离、清理持久化）
-sd scan /tmp --remediate
-
-# 扫描进程内存
-sudo sd scan-memory
+# 扫描进程内存（Linux，需要 root）
 sudo sd scan-memory --pid 1234
 
 # 扫描 USB 设备
-sd scan-usb
 sd scan-usb /dev/sdb1 --auto-quarantine
 
-# 检查 rootkit
-sudo sd check-rootkit
+# 检查 rootkit（Linux，需要 root）
 sudo sd check-rootkit --json
 ```
 
-## 实时监控
+## 实时监控与 eBPF 运行时
 
-持续文件系统监控和后台守护进程运行命令。
+持续文件系统监控、后台守护进程运行以及 eBPF 运行时状态诊断命令。
 
 | 命令 | 说明 |
 |------|------|
-| `sd monitor <PATHS...>` | 启动实时文件系统监控 |
-| `sd daemon [PATHS...]` | 作为后台守护进程运行，包含监控和自动更新 |
+| `sd monitor <PATHS...> [--backend auto\|notify\|ebpf\|fanotify] [--ebpf-policy <FILE>] [--block] [--daemon]` | 启动实时文件系统监控并可选择监控后端 |
+| `sd daemon [PATHS...] [--update-hours N] [--ebpf] [--ebpf-fail-open] [--ebpf-policy <FILE>]` | 作为后台守护进程运行，包含监控与自动签名更新 |
+| `sd runtime status` | 显示 eBPF 运行时状态、内核能力与事件指标 |
 
 ```bash
-# 监控 /home 和 /tmp 的变更
-sd monitor /home /tmp
+# 自动选择最佳监控后端（fanotify -> ebpf -> notify）
+sd monitor /home /tmp --backend auto
 
-# 以拦截模式监控（fanotify，需要 root）
-sudo sd monitor /home --block
+# 显式指定 notify 或 fanotify 后端
+sd monitor /home --backend notify
+sudo sd monitor /home --backend fanotify --block
 
-# 作为守护进程运行，使用默认路径（/home, /tmp）
-sd daemon
+# 使用 eBPF 后端与运行时响应策略（Linux，需通过 --features ebpf 构建）
+sudo sd monitor /home /tmp --backend ebpf --ebpf-policy /etc/prx-sd/ebpf-policy.toml
 
-# 守护进程使用自定义更新间隔（每 2 小时）
-sd daemon /home /tmp /var --update-hours 2
+# 查看 eBPF 运行时能力与统计
+sd runtime status
+
+# 以守护进程运行并启用 eBPF 策略
+sudo sd daemon /home /tmp --update-hours 4 --ebpf --ebpf-policy /etc/prx-sd/ebpf-policy.toml
+```
+
+## 默认系统防护（`trust`、`recover`、`agent`、`shell-hook`）
+
+面向 Linux 默认系统防护（`/etc/prx-sd`）的信任索引管理、文件恢复、桌面通知和下载即执行（`curl ... | sh`）Shell 预警命令。
+
+| 命令 | 说明 |
+|------|------|
+| `sd trust baseline [--json]` | 执行一次性基线建立：索引已安装软件包并学习应用目录中的可信程序 |
+| `sd trust explain <PATH> [--json]` | 查看程序的信任类别、判定原因、来源及对象集合 |
+| `sd trust list [--class <CLASS>] [--limit N] [--json]` | 列出信任索引中的条目 |
+| `sd trust allow [<PATH> \| --package <PKG>] [--reason <TEXT>] [--fingerprint <HEX>] [--user <UID> \| --all-users] [--send]` | 为已核验程序或已安装软件包授予信任（需要 root） |
+| `sd trust revoke <PATH>` | 撤销指定程序的信任授权及记忆记录 |
+| `sd recover --list` / `sd recover --tree <ID> [--dry-run] [--json]` | 列出或恢复受默认防护约束的进程树修改、删除或创建的文件（Linux，需要 root） |
+| `sd agent [--list]` | 以桌面通知方式展示默认防护提醒（加 `--list` 打印最近提醒并退出） |
+| `sd shell-hook bash\|zsh` | 输出 bash/zsh 钩子片段，在直接执行网络下载脚本前发出预警 |
+| `sd shell-hook check -- <CMD...>` | 检查单条命令行并在运行下载代码时输出警告（永不阻断，始终退出 `0`） |
+
+```bash
+# 建立基线并检查程序信任状态
+sudo sd trust baseline --json
+sd trust explain /usr/bin/curl --json
+sd trust list --class package-verified
+
+# 授予或撤销信任
+sudo sd trust allow /opt/mytool/bin/mytool --reason "verified internal build"
+sudo sd trust revoke /opt/mytool/bin/mytool
+
+# 查看并演练进程树文件恢复
+sudo sd recover --list
+sudo sd recover --tree 42 --dry-run
+
+# 查看最近的桌面防护提醒
+sd agent --list
+
+# 在 bash 或 zsh 中启用 shell-hook 预警
+eval "$(sd shell-hook bash)"
+eval "$(sd shell-hook zsh)"
 ```
 
 ## 隔离区管理
 
-管理 AES-256-GCM 加密隔离区的命令。
+管理加密隔离区（采用 HKDF-SHA256 派生密钥与 1 MiB 认证分段的 AES-128-GCM 保险库格式；兼容读取旧版 AES-256-GCM 条目并支持平滑迁移）。
 
 | 命令 | 说明 |
 |------|------|
 | `sd quarantine list` | 列出所有已隔离的文件 |
-| `sd quarantine restore <ID>` | 将已隔离的文件恢复到原始位置 |
+| `sd quarantine restore <ID> [--to <PATH>] [--overwrite] [--yes]` | 将已隔离的文件恢复到原始或指定路径 |
 | `sd quarantine delete <ID>` | 永久删除已隔离的文件 |
-| `sd quarantine delete-all` | 永久删除所有已隔离的文件 |
+| `sd quarantine delete-all [--yes]` | 永久删除所有已隔离的文件 |
 | `sd quarantine stats` | 显示隔离区统计信息 |
+| `sd quarantine migrate` | 将旧版本写入的隔离条目重新封装为当前分段 AES-128-GCM 格式（中断可续传） |
 
 ```bash
 # 列出已隔离的文件
@@ -110,16 +167,11 @@ sd quarantine restore a1b2c3d4
 # 恢复到其他路径
 sd quarantine restore a1b2c3d4 --to /tmp/recovered/
 
-# 删除特定条目
+# 将旧版 AES-256-GCM 条目迁移至当前分段 AES-128-GCM 保险库格式
+sd quarantine migrate
+
+# 删除特定条目或查看统计
 sd quarantine delete a1b2c3d4
-
-# 删除所有条目（需确认）
-sd quarantine delete-all
-
-# 跳过确认删除所有条目
-sd quarantine delete-all --yes
-
-# 查看隔离区统计
 sd quarantine stats
 ```
 
@@ -626,225 +678,37 @@ sd --log-level debug scan /tmp/test-marker.txt
 
 ---
 
-## 桌面应用（GUI） {#gui}
+## 终端交互界面（`sd tui`） {#gui}
 
-SD 包含一个跨平台桌面应用，使用 **Tauri 2**（Rust 后端）和 **Vue 3**（TypeScript 前端）构建。GUI 为所有核心引擎功能提供了可视化界面，无需使用命令行。
+SD `v0.3.0` 内置了直接编译进 `sd` 二进制文件的交互式终端用户界面（`sd tui`），不再提供单独的桌面 GUI 编译选项。
 
-### 架构
+### 启动选项
 
-```
-+----------------------------------------------+
-|              SD Desktop App               |
-|                                               |
-|   Vue 3 Frontend          Tauri 2 Backend     |
-|   (Vite + TypeScript)     (Rust + IPC)        |
-|                                               |
-|   +------------------+   +-----------------+  |
-|   | Dashboard        |<->| scan_path()     |  |
-|   | File Scanner     |   | scan_directory()|  |
-|   | Quarantine Mgmt  |   | get_config()    |  |
-|   | Config Editor    |   | save_config()   |  |
-|   | Signature Update |   | update_sigs()   |  |
-|   | Alert History    |   | get_alerts()    |  |
-|   | Adblock Panel    |   | adblock_*()     |  |
-|   | Monitor Control  |   | start/stop()    |  |
-|   +------------------+   +-----------------+  |
-|                                               |
-|   System Tray Icon (32x32)                    |
-+----------------------------------------------+
-```
-
-Tauri 后端暴露 18 个 IPC 命令，Vue 前端通过这些命令与扫描引擎、隔离区、签名数据库和广告拦截过滤引擎交互。所有繁重计算（扫描、YARA 匹配、哈希查找）在 Rust 中运行；前端仅负责渲染。
-
-### 功能特性
-
-#### 实时仪表盘
-
-仪表盘提供安全状态的概览：
-
-- **总扫描次数**
-- **发现威胁数**
-- **已隔离文件数**
-- **上次扫描时间**
-- **监控状态**（活跃/未活跃）
-- **扫描历史图表**（最近 7 天）
-- **最近威胁列表**（含路径、威胁名称和严重级别）
-
-<!-- Screenshot placeholder: dashboard.png -->
-
-#### 拖放扫描
-
-将文件或文件夹拖放到应用窗口即可立即开始扫描。结果显示在可排序的表格中，包含路径、威胁级别、检测类型、威胁名称和扫描时间等列。
-
-<!-- Screenshot placeholder: scan-results.png -->
-
-#### 隔离区管理
-
-通过可视化界面查看、恢复和删除已隔离的文件：
-
-- 可排序表格，包含 ID、原始路径、威胁名称、日期和文件大小
-- 一键恢复到原始位置
-- 一键永久删除
-- 隔离区统计（文件总数、总大小、最早/最新条目）
-
-#### 配置编辑器
-
-通过表单界面编辑所有引擎设置。更改会写入 `~/.sd/config.json`，在下次扫描时生效。
-
-#### 签名更新
-
-在 GUI 中触发签名数据库更新。后端下载最新清单，验证 SHA-256 完整性并安装更新。引擎会自动使用新签名重新初始化。
-
-#### 广告拦截面板
-
-管理广告和恶意域名拦截：
-
-- 启用/禁用广告拦截
-- 同步过滤列表
-- 检查单个域名
-- 查看拦截日志（最近 50 条）
-- 查看列表配置和统计信息
-
-#### 系统托盘
-
-SD 常驻系统托盘，提供快速访问：
-
-- 打开主窗口
-- 启动/停止实时监控
-- 检查守护进程状态
-- 触发快速扫描
-- 退出应用
-
-::: tip
-系统托盘图标配置为 32x32 像素。在高 DPI 显示器上，Tauri 会自动使用 `128x128@2x.png` 变体。
-:::
-
-### 从源码构建
-
-#### 前置条件
-
-- **Rust** 1.85.0 或更高版本
-- **Node.js** 18+ 及 npm
-- **系统依赖**（Linux）：
+| 选项 | 说明 |
+|------|------|
+| `[PATHS...]` | 在扫描视图中预填充目标路径 |
+| `--screen <SCREEN>` | 启动后直接打开指定视图 |
+| `--ascii` | 仅使用 ASCII 边框与符号 |
+| `--no-color` | 禁用彩色输出（等效于设置 `NO_COLOR`） |
+| `--read-only` | 禁用所有状态变更操作 |
+| `--theme <THEME>` | 配色主题：`sublime`（默认）、`light`、`plain` |
+| `--lang <LANG>` | 界面语言，例如 `en` 或 `zh-CN` |
 
 ```bash
-# Debian/Ubuntu
-sudo apt install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+# 启动交互式终端界面
+sd tui
 
-# Fedora
-sudo dnf install -y webkit2gtk4.1-devel libappindicator-gtk3-devel librsvg2-devel
+# 以只读模式打开并预填充扫描路径
+sd tui /home /tmp --read-only
+
+# 使用无色彩纯 ASCII 模式（适合精简终端或 SSH）
+sd tui --ascii --no-color --theme plain
 ```
 
-#### 开发模式
-
-同时运行前端开发服务器和 Tauri 后端，支持热重载：
-
-```bash
-cd gui
-npm install
-npm run tauri dev
-```
-
-这将启动：
-- Vite 开发服务器，地址为 `http://localhost:1420`
-- Tauri 后端，加载开发 URL
-
-#### 生产构建
-
-构建可分发的应用包：
-
-```bash
-cd gui
-npm install
-npm run tauri build
-```
-
-构建输出因平台而异：
-
-| 平台 | 输出 |
-|------|------|
-| Linux | `.deb`、`.AppImage`、`.rpm`，位于 `src-tauri/target/release/bundle/` |
-| macOS | `.dmg`、`.app`，位于 `src-tauri/target/release/bundle/` |
-| Windows | `.msi`、`.exe`，位于 `src-tauri\target\release\bundle\` |
-
-### 应用配置
-
-Tauri 应用通过 `gui/src-tauri/tauri.conf.json` 配置：
-
-```json
-{
-  "productName": "SD",
-  "version": "0.1.0",
-  "identifier": "com.prxsd.app",
-  "app": {
-    "windows": [
-      {
-        "title": "SD Antivirus",
-        "width": 1200,
-        "height": 800,
-        "minWidth": 900,
-        "minHeight": 600,
-        "center": true,
-        "resizable": true
-      }
-    ],
-    "trayIcon": {
-      "id": "main-tray",
-      "iconPath": "icons/32x32.png",
-      "tooltip": "SD Antivirus"
-    }
-  }
-}
-```
-
-### IPC 命令
-
-后端向前端暴露以下 Tauri 命令：
-
-| 命令 | 说明 |
-|------|------|
-| `scan_path` | 扫描文件或目录，返回结果 |
-| `scan_directory` | 递归扫描目录 |
-| `start_monitor` | 验证并启动实时监控 |
-| `stop_monitor` | 停止监控守护进程 |
-| `get_quarantine_list` | 列出所有隔离条目 |
-| `restore_quarantine` | 按 ID 恢复隔离文件 |
-| `delete_quarantine` | 按 ID 删除隔离条目 |
-| `get_config` | 读取当前扫描配置 |
-| `save_config` | 将扫描配置写入磁盘 |
-| `get_engine_info` | 获取引擎版本、签名数量、YARA 规则 |
-| `update_signatures` | 下载并安装最新签名 |
-| `get_alert_history` | 从审计日志读取告警历史 |
-| `get_dashboard_stats` | 聚合仪表盘统计数据 |
-| `get_adblock_stats` | 获取广告拦截状态和规则数量 |
-| `adblock_enable` | 启用 hosts 文件广告拦截 |
-| `adblock_disable` | 禁用 hosts 文件广告拦截 |
-| `adblock_sync` | 重新下载过滤列表 |
-| `adblock_check` | 检查域名是否被拦截 |
-| `get_adblock_log` | 读取最近的拦截日志条目 |
-
-### 数据目录
-
-GUI 使用与 CLI 相同的 `~/.sd/` 数据目录。在 GUI 中所做的配置更改对 `sd` 命令可见，反之亦然。
-
-::: warning
-GUI 和 CLI 共享相同的扫描引擎状态。如果守护进程通过 `sd daemon` 运行，GUI 的"启动监控"按钮会验证就绪状态，但实际监控由守护进程处理。避免同时在相同文件上运行 GUI 扫描器和守护进程扫描器。
-:::
-
-### 技术栈
-
-| 组件 | 技术 |
-|------|------|
-| 后端 | Tauri 2, Rust |
-| 前端 | Vue 3, TypeScript, Vite 6 |
-| IPC | Tauri 命令协议 |
-| 托盘 | Tauri 托盘插件 |
-| 打包器 | Tauri 打包器（deb/AppImage/dmg/msi） |
-| API 绑定 | `@tauri-apps/api` v2 |
+TUI 与 CLI 共享同一数据目录（普通用户为 `~/.prx-sd/`，root 为 `/etc/prx-sd`），并实时显示运行中的守护进程是处于拦截模式还是仅检测模式。
 
 ### 后续步骤
 
 - 按照[安装指南](/zh/sd/getting-started/installation)安装 SD
-- 了解 [CLI](/zh/sd/cli/) 以实现脚本化和自动化
 - 通过[配置参考](/zh/sd/configuration/#reference)配置引擎
 - 使用 [WASM 插件](#plugins)扩展检测能力

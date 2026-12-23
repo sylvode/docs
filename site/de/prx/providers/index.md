@@ -25,7 +25,7 @@ PRX liefert 9 eingebaute Anbieter, einen OpenAI-kompatiblen Endpunkt für Dritta
 
 ## Schnellkonfiguration
 
-Anbieter werden in `~/.config/prx/config.toml` (oder `~/.prx/config.toml`) konfiguriert. Setzen Sie mindestens den Standardanbieter und geben Sie einen API-Schlüssel an:
+Anbieter werden in `~/.openprx/config.toml` (oder `~/.openprx/config.toml`) konfiguriert. Setzen Sie mindestens den Standardanbieter und geben Sie einen API-Schlüssel an:
 
 ```toml
 # Select the default provider and model
@@ -491,7 +491,7 @@ PRX konnte keine Authentifizierung finden. Optionen:
 1. `GEMINI_API_KEY`-Umgebungsvariable setzen
 2. Die `gemini`-CLI zur Authentifizierung ausführen (Tokens werden automatisch wiederverwendet)
 3. Einen API-Schlüssel von [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey) holen
-4. `prx onboard` für interaktive Konfiguration ausführen
+4. `prx init` für interaktive Konfiguration ausführen
 
 #### "400 Bad Request: API key not valid" mit Gemini CLI
 
@@ -950,7 +950,7 @@ OpenRouter ist PRXs Standardanbieter. Wenn kein `provider` in Ihrer Konfiguratio
 
 #### "OpenRouter API key not set"
 
-Setzen Sie die Umgebungsvariable `OPENROUTER_API_KEY` oder fügen Sie `api_key` unter `[providers.openrouter]` in Ihrer `config.toml` hinzu. Sie können auch `prx onboard` für die interaktive Einrichtung ausführen.
+Setzen Sie die Umgebungsvariable `OPENROUTER_API_KEY` oder fügen Sie `api_key` unter `[providers.openrouter]` in Ihrer `config.toml` hinzu. Sie können auch `prx init` für die interaktive Einrichtung ausführen.
 
 #### 402 Payment Required
 

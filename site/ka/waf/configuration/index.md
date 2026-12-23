@@ -7,7 +7,7 @@ description: "WAF-ის კონფიგურაციის მუშაო
 WAF `-c` / `--config` ნიშნის გავლით გადაცემული TOML ფაილით კონფიგურირდება. ნაგულისხმევი გზა: `configs/default.toml`.
 
 ```bash
-waf -c /etc/waf/config.toml run
+prx-waf -c /etc/waf/config.toml run
 ```
 
 ## კონფ-წყაროები
@@ -114,10 +114,10 @@ WAF 8 მიგრაციის ფაილს შეიცავს, რო�
 
 ```bash
 # Run migrations
-waf -c configs/default.toml migrate
+prx-waf -c configs/default.toml migrate
 
 # Create default admin user
-waf -c configs/default.toml seed-admin
+prx-waf -c configs/default.toml seed-admin
 ```
 
 მიგრაციები იდემპოტენტია და მრავალჯერ გაშვება-უსაფრთხოა.

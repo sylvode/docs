@@ -18,23 +18,23 @@ PRX 通过统一的 Agent 架构、插件化设计和三层自进化系统解决
 
 ## 核心特性
 
-### 19 个消息渠道
+### 20+ 消息渠道与 Ramflux 端到端加密
 
-一次配置，覆盖 Telegram、Discord、Slack、WhatsApp、Signal、iMessage、Matrix、飞书、钉钉、邮件、IRC、Mattermost 等 19 个平台。支持私聊、群聊、媒体消息和语音。
+一次配置，覆盖 Ramflux E2EE（支持 `group.peers` 成员名册、`@mention` 协作与 A2UI 富交互表面）、Telegram、Discord、Slack、WhatsApp、Signal、iMessage、Matrix、飞书、钉钉、邮件、IRC、Mattermost、Wacli 等渠道。
 
-### 9 个 LLM 提供商
+### 10+ LLM 提供商与本地 Tensvode
 
-内置 Anthropic (Claude)、OpenAI、Google Gemini、GitHub Copilot、Ollama、AWS Bedrock、GLM（智谱）、OpenAI Codex、OpenRouter 支持，以及任何 OpenAI 兼容端点。通过 LLM 路由器自动选择最优模型。
+内置 **Tensvode** 本地纯 Rust 推理后端（`--provider tensvode`）、Anthropic (Claude)、OpenAI、Google Gemini、GitHub Copilot、Ollama、AWS Bedrock、GLM（智谱）、OpenAI Codex、OpenRouter，以及任意 OpenAI 兼容端点，并通过 LLM 路由器自动选择最优模型。
 
-### 46+ 内置工具
+### 60+ 内置工具与 1M 上下文延迟加载
 
-Shell 执行、浏览器自动化、文件操作、网页搜索、HTTP 请求、Git 操作、定时任务、消息发送、MCP 集成等。每个工具都经过沙箱隔离和策略引擎审核。
+提供自主工程工具链（`task_plan`、`code_outline`、`git_inspect`、`build_diagnostics`、`code_search`、`find_files`、`sessions_spawn` / `spawn_batch`）、Shell、浏览器自动化、MCP 集成，以及面向 1M 上下文的 `capability_search` 按需工具发现机制。
 
-### 三层自进化系统
+### 三层自进化、Auto-Distill 与科研/边缘控制
 
-- **L1 记忆进化** — 自动整理、归纳和优化长期记忆
-- **L2 提示词进化** — 根据对话效果自动调优系统提示词
-- **L3 策略进化** — 自主发现并优化行为策略，带安全回滚
+- **L1 记忆 / L2 提示词 / L3 策略进化** — 带安全边界与自动回滚
+- **回合结束 `auto-distill` 与 `autopilot-tick`** — 自动脱敏沉淀运维经验与失败教训，并执行留出集回归门禁
+- **`prx research` 与 `prx skydive`** — 支持预注册科研流水线（含 `tv.tune.event.v1`）与 `tv-tcp/v1` / `aura-companion/v1` 边缘控制桥接
 
 ### WASM 插件系统
 
@@ -106,20 +106,24 @@ graph TB
 ## 快速安装
 
 ```bash
-# 一键安装（推荐）
-curl -fsSL https://get.sylvode.org | bash
+# 下载校验后的预编译发布二进制（推荐）
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | sh
 
-# 或通过 cargo 安装
-cargo install prx
+# 或通过 Cargo 安装（crate 名保留为 openprx 以保证向后兼容）
+cargo install openprx
 
 # 验证
 prx --version
 ```
 
-安装完成后，运行引导向导：
+安装完成后，运行初始化向导或零配置即时启动：
 
 ```bash
-prx onboard
+# 交互式初始化
+prx init --interactive
+
+# 或零配置直接对话
+prx go --from-env ANTHROPIC_API_KEY
 ```
 
 详细安装步骤请参阅 [安装指南](/zh/prx/getting-started/installation)。
@@ -130,7 +134,7 @@ prx onboard
 |------|------|
 | [安装](/zh/prx/getting-started/installation) | 多种安装方式、平台说明 |
 | [快速开始](/zh/prx/getting-started/quickstart) | 5 分钟从零到对话 |
-| [引导向导](/zh/prx/getting-started/quickstart#onboarding) | `prx onboard` 详解 |
+| [初始化配置](/zh/prx/getting-started/quickstart#onboarding) | `prx init` 详解 |
 | [消息渠道](/zh/prx/channels/) | 19 个渠道的配置与使用 |
 | [LLM 提供商](/zh/prx/providers/) | 9 个提供商的接入方式 |
 | [工具](/zh/prx/tools/) | 46+ 内置工具文档 |
@@ -143,8 +147,7 @@ prx onboard
 
 ## 项目信息
 
-- **语言**: Rust (2024 edition)
-- **代码量**: 177,000+ 行
-- **许可证**: MIT + Apache-2.0 双许可
+- **语言**: Rust `1.100.1+` (2024 edition)
+- **许可证**: MIT OR Apache-2.0 双许可
 - **仓库**: [github.com/sylvode/prx](https://github.com/sylvode/prx)
-- **组织**: [PRX](https://github.com/sylvode)
+- **组织**: [Sylvode](https://github.com/sylvode)

@@ -4,12 +4,12 @@ description: مرجع REST API الكامل لبوابة PRX -- الجلسات،
 ---
 # مرجع API
 
-توثّق هذه الصفحة جميع نقاط نهاية REST API التي تعرضها بوابة PRX. الواجهة مبنية على Axum وتستخدم JSON لأجسام الطلبات والاستجابات. جميع نقاط النهاية لها البادئة `/api/v1`.
+توثّق هذه الصفحة جميع نقاط نهاية REST API التي تعرضها بوابة PRX. الواجهة مبنية على Axum وتستخدم JSON لأجسام الطلبات والاستجابات. جميع نقاط النهاية لها البادئة `/api`.
 
 ## Base URL
 
 ```
-http://127.0.0.1:3120/api/v1
+http://127.0.0.1:3120/api
 ```
 
 يمكن ضبط المضيف والمنفذ:
@@ -25,7 +25,7 @@ port = 3120
 جميع نقاط نهاية API تتطلب bearer token ما لم يُذكر خلاف ذلك.
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/status
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/status
 ```
 
 أنشئ رمزًا عبر:
@@ -38,7 +38,7 @@ prx auth token
 
 إدارة جلسات الوكيل: إنشاء، عرض، فحص، وإنهاء.
 
-### POST /api/v1/sessions
+### POST /api/sessions
 
 إنشاء جلسة وكيل جديدة.
 
@@ -69,7 +69,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/sessions
+### GET /api/sessions
 
 عرض الجلسات النشطة.
 
@@ -100,7 +100,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/sessions/:id
+### GET /api/sessions/:id
 
 جلب معلومات مفصلة عن جلسة محددة.
 
@@ -125,7 +125,7 @@ prx auth token
 }
 ```
 
-### DELETE /api/v1/sessions/:id
+### DELETE /api/sessions/:id
 
 إنهاء جلسة.
 
@@ -135,7 +135,7 @@ prx auth token
 
 الاستعلام عن اتصالات قنوات المراسلة وإدارتها.
 
-### GET /api/v1/channels
+### GET /api/channels
 
 عرض جميع القنوات المُعدّة وحالة اتصالها.
 
@@ -159,7 +159,7 @@ prx auth token
 }
 ```
 
-### POST /api/v1/channels/:name/restart
+### POST /api/channels/:name/restart
 
 إعادة تشغيل اتصال قناة محددة.
 
@@ -172,7 +172,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/channels/:name/health
+### GET /api/channels/:name/health
 
 فحص سلامة لقناة محددة.
 
@@ -191,7 +191,7 @@ prx auth token
 
 إدارة نقاط نهاية webhook للتكاملات الخارجية.
 
-### GET /api/v1/hooks
+### GET /api/hooks
 
 عرض webhooks المسجلة.
 
@@ -211,7 +211,7 @@ prx auth token
 }
 ```
 
-### POST /api/v1/hooks
+### POST /api/hooks
 
 تسجيل webhook جديدة.
 
@@ -237,7 +237,7 @@ prx auth token
 }
 ```
 
-### DELETE /api/v1/hooks/:id
+### DELETE /api/hooks/:id
 
 إزالة webhook.
 
@@ -247,7 +247,7 @@ prx auth token
 
 إدارة اتصالات خوادم Model Context Protocol.
 
-### GET /api/v1/mcp
+### GET /api/mcp
 
 عرض خوادم MCP المتصلة.
 
@@ -267,7 +267,7 @@ prx auth token
 }
 ```
 
-### POST /api/v1/mcp/:name/reconnect
+### POST /api/mcp/:name/reconnect
 
 إعادة الاتصال بخادم MCP.
 
@@ -284,7 +284,7 @@ prx auth token
 
 إدارة إضافات WASM.
 
-### GET /api/v1/plugins
+### GET /api/plugins
 
 عرض الإضافات المثبتة وحالاتها.
 
@@ -304,7 +304,7 @@ prx auth token
 }
 ```
 
-### POST /api/v1/plugins/:name/reload
+### POST /api/plugins/:name/reload
 
 إعادة تحميل إضافة (تفريغ ثم تحميل مرة أخرى).
 
@@ -318,7 +318,7 @@ prx auth token
 }
 ```
 
-### POST /api/v1/plugins/:name/disable
+### POST /api/plugins/:name/disable
 
 تعطيل إضافة دون تفريغها.
 
@@ -335,7 +335,7 @@ prx auth token
 
 الاستعلام عن مهارات الوكيل المسجلة.
 
-### GET /api/v1/skills
+### GET /api/skills
 
 عرض جميع المهارات المتاحة.
 
@@ -364,7 +364,7 @@ prx auth token
 
 معلومات حالة النظام وصحته.
 
-### GET /api/v1/status
+### GET /api/status
 
 جلب الحالة العامة للنظام.
 
@@ -395,7 +395,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/status/health
+### GET /api/status/health
 
 فحص صحة خفيف (مناسب لفحوصات load balancer).
 
@@ -411,7 +411,7 @@ prx auth token
 
 قراءة إعدادات وقت التشغيل وتحديثها.
 
-### GET /api/v1/config
+### GET /api/config
 
 جلب إعدادات وقت التشغيل الحالية (تُحجب الأسرار).
 
@@ -436,7 +436,7 @@ prx auth token
 }
 ```
 
-### PATCH /api/v1/config
+### PATCH /api/config
 
 تحديث قيم الإعدادات أثناء التشغيل. تُطبَّق التغييرات عبر hot-reload.
 
@@ -464,7 +464,7 @@ prx auth token
 
 الاستعلام عن سجلات الوكيل وبيانات التشخيص.
 
-### GET /api/v1/logs
+### GET /api/logs
 
 بث إدخالات السجل الحديثة أو الاستعلام عنها.
 
@@ -495,13 +495,13 @@ prx auth token
 }
 ```
 
-### GET /api/v1/logs/stream
+### GET /api/logs/stream
 
 تدفق Server-Sent Events للتتبع الفوري للسجلات.
 
 ```bash
 curl -N -H "Authorization: Bearer <token>" \
-  http://localhost:3120/api/v1/logs/stream?level=info
+  http://localhost:3120/api/logs/stream?level=info
 ```
 
 ## استجابات الأخطاء

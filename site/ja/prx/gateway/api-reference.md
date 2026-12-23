@@ -4,12 +4,12 @@ description: PRX ゲートウェイの完全な REST API リファレンス -- �
 ---
 # API リファレンス
 
-このページでは、PRX ゲートウェイが公開するすべての REST API エンドポイントを記述します。API は Axum で構築されており、リクエストとレスポンスのボディに JSON を使用します。すべてのエンドポイントは `/api/v1` のプレフィックスが付きます。
+このページでは、PRX ゲートウェイが公開するすべての REST API エンドポイントを記述します。API は Axum で構築されており、リクエストとレスポンスのボディに JSON を使用します。すべてのエンドポイントは `/api` のプレフィックスが付きます。
 
 ## ベース URL
 
 ```
-http://127.0.0.1:3120/api/v1
+http://127.0.0.1:3120/api
 ```
 
 ホストとポートは設定可能です:
@@ -25,7 +25,7 @@ port = 3120
 特に記載がない限り、すべての API エンドポイントにはベアラートークンが必要です。
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/status
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/status
 ```
 
 トークンの生成:
@@ -38,7 +38,7 @@ prx auth token
 
 エージェントセッションの管理 -- 作成、一覧取得、詳細確認、終了。
 
-### POST /api/v1/sessions
+### POST /api/sessions
 
 新しいエージェントセッションを作成します。
 
@@ -69,7 +69,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/sessions
+### GET /api/sessions
 
 アクティブなセッション一覧を取得します。
 
@@ -100,7 +100,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/sessions/:id
+### GET /api/sessions/:id
 
 特定のセッションの詳細情報を取得します。
 
@@ -125,7 +125,7 @@ prx auth token
 }
 ```
 
-### DELETE /api/v1/sessions/:id
+### DELETE /api/sessions/:id
 
 セッションを終了します。
 
@@ -135,7 +135,7 @@ prx auth token
 
 メッセージングチャネル接続のクエリと管理。
 
-### GET /api/v1/channels
+### GET /api/channels
 
 すべての設定されたチャネルとその接続ステータスを一覧表示します。
 
@@ -159,7 +159,7 @@ prx auth token
 }
 ```
 
-### POST /api/v1/channels/:name/restart
+### POST /api/channels/:name/restart
 
 特定のチャネル接続を再起動します。
 
@@ -172,7 +172,7 @@ prx auth token
 }
 ```
 
-### GET /api/v1/channels/:name/health
+### GET /api/channels/:name/health
 
 特定のチャネルのヘルスチェック。
 
@@ -191,7 +191,7 @@ prx auth token
 
 外部統合のための Webhook エンドポイントの管理。
 
-### GET /api/v1/hooks
+### GET /api/hooks
 
 登録された Webhook を一覧表示します。
 
@@ -211,7 +211,7 @@ prx auth token
 }
 ```
 
-### POST /api/v1/hooks
+### POST /api/hooks
 
 新しい Webhook を登録します。
 
@@ -237,7 +237,7 @@ prx auth token
 }
 ```
 
-### DELETE /api/v1/hooks/:id
+### DELETE /api/hooks/:id
 
 Webhook を削除します。
 
@@ -247,7 +247,7 @@ Webhook を削除します。
 
 Model Context Protocol サーバー接続の管理。
 
-### GET /api/v1/mcp
+### GET /api/mcp
 
 接続済みの MCP サーバーを一覧表示します。
 
@@ -267,7 +267,7 @@ Model Context Protocol サーバー接続の管理。
 }
 ```
 
-### POST /api/v1/mcp/:name/reconnect
+### POST /api/mcp/:name/reconnect
 
 MCP サーバーに再接続します。
 
@@ -284,7 +284,7 @@ MCP サーバーに再接続します。
 
 WASM プラグインの管理。
 
-### GET /api/v1/plugins
+### GET /api/plugins
 
 インストール済みプラグインとそのステータスを一覧表示します。
 
@@ -304,7 +304,7 @@ WASM プラグインの管理。
 }
 ```
 
-### POST /api/v1/plugins/:name/reload
+### POST /api/plugins/:name/reload
 
 プラグインをリロードします（アンロードして再ロード）。
 
@@ -318,7 +318,7 @@ WASM プラグインの管理。
 }
 ```
 
-### POST /api/v1/plugins/:name/disable
+### POST /api/plugins/:name/disable
 
 プラグインをアンロードせずに無効化します。
 
@@ -335,7 +335,7 @@ WASM プラグインの管理。
 
 登録されたエージェントスキルのクエリ。
 
-### GET /api/v1/skills
+### GET /api/skills
 
 利用可能なすべてのスキルを一覧表示します。
 
@@ -364,7 +364,7 @@ WASM プラグインの管理。
 
 システムステータスとヘルス情報。
 
-### GET /api/v1/status
+### GET /api/status
 
 システム全体のステータスを取得します。
 
@@ -395,7 +395,7 @@ WASM プラグインの管理。
 }
 ```
 
-### GET /api/v1/status/health
+### GET /api/status/health
 
 軽量ヘルスチェック（ロードバランサーのプローブに適しています）。
 
@@ -411,7 +411,7 @@ WASM プラグインの管理。
 
 ランタイム設定の読み取りと更新。
 
-### GET /api/v1/config
+### GET /api/config
 
 現在のランタイム設定を取得します（シークレットは隠蔽されます）。
 
@@ -436,7 +436,7 @@ WASM プラグインの管理。
 }
 ```
 
-### PATCH /api/v1/config
+### PATCH /api/config
 
 ランタイムで設定値を更新します。変更はホットリロードで適用されます。
 
@@ -464,7 +464,7 @@ WASM プラグインの管理。
 
 エージェントログと診断のクエリ。
 
-### GET /api/v1/logs
+### GET /api/logs
 
 最近のログエントリのストリームまたはクエリ。
 
@@ -495,13 +495,13 @@ WASM プラグインの管理。
 }
 ```
 
-### GET /api/v1/logs/stream
+### GET /api/logs/stream
 
 リアルタイムログテーリング用の Server-Sent Events ストリーム。
 
 ```bash
 curl -N -H "Authorization: Bearer <token>" \
-  http://localhost:3120/api/v1/logs/stream?level=info
+  http://localhost:3120/api/logs/stream?level=info
 ```
 
 ## エラーレスポンス

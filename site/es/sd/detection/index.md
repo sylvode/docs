@@ -31,7 +31,7 @@ graph LR
 | **Capa 1** | Coincidencia de Hash LMDB | ~1 microsegundo/archivo | Malware conocido (coincidencia exacta) | Sí (predeterminado) |
 | **Capa 2** | Escaneo de Reglas YARA-X | ~0,3 ms/archivo | Basado en patrones (más de 38.800 reglas) | Sí (predeterminado) |
 | **Capa 3** | Análisis Heurístico | ~1-5 ms/archivo | Indicadores conductuales por tipo de archivo | Sí (predeterminado) |
-| **Capa 4** | Inferencia ML ONNX | ~10-50 ms/archivo | Malware nuevo/polimórfico | Opcional (`--features ml`) |
+| **Capa 4** | Inferencia ML ONNX | ~10-50 ms/archivo | Malware nuevo/polimórfico | Opcional (`prx-sd-heuristic` (`onnx`)) |
 | **Capa 5** | API VirusTotal | ~200-500 ms/archivo | Consenso de 70+ proveedores | Opcional (`--features virustotal`) |
 
 ## Capa 1: Coincidencia de Hash
@@ -94,7 +94,8 @@ Cuando se compila con la característica `ml`, SD puede ejecutar archivos a trav
 
 ```bash
 # Build with ML support
-cargo build --release --features ml
+cargo build --release --features ebpf
+# Note: ONNX ML is a library feature in prx-sd-heuristic (`onnx`), not a CLI flag.
 ```
 
 El modelo ML se ejecuta localmente usando ONNX Runtime. No se requiere conexión a la nube.

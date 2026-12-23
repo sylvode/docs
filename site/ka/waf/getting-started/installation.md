@@ -16,7 +16,7 @@ WAF სამ ინსტალაციის მეთოდს მხარ�
 |-------------|---------|-------|
 | ოპერაციული სისტემა | Linux (x86_64, aarch64), macOS (12+) | Windows WSL2-ის გავლით |
 | PostgreSQL | 16+ | Docker Compose-ში შეტანილია |
-| Rust (მხოლოდ წყაროს აშენება) | 1.82.0 | Docker ინსტალაციისთვის საჭირო არ არის |
+| Rust (მხოლოდ წყაროს აშენება) | 1.95 | Docker ინსტალაციისთვის საჭირო არ არის |
 | Node.js (მხოლოდ ადმინ UI-ის აშენება) | 18+ | Docker ინსტალაციისთვის საჭირო არ არის |
 | Docker | 20.10+ | ან Podman 3.0+ |
 | დისკ-სივრცე | 500 MB | ~100 MB ბინარა + ~400 MB PostgreSQL მონაცემი |
@@ -81,10 +81,10 @@ cd waf
 cargo build --release
 ```
 
-ბინარა `target/release/waf`-ში მდებარეობს. PATH-ში კოპირება:
+ბინარა `target/release/prx-waf`-ში მდებარეობს. PATH-ში კოპირება:
 
 ```bash
-sudo cp target/release/waf /usr/local/bin/waf
+sudo cp target/release/prx-waf /usr/local/bin/prx-waf
 ```
 
 ::: warning Build-ის დამოკიდებულებები
@@ -108,16 +108,16 @@ createdb prx_waf
 createuser prx_waf
 
 # Run migrations
-./target/release/waf -c configs/default.toml migrate
+./target/release/prx-waf -c configs/default.toml migrate
 
 # Create default admin user (admin/admin)
-./target/release/waf -c configs/default.toml seed-admin
+./target/release/prx-waf -c configs/default.toml seed-admin
 ```
 
 ### სერვერის გაშვება
 
 ```bash
-./target/release/waf -c configs/default.toml run
+./target/release/prx-waf -c configs/default.toml run
 ```
 
 ეს reverse proxy-ს 80/443 პორტებზე და ადმინ API-ს 9527 პორტზე იწყებს.
@@ -158,7 +158,7 @@ npm run build
 bare metal-ის წარმოება-განასახებებისთვის systemd სერვისის შექმნა:
 
 ```ini
-# /etc/systemd/system/waf.service
+# /etc/systemd/system/prx-waf.service
 [Unit]
 Description=WAF Web Application Firewall
 After=network.target postgresql.service
@@ -166,7 +166,7 @@ After=network.target postgresql.service
 [Service]
 Type=simple
 User=waf
-ExecStart=/usr/local/bin/waf -c /etc/waf/config.toml run
+ExecStart=/usr/local/bin/prx-waf -c /etc/waf/config.toml run
 Restart=always
 RestartSec=5
 
@@ -175,8 +175,8 @@ WantedBy=multi-user.target
 ```
 
 ```bash
-sudo systemctl enable --now waf
-sudo systemctl status waf
+sudo systemctl enable --now prx-waf
+sudo systemctl status prx-waf
 ```
 
 ## ინსტალაციის გადამოწმება

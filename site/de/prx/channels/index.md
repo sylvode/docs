@@ -41,12 +41,12 @@ PRX unterstützt 19 Messaging-Kanäle, die Verbraucherplattformen, Unternehmensw
 
 ## Allgemeines Konfigurationsmuster
 
-Alle Kanäle werden unter dem Abschnitt `[channels]` der Datei `~/.config/prx/prx.toml` konfiguriert. Jeder Kanal hat seinen eigenen Unterabschnitt mit plattformspezifischen Einstellungen.
+Alle Kanäle werden unter dem Abschnitt `[channels_config]` der Datei `~/.openprx/config.toml` konfiguriert. Jeder Kanal hat seinen eigenen Unterabschnitt mit plattformspezifischen Einstellungen.
 
 ### Grundstruktur
 
 ```toml
-[channels]
+[channels_config]
 # Integrierten CLI-Kanal aktivieren (Standard: true)
 cli = true
 
@@ -54,14 +54,14 @@ cli = true
 message_timeout_secs = 300
 
 # ── Telegram ──────────────────────────────────────────────
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "123456789:ABCdefGHIjklMNOpqrsTUVwxyz"
 allowed_users = ["alice", "bob"]
 stream_mode = "edit"            # "edit" | "append" | "none"
 mention_only = false
 
 # ── Discord ───────────────────────────────────────────────
-[channels.discord]
+[channels_config.discord]
 bot_token = "MTIzNDU2Nzg5.XXXXXX.XXXXXXXXXX"
 guild_id = "1234567890"         # optional: auf einen Server beschränken
 allowed_users = []              # leer = alle erlauben
@@ -69,7 +69,7 @@ listen_to_bots = false
 mention_only = false
 
 # ── Slack ─────────────────────────────────────────────────
-[channels.slack]
+[channels_config.slack]
 bot_token = "xoxb-..."
 app_token = "xapp-..."
 allowed_users = []
@@ -81,7 +81,7 @@ mention_only = true
 **Lark / Feishu:**
 
 ```toml
-[channels.lark]
+[channels_config.lark]
 app_id = "cli_xxxxxxxxxxxx"
 app_secret = "xxxxxxxxxxxxxxxxxxxxxxxx"
 allowed_users = []
@@ -93,7 +93,7 @@ mention_only = false
 **Signal:**
 
 ```toml
-[channels.signal]
+[channels_config.signal]
 phone_number = "+1234567890"
 signal_cli_path = "/usr/local/bin/signal-cli"
 allowed_users = ["+1987654321"]
@@ -102,7 +102,7 @@ allowed_users = ["+1987654321"]
 **Matrix (mit E2EE):**
 
 ```toml
-[channels.matrix]
+[channels_config.matrix]
 homeserver_url = "https://matrix.org"
 username = "@prx-bot:matrix.org"
 password = "secure-password"
@@ -112,7 +112,7 @@ allowed_users = ["@alice:matrix.org"]
 **E-Mail (IMAP/SMTP):**
 
 ```toml
-[channels.email]
+[channels_config.email]
 imap_host = "imap.gmail.com"
 imap_port = 993
 smtp_host = "smtp.gmail.com"
@@ -125,7 +125,7 @@ allowed_from = ["alice@example.com"]
 **DingTalk:**
 
 ```toml
-[channels.dingtalk]
+[channels_config.dingtalk]
 app_key = "dingxxxxxxxxxxxxxxxx"
 app_secret = "xxxxxxxxxxxxxxxxxxxxxxxx"
 robot_code = "dingxxxxxxxxx"
@@ -150,14 +150,14 @@ PRX bietet feinkörnige Kontrolle darüber, wer Direktnachrichten an Ihren Agent
 DM-Richtlinien werden auf der Hauptebene der Kanalkonfiguration gesetzt:
 
 ```toml
-[channels]
+[channels_config]
 dm_policy = "allowlist"         # "pairing" | "allowlist" | "open" | "disabled"
 ```
 
 Das `allowed_users`-Array jedes Kanals ist die Allowlist für diesen Kanal:
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 allowed_users = ["alice", "bob"]  # Nur diese Benutzer können DMs senden
 ```
@@ -175,10 +175,10 @@ Wenn `dm_policy = "open"`, wird das Feld `allowed_users` ignoriert und alle Abse
 | `disabled` | Alle Gruppennachrichten werden ignoriert. |
 
 ```toml
-[channels]
+[channels_config]
 group_policy = "allowlist"
 
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 # Gruppen-Allowlist wird pro Kanal konfiguriert
 ```
@@ -188,7 +188,7 @@ bot_token = "..."
 Die meisten Kanäle unterstützen ein `mention_only`-Flag. Wenn aktiviert, antwortet der Agent nur auf Nachrichten, die ihn explizit erwähnen (per @-Erwähnung, Antwort oder plattformspezifischem Auslöser). Dies ist in Gruppenchats nützlich, um zu vermeiden, dass der Agent auf jede Nachricht antwortet.
 
 ```toml
-[channels.discord]
+[channels_config.discord]
 bot_token = "..."
 mention_only = true   # Nur bei @-Erwähnung antworten
 ```
@@ -204,7 +204,7 @@ Einige Kanäle unterstützen das Streamen von LLM-Antworten in Echtzeit. Die Ein
 | `none` | Wartet auf die vollständige Antwort vor dem Senden |
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "..."
 stream_mode = "edit"
 draft_update_interval_ms = 1000   # Wie oft der Entwurf aktualisiert wird (ms)

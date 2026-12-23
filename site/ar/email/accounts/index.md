@@ -624,7 +624,7 @@ let smtp = SmtpConfig {
 #### 2. تشغيل سكريبت البدء
 
 ```bash
-cd /path/to/prx_email
+cd /path/to/email
 chmod +x scripts/outlook_oauth_bootstrap.sh
 
 CLIENT_ID='your-azure-client-id' \

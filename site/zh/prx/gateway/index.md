@@ -62,7 +62,7 @@ PRX 网关暴露 RESTful HTTP API，用于管理 Agent 会话、发送消息和�
 
 ### 基础 URL
 
-默认情况下，API 可在 `http://127.0.0.1:3120/api/v1` 访问。
+默认情况下，API 可在 `http://127.0.0.1:3120/api` 访问。
 
 ### 端点
 
@@ -95,7 +95,7 @@ PRX 网关暴露 RESTful HTTP API，用于管理 Agent 会话、发送消息和�
 API 请求需要 Bearer Token：
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/sessions
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/sessions
 ```
 
 ### 相关页面

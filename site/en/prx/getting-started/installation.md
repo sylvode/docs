@@ -13,7 +13,7 @@ Before installing PRX, ensure your system meets these requirements:
 | Requirement | Details |
 |-------------|---------|
 | **OS** | Linux (x86_64, aarch64), macOS (Apple Silicon, Intel), or Windows via WSL2 |
-| **Rust** | 1.92.0+ (2024 edition) -- only needed for Cargo install or source build |
+| **Rust** | 1.100.1+ (2024 edition) -- only needed for Cargo install or source build |
 | **System packages** | `pkg-config` (Linux, for source build only) |
 | **Disk space** | ~50 MB for the binary, ~200 MB with WASM plugin runtime |
 | **RAM** | 64 MB minimum for the daemon (without LLM inference) |
@@ -27,7 +27,7 @@ If you use the install script or Docker, you do not need Rust installed on your 
 The fastest way to get started. The script detects your OS and architecture, downloads the latest release binary, and places it in your `PATH`.
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 The script installs `prx` to `~/.local/bin/` by default. Make sure this directory is in your `PATH`:
@@ -39,39 +39,40 @@ export PATH="$HOME/.local/bin:$PATH"
 To install a specific version:
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash -s -- --version 0.3.0
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash -s -- --version v0.9.28
 ```
 
 To install to a custom directory:
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash -s -- --prefix /usr/local
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash -s -- --install-dir /usr/local/bin
 ```
 
 ## Method 2: Cargo Install
 
-If you have the Rust toolchain installed, you can install PRX directly from crates.io:
+Prebuilt GitHub Release binaries (Method 1) are recommended for most users. If you prefer building with Cargo (requires **Rust `1.100.1+`**), install the `openprx` crate — the Cargo package name `openprx`, `~/.openprx` runtime directory, and `OPENPRX_*` environment variables are preserved for backward compatibility while installing the `prx` binary:
 
 ```bash
-cargo install prx
+cargo install openprx
 ```
 
-This builds the release binary with default features and places it in `~/.cargo/bin/prx`.
+This builds the release binary with default features (`llm-router`, `wasm-plugins`, `terminal-tui`) and places it in `~/.cargo/bin/prx`.
 
-To install with all optional features (Matrix E2EE, WhatsApp Web, etc.):
+To install with all optional features (including WhatsApp Web):
 
 ```bash
-cargo install prx --all-features
+cargo install openprx --all-features
 ```
 
 ::: info Feature Flags
-PRX uses Cargo feature flags for optional channel support:
+PRX uses Cargo feature flags for optional subsystems:
 
-| Feature | Description |
-|---------|-------------|
-| `channel-matrix` | Matrix channel with E2E encryption support |
-| `whatsapp-web` | WhatsApp Web multi-device channel |
-| **default** | All stable channels enabled |
+| Feature | Default | Description |
+|---------|:-------:|-------------|
+| `llm-router` | Yes | Adaptive model-routing rating support |
+| `wasm-plugins` | Yes | WebAssembly Component Model plugin host |
+| `terminal-tui` | Yes | Fullscreen Ratatui chat interface and PTY handoff |
+| `whatsapp-web` | No | Native WhatsApp Web multi-device protocol client |
 :::
 
 ## Method 3: Build from Source
@@ -128,7 +129,7 @@ Run with a mounted config directory:
 ```bash
 docker run -d \
   --name prx \
-  -v ~/.config/prx:/home/prx/.config/prx \
+  -v ~/.openprx:/home/prx/.openprx \
   -p 3120:3120 \
   ghcr.io/sylvode/prx:latest \
   daemon
@@ -145,7 +146,7 @@ services:
     ports:
       - "3120:3120"
     volumes:
-      - ./config:/home/prx/.config/prx
+      - ./config:/home/prx/.openprx
       - ./data:/home/prx/.local/share/prx
     command: daemon
 ```
@@ -165,7 +166,7 @@ prx --version
 Expected output:
 
 ```
-prx 0.3.0
+prx 0.9.28
 ```
 
 Run the health check:
@@ -217,7 +218,7 @@ wsl --install -d Ubuntu
 Then inside WSL2:
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 ::: warning
@@ -233,11 +234,10 @@ To remove PRX:
 rm ~/.local/bin/prx
 
 # If installed via Cargo
-cargo uninstall prx
+cargo uninstall openprx
 
-# Remove configuration and data (optional)
-rm -rf ~/.config/prx
-rm -rf ~/.local/share/prx
+# Remove configuration and data (optional; `~/.openprx` is preserved for compatibility)
+rm -rf ~/.openprx
 ```
 
 ## Next Steps

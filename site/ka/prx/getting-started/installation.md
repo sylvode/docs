@@ -13,7 +13,7 @@ PRX-ის ინსტალაციამდე დარწმუნდი�
 | მოთხოვნა | დეტალები |
 |-----------|----------|
 | **ოპერაციული სისტემა** | Linux (x86_64, aarch64), macOS (Apple Silicon, Intel) ან Windows WSL2-ის მეშვეობით |
-| **Rust** | 1.92.0+ (2024 გამოცემა) -- საჭიროა მხოლოდ Cargo ინსტალაციისთვის ან წყაროდან აგებისთვის |
+| **Rust** | 1.100.1+ (2024 გამოცემა) -- საჭიროა მხოლოდ Cargo ინსტალაციისთვის ან წყაროდან აგებისთვის |
 | **სისტემური პაკეტები** | `pkg-config` (Linux, მხოლოდ წყაროდან აგებისთვის) |
 | **დისკის სივრცე** | ~50 MB ბინარისთვის, ~200 MB WASM დანამატის გაშვების გარემოსთან ერთად |
 | **ოპერატიული მეხსიერება** | მინიმუმ 64 MB დემონისთვის (LLM ინფერენსის გარეშე) |
@@ -27,7 +27,7 @@ PRX-ის ინსტალაციამდე დარწმუნდი�
 დაწყების ყველაზე სწრაფი გზა. სკრიპტი ამოიცნობს თქვენს ოპერაციულ სისტემას და არქიტექტურას, ჩამოტვირთავს უახლესი რელიზის ბინარს და განათავსებს თქვენს `PATH`-ში.
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 სკრიპტი ნაგულისხმევად აინსტალირებს `prx`-ს `~/.local/bin/` დირექტორიაში. დარწმუნდით, რომ ეს დირექტორია თქვენს `PATH`-შია:
@@ -39,13 +39,13 @@ export PATH="$HOME/.local/bin:$PATH"
 კონკრეტული ვერსიის ინსტალაციისთვის:
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash -s -- --version 0.3.0
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash -s -- --version v0.9.28
 ```
 
 მორგებულ დირექტორიაში ინსტალაციისთვის:
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash -s -- --prefix /usr/local
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash -s -- --install-dir /usr/local/bin
 ```
 
 ## მეთოდი 2: Cargo ინსტალაცია
@@ -53,7 +53,7 @@ curl -fsSL https://sylvode.org/install.sh | bash -s -- --prefix /usr/local
 თუ Rust-ის ინსტრუმენტარიუმი დაინსტალირებული გაქვთ, შეგიძლიათ PRX-ის ინსტალაცია პირდაპირ crates.io-დან:
 
 ```bash
-cargo install prx
+cargo install openprx
 ```
 
 ეს აგებს რელიზის ბინარს ნაგულისხმევი ფუნქციებით და განათავსებს `~/.cargo/bin/prx`-ში.
@@ -61,7 +61,7 @@ cargo install prx
 ყველა არასავალდებულო ფუნქციის ჩართვით ინსტალაციისთვის (Matrix E2EE, WhatsApp Web და ა.შ.):
 
 ```bash
-cargo install prx --all-features
+cargo install openprx --all-features
 ```
 
 ::: info ფუნქციების ფლაგები
@@ -69,7 +69,9 @@ PRX იყენებს Cargo-ს ფუნქციების ფლაგ�
 
 | ფუნქცია | აღწერა |
 |---------|--------|
-| `channel-matrix` | Matrix არხი E2E დაშიფვრის მხარდაჭერით |
+| `llm-router` | Adaptive model-routing support (enabled by default) |
+| `wasm-plugins` | WebAssembly Component Model plugin host (enabled by default) |
+| `terminal-tui` | Fullscreen Ratatui chat interface (enabled by default) |
 | `whatsapp-web` | WhatsApp Web მრავალმოწყობილობიანი არხი |
 | **default** | ყველა სტაბილური არხი ჩართულია |
 :::
@@ -128,7 +130,7 @@ docker pull ghcr.io/sylvode/prx:latest
 ```bash
 docker run -d \
   --name prx \
-  -v ~/.config/prx:/home/prx/.config/prx \
+  -v ~/.openprx:/home/prx/.openprx \
   -p 3120:3120 \
   ghcr.io/sylvode/prx:latest \
   daemon
@@ -145,7 +147,7 @@ services:
     ports:
       - "3120:3120"
     volumes:
-      - ./config:/home/prx/.config/prx
+      - ./config:/home/prx/.openprx
       - ./data:/home/prx/.local/share/prx
     command: daemon
 ```
@@ -165,7 +167,7 @@ prx --version
 მოსალოდნელი გამოსავალი:
 
 ```
-prx 0.3.0
+prx 0.9.28
 ```
 
 გაუშვით ჯანმრთელობის შემოწმება:
@@ -217,7 +219,7 @@ wsl --install -d Ubuntu
 შემდეგ WSL2-ის შიგნით:
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 ::: warning
@@ -233,10 +235,10 @@ PRX-ის წასაშლელად:
 rm ~/.local/bin/prx
 
 # თუ დაინსტალირებულია Cargo-ით
-cargo uninstall prx
+cargo uninstall openprx
 
 # კონფიგურაციისა და მონაცემების წაშლა (არასავალდებულო)
-rm -rf ~/.config/prx
+rm -rf ~/.openprx
 rm -rf ~/.local/share/prx
 ```
 

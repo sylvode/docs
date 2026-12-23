@@ -18,17 +18,17 @@ description: "Compilar e instalar Memory desde el código fuente o vía cargo in
 ```bash
 git clone https://github.com/sylvode/memory
 cd memory
-cargo build --release -p memory-mcp --bin memoryd
+cargo build --release -p prx-memory-mcp --bin prx-memoryd
 ```
 
-El binario compilado estará en `./target/release/memoryd`.
+El binario compilado estará en `./target/release/prx-memoryd`.
 
 ### Con Soporte LanceDB (Opcional)
 
 Para habilitar el backend LanceDB para búsqueda vectorial ANN a gran escala:
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ::: warning Dependencias Nativas
@@ -41,10 +41,10 @@ sudo apt install -y build-essential cmake
 ## Via cargo install
 
 ```bash
-cargo install --path crates/memory-mcp --bin memoryd
+cargo install --path crates/prx-memory-mcp --bin prx-memoryd
 ```
 
-Esto instala `memoryd` en tu directorio `~/.cargo/bin/`.
+Esto instala `prx-memoryd` en tu directorio `~/.cargo/bin/`.
 
 ## Uso como Biblioteca
 
@@ -52,19 +52,19 @@ Para integrar Memory en tu aplicación Rust, añade los crates relevantes a tu `
 
 ```toml
 [dependencies]
-memory-core = "0.1"
-memory-embed = "0.1"
-memory-rerank = "0.1"
-memory-storage = "0.1"
+prx-memory-core = "0.1"
+prx-memory-embed = "0.1"
+prx-memory-rerank = "0.1"
+prx-memory-storage = "0.1"
 
 # With LanceDB support
-# memory-storage = { version = "0.1", features = ["lancedb-backend"] }
+# prx-memory-storage = { version = "0.1", features = ["lancedb-backend"] }
 ```
 
 ## Verificar la Instalación
 
 ```bash
-memoryd --help
+prx-memoryd --help
 ```
 
 Deberías ver la información de uso con las opciones disponibles de transporte y configuración.
@@ -81,7 +81,7 @@ Deberías ver la información de uso con las opciones disponibles de transporte 
 ### Paso 1 - Compilar el Daemon
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd
+cargo build --release -p prx-memory-mcp --bin prx-memoryd
 ```
 
 ### Paso 2 - Iniciar el Servidor
@@ -91,7 +91,7 @@ cargo build --release -p memory-mcp --bin memoryd
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/release/memoryd
+./target/release/prx-memoryd
 ```
 
 **Modo HTTP (para acceso en red):**
@@ -100,7 +100,7 @@ PRX_MEMORY_DB=./data/memory-db.json \
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-./target/release/memoryd
+./target/release/prx-memoryd
 ```
 
 ### Paso 3 - Configurar tu Cliente MCP
@@ -111,7 +111,7 @@ Añade Memory al archivo de configuración de tu cliente MCP:
 {
   "mcpServers": {
     "prx_memory": {
-      "command": "/path/to/memoryd",
+      "command": "/path/to/prx-memoryd",
       "env": {
         "PRX_MEMORYD_TRANSPORT": "stdio",
         "PRX_MEMORY_BACKEND": "json",
@@ -172,7 +172,7 @@ PRX_MEMORY_DB=./data/memory-db.json \
 PRX_EMBED_PROVIDER=jina \
 PRX_EMBED_API_KEY=your_jina_key \
 PRX_EMBED_MODEL=jina-embeddings-v3 \
-./target/release/memoryd
+./target/release/prx-memoryd
 ```
 
 ### Paso 7 - Habilitar Reranking
@@ -187,7 +187,7 @@ PRX_EMBED_API_KEY=your_jina_key \
 PRX_RERANK_PROVIDER=cohere \
 PRX_RERANK_API_KEY=your_cohere_key \
 PRX_RERANK_MODEL=rerank-v3.5 \
-./target/release/memoryd
+./target/release/prx-memoryd
 ```
 
 ### Herramientas MCP Disponibles

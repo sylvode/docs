@@ -11,17 +11,17 @@ PRX utiliza un sistema de configuracion basado en TOML con soporte de recarga en
 El archivo de configuracion principal es:
 
 ```
-~/.prx/config.toml
+~/.openprx/config.toml
 ```
 
 PRX resuelve el directorio de configuracion en el siguiente orden:
 
-1. Variable de entorno `PRX_CONFIG_DIR` (si esta definida)
-2. Variable de entorno `PRX_WORKSPACE` (si esta definida)
-3. Marcador de espacio de trabajo activo (`~/.prx/active_workspace.toml`)
-4. `~/.prx/` (por defecto)
+1. Variable de entorno `OPENPRX_CONFIG_DIR` (si esta definida)
+2. Variable de entorno `OPENPRX_WORKSPACE` (si esta definida)
+3. Marcador de espacio de trabajo activo (`~/.openprx/active_workspace.toml`)
+4. `~/.openprx/` (por defecto)
 
-El directorio del espacio de trabajo (donde se almacenan memoria, sesiones y datos) por defecto es `~/.prx/workspace/`.
+El directorio del espacio de trabajo (donde se almacenan memoria, sesiones y datos) por defecto es `~/.openprx/workspace/`.
 
 ## Formato TOML
 
@@ -85,7 +85,7 @@ Consulta la [Referencia de configuracion](/es/prx/config/reference) para la docu
 Para despliegues complejos, PRX soporta dividir la configuracion en archivos de fragmentos bajo un directorio `config.d/` junto a `config.toml`:
 
 ```
-~/.prx/
+~/.openprx/
   config.toml          # Config principal (nivel superior + sobreescrituras)
   config.d/
     channels.toml      # Seccion [channels_config]
@@ -106,7 +106,7 @@ Los archivos de fragmentos se fusionan sobre `config.toml` (los fragmentos tiene
 El asistente de configuracion te guia a traves de la seleccion de proveedor, configuracion de canales y configuracion de memoria:
 
 ```bash
-prx onboard
+prx init
 ```
 
 ### Comandos CLI de configuracion
@@ -127,7 +127,7 @@ prx config reload
 
 ### Edicion directa
 
-Abre `~/.prx/config.toml` en cualquier editor de texto. Los cambios se detectan automaticamente por el monitor de archivos y se aplican en 1 segundo (consulta [Recarga en caliente](#hot-reload)).
+Abre `~/.openprx/config.toml` en cualquier editor de texto. Los cambios se detectan automaticamente por el monitor de archivos y se aplican en 1 segundo (consulta [Recarga en caliente](#hot-reload)).
 
 ### Exportacion de esquema
 
@@ -270,17 +270,17 @@ PRX lee variables de entorno para claves API, rutas de configuracion y sobreescr
 
 | Variable | Por defecto | Descripcion |
 |----------|-------------|-------------|
-| `PRX_CONFIG_DIR` | `~/.prx` | Sobreescribir el directorio de configuracion. PRX busca `config.toml` y `config.d/` dentro de este directorio |
-| `PRX_WORKSPACE` | `~/.prx/workspace` | Sobreescribir el directorio del espacio de trabajo (memoria, sesiones, datos) |
+| `OPENPRX_CONFIG_DIR` | `~/.openprx` | Sobreescribir el directorio de configuracion. PRX busca `config.toml` y `config.d/` dentro de este directorio |
+| `OPENPRX_WORKSPACE` | `~/.openprx/workspace` | Sobreescribir el directorio del espacio de trabajo (memoria, sesiones, datos) |
 
-Cuando `PRX_CONFIG_DIR` esta definida, tiene precedencia sobre `PRX_WORKSPACE` y el marcador de espacio de trabajo activo.
+Cuando `OPENPRX_CONFIG_DIR` esta definida, tiene precedencia sobre `OPENPRX_WORKSPACE` y el marcador de espacio de trabajo activo.
 
 Orden de resolucion del directorio de configuracion:
 
-1. `PRX_CONFIG_DIR` (maxima prioridad)
-2. `PRX_WORKSPACE`
-3. Marcador de espacio de trabajo activo (`~/.prx/active_workspace.toml`)
-4. `~/.prx/` (por defecto)
+1. `OPENPRX_CONFIG_DIR` (maxima prioridad)
+2. `OPENPRX_WORKSPACE`
+3. Marcador de espacio de trabajo activo (`~/.openprx/active_workspace.toml`)
+4. `~/.openprx/` (por defecto)
 
 ### Claves API de proveedores
 
@@ -382,7 +382,7 @@ default_model = "anthropic/claude-sonnet-4-6"
 Genera `config.toml` desde una plantilla usando `envsubst` o similar:
 
 ```bash
-envsubst < config.toml.template > ~/.prx/config.toml
+envsubst < config.toml.template > ~/.openprx/config.toml
 ```
 
 #### 3. Usar configuracion dividida con secretos
@@ -391,7 +391,7 @@ Mantiene los secretos en un archivo separado que se genera desde variables de en
 
 ```bash
 # Generar fragmento de secretos
-cat > ~/.prx/config.d/secrets.toml << EOF
+cat > ~/.openprx/config.d/secrets.toml << EOF
 api_key = "$ANTHROPIC_API_KEY"
 
 [channels_config.telegram]
@@ -441,4 +441,4 @@ export TELEGRAM_BOT_TOKEN="123456:ABC-DEF..."
 - El subsistema `[secrets]` de PRX cifra campos sensibles en `config.toml` con ChaCha20-Poly1305. Habilitalo con `[secrets] encrypt = true` (habilitado por defecto).
 - El `.dockerignore` que viene con PRX excluye archivos `.env` y `.env.*` de las compilaciones de contenedores.
 - Los logs de auditoria redactan automaticamente claves API y tokens.
-- Cuando uses `PRX_CONFIG_DIR` para apuntar a un directorio compartido, asegura los permisos de archivo adecuados (`chmod 600 config.toml`).
+- Cuando uses `OPENPRX_CONFIG_DIR` para apuntar a un directorio compartido, asegura los permisos de archivo adecuados (`chmod 600 config.toml`).

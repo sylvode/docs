@@ -8,7 +8,7 @@ description: Sylvode 是开源项目管理平台，内置治理中心、通用�
 
 **Sylvode** 是一个开源、可自托管的项目管理平台，专为需要透明治理、AI 辅助工作流和完全掌控项目数据的团队而设计。它把 Issue 跟踪、Sprint、看板和治理中心——提案、投票、信任分、否决与升级——与通用业务表单引擎、WASM 插件以及 Flow（由页面、导航器和 Collection 组成的协作空间）整合在一起。
 
-后端使用 **Rust**（Axum + SeaORM）编写，前端使用 **SvelteKit**，数据存放在 **PostgreSQL** 中。Sylvode 在 `/api/v1` 下提供 REST API，并内置 MCP 服务器，提供 140 个工具和三种传输方式（HTTP、stdio、SSE），让 Claude、Codex、Cursor 等 AI 助手可以直接在其中工作。
+后端使用 **Rust**（Axum + SeaORM）编写，前端使用 **SvelteKit**，数据存放在 **PostgreSQL** 中。Sylvode 在 `/api/v1` 下提供 REST API，并内置 MCP 服务器，提供 189 个工具和三种传输方式（HTTP、stdio、SSE），让 Claude、Codex、Cursor 等 AI 助手可以直接在其中工作。
 
 ## 为什么选择 Sylvode？
 
@@ -23,9 +23,9 @@ description: Sylvode 是开源项目管理平台，内置治理中心、通用�
 |----------|----------|
 | **项目管理** | 工作区、项目、Issue（工作项）、看板、Sprint、标签、评论、文件上传、活动流、通知、搜索 |
 | **治理** | 提案、投票规则、决策记录、否决与升级、信任分与申诉、提案模板、影响评审、审计日志 |
-| **业务数据** | 带记录、视图、权限、导入/导出和附件的通用表单；项目类型与场景模板；WASM 插件 |
+| **业务数据** | 通用表单 v2（`sv.field_contract.v2`，共 44 种字段类型，含 12 种行业字段与加密 `secret` 字段）、记录、视图、权限与 `typed_json` 导出；9 个内置 `v2.0.0` `sv.industry.v1` 行业包；WASM 插件与官方插件索引（`sylvode/plugins`） |
 | **Flow** | 协作式页面、导航器和带记录的 Collection，按工作区启用 |
-| **AI 集成** | 工作区 Bot Token（`opr_` 前缀）、AI 参与者、AI 任务、MCP 服务器（140 个工具，3 种传输方式）、HMAC 签名的 Webhook |
+| **AI 集成** | 工作区 Bot Token（`opr_` 前缀）、AI 参与者、AI 任务、`sylvode-runner`、MCP 服务器（189 个工具，3 种传输方式）、HMAC 签名的 Webhook |
 | **认证** | JWT 访问令牌与刷新令牌、Bot Token、系统角色（`admin`、`user`）、工作区角色（`owner`、`admin`、`member`） |
 | **部署** | Docker Compose 或 Podman、PostgreSQL 16、前端之前可使用任意反向代理 |
 
@@ -118,8 +118,8 @@ Web 界面没有注册页面。第一个账号（会成为系统管理员）需�
 | 仓库 | 说明 |
 |------------|-------------|
 | [sylvode](https://github.com/sylvode/sylvode) | Sylvode 核心平台（本项目） |
-| [openpr-webhook](https://github.com/sylvode/sylvode) | Sylvode Webhook，把 Sylvode 的 Webhook 投递分派给代理的接收器 |
-| [prx](https://github.com/sylvode/prx) | AI 助手框架 |
+| [plugins](https://github.com/sylvode/plugins) | Sylvode 官方公开插件索引 |
+| [prx](https://github.com/sylvode/prx) | AI 智能体运行时 |
 | [memory](https://github.com/sylvode/memory) | 面向编码代理的本地优先 MCP 记忆 |
 
 ## 项目信息
@@ -127,5 +127,5 @@ Web 界面没有注册页面。第一个账号（会成为系统管理员）需�
 - **许可证：** MIT OR Apache-2.0
 - **语言：** Rust（2024 edition）
 - **仓库：** [github.com/sylvode/sylvode](https://github.com/sylvode/sylvode)
-- **Rust 工具链：** 由 `rust-toolchain.toml` 固定为 1.97.1
+- **Rust 工具链：** 由 `rust-toolchain.toml` 固定为 1.100.1
 - **前端：** SvelteKit，使用 Bun 构建

@@ -131,7 +131,7 @@ PRX_ALERT_TOOL_ERROR_RATIO_CRIT=0.30
 **الحل:** أعد البناء مع علامة الميزة:
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ### أخطاء التجميع على Linux

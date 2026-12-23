@@ -26,7 +26,7 @@ title: 即时通讯应用
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中添加：
+在 `~/.openprx/config.toml` 中添加：
 
 ```toml
 [channels_config.telegram]
@@ -118,7 +118,7 @@ prx channel doctor telegram
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中添加：
+在 `~/.openprx/config.toml` 中添加：
 
 ```toml
 [channels_config.discord]
@@ -196,7 +196,7 @@ prx channel doctor discord
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中添加：
+在 `~/.openprx/config.toml` 中添加：
 
 ```toml
 [channels_config.slack]
@@ -275,7 +275,7 @@ prx channel doctor slack
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中添加：
+在 `~/.openprx/config.toml` 中添加：
 
 ```toml
 [channels_config.whatsapp]
@@ -366,7 +366,7 @@ PRX 提供两种 WhatsApp Web 接入方式：
 
 ```toml
 [channels_config.whatsapp]
-session_path = "~/.config/prx/whatsapp-session"
+session_path = "~/.openprx/whatsapp-session"
 pair_phone = "15551234567"
 allowed_numbers = ["+1234567890"]
 dm_policy = "open"
@@ -485,7 +485,7 @@ signal-cli -u +1234567890 verify 123456
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中添加：
+在 `~/.openprx/config.toml` 中添加：
 
 ```toml
 [channels_config.signal]
@@ -567,7 +567,7 @@ prx channel doctor signal
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中添加：
+在 `~/.openprx/config.toml` 中添加：
 
 ```toml
 [channels_config.imessage]

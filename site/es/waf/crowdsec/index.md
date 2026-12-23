@@ -174,7 +174,7 @@ api_key = "abc123def456..."
 
 ```bash
 # Using the CLI
-waf crowdsec test
+prx-waf crowdsec test
 
 # Or via the API
 curl http://localhost:9527/api/crowdsec/test -X POST \
@@ -216,7 +216,7 @@ pusher_password = "your-secure-password"
 Para una experiencia de configuración guiada, usa el asistente CLI:
 
 ```bash
-waf crowdsec setup
+prx-waf crowdsec setup
 ```
 
 El asistente te guía a través de la configuración de la URL del LAPI, la entrada de la clave de API, la selección del modo y las pruebas de conectividad.
@@ -307,7 +307,7 @@ Devuelve los eventos de seguridad recientes activados por las decisiones de Crow
 ### Estado
 
 ```bash
-waf crowdsec status
+prx-waf crowdsec status
 ```
 
 Muestra el estado de la integración, el estado de la conexión LAPI, el tamaño de la caché y las estadísticas del pusher.
@@ -315,7 +315,7 @@ Muestra el estado de la integración, el estado de la conexión LAPI, el tamaño
 ### Listar Decisiones
 
 ```bash
-waf crowdsec decisions
+prx-waf crowdsec decisions
 ```
 
 Imprime una tabla de todas las decisiones activas en la caché local.
@@ -323,7 +323,7 @@ Imprime una tabla de todas las decisiones activas en la caché local.
 ### Probar Conectividad
 
 ```bash
-waf crowdsec test
+prx-waf crowdsec test
 ```
 
 Realiza una verificación de conectividad con el LAPI y el endpoint AppSec, reportando latencia e información de versión.
@@ -331,7 +331,7 @@ Realiza una verificación de conectividad con el LAPI y el endpoint AppSec, repo
 ### Asistente de Configuración
 
 ```bash
-waf crowdsec setup
+prx-waf crowdsec setup
 ```
 
 Un asistente interactivo que te guía a través de:

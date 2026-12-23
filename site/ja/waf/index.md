@@ -45,7 +45,7 @@ WAFは7つのCargoワークスペースクレートで構成されています�
 
 | クレート | 役割 |
 |-------|------|
-| `waf` | バイナリ：CLIエントリポイント、サーバーブートストラップ |
+| `prx-waf` | バイナリ：CLIエントリポイント、サーバーブートストラップ |
 | `gateway` | Pingoraプロキシ、HTTP/3、SSL自動化、キャッシング、トンネル |
 | `waf-engine` | 検出パイプライン、ルールエンジン、チェック、プラグイン、CrowdSec |
 | `waf-storage` | PostgreSQLレイヤー（sqlx）、マイグレーション、モデル |
@@ -136,6 +136,6 @@ Cargoインストールやソースからのビルドを含むすべての方法
 - **ライセンス：** MIT OR Apache-2.0
 - **言語：** Rust（2024エディション）
 - **リポジトリ：** [github.com/sylvode/waf](https://github.com/sylvode/waf)
-- **最小Rust：** 1.82.0
+- **最小Rust：** 1.95
 - **管理UI：** Vue 3 + Tailwind CSS
 - **データベース：** PostgreSQL 16+

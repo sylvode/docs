@@ -600,7 +600,7 @@ prx channel doctor linq
 - A Matrix homeserver (e.g., [matrix.org](https://matrix.org), or self-hosted Synapse/Dendrite)
 - A bot account sur le homeserver avec unn access token
 - The room ID where le bot should listen
-- PRX built avec le `channel-matrix` feature flag
+- PRX built avec le `[channels_config]` feature flag
 
 ### Quick Setup
 
@@ -666,7 +666,7 @@ prx channel doctor matrix
 ### Limiteations
 
 - Currently listens in un seul room (set via `room_id`)
-- Requires the `channel-matrix` feature flag a la compilation
+- Requires the `[channels_config]` feature flag a la compilation
 - E2EE key backup and cross-signing verification are not yet supported
 - Large rooms with high message volume may increase resource usage
 - Le bot doit etre invited vers le room before it can listen

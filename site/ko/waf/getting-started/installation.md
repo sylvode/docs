@@ -53,7 +53,7 @@ services:
     volumes:
       - ./configs:/app/configs
       - ./rules:/app/rules
-    command: ["waf", "-c", "configs/default.toml", "run"]
+    command: ["prx-waf", "-c", "configs/default.toml", "run"]
 
 volumes:
   pgdata:
@@ -63,13 +63,13 @@ volumes:
 
 ### 사전 요구사항
 
-- Rust 1.85.0 이상
+- Rust 1.95 이상
 - PostgreSQL 14 이상 (실행 중)
 
 ### 설치
 
 ```bash
-cargo install waf
+git clone https://github.com/sylvode/waf.git && cd waf && cargo build --release
 ```
 
 ### 설정
@@ -89,11 +89,11 @@ database_url = "postgresql://prx_waf:prx_waf@127.0.0.1:5432/prx_waf"
 EOF
 
 # 데이터베이스 초기화
-waf -c configs/default.toml migrate
-waf -c configs/default.toml seed-admin
+prx-waf -c configs/default.toml migrate
+prx-waf -c configs/default.toml seed-admin
 
 # 서버 시작
-waf -c configs/default.toml run
+prx-waf -c configs/default.toml run
 ```
 
 ## 방법 3: 소스에서 빌드
@@ -102,9 +102,9 @@ waf -c configs/default.toml run
 git clone https://github.com/sylvode/waf
 cd waf
 cargo build --release
-./target/release/waf -c configs/default.toml migrate
-./target/release/waf -c configs/default.toml seed-admin
-./target/release/waf -c configs/default.toml run
+./target/release/prx-waf -c configs/default.toml migrate
+./target/release/prx-waf -c configs/default.toml seed-admin
+./target/release/prx-waf -c configs/default.toml run
 ```
 
 ## systemd 서비스로 설치
@@ -112,14 +112,14 @@ cargo build --release
 프로덕션 Linux 서버에서 systemd 유닛으로 실행:
 
 ```bash
-sudo tee /etc/systemd/system/waf.service << 'EOF'
+sudo tee /etc/systemd/system/prx-waf.service << 'EOF'
 [Unit]
 Description=WAF Web Application Firewall
 After=network.target postgresql.service
 
 [Service]
 Type=simple
-ExecStart=/usr/local/bin/waf -c /etc/waf/config.toml run
+ExecStart=/usr/local/bin/prx-waf -c /etc/waf/config.toml run
 Restart=on-failure
 RestartSec=5
 User=waf
@@ -129,7 +129,7 @@ WantedBy=multi-user.target
 EOF
 
 sudo systemctl daemon-reload
-sudo systemctl enable --now waf
+sudo systemctl enable --now prx-waf
 ```
 
 ## 초기 자격 증명
@@ -216,7 +216,7 @@ curl -X POST http://localhost:9527/api/hosts \
 
 ```bash
 # CLI에서 확인
-waf rules stats
+prx-waf rules stats
 ```
 
 ### 5단계: WAF를 통해 트래픽 라우팅

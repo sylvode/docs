@@ -4,12 +4,12 @@ description: Vollstandige REST-API-Referenz fur das PRX-Gateway -- Sitzungen, Ka
 ---
 # API-Referenz
 
-Diese Seite dokumentiert alle REST-API-Endpunkte, die vom PRX-Gateway bereitgestellt werden. Die API basiert auf Axum und verwendet JSON fur Anfrage- und Antwortkorper. Alle Endpunkte sind mit `/api/v1` prafixt.
+Diese Seite dokumentiert alle REST-API-Endpunkte, die vom PRX-Gateway bereitgestellt werden. Die API basiert auf Axum und verwendet JSON fur Anfrage- und Antwortkorper. Alle Endpunkte sind mit `/api` prafixt.
 
 ## Basis-URL
 
 ```
-http://127.0.0.1:3120/api/v1
+http://127.0.0.1:3120/api
 ```
 
 Host und Port sind konfigurierbar:
@@ -25,7 +25,7 @@ port = 3120
 Alle API-Endpunkte erfordern ein Bearer-Token, sofern nicht anders angegeben.
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/status
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/status
 ```
 
 Token generieren mit:
@@ -38,7 +38,7 @@ prx auth token
 
 Agenten-Sitzungen verwalten -- erstellen, auflisten, inspizieren und beenden.
 
-### POST /api/v1/sessions
+### POST /api/sessions
 
 Eine neue Agenten-Sitzung erstellen.
 
@@ -69,7 +69,7 @@ Eine neue Agenten-Sitzung erstellen.
 }
 ```
 
-### GET /api/v1/sessions
+### GET /api/sessions
 
 Aktive Sitzungen auflisten.
 
@@ -100,7 +100,7 @@ Aktive Sitzungen auflisten.
 }
 ```
 
-### GET /api/v1/sessions/:id
+### GET /api/sessions/:id
 
 Detaillierte Informationen uber eine bestimmte Sitzung abrufen.
 
@@ -125,7 +125,7 @@ Detaillierte Informationen uber eine bestimmte Sitzung abrufen.
 }
 ```
 
-### DELETE /api/v1/sessions/:id
+### DELETE /api/sessions/:id
 
 Eine Sitzung beenden.
 
@@ -135,7 +135,7 @@ Eine Sitzung beenden.
 
 Messaging-Kanal-Verbindungen abfragen und verwalten.
 
-### GET /api/v1/channels
+### GET /api/channels
 
 Alle konfigurierten Kanale und ihren Verbindungsstatus auflisten.
 
@@ -159,7 +159,7 @@ Alle konfigurierten Kanale und ihren Verbindungsstatus auflisten.
 }
 ```
 
-### POST /api/v1/channels/:name/restart
+### POST /api/channels/:name/restart
 
 Eine bestimmte Kanalverbindung neu starten.
 
@@ -172,7 +172,7 @@ Eine bestimmte Kanalverbindung neu starten.
 }
 ```
 
-### GET /api/v1/channels/:name/health
+### GET /api/channels/:name/health
 
 Gesundheitsprufung fur einen bestimmten Kanal.
 
@@ -191,7 +191,7 @@ Gesundheitsprufung fur einen bestimmten Kanal.
 
 Webhook-Endpunkte fur externe Integrationen verwalten.
 
-### GET /api/v1/hooks
+### GET /api/hooks
 
 Registrierte Webhooks auflisten.
 
@@ -211,7 +211,7 @@ Registrierte Webhooks auflisten.
 }
 ```
 
-### POST /api/v1/hooks
+### POST /api/hooks
 
 Einen neuen Webhook registrieren.
 
@@ -237,7 +237,7 @@ Einen neuen Webhook registrieren.
 }
 ```
 
-### DELETE /api/v1/hooks/:id
+### DELETE /api/hooks/:id
 
 Einen Webhook entfernen.
 
@@ -247,7 +247,7 @@ Einen Webhook entfernen.
 
 Model Context Protocol-Serververbindungen verwalten.
 
-### GET /api/v1/mcp
+### GET /api/mcp
 
 Verbundene MCP-Server auflisten.
 
@@ -267,7 +267,7 @@ Verbundene MCP-Server auflisten.
 }
 ```
 
-### POST /api/v1/mcp/:name/reconnect
+### POST /api/mcp/:name/reconnect
 
 Erneut mit einem MCP-Server verbinden.
 
@@ -284,7 +284,7 @@ Erneut mit einem MCP-Server verbinden.
 
 WASM-Plugins verwalten.
 
-### GET /api/v1/plugins
+### GET /api/plugins
 
 Installierte Plugins und ihren Status auflisten.
 
@@ -304,7 +304,7 @@ Installierte Plugins und ihren Status auflisten.
 }
 ```
 
-### POST /api/v1/plugins/:name/reload
+### POST /api/plugins/:name/reload
 
 Ein Plugin neu laden (entladen und erneut laden).
 
@@ -318,7 +318,7 @@ Ein Plugin neu laden (entladen und erneut laden).
 }
 ```
 
-### POST /api/v1/plugins/:name/disable
+### POST /api/plugins/:name/disable
 
 Ein Plugin deaktivieren, ohne es zu entladen.
 
@@ -335,7 +335,7 @@ Ein Plugin deaktivieren, ohne es zu entladen.
 
 Registrierte Agenten-Skills abfragen.
 
-### GET /api/v1/skills
+### GET /api/skills
 
 Alle verfugbaren Skills auflisten.
 
@@ -364,7 +364,7 @@ Alle verfugbaren Skills auflisten.
 
 Systemstatus und Gesundheitsinformationen.
 
-### GET /api/v1/status
+### GET /api/status
 
 Gesamten Systemstatus abrufen.
 
@@ -395,7 +395,7 @@ Gesamten Systemstatus abrufen.
 }
 ```
 
-### GET /api/v1/status/health
+### GET /api/status/health
 
 Leichtgewichtige Gesundheitsprufung (geeignet fur Load-Balancer-Probes).
 
@@ -411,7 +411,7 @@ Leichtgewichtige Gesundheitsprufung (geeignet fur Load-Balancer-Probes).
 
 Laufzeitkonfiguration lesen und aktualisieren.
 
-### GET /api/v1/config
+### GET /api/config
 
 Die aktuelle Laufzeitkonfiguration abrufen (Geheimnisse werden geschwärzt).
 
@@ -436,7 +436,7 @@ Die aktuelle Laufzeitkonfiguration abrufen (Geheimnisse werden geschwärzt).
 }
 ```
 
-### PATCH /api/v1/config
+### PATCH /api/config
 
 Konfigurationswerte zur Laufzeit aktualisieren. Anderungen werden uber Hot-Reload angewendet.
 
@@ -464,7 +464,7 @@ Einige Konfigurationsanderungen erfordern einen vollstandigen Neustart und konne
 
 Agenten-Protokolle und Diagnosen abfragen.
 
-### GET /api/v1/logs
+### GET /api/logs
 
 Letzte Protokolleintrage streamen oder abfragen.
 
@@ -495,13 +495,13 @@ Letzte Protokolleintrage streamen oder abfragen.
 }
 ```
 
-### GET /api/v1/logs/stream
+### GET /api/logs/stream
 
 Server-Sent-Events-Stream fur Echtzeit-Protokollverfolgung.
 
 ```bash
 curl -N -H "Authorization: Bearer <token>" \
-  http://localhost:3120/api/v1/logs/stream?level=info
+  http://localhost:3120/api/logs/stream?level=info
 ```
 
 ## Fehlerantworten

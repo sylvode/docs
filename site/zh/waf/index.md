@@ -4,7 +4,11 @@ description: WAF 是基于 Pingora 构建的高性能 Web 应用防火墙。多�
 ---
 # WAF
 
-**WAF** 是一款基于 [Pingora](https://github.com/cloudflare/pingora)（Cloudflare 的 Rust HTTP 代理库）构建的生产级 Web 应用防火墙代理。它将 16 阶段攻击检测流水线、Rhai 脚本引擎、OWASP CRS 支持、ModSecurity 规则导入、CrowdSec 集成、WASM 插件和 Vue 3 管理界面整合到一个可部署的二进制文件中。
+**WAF**（`v0.4.2`）是一款基于 [Pingora](https://github.com/cloudflare/pingora)（Cloudflare 的 Rust HTTP 代理库）构建的生产级 Web 应用防火墙代理。它将 16 阶段攻击检测流水线、Rhai 脚本引擎、OWASP CRS 支持、ModSecurity 规则导入、CrowdSec 集成、沙箱化 WASM 插件、多租户隔离和 Vue 3 管理界面整合到单个可部署的二进制文件（`prx-waf`）中。
+
+::: info 平滑升级兼容标识
+为保证平滑升级兼容，编译后的二进制文件（`prx-waf`）、工作区 CLI crate（`prx-waf`）、systemd 服务单元（`prx-waf.service`）、Helm chart 名称以及环境变量前缀（`PRXWAF_*`、`PRX_WAF_*`）均保持不变。
+:::
 
 WAF 专为 DevOps 工程师、安全团队和平台运维人员设计，为他们提供一款快速、透明且可扩展的 WAF —— 能够代理数百万请求、检测 OWASP Top 10 攻击、自动续签 TLS 证书、通过集群模式水平扩展，并对接外部威胁情报源 —— 而无需依赖专有的云 WAF 服务。
 
@@ -33,9 +37,13 @@ WAF 专为 DevOps 工程师、安全团队和平台运维人员设计，为他�
 
 - **集群模式** —— 基于 QUIC 的节点间通信、Raft 风格的领导者选举、规则/配置/事件自动同步和 mTLS 证书管理。
 
-- **Vue 3 管理界面** —— JWT + TOTP 认证、实时 WebSocket 监控、主机管理、规则管理和安全事件仪表板。
+- **Vue 3 管理界面与认证加固** —— 支持 JWT 密码哈希撤销（修改密码后旧令牌立即返回 `401`）、OIDC 登录（`/api/auth/oidc/*`）、TOTP 双因素认证（`/api/account/totp/*`）、按站点 RBAC 权限控制、实时 WebSocket 监控，以及 `Idempotency-Key` 请求体哈希冲突检测（`409 Conflict`）。
 
-- **SSL/TLS 自动化** —— 通过 ACME v2（instant-acme）对接 Let's Encrypt，自动证书续签，支持 HTTP/3 QUIC。
+- **沙箱化 WASM 插件** —— 在必选平台检查之后于实时请求路径中运行 WebAssembly 插件，支持站点绑定、内存/燃料/Epoch 限制，以及显式的 `fail_open` 或 `fail_closed` 策略。
+
+- **多租户隔离与运维能力** —— 支持租户级数据隔离、按租户清理缓存（`DELETE /api/cache/tenant/{tenant_id}`）、规则包来源查询（`GET /api/rule-packs/sources`）、跨重启与集群节点对账的统一变更操作回执（`GET /api/operations`、`GET /api/operations/{id}`），以及分离的存活探针（`GET /health`）与就绪探针（`GET /ready`）。
+
+- **SSL/TLS 自动化** —— 通过 ACME v2（instant-acme）对接 Let's Encrypt，自动续签证书，支持按 SNI 热替换证书与 HTTP/3 QUIC。
 
 </div>
 
@@ -45,7 +53,7 @@ WAF 采用 7 个 Crate 的 Cargo 工作区组织：
 
 | Crate | 职责 |
 |-------|------|
-| `waf` | 二进制入口：CLI 入口点，服务器引导 |
+| `prx-waf` | 二进制入口：CLI 入口点，服务器引导 |
 | `gateway` | Pingora 代理、HTTP/3、SSL 自动化、缓存、隧道 |
 | `waf-engine` | 检测流水线、规则引擎、检查器、插件、CrowdSec |
 | `waf-storage` | PostgreSQL 层（sqlx）、迁移、模型 |
@@ -100,15 +108,25 @@ graph TB
 
 ## 快速安装
 
+官方为每个发行版构建多架构（`linux/amd64`、`linux/arm64`）容器镜像并发布至 `ghcr.io/sylvode/waf`：
+
 ```bash
 git clone https://github.com/sylvode/waf
 cd waf
-docker compose up -d
+cp .env.example .env
+# 在 .env 中设置 JWT_SECRET、MASTER_KEY、POSTGRES_PASSWORD 和 PRXWAF_DB_PASSWORD
+docker compose up -d          # 拉取 ghcr.io/sylvode/waf:latest
 ```
 
-管理界面：`http://localhost:9527`（默认账号：`admin` / `admin`）
+生产环境建议固定版本：
 
-完整安装方法（包括 Cargo 安装和源码编译）请参阅[安装指南](/zh/waf/getting-started/installation)。
+```bash
+PRX_WAF_VERSION=v0.4.2 docker compose up -d
+```
+
+管理界面：`http://localhost:16827`（Docker Compose 默认将宿主机 `16827` 映射到容器 `9527`；裸机部署默认为 `http://localhost:9527`）。
+
+完整安装方法（包括镜像签名验证、源码编译与 systemd 配置）请参阅[安装指南](/zh/waf/getting-started/installation)。
 
 ## 文档目录
 
@@ -133,9 +151,12 @@ docker compose up -d
 
 ## 项目信息
 
+- **版本：** `v0.4.2`
+- **二进制 / 服务单元：** `prx-waf` / `prx-waf.service`（环境变量前缀 `PRXWAF_*`、`PRX_WAF_*`）
+- **容器镜像：** `ghcr.io/sylvode/waf`
 - **许可证：** MIT OR Apache-2.0
 - **语言：** Rust（2024 edition）
 - **仓库：** [github.com/sylvode/waf](https://github.com/sylvode/waf)
-- **最低 Rust 版本：** 1.82.0
+- **最低 Rust 版本：** 1.95
 - **管理界面：** Vue 3 + Tailwind CSS
 - **数据库：** PostgreSQL 16+

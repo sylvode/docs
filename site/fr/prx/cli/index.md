@@ -12,7 +12,7 @@ Ces drapeaux sont acceptes par toutes les sous-commandes.
 
 | Drapeau | Court | Defaut | Description |
 |---------|-------|--------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Chemin vers le fichier de configuration |
+| `--config-dir` | | `~/.openprx` | Chemin vers le fichier de configuration |
 | `--log-level` | `-l` | `info` | Niveau de verbosity des logs : `trace`, `debug`, `info`, `warn`, `error` |
 | `--no-color` | | `false` | Desactiver la sortie coloree |
 | `--quiet` | `-q` | `false` | Supprimer la sortie non essentielle |
@@ -23,11 +23,11 @@ Ces drapeaux sont acceptes par toutes les sous-commandes.
 
 | Commande | Description |
 |----------|-------------|
-| [`prx agent`](#agent) | Interaction LLM en un tour (compatible avec le piping) |
+| [`prx chat`](#agent) | Interaction LLM en un tour (compatible avec le piping) |
 | [`prx chat`](#chat) | Chat terminal enrichi avec streaming et historique |
 | [`prx daemon`](#daemon) | Demarrer le runtime complet PRX (passerelle + canaux + cron + evolution) |
 | [`prx gateway`](#gateway) | Serveur de passerelle HTTP/WebSocket autonome |
-| [`prx onboard`](#onboard) | Assistant de configuration interactif |
+| [`prx init`](#onboard) | Assistant de configuration interactif |
 | [`prx channel`](#channel) | Gestion des canaux (list, add, remove, start, doctor) |
 | [`prx cron`](#cron) | Gestion des taches cron (list, add, remove, pause, resume) |
 | [`prx evolution`](#evolution) | Operations d'auto-evolution (status, history, config, trigger) |
@@ -45,13 +45,13 @@ Ces drapeaux sont acceptes par toutes les sous-commandes.
 
 ```bash
 # Configuration initiale
-prx onboard
+prx init
 
 # Demarrer un chat interactif
 prx chat
 
 # Question en un tour (scriptable)
-echo "Summarize this file" | prx agent -f report.pdf
+echo "Summarize this file" | prx chat -f report.pdf
 
 # Demarrer le daemon avec tous les services
 prx daemon
@@ -81,7 +81,7 @@ PRX respecte les variables d'environnement suivantes (elles prennent le pas sur 
 
 | Variable | Description |
 |----------|-------------|
-| `PRX_CONFIG` | Chemin vers le fichier de configuration (equivalent a `--config`) |
+| `OPENPRX_CONFIG_DIR` | Chemin vers le fichier de configuration (equivalent a `--config`) |
 | `PRX_LOG` | Niveau de log (equivalent a `--log-level`) |
 | `PRX_DATA_DIR` | Repertoire de donnees (defaut : `~/.local/share/prx`) |
 | `ANTHROPIC_API_KEY` | Cle API du fournisseur Anthropic |
@@ -96,14 +96,14 @@ PRX respecte les variables d'environnement suivantes (elles prennent le pas sur 
 
 ---
 
-## prx onboard {#onboard}
+## prx init {#onboard}
 
 Lancer l'assistant de configuration pour configurer PRX lors de la premiere utilisation. L'assistant vous guide a travers la selection du fournisseur, la configuration de la cle API, la configuration des canaux et les preferences de base.
 
 ### Utilisation
 
 ```bash
-prx onboard [OPTIONS]
+prx init [OPTIONS]
 ```
 
 ### Options
@@ -112,7 +112,7 @@ prx onboard [OPTIONS]
 |---------|-------|--------|-------------|
 | `--quick` | `-q` | `false` | Mode rapide -- invites minimales, parametres par defaut raisonnables |
 | `--provider` | `-P` | | Pre-selectionner un fournisseur (ignorer l'etape de selection du fournisseur) |
-| `--config` | `-c` | `~/.config/prx/config.toml` | Chemin de sortie du fichier de configuration |
+| `--config-dir` | | `~/.openprx` | Chemin de sortie du fichier de configuration |
 | `--force` | `-f` | `false` | Ecraser le fichier de configuration existant |
 | `--non-interactive` | | `false` | Mode non interactif (necessite `--provider` et des variables d'environnement pour les cles) |
 
@@ -132,20 +132,20 @@ L'assistant interactif vous guide a travers les etapes suivantes :
 
 ```bash
 # Assistant interactif complet
-prx onboard
+prx init
 
 # Configuration rapide avec Anthropic
-prx onboard --quick --provider anthropic
+prx init --provider anthropic
 
 # Non interactif (cle API depuis l'environnement)
 export ANTHROPIC_API_KEY="sk-ant-..."
-prx onboard --non-interactive --provider anthropic
+prx init --provider anthropic
 
 # Ecrire la configuration dans un chemin personnalise
-prx onboard --config /etc/prx/config.toml
+prx init --config-dir /etc/prx
 
 # Relancer l'assistant (ecraser la configuration existante)
-prx onboard --force
+prx init --force
 ```
 
 ### Mode rapide
@@ -160,7 +160,7 @@ Le mode rapide (`--quick`) ignore les etapes optionnelles et utilise des valeurs
 C'est la methode la plus rapide pour obtenir une configuration fonctionnelle :
 
 ```bash
-prx onboard --quick --provider ollama
+prx init --provider ollama
 ```
 
 ### Apres la configuration
@@ -190,14 +190,14 @@ prx daemon
 
 ---
 
-## prx agent {#agent}
+## prx chat {#agent}
 
 Executer une interaction LLM en un tour. L'agent traite un prompt, retourne la reponse et se termine. Concu pour le scripting, le piping et l'integration avec d'autres outils.
 
 ### Utilisation
 
 ```bash
-prx agent [OPTIONS] [PROMPT]
+prx chat [OPTIONS] [PROMPT]
 ```
 
 Si `PROMPT` est omis, l'entree est lue depuis stdin.
@@ -221,22 +221,22 @@ Si `PROMPT` est omis, l'entree est lue depuis stdin.
 
 ```bash
 # Question simple
-prx agent "What is the capital of France?"
+prx chat "What is the capital of France?"
 
 # Rediriger du contenu pour analyse
-cat error.log | prx agent "Summarize these errors"
+cat error.log | prx chat "Summarize these errors"
 
 # Joindre un fichier
-prx agent -f report.pdf "Summarize the key findings"
+prx chat -f report.pdf "Summarize the key findings"
 
 # Utiliser un modele specifique
-prx agent -P anthropic -m claude-sonnet-4-20250514 "Explain quantum entanglement"
+prx chat -P anthropic -m claude-sonnet-4-20250514 "Explain quantum entanglement"
 
 # Sortie JSON pour le scripting
-prx agent --json "List 5 programming languages" | jq '.content'
+prx chat --json "List 5 programming languages" | jq '.content'
 
 # Enchainer avec d'autres commandes
-git diff HEAD~1 | prx agent "Write a commit message for this diff"
+git diff HEAD~1 | prx chat "Write a commit message for this diff"
 ```
 
 ### Stdin vs argument
@@ -245,13 +245,13 @@ Le prompt peut etre fourni comme argument positionnel ou via stdin. Lorsque les 
 
 ```bash
 # Argument seul
-prx agent "Hello"
+prx chat "Hello"
 
 # Stdin seul
-echo "Hello" | prx agent
+echo "Hello" | prx chat
 
 # Les deux : stdin comme contexte, argument comme instruction
-cat data.csv | prx agent "Find anomalies in this dataset"
+cat data.csv | prx chat "Find anomalies in this dataset"
 ```
 
 ### Pieces jointes
@@ -259,7 +259,7 @@ cat data.csv | prx agent "Find anomalies in this dataset"
 Le drapeau `--file` ajoute le contenu d'un fichier au contexte du prompt. Plusieurs fichiers peuvent etre joints :
 
 ```bash
-prx agent -f src/main.rs -f src/lib.rs "Review this code for bugs"
+prx chat -f src/main.rs -f src/lib.rs "Review this code for bugs"
 ```
 
 Les types de fichiers pris en charge incluent les fichiers texte, les PDF, les images (pour les modeles compatibles vision) et les formats de documents courants.
@@ -397,7 +397,7 @@ prx chat --provider openai
 
 ### Voir aussi
 
-- [prx agent](#agent) -- mode non interactif en un tour
+- [prx chat](#agent) -- mode non interactif en un tour
 - [Apercu des fournisseurs](/fr/prx/providers/) -- fournisseurs LLM pris en charge
 - [Apercu de la memoire](/fr/prx/memory/) -- fonctionnement de la memoire dans les conversations
 - [Apercu des outils](/fr/prx/tools/) -- outils disponibles pendant le chat
@@ -418,7 +418,7 @@ prx daemon [OPTIONS]
 
 | Drapeau | Court | Defaut | Description |
 |---------|-------|--------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Chemin vers le fichier de configuration |
+| `--config-dir` | | `~/.openprx` | Chemin vers le fichier de configuration |
 | `--port` | `-p` | `3120` | Port d'ecoute de la passerelle |
 | `--host` | `-H` | `127.0.0.1` | Adresse de liaison de la passerelle |
 | `--log-level` | `-l` | `info` | Niveau de verbosity des logs : `trace`, `debug`, `info`, `warn`, `error` |
@@ -454,7 +454,7 @@ prx daemon --log-level debug
 prx daemon --no-evolution
 
 # Utiliser un fichier de configuration personnalise
-prx daemon --config /etc/prx/production.toml
+prx daemon --config-dir /etc/prx
 ```
 
 ### Signaux
@@ -487,7 +487,7 @@ Wants=network-online.target
 
 [Service]
 Type=notify
-ExecStart=/usr/local/bin/prx daemon --config /etc/prx/config.toml
+ExecStart=/usr/local/bin/prx daemon --config-dir /etc/prx
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
@@ -567,7 +567,7 @@ prx gateway [OPTIONS]
 
 | Drapeau | Court | Defaut | Description |
 |---------|-------|--------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Chemin vers le fichier de configuration |
+| `--config-dir` | | `~/.openprx` | Chemin vers le fichier de configuration |
 | `--port` | `-p` | `3120` | Port d'ecoute |
 | `--host` | `-H` | `127.0.0.1` | Adresse de liaison |
 | `--log-level` | `-l` | `info` | Niveau de verbosity des logs : `trace`, `debug`, `info`, `warn`, `error` |
@@ -582,12 +582,12 @@ La passerelle expose les groupes de points de terminaison suivants :
 | Chemin | Methode | Description |
 |--------|---------|-------------|
 | `/health` | GET | Verification de sante (retourne `200 OK`) |
-| `/api/v1/chat` | POST | Envoyer un message de chat |
-| `/api/v1/chat/stream` | POST | Envoyer un message de chat (streaming SSE) |
-| `/api/v1/sessions` | GET, POST | Gestion des sessions |
-| `/api/v1/sessions/:id` | GET, DELETE | Operations sur une session unique |
-| `/api/v1/tools` | GET | Lister les outils disponibles |
-| `/api/v1/memory` | GET, POST | Operations memoire |
+| `/api/chat` | POST | Envoyer un message de chat |
+| `/api/chat/stream` | POST | Envoyer un message de chat (streaming SSE) |
+| `/api/sessions` | GET, POST | Gestion des sessions |
+| `/api/sessions/:id` | GET, DELETE | Operations sur une session unique |
+| `/api/tools` | GET | Lister les outils disponibles |
+| `/api/memory` | GET, POST | Operations memoire |
 | `/ws` | WS | Point de terminaison WebSocket pour la communication en temps reel |
 | `/webhooks/:channel` | POST | Recepteur de webhooks entrants pour les canaux |
 
@@ -1227,7 +1227,7 @@ prx config get <CLE> [OPTIONS]
 
 | Drapeau | Court | Defaut | Description |
 |---------|-------|--------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Chemin du fichier de configuration |
+| `--config-dir` | | `~/.openprx` | Chemin du fichier de configuration |
 | `--json` | `-j` | `false` | Sortie de la valeur au format JSON |
 
 ```bash
@@ -1251,7 +1251,7 @@ prx config set <CLE> <VALEUR> [OPTIONS]
 
 | Drapeau | Court | Defaut | Description |
 |---------|-------|--------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Chemin du fichier de configuration |
+| `--config-dir` | | `~/.openprx` | Chemin du fichier de configuration |
 
 ```bash
 # Changer le fournisseur par defaut
@@ -1285,7 +1285,7 @@ prx config schema [OPTIONS]
 prx config schema
 
 # Sauvegarder le schema pour l'integration editeur
-prx config schema --output ~/.config/prx/schema.json
+prx config schema --output ~/.openprx/schema.json
 ```
 
 #### `prx config split`
@@ -1298,14 +1298,14 @@ prx config split [OPTIONS]
 
 | Drapeau | Court | Defaut | Description |
 |---------|-------|--------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Fichier de configuration source |
-| `--output-dir` | `-o` | `~/.config/prx/config.d/` | Repertoire de sortie |
+| `--config-dir` | | `~/.openprx` | Fichier de configuration source |
+| `--output-dir` | `-o` | `~/.openprx/config.d/` | Repertoire de sortie |
 
 ```bash
 prx config split
 
 # Resultat :
-# ~/.config/prx/config.d/
+# ~/.openprx/config.d/
 #   providers.toml
 #   channels.toml
 #   cron.toml
@@ -1325,8 +1325,8 @@ prx config merge [OPTIONS]
 
 | Drapeau | Court | Defaut | Description |
 |---------|-------|--------|-------------|
-| `--input-dir` | `-i` | `~/.config/prx/config.d/` | Repertoire source |
-| `--output` | `-o` | `~/.config/prx/config.toml` | Fichier de sortie |
+| `--input-dir` | `-i` | `~/.openprx/config.d/` | Repertoire source |
+| `--output` | `-o` | `~/.openprx/config.toml` | Fichier de sortie |
 | `--force` | `-f` | `false` | Ecraser le fichier de sortie existant |
 
 ```bash
@@ -1343,14 +1343,14 @@ prx config get .  # afficher toute la configuration
 prx config set providers.anthropic.api_key "sk-ant-..."
 
 # Generer le schema pour VS Code
-prx config schema --output ~/.config/prx/schema.json
+prx config schema --output ~/.openprx/schema.json
 # Puis dans VS Code settings.json :
 # "json.schemas": [{"fileMatch": ["**/prx/config.toml"], "url": "./schema.json"}]
 
 # Sauvegarder et scinder pour le controle de version
-cp ~/.config/prx/config.toml ~/.config/prx/config.toml.bak
+cp ~/.openprx/config.toml ~/.openprx/config.toml.bak
 prx config split
-cd ~/.config/prx/config.d && git init && git add . && git commit -m "initial config"
+cd ~/.openprx/config.d && git init && git add . && git commit -m "initial config"
 ```
 
 ### Voir aussi
@@ -1376,7 +1376,7 @@ prx doctor [SOUS-COMMANDE] [OPTIONS]
 
 | Drapeau | Court | Defaut | Description |
 |---------|-------|--------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Chemin du fichier de configuration |
+| `--config-dir` | | `~/.openprx` | Chemin du fichier de configuration |
 | `--json` | `-j` | `false` | Sortie au format JSON |
 | `--verbose` | `-v` | `false` | Afficher la sortie detaillee des verifications |
 | `--fix` | | `false` | Tenter de corriger automatiquement les problemes courants |
@@ -1521,7 +1521,7 @@ prx service install [OPTIONS]
 
 | Drapeau | Court | Defaut | Description |
 |---------|-------|--------|-------------|
-| `--config` | `-c` | `~/.config/prx/config.toml` | Chemin du fichier de configuration pour le service |
+| `--config-dir` | | `~/.openprx` | Chemin du fichier de configuration pour le service |
 | `--user` | `-u` | utilisateur actuel | Utilisateur sous lequel executer le service |
 | `--group` | `-g` | groupe actuel | Groupe sous lequel executer le service |
 | `--bin-path` | | auto-detecte | Chemin vers le binaire `prx` |
@@ -1536,7 +1536,7 @@ sudo prx service install --user prx --group prx --enable
 prx service install --user-service --enable
 
 # Installer avec un chemin de configuration personnalise
-sudo prx service install --config /etc/prx/config.toml --user prx
+sudo prx service install --config-dir /etc/prx --user prx
 ```
 
 La commande d'installation :
@@ -1616,7 +1616,7 @@ Wants=network-online.target
 
 [Service]
 Type=notify
-ExecStart=/usr/local/bin/prx daemon --config /etc/prx/config.toml
+ExecStart=/usr/local/bin/prx daemon --config-dir /etc/prx
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
@@ -1640,7 +1640,7 @@ WantedBy=multi-user.target
 
 name="PRX AI Agent Daemon"
 command="/usr/local/bin/prx"
-command_args="daemon --config /etc/prx/config.toml"
+command_args="daemon --config-dir /etc/prx"
 command_user="prx:prx"
 pidfile="/run/prx.pid"
 start_stop_daemon_args="--background --make-pidfile"

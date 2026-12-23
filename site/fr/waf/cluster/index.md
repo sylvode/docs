@@ -257,7 +257,7 @@ Démarrez les nœuds dans l'ordre : base de données d'abord, puis principal, pu
 
 ```bash
 # Sur chaque nœud
-waf -c /etc/waf/config.toml run
+prx-waf -c /etc/waf/config.toml run
 ```
 
 ### Étape 5 : Vérifier le cluster

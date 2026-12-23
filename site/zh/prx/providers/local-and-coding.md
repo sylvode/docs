@@ -31,7 +31,7 @@ ollama pull qwen2.5:14b
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中设置：
+在 `~/.openprx/config.toml` 中设置：
 
 ```toml
 default_provider = "ollama"
@@ -140,7 +140,7 @@ prx auth login --provider openai-codex
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中设置：
+在 `~/.openprx/config.toml` 中设置：
 
 ```toml
 default_provider = "openai-codex"
@@ -215,7 +215,7 @@ prx auth login --provider copilot
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中设置：
+在 `~/.openprx/config.toml` 中设置：
 
 ```toml
 default_provider = "copilot"
@@ -295,7 +295,7 @@ prx status
 
 #### 2. 编辑配置
 
-在 `~/.config/prx/config.toml` 中设置：
+在 `~/.openprx/config.toml` 中设置：
 
 ```toml
 default_provider = "compatible"

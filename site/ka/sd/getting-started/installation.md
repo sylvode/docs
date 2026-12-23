@@ -17,7 +17,7 @@ SD მხარს უჭერს ინსტალაციის ოთხ �
 | საოპერაციო სისტემა | Linux (x86_64, aarch64), macOS (12+), Windows (WSL2) | ნატიური Windows არ არის მხარდაჭერილი |
 | დისკის ადგილი | 200 MB | ~50 MB ბინარი + ~150 MB სიგნატურების მონაცემთა ბაზა |
 | RAM | 512 MB | 2 GB+ რეკომენდებულია დიდი დირექტორიების სკანირებისთვის |
-| Rust (მხოლოდ წყაროდან) | 1.85.0 | სკრიპტის ან Docker ინსტალაციისთვის არ არის საჭირო |
+| Rust (მხოლოდ წყაროდან) | 1.98 | სკრიპტის ან Docker ინსტალაციისთვის არ არის საჭირო |
 | Git (მხოლოდ წყაროდან) | 2.30+ | რეპოზიტორის კლონირებისთვის |
 | Docker (მხოლოდ Docker-ისთვის) | 20.10+ | ან Podman 3.0+ |
 
@@ -32,7 +32,7 @@ curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash
 კონკრეტული ვერსიის ინსტალაციისთვის:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version 0.5.0
+curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -s -- --version v0.3.0
 ```
 
 სკრიპტი მხარს უჭერს შემდეგ გარემოს ცვლადებს:
@@ -48,7 +48,15 @@ curl -fsSL https://raw.githubusercontent.com/sylvode/sd/main/install.sh | bash -
 თუ Rust გაქვთ დაინსტალირებული, შეგიძლიათ პირდაპირ crates.io-დან დააინსტალიროთ:
 
 ```bash
-cargo install sd
+# Homebrew (macOS/Linux)
+brew install sylvode/tap/sd
+
+# Scoop (Windows)
+scoop bucket add sylvode https://github.com/sylvode/scoop-bucket
+scoop install sd
+
+# Or build from source (do not use crates.io `sd`)
+git clone https://github.com/sylvode/sd.git && cd sd && cargo build --release
 ```
 
 ეს წყაროდან ასხამს და `sd` ბინარს `~/.cargo/bin/`-ში ათავსებს.
@@ -84,21 +92,21 @@ sudo cp target/release/sd /usr/local/bin/sd
 
 | Feature Flag | ნაგულისხმევი | აღწერა |
 |-------------|---------|-------------|
-| `yara` | ჩართული | YARA-X წესების ძრავა |
-| `ml` | გამორთული | ONNX ML ინფერენციის ძრავა |
-| `gui` | გამორთული | Tauri + Vue 3 სამაგიდო GUI |
-| `virustotal` | გამორთული | VirusTotal API ინტეგრაცია |
+| *(default)* | enabled | YARA-X, hash/heuristic scan, `sd tui` terminal UI |
+| `ebpf` | optional (Linux) | eBPF kernel runtime monitoring (`--features ebpf`) |
 
 ML ინფერენციის მხარდაჭერით build:
 
 ```bash
-cargo build --release --features ml
+cargo build --release --features ebpf
+# Note: ONNX ML is a library feature in prx-sd-heuristic (`onnx`), not a CLI flag.
 ```
 
 სამაგიდო GUI-ს build:
 
 ```bash
-cargo build --release --features gui
+# Terminal UI is built into the default `sd` binary:
+sd tui
 ```
 
 ## მეთოდი 4: Docker
@@ -170,7 +178,7 @@ sd --version
 მოსალოდნელი გამოტანა:
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 სრული სისტემის სტატუსის, სიგნატურების მონაცემთა ბაზის ჩათვლით, შემოწმება:
@@ -189,7 +197,7 @@ sd info
 # ბინარის ამოღება
 sudo rm /usr/local/bin/sd
 # ან თუ Cargo-ს საშუალებით იყო დაინსტალირებული
-cargo uninstall sd
+rm -f ~/.local/bin/sd
 
 # სიგნატურების მონაცემთა ბაზისა და კონფიგურაციის ამოღება
 rm -rf ~/.config/sd
@@ -236,7 +244,7 @@ sd --version
 უნდა ნახოთ ასეთი გამოტანა:
 
 ```
-sd 0.5.0
+sd 0.3.0
 ```
 
 ### ნაბიჯი 2: სიგნატურების მონაცემთა ბაზის განახლება

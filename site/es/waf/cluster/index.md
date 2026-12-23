@@ -257,7 +257,7 @@ Inicia los nodos en orden: base de datos primero, luego el principal, luego los 
 
 ```bash
 # On each node
-waf -c /etc/waf/config.toml run
+prx-waf -c /etc/waf/config.toml run
 ```
 
 ### Paso 5: Verificar el Clúster

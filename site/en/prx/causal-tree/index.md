@@ -34,7 +34,7 @@ The CTE adds value for complex, multi-step agent tasks where choosing the wrong 
 
 ## Quick Start
 
-Add to your PRX config file (`~/.prx/config.toml`):
+Add to your PRX config file (`~/.openprx/config.toml`):
 
 ```toml
 [causal_tree]

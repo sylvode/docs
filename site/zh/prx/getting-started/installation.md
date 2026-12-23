@@ -16,7 +16,7 @@ PRX 提供多种安装方式，选择最适合你环境的一种即可。
 
 ### 源码编译额外需要
 
-- **Rust 工具链**: 1.85+ (2024 edition)
+- **Rust 工具链**: 1.100.1+ (2024 edition)
 - **系统依赖**:
   - `pkg-config`
   - `libssl-dev`（Debian/Ubuntu）或 `openssl-devel`（Fedora/RHEL）
@@ -32,7 +32,7 @@ PRX 提供多种安装方式，选择最适合你环境的一种即可。
 最简单的安装方式，自动检测平台并下载预编译二进制：
 
 ```bash
-curl -fsSL https://get.sylvode.org | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 脚本会：
@@ -45,40 +45,49 @@ curl -fsSL https://get.sylvode.org | bash
 指定版本安装：
 
 ```bash
-curl -fsSL https://get.sylvode.org | bash -s -- --version 0.3.0
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash -s -- --version v0.9.28
 ```
 
 安装到自定义路径：
 
 ```bash
-curl -fsSL https://get.sylvode.org | bash -s -- --prefix /usr/local
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash -s -- --install-dir /usr/local/bin
 ```
 
-## 方式 2: cargo install
+## 方式 2: Cargo 安装
 
-如果你已经安装了 Rust 工具链：
+大多数用户建议优先使用预编译发布包（方式 1）。如需通过 Cargo 从源码安装（需要 **Rust `1.100.1+`**），请安装 `openprx` crate —— 为保持向后兼容，PRX 保留了 `openprx` 包名、`~/.openprx` 运行目录与 `OPENPRX_*` 环境变量，安装后可执行文件仍为 `prx`：
 
 ```bash
-cargo install prx
+cargo install openprx
 ```
 
 安装指定版本：
 
 ```bash
-cargo install prx --version 0.3.0
+cargo install openprx --version 0.9.28
 ```
 
-启用全部功能（包含所有渠道和提供商）：
+启用全部可选特性（含 `whatsapp-web`）：
 
 ```bash
-cargo install prx --all-features
+cargo install openprx --all-features
 ```
 
-仅安装核心功能（体积更小）：
+仅编译最小核心（关闭默认可选特性）：
 
 ```bash
-cargo install prx --no-default-features --features "core,cli"
+cargo install openprx --no-default-features
 ```
+
+::: info Cargo 特性说明
+| 特性 | 默认启用 | 说明 |
+|------|:--------:|------|
+| `llm-router` | 是 | 自适应模型路由评分支持 |
+| `wasm-plugins` | 是 | WebAssembly Component Model 插件宿主 |
+| `terminal-tui` | 是 | 全屏 Ratatui 终端对话界面与 PTY 接管 |
+| `whatsapp-web` | 否 | 原生 WhatsApp Web 多设备协议客户端 |
+:::
 
 ::: info 编译时间
 首次编译大约需要 5-15 分钟（取决于机器性能），后续增量编译会快很多。
@@ -107,7 +116,7 @@ sudo install -m 755 target/release/prx /usr/local/bin/prx
 
 ```bash
 # 仅编译核心（不含可选渠道）
-cargo build --release --no-default-features --features "core,cli"
+cargo build --release --no-default-features
 
 # 编译含 WASM 插件支持
 cargo build --release --features "wasm-plugins"
@@ -141,7 +150,7 @@ docker pull ghcr.io/sylvode/prx:latest
 # 运行（挂载配置目录）
 docker run -d \
   --name prx \
-  -v ~/.config/prx:/root/.config/prx \
+  -v ~/.openprx:/root/.openprx \
   -v prx-data:/data \
   ghcr.io/sylvode/prx:latest \
   daemon
@@ -159,7 +168,7 @@ services:
     image: ghcr.io/sylvode/prx:latest
     restart: unless-stopped
     volumes:
-      - ./config:/root/.config/prx
+      - ./config:/root/.openprx
       - prx-data:/data
     environment:
       - PRX_LOG=info
@@ -236,7 +245,7 @@ PRX 不原生支持 Windows，但可以在 WSL2 中完美运行：
 wsl --install -d Ubuntu
 
 # 进入 WSL2 后按 Linux 方式安装
-curl -fsSL https://get.sylvode.org | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 ::: info 提示
@@ -247,10 +256,10 @@ WSL2 环境下的 PRX 可以访问 Windows 文件系统（通过 `/mnt/c/` 等�
 
 ```bash
 # 一键脚本安装的更新方式
-curl -fsSL https://get.sylvode.org | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 
 # cargo 安装的更新方式
-cargo install prx --force
+cargo install openprx --force
 
 # Docker 更新
 docker pull ghcr.io/sylvode/prx:latest
@@ -265,9 +274,8 @@ rm -f ~/.local/bin/prx
 # 或
 sudo rm -f /usr/local/bin/prx
 
-# （可选）清除配置和数据
-rm -rf ~/.config/prx
-rm -rf ~/.local/share/prx
+# （可选）清除配置和数据（默认目录 ~/.openprx 保留以兼容旧版）
+rm -rf ~/.openprx
 ```
 
 ## 下一步

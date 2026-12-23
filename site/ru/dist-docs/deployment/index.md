@@ -17,7 +17,7 @@ Dist предоставляет официальный Docker-образ для 
 ```yaml
 services:
   dist:
-    image: dist/dist:latest
+    image: ghcr.io/sylvode/dist:latest
     ports:
       - "127.0.0.1:8000:8000"   # Привязка только к localhost (обратный прокси снаружи)
     volumes:
@@ -230,7 +230,7 @@ rsync -av /opt/dist/uploads/ /backups/dist/uploads/
 ```yaml
 services:
   dist:
-    image: dist/dist:latest
+    image: ghcr.io/sylvode/dist:latest
     ports:
       - "127.0.0.1:8000:8000"
     volumes:

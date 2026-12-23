@@ -7,7 +7,7 @@ description: WAF 配置工作原理。TOML 配置文件结构、环境变量覆�
 WAF 通过 `-c` / `--config` 参数传入的 TOML 文件进行配置。默认路径为 `configs/default.toml`。
 
 ```bash
-waf -c /etc/waf/config.toml run
+prx-waf -c /etc/waf/config.toml run
 ```
 
 ## 配置层级
@@ -114,10 +114,10 @@ WAF 包含 8 个迁移文件，用于创建所需的数据库模式：
 
 ```bash
 # 运行迁移
-waf -c configs/default.toml migrate
+prx-waf -c configs/default.toml migrate
 
 # 创建默认管理员用户
-waf -c configs/default.toml seed-admin
+prx-waf -c configs/default.toml seed-admin
 ```
 
 迁移是幂等的，可以安全地多次运行。

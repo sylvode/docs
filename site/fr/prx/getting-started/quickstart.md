@@ -11,7 +11,7 @@ Ce guide vous emmene de zero a un agent PRX fonctionnel en moins de 5 minutes.
 Installez la derniere version :
 
 ```bash
-curl -fsSL https://sylvode.org/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sylvode/prx/main/install.sh | bash
 ```
 
 Verifiez l'installation :
@@ -29,7 +29,7 @@ Consultez le [Guide d'installation](/fr/prx/getting-started/installation) pour l
 L'assistant de configuration definit votre fournisseur LLM, votre cle API et vos parametres initiaux de maniere interactive :
 
 ```bash
-prx onboard
+prx init
 ```
 
 L'assistant vous guide a travers :
@@ -39,13 +39,13 @@ L'assistant vous guide a travers :
 3. **Choix d'un modele par defaut** -- l'assistant recupere les modeles disponibles aupres de votre fournisseur
 4. **Definition d'un backend memoire** -- Markdown (par defaut), SQLite ou PostgreSQL
 
-Une fois l'assistant termine, votre configuration est sauvegardee dans `~/.config/prx/prx.toml`.
+Une fois l'assistant termine, votre configuration est sauvegardee dans `~/.openprx/config.toml`.
 
 ::: info Configuration rapide
 Si vous connaissez deja votre fournisseur et votre modele, ignorez l'assistant interactif :
 
 ```bash
-prx onboard --provider anthropic --api-key sk-ant-... --model claude-sonnet-4-20250514
+prx init --provider anthropic --api-key sk-ant-... --model claude-sonnet-4-20250514
 ```
 
 Consultez l'[Assistant de configuration](#onboarding) pour toutes les options.
@@ -100,12 +100,12 @@ Appuyez sur `Ctrl+C` ou tapez `/quit` pour quitter le chat.
 
 ## Etape 5 : Connecter un canal
 
-PRX prend en charge 19 canaux de messagerie. Pour en connecter un, ajoutez sa configuration a votre fichier `~/.config/prx/prx.toml`.
+PRX prend en charge 19 canaux de messagerie. Pour en connecter un, ajoutez sa configuration a votre fichier `~/.openprx/config.toml`.
 
 Par exemple, pour connecter un bot Telegram :
 
 ```toml
-[channels.telegram]
+[channels_config.telegram]
 bot_token = "123456:ABC-DEF..."
 allowed_users = ["your_telegram_username"]
 ```
@@ -149,7 +149,7 @@ PRX Status
 
 Version:     0.3.0
 Workspace:   /home/user/.local/share/prx
-Config:      /home/user/.config/prx/prx.toml
+Config:      /home/user/.openprx/config.toml
 Provider:    anthropic (claude-sonnet-4-20250514)
 Memory:      markdown (/home/user/.local/share/prx/memory)
 Channels:    telegram (connected), cli (active)
@@ -175,18 +175,18 @@ Maintenant que PRX est en marche, explorez le reste de la documentation :
 
 ## Assistant de configuration {#onboarding}
 
-La commande `prx onboard` cree votre fichier de configuration initial en vous guidant a travers la selection du fournisseur, la saisie de la cle API, le choix du modele et la configuration du backend memoire. C'est la methode recommandee pour configurer PRX pour la premiere fois.
+La commande `prx init` cree votre fichier de configuration initial en vous guidant a travers la selection du fournisseur, la saisie de la cle API, le choix du modele et la configuration du backend memoire. C'est la methode recommandee pour configurer PRX pour la premiere fois.
 
 ### Ce que fait Onboard
 
-Lorsque vous executez `prx onboard`, l'assistant effectue les etapes suivantes :
+Lorsque vous executez `prx init`, l'assistant effectue les etapes suivantes :
 
 1. **Selectionne un fournisseur LLM** -- Vous invite a choisir parmi les 9 fournisseurs pris en charge (Anthropic, OpenAI, Google Gemini, Ollama, OpenRouter, etc.)
 2. **Stocke votre cle API** -- Ecrit de maniere securisee vos identifiants fournisseur dans le fichier de configuration
 3. **Recupere les modeles disponibles** -- Interroge l'API du fournisseur pour lister les modeles auxquels vous avez acces
 4. **Definit un modele par defaut** -- Vous permet de choisir le modele a utiliser par defaut
 5. **Configure le backend memoire** -- Choisit entre Markdown (base fichiers), SQLite ou PostgreSQL
-6. **Ecrit le fichier de configuration** -- Cree `~/.config/prx/prx.toml` avec vos parametres
+6. **Ecrit le fichier de configuration** -- Cree `~/.openprx/config.toml` avec vos parametres
 
 Apres la configuration, PRX est pret a fonctionner avec `prx daemon` ou `prx chat`.
 
@@ -195,7 +195,7 @@ Apres la configuration, PRX est pret a fonctionner avec `prx daemon` ou `prx cha
 L'experience de configuration par defaut est la configuration rapide, qui ne pose que les questions essentielles. Pour un assistant interactif complet qui parcourt chaque section de configuration, utilisez le drapeau `--interactive` :
 
 ```bash
-prx onboard --interactive
+prx init --interactive
 ```
 
 L'assistant interactif inclut une configuration supplementaire pour :
@@ -208,10 +208,10 @@ L'assistant interactif inclut une configuration supplementaire pour :
 
 ### Configuration rapide (par defaut)
 
-La commande `prx onboard` par defaut lance une configuration rapide simplifiee :
+La commande `prx init` par defaut lance une configuration rapide simplifiee :
 
 ```bash
-prx onboard
+prx init
 ```
 
 Cela demande votre fournisseur, votre cle API et votre modele -- rien de plus. Tous les autres parametres utilisent des valeurs par defaut raisonnables.
@@ -221,7 +221,7 @@ Cela demande votre fournisseur, votre cle API et votre modele -- rien de plus. T
 Ignorez entierement les invites interactives en passant des drapeaux :
 
 ```bash
-prx onboard \
+prx init \
   --provider anthropic \
   --api-key sk-ant-api03-xxxxxxxxxxxx \
   --model claude-sonnet-4-20250514
@@ -243,25 +243,25 @@ Drapeaux disponibles :
 **Anthropic Claude avec les parametres par defaut :**
 
 ```bash
-prx onboard --provider anthropic --api-key "$ANTHROPIC_API_KEY"
+prx init --provider anthropic --api-key "$ANTHROPIC_API_KEY"
 ```
 
 **Ollama local (pas de cle API requise) :**
 
 ```bash
-prx onboard --provider ollama --model llama3.2
+prx init --provider ollama --model llama3.2
 ```
 
 **OpenRouter avec un modele specifique :**
 
 ```bash
-prx onboard --provider openrouter --api-key "$OPENROUTER_API_KEY" --model anthropic/claude-sonnet-4-20250514
+prx init --provider openrouter --api-key "$OPENROUTER_API_KEY" --model anthropic/claude-sonnet-4-20250514
 ```
 
 **OpenAI avec memoire SQLite :**
 
 ```bash
-prx onboard --provider openai --api-key "$OPENAI_API_KEY" --model gpt-4o --memory sqlite
+prx init --provider openai --api-key "$OPENAI_API_KEY" --model gpt-4o --memory sqlite
 ```
 
 ### Fichier de configuration
@@ -269,18 +269,18 @@ prx onboard --provider openai --api-key "$OPENAI_API_KEY" --model gpt-4o --memor
 L'assistant de configuration ecrit la configuration dans :
 
 ```
-~/.config/prx/prx.toml
+~/.openprx/config.toml
 ```
 
 Sous Linux, cela suit la specification XDG Base Directory. Sous macOS, il utilise `~/Library/Application Support/prx/prx.toml` sauf si `XDG_CONFIG_HOME` est defini.
 
 #### Exemple de configuration generee
 
-Apres avoir execute `prx onboard --provider anthropic --model claude-sonnet-4-20250514`, la configuration generee ressemble a ceci :
+Apres avoir execute `prx init --provider anthropic --model claude-sonnet-4-20250514`, la configuration generee ressemble a ceci :
 
 ```toml
 # PRX Configuration
-# Generated by: prx onboard
+# Generated by: prx init
 
 # ── Provider ──────────────────────────────────────────────
 default_provider = "anthropic"
@@ -302,7 +302,7 @@ host = "127.0.0.1"
 port = 3120
 
 # ── Channels ──────────────────────────────────────────────
-[channels]
+[channels_config]
 cli = true
 
 # ── Security ──────────────────────────────────────────────
@@ -323,9 +323,9 @@ Le fichier de configuration prend en charge les sections de premier niveau suiva
 | `api_key` | Identifiant API du fournisseur |
 | `[memory]` | Backend memoire et parametres de stockage |
 | `[gateway]` | Configuration de la passerelle HTTP/WebSocket |
-| `[channels]` | Configurations des canaux de messagerie |
-| `[channels.telegram]` | Parametres du bot Telegram |
-| `[channels.discord]` | Parametres du bot Discord |
+| `[channels_config]` | Configurations des canaux de messagerie |
+| `[channels_config.telegram]` | Parametres du bot Telegram |
+| `[channels_config.discord]` | Parametres du bot Discord |
 | `[security]` | Niveau d'autonomie, sandbox, politiques |
 | `[router]` | Strategie de routage LLM |
 | `[self_system]` | Parametres du pipeline d'auto-evolution |
@@ -357,7 +357,7 @@ Exemple de sortie :
 ```
 PRX Doctor
 
-  Config file .............. OK  (~/.config/prx/prx.toml)
+  Config file .............. OK  (~/.openprx/config.toml)
   Provider (anthropic) ..... OK  (authenticated)
   Model .................... OK  (claude-sonnet-4-20250514)
   Memory (markdown) ........ OK  (writable)
@@ -385,14 +385,14 @@ prx doctor models --provider anthropic
 Si vous avez deja termine la configuration et souhaitez ajouter ou corriger des configurations de canaux, utilisez le drapeau `--channels-only` :
 
 ```bash
-prx onboard --channels-only
+prx init --channels-only
 ```
 
 Cela ignore la configuration du fournisseur et du modele et va directement a la configuration des canaux.
 
 ### Relancer Onboard
 
-Vous pouvez relancer `prx onboard` a tout moment. L'assistant detecte votre configuration existante et propose de la mettre a jour plutot que de la reecrire depuis zero. Vos configurations de canaux existantes, vos donnees memoire et vos parametres personnalises sont preserves.
+Vous pouvez relancer `prx init` a tout moment. L'assistant detecte votre configuration existante et propose de la mettre a jour plutot que de la reecrire depuis zero. Vos configurations de canaux existantes, vos donnees memoire et vos parametres personnalises sont preserves.
 
 ### Prochaines etapes
 

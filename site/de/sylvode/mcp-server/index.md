@@ -1,10 +1,10 @@
 ---
 title: MCP-Server
-description: "Der Sylvode-MCP-Server stellt 140 Tools, 4 statische Ressourcen und 22 Ressourcenvorlagen über HTTP, stdio und SSE bereit. Jede HTTP- und SSE-Anfrage handelt als der eigene Arbeitsbereichs-Bot des Aufrufers."
+description: "Der Sylvode-MCP-Server stellt 189 Tools, 4 statische Ressourcen und 22 Ressourcenvorlagen über HTTP, stdio und SSE bereit. Jede HTTP- und SSE-Anfrage handelt als der eigene Arbeitsbereichs-Bot des Aufrufers."
 ---
 # MCP-Server
 
-Sylvode enthält einen integrierten **MCP-Server (Model Context Protocol)**, mit dem KI-Assistenten mit Projekten, Issues, Sprints, Labels, Kommentaren, Vorschlägen, Formularen, Plugins, Flow-Objekten und mehr arbeiten können. Er stellt **140 Tools** bereit; die Anzahl und ein Hash der sortierten Tool-Namen sind in `apps/mcp-server/tool-registry-baseline.json` festgeschrieben und werden gegen die laufende Registry geprüft.
+Sylvode enthält einen integrierten **MCP-Server (Model Context Protocol)**, mit dem KI-Assistenten mit Projekten, Issues, Sprints, Labels, Kommentaren, Vorschlägen, Formularen, Plugins, Flow-Objekten und mehr arbeiten können. Er stellt **189 Tools** bereit; die Anzahl und ein Hash der sortierten Tool-Namen sind in `apps/mcp-server/tool-registry-baseline.json` festgeschrieben und werden gegen die laufende Registry geprüft.
 
 Der Server ist das Binary `mcp-server`, gestartet mit `serve`. Er hält weder eine Datenbankverbindung noch einen Signaturschlüssel: Jeden Aufruf leitet er an die Sylvode-API weiter.
 
@@ -136,7 +136,7 @@ mcp-server:
 
 Seine Konfigurationsdatei enthält nur `[logging]` und `[mcp]`, ohne Datenbank-URL und ohne Signaturschlüssel.
 
-## Tools (140)
+## Tools (189)
 
 Anzahl pro Domäne in der Registry:
 

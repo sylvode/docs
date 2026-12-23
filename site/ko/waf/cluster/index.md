@@ -203,16 +203,16 @@ ca_pem   = "/etc/waf/cluster/cluster-ca.pem"
 ```bash
 # 메인 노드 먼저 시작
 # node-a에서:
-waf -c /etc/waf/config.toml migrate
-waf -c /etc/waf/config.toml seed-admin
-waf -c /etc/waf/config.toml run
+prx-waf -c /etc/waf/config.toml migrate
+prx-waf -c /etc/waf/config.toml seed-admin
+prx-waf -c /etc/waf/config.toml run
 
 # 그 다음 워커 노드 시작
 # node-b에서:
-waf -c /etc/waf/config.toml run
+prx-waf -c /etc/waf/config.toml run
 
 # node-c에서:
-waf -c /etc/waf/config.toml run
+prx-waf -c /etc/waf/config.toml run
 ```
 
 ### 클러스터 상태 검증

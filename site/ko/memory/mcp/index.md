@@ -15,7 +15,7 @@ stdio 전송은 표준 입출력을 통해 통신하여 Claude Code, Codex, Open
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 ### HTTP
@@ -26,7 +26,7 @@ HTTP 전송은 추가 운영 엔드포인트가 있는 네트워크 접근 가�
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 HTTP 전용 엔드포인트:
@@ -46,7 +46,7 @@ MCP 클라이언트의 설정 파일에 Memory를 추가합니다:
 {
   "mcpServers": {
     "prx_memory": {
-      "command": "/path/to/memoryd",
+      "command": "/path/to/prx-memoryd",
       "env": {
         "PRX_MEMORYD_TRANSPORT": "stdio",
         "PRX_MEMORY_BACKEND": "json",
@@ -175,13 +175,13 @@ Memory는 7개의 크레이트로 구성된 Rust 워크스페이스로 조직되
 
 ### 크레이트 개요
 
-#### memory-core
+#### prx-memory-core
 
 점수 산정, 진화, 메모리 항목 표현을 위한 핵심 도메인 프리미티브.
 
 ```toml
 [dependencies]
-memory-core = "0.1"
+prx-memory-core = "0.1"
 ```
 
 주요 타입:
@@ -189,13 +189,13 @@ memory-core = "0.1"
 - 관련성 랭킹을 위한 점수 프리미티브.
 - 훈련/홀드아웃 수락 테스트를 위한 진화 타입.
 
-#### memory-embed
+#### prx-memory-embed
 
 임베딩 프로바이더 추상화 및 어댑터.
 
 ```toml
 [dependencies]
-memory-embed = "0.1"
+prx-memory-embed = "0.1"
 ```
 
 모든 임베딩 프로바이더가 구현하는 비동기 트레이트를 제공합니다:
@@ -213,13 +213,13 @@ pub trait EmbedProvider: Send + Sync {
 - `JinaProvider` -- Jina AI 임베딩
 - `GeminiProvider` -- Google Gemini 임베딩
 
-#### memory-rerank
+#### prx-memory-rerank
 
 리랭크 프로바이더 추상화 및 어댑터.
 
 ```toml
 [dependencies]
-memory-rerank = "0.1"
+prx-memory-rerank = "0.1"
 ```
 
 리랭킹을 위한 비동기 트레이트를 제공합니다:
@@ -241,39 +241,39 @@ pub trait RerankProvider: Send + Sync {
 - `CohereReranker`
 - `PineconeReranker`
 
-#### memory-ai
+#### prx-memory-ai
 
 임베딩과 리랭킹을 구성하는 통합 프로바이더 추상화.
 
 ```toml
 [dependencies]
-memory-ai = "0.1"
+prx-memory-ai = "0.1"
 ```
 
 이 크레이트는 환경 변수에서 임베딩 및 리랭킹 프로바이더를 설정하기 위한 단일 진입점을 제공합니다.
 
-#### memory-skill
+#### prx-memory-skill
 
 MCP 리소스 배포를 위한 내장 거버넌스 스킬 페이로드.
 
 ```toml
 [dependencies]
-memory-skill = "0.1"
+prx-memory-skill = "0.1"
 ```
 
 MCP 리소스 프로토콜을 통해 검색 가능한 정적 스킬 정의 및 페이로드 템플릿을 제공합니다.
 
-#### memory-storage
+#### prx-memory-storage
 
 로컬 영구 스토리지 엔진.
 
 ```toml
 [dependencies]
-memory-storage = "0.1"
+prx-memory-storage = "0.1"
 
 # With LanceDB support
 [dependencies]
-memory-storage = { version = "0.1", features = ["lancedb-backend"] }
+prx-memory-storage = { version = "0.1", features = ["lancedb-backend"] }
 ```
 
 다음을 위한 스토리지 트레이트 구현을 제공합니다:
@@ -281,16 +281,16 @@ memory-storage = { version = "0.1", features = ["lancedb-backend"] }
 - 벡터 컬럼이 있는 SQLite
 - LanceDB (선택적, 기능 플래그 뒤에)
 
-#### memory-mcp
+#### prx-memory-mcp
 
 다른 모든 크레이트를 실행 가능한 데몬으로 결합하는 MCP 서버 서페이스.
 
 ```toml
 [dependencies]
-memory-mcp = "0.1"
+prx-memory-mcp = "0.1"
 ```
 
-이 크레이트는 일반적으로 라이브러리 의존성으로 사용되지 않습니다 -- `memoryd` 바이너리를 제공합니다.
+이 크레이트는 일반적으로 라이브러리 의존성으로 사용되지 않습니다 -- `prx-memoryd` 바이너리를 제공합니다.
 
 ### 오류 처리
 

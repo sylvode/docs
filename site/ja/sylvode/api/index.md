@@ -121,7 +121,7 @@ curl http://localhost:8081/ready
 
 - [認証](#authentication) -- JWT認証とボットトークン
 - [エンドポイントリファレンス](#endpoints) -- エンドポイント一覧
-- [MCPサーバー](/ja/sylvode/mcp-server/) -- 140ツールを備えたAIフレンドリーなインターフェース
+- [MCPサーバー](/ja/sylvode/mcp-server/) -- 189ツールを備えたAIフレンドリーなインターフェース
 
 ---
 

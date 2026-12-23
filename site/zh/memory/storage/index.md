@@ -4,7 +4,7 @@ description: Memory 存储后端概述，包括基于 JSON 文件的存储、带
 ---
 # 存储后端
 
-Memory 支持多种存储后端用于持久化记忆及其向量嵌入。`memory-storage` crate 提供所有后端都实现的统一接口。
+Memory 支持多种存储后端用于持久化记忆及其向量嵌入。`prx-memory-storage` crate 提供所有后端都实现的统一接口。
 
 ## 可用后端
 
@@ -53,7 +53,7 @@ PRX_MEMORY_DB=./data/memory.db
 LanceDB 提供原生的近似最近邻（ANN）向量搜索和列式存储。使用 `lancedb-backend` 特性标志启用：
 
 ```bash
-cargo build --release -p memory-mcp --bin memoryd --features lancedb-backend
+cargo build --release -p prx-memory-mcp --bin prx-memoryd --features lancedb-backend
 ```
 
 ```bash

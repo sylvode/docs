@@ -45,7 +45,7 @@ WAF está organizado como un espacio de trabajo Cargo de 7 crates:
 
 | Crate | Rol |
 |-------|-----|
-| `waf` | Binario: punto de entrada CLI, bootstrap del servidor |
+| `prx-waf` | Binario: punto de entrada CLI, bootstrap del servidor |
 | `gateway` | Proxy Pingora, HTTP/3, automatización SSL, caché, túneles |
 | `waf-engine` | Pipeline de detección, motor de reglas, verificaciones, plugins, CrowdSec |
 | `waf-storage` | Capa PostgreSQL (sqlx), migraciones, modelos |
@@ -136,6 +136,6 @@ Consulta la [Guía de Instalación](/es/waf/getting-started/installation) para t
 - **Licencia:** MIT OR Apache-2.0
 - **Lenguaje:** Rust (edición 2024)
 - **Repositorio:** [github.com/sylvode/waf](https://github.com/sylvode/waf)
-- **Rust Mínimo:** 1.82.0
+- **Rust Mínimo:** 1.95
 - **Interfaz de Administración:** Vue 3 + Tailwind CSS
 - **Base de Datos:** PostgreSQL 16+

@@ -25,7 +25,7 @@ PRX는 9개의 내장 프로바이더, 서드파티 서비스를 위한 OpenAI �
 
 ## 빠른 설정
 
-프로바이더는 `~/.config/prx/config.toml` (또는 `~/.prx/config.toml`)에서 설정합니다. 최소한 기본 프로바이더를 설정하고 API 키를 제공합니다:
+프로바이더는 `~/.openprx/config.toml` (또는 `~/.openprx/config.toml`)에서 설정합니다. 최소한 기본 프로바이더를 설정하고 API 키를 제공합니다:
 
 ```toml
 # 기본 프로바이더 및 모델 선택
@@ -491,7 +491,7 @@ PRX가 인증 정보를 찾지 못했습니다. 옵션:
 1. `GEMINI_API_KEY` 환경 변수 설정
 2. `gemini` CLI를 실행하여 인증 (토큰이 자동으로 재사용됨)
 3. [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)에서 API 키 발급
-4. `prx onboard`를 실행하여 대화형으로 설정
+4. `prx init`를 실행하여 대화형으로 설정
 
 #### "400 Bad Request: API key not valid" (Gemini CLI 사용 시)
 
@@ -950,7 +950,7 @@ OpenRouter는 PRX의 기본 프로바이더입니다. 설정에 `provider`가 �
 
 #### "OpenRouter API key not set"
 
-`OPENROUTER_API_KEY` 환경 변수를 설정하거나 `config.toml`의 `[providers.openrouter]` 아래에 `api_key`를 추가하세요. `prx onboard`를 실행하여 대화형으로 설정할 수도 있습니다.
+`OPENROUTER_API_KEY` 환경 변수를 설정하거나 `config.toml`의 `[providers.openrouter]` 아래에 `api_key`를 추가하세요. `prx init`를 실행하여 대화형으로 설정할 수도 있습니다.
 
 #### 402 Payment Required
 

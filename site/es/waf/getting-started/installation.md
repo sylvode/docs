@@ -16,7 +16,7 @@ WAF admite tres métodos de instalación. Elige el que mejor se adapte a tu fluj
 |-----------|--------|-------|
 | Sistema Operativo | Linux (x86_64, aarch64), macOS (12+) | Windows vía WSL2 |
 | PostgreSQL | 16+ | Incluido en Docker Compose |
-| Rust (solo compilación desde código fuente) | 1.82.0 | No necesario para instalación Docker |
+| Rust (solo compilación desde código fuente) | 1.95 | No necesario para instalación Docker |
 | Node.js (solo compilación de interfaz de administración) | 18+ | No necesario para instalación Docker |
 | Docker | 20.10+ | O Podman 3.0+ |
 | Espacio en Disco | 500 MB | ~100 MB binario + ~400 MB datos PostgreSQL |
@@ -81,10 +81,10 @@ cd waf
 cargo build --release
 ```
 
-El binario se encuentra en `target/release/waf`. Cópialo a tu PATH:
+El binario se encuentra en `target/release/prx-waf`. Cópialo a tu PATH:
 
 ```bash
-sudo cp target/release/waf /usr/local/bin/waf
+sudo cp target/release/prx-waf /usr/local/bin/prx-waf
 ```
 
 ::: warning Dependencias de Compilación
@@ -108,16 +108,16 @@ createdb prx_waf
 createuser prx_waf
 
 # Run migrations
-./target/release/waf -c configs/default.toml migrate
+./target/release/prx-waf -c configs/default.toml migrate
 
 # Create default admin user (admin/admin)
-./target/release/waf -c configs/default.toml seed-admin
+./target/release/prx-waf -c configs/default.toml seed-admin
 ```
 
 ### Iniciar el Servidor
 
 ```bash
-./target/release/waf -c configs/default.toml run
+./target/release/prx-waf -c configs/default.toml run
 ```
 
 Esto inicia el proxy inverso en los puertos 80/443 y la API de administración en el puerto 9527.
@@ -158,7 +158,7 @@ Los archivos compilados se incrustan en el binario Rust en tiempo de compilació
 Para implementaciones en producción en bare metal, crea un servicio systemd:
 
 ```ini
-# /etc/systemd/system/waf.service
+# /etc/systemd/system/prx-waf.service
 [Unit]
 Description=WAF Web Application Firewall
 After=network.target postgresql.service
@@ -166,7 +166,7 @@ After=network.target postgresql.service
 [Service]
 Type=simple
 User=waf
-ExecStart=/usr/local/bin/waf -c /etc/waf/config.toml run
+ExecStart=/usr/local/bin/prx-waf -c /etc/waf/config.toml run
 Restart=always
 RestartSec=5
 
@@ -175,8 +175,8 @@ WantedBy=multi-user.target
 ```
 
 ```bash
-sudo systemctl enable --now waf
-sudo systemctl status waf
+sudo systemctl enable --now prx-waf
+sudo systemctl status prx-waf
 ```
 
 ## Verificar la Instalación

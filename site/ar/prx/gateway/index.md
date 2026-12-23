@@ -62,7 +62,7 @@ allowed_methods = ["GET", "POST", "PUT", "DELETE"]
 
 ### Base URL
 
-افتراضيًا، تتوفر الواجهة على `http://127.0.0.1:3120/api/v1`.
+افتراضيًا، تتوفر الواجهة على `http://127.0.0.1:3120/api`.
 
 ### نقاط النهاية
 
@@ -95,7 +95,7 @@ allowed_methods = ["GET", "POST", "PUT", "DELETE"]
 تتطلب طلبات API رمز bearer:
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://localhost:3120/api/v1/sessions
+curl -H "Authorization: Bearer <token>" http://localhost:3120/api/sessions
 ```
 
 ### صفحات ذات صلة

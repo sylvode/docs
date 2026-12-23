@@ -15,7 +15,7 @@ stdioトランスポートは標準入出力を通じて通信します。Claude
 ```bash
 PRX_MEMORYD_TRANSPORT=stdio \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 ### HTTP
@@ -26,7 +26,7 @@ HTTPトランスポートは追加の運用エンドポイントを持つネッ�
 PRX_MEMORYD_TRANSPORT=http \
 PRX_MEMORY_HTTP_ADDR=127.0.0.1:8787 \
 PRX_MEMORY_DB=./data/memory-db.json \
-memoryd
+prx-memoryd
 ```
 
 HTTP専用エンドポイント：
@@ -46,7 +46,7 @@ MCPクライアントの設定ファイルにMemoryを追加します：
 {
   "mcpServers": {
     "prx_memory": {
-      "command": "/path/to/memoryd",
+      "command": "/path/to/prx-memoryd",
       "env": {
         "PRX_MEMORYD_TRANSPORT": "stdio",
         "PRX_MEMORY_BACKEND": "json",
@@ -175,13 +175,13 @@ MemoryはRustワークスペースとして7つのクレートで構成されて
 
 ### クレート概要
 
-#### memory-core
+#### prx-memory-core
 
 スコアリング、進化、メモリエントリ表現のためのコアドメインプリミティブ。
 
 ```toml
 [dependencies]
-memory-core = "0.1"
+prx-memory-core = "0.1"
 ```
 
 主要な型：
@@ -189,13 +189,13 @@ memory-core = "0.1"
 - 関連性ランキングのためのスコアリングプリミティブ。
 - トレイン/ホールドアウト受け入れテストのための進化型。
 
-#### memory-embed
+#### prx-memory-embed
 
 埋め込みプロバイダの抽象化とアダプタ。
 
 ```toml
 [dependencies]
-memory-embed = "0.1"
+prx-memory-embed = "0.1"
 ```
 
 すべての埋め込みプロバイダが実装する非同期トレイトを提供します：
@@ -213,13 +213,13 @@ pub trait EmbedProvider: Send + Sync {
 - `JinaProvider` -- Jina AI埋め込み
 - `GeminiProvider` -- Google Gemini埋め込み
 
-#### memory-rerank
+#### prx-memory-rerank
 
 リランクプロバイダの抽象化とアダプタ。
 
 ```toml
 [dependencies]
-memory-rerank = "0.1"
+prx-memory-rerank = "0.1"
 ```
 
 リランキングの非同期トレイトを提供します：
@@ -241,39 +241,39 @@ pub trait RerankProvider: Send + Sync {
 - `CohereReranker`
 - `PineconeReranker`
 
-#### memory-ai
+#### prx-memory-ai
 
 埋め込みとリランキングを組み合わせた統一プロバイダ抽象化。
 
 ```toml
 [dependencies]
-memory-ai = "0.1"
+prx-memory-ai = "0.1"
 ```
 
 このクレートは環境変数から埋め込みとリランキングプロバイダの両方を設定するための単一エントリポイントを提供します。
 
-#### memory-skill
+#### prx-memory-skill
 
 MCPリソース配布のための組み込みガバナンススキルペイロード。
 
 ```toml
 [dependencies]
-memory-skill = "0.1"
+prx-memory-skill = "0.1"
 ```
 
 MCPリソースプロトコルを通じて検索可能な静的スキル定義とペイロードテンプレートを提供します。
 
-#### memory-storage
+#### prx-memory-storage
 
 ローカル永続ストレージエンジン。
 
 ```toml
 [dependencies]
-memory-storage = "0.1"
+prx-memory-storage = "0.1"
 
 # With LanceDB support
 [dependencies]
-memory-storage = { version = "0.1", features = ["lancedb-backend"] }
+prx-memory-storage = { version = "0.1", features = ["lancedb-backend"] }
 ```
 
 以下のストレージトレイト実装を提供します：
@@ -281,16 +281,16 @@ memory-storage = { version = "0.1", features = ["lancedb-backend"] }
 - ベクトル列を持つSQLite
 - LanceDB（オプション、フィーチャーフラグの背後）
 
-#### memory-mcp
+#### prx-memory-mcp
 
 他のすべてのクレートを実行可能なデーモンに組み合わせたMCPサーバーサーフェス。
 
 ```toml
 [dependencies]
-memory-mcp = "0.1"
+prx-memory-mcp = "0.1"
 ```
 
-このクレートは通常ライブラリ依存関係として使用されません。`memoryd`バイナリを提供します。
+このクレートは通常ライブラリ依存関係として使用されません。`prx-memoryd`バイナリを提供します。
 
 ### エラー処理
 

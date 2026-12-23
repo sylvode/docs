@@ -723,7 +723,7 @@ Das System-Tray-Symbol ist mit 32x32 Pixeln konfiguriert. Auf HiDPI-Displays ver
 
 #### Voraussetzungen
 
-- **Rust** 1.85.0 oder höher
+- **Rust** 1.98 oder höher
 - **Node.js** 18+ mit npm
 - **System-Abhängigkeiten** (Linux):
 

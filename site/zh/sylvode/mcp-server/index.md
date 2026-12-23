@@ -1,12 +1,12 @@
 ---
 title: MCP 服务器
-description: Sylvode MCP 服务器通过 HTTP、stdio 和 SSE 提供 140 个工具、4 个静态资源和 22 个资源模板。每个 HTTP 和 SSE 请求都以调用方自己的工作区 Bot 身份执行。
+description: Sylvode MCP 服务器通过 HTTP、stdio 和 SSE 提供 189 个工具、4 个静态资源和 22 个资源模板。每个 HTTP 和 SSE 请求都以调用方自己的工作区 Bot 身份执行。
 ---
 # MCP 服务器
 
-Sylvode 内置 **MCP (Model Context Protocol) 服务器**，让 AI 助手可以操作项目、Issue、Sprint、标签、评论、提案、表单、插件、Flow 对象等。它提供 **140 个工具**；工具数量和排序后工具名的哈希固定在 `apps/mcp-server/tool-registry-baseline.json` 中，并与运行时注册表进行比对。
+Sylvode 内置 **MCP (Model Context Protocol) 服务器**，让 AI 助手可以操作项目、Issue、Sprint、标签、评论、提案、表单、行业动作、插件、Spaces、Flow 对象等。它提供 **189 个工具**；工具数量和排序后工具名的哈希固定在 `apps/mcp-server/tool-registry-baseline.json` 中，并与运行时注册表进行比对。
 
-服务器就是以 `serve` 启动的 `mcp-server` 二进制。它不持有数据库连接，也不持有签名密钥：每次调用都会转发给 Sylvode API。
+服务器是以 `serve` 启动的 `mcp-server` 二进制（在宿主机上还可通过 `mcp-server doctor` 检查环境、`mcp-server service` 管理原生系统服务）。它不持有数据库连接，也不持有签名密钥：每次调用都会转发给 Sylvode API。
 
 ## 传输协议
 
@@ -136,29 +136,22 @@ mcp-server:
 
 它的配置文件只包含 `[logging]` 和 `[mcp]`，没有数据库 URL，也没有签名密钥。
 
-## 工具（140 个）
+## 工具（189 个）
 
-注册表按领域统计的数量：
+`v0.7.0` 运行时注册表共提供 **189 个工具**，覆盖 Sylvode 的核心领域：
 
-| 领域 | 数量 | 示例工具 |
-|--------|------:|---------------|
-| Flow：对象、Collection、记录、协作、投递、功能开关 | 38 | `objects.create`, `objects.reference`, `collections.query`, `records.create`, `collab.status`, `flow.feature_get` |
-| 万能表单（表单、记录、视图、权限、Schema 版本、附件） | 33 | `forms.create`, `forms.update_schema`, `form_records.create`, `form_attachments.list` |
-| 工作项 | 11 | `work_items.create`, `work_items.get_by_identifier`, `work_items.search` |
-| 场景工具 | 9 | `code.change_proposal.create`, `documents.review_risk`, `approval.request` |
-| 项目 | 5 | `projects.list`, `projects.create` |
-| 标签 | 5 | `labels.create`, `labels.list_by_project` |
-| 插件 | 5 | `plugins.install`, `plugins.invoke`, `plugin_invocations.list` |
-| 提案与检查结果 | 5 | `proposals.create`, `check_results.create` |
-| 项目类型与资源 | 6 | `project_types.get`, `project_resources.create` |
-| 旧版页面导入 | 4 | `legacy_pages.inventory`, `legacy_pages.import_preview` |
-| Sprint | 4 | `sprints.create`, `sprints.update` |
-| 评论 | 3 | `comments.create`, `comments.list`, `comments.delete` |
-| 上下文 | 3 | `context.get_project`, `context.get_agent_policy` |
-| 场景模板 | 3 | `scenario_templates.list`, `scenario_templates.install` |
-| 单项工具 | 6 | `events.tail`, `files.upload`, `members.list`, `search.all`, `release.readiness.get`, `bot_operation_logs.list` |
+| 领域 | 示例工具 |
+|--------|---------------|
+| Flow（对象、Collection、记录、协作、社交、投递、功能开关） | `objects.create`, `objects.reference`, `collections.query`, `records.create`, `collab.status`, `flow.feature_get` |
+| 通用表单 v2（表单、字段契约、选项、预校验、类型化查询、记录、视图、权限、附件、草稿） | `forms.create`, `forms.field_types`, `forms.field_options`, `form_records.validate`, `form_records.query`, `form_records.transition` |
+| 行业动作与签名包安装 | `industry.describe`, `industry.preview`, `industry.request`, `installations.preview`, `installations.request`, `installations.upgrade` |
+| 可组合 Spaces 与应用装配（Assembly） | `spaces.*`, `assembly.list`, `assembly.propose` |
+| 项目、工作项、Sprint、里程碑与标签 | `projects.list`, `work_items.create`, `sprints.create`, `milestones.create`, `labels.create` |
+| 治理、场景工具与上下文 | `proposals.create`, `check_results.create`, `approval.request`, `context.get_project`, `context.get_agent_policy` |
+| 插件、包与布局 | `plugins.install`, `plugins.invoke`, `packages.upload`, `layouts.validate` |
+| 代理任务、评论、文件、搜索与操作日志 | `comments.create`, `files.upload`, `members.list`, `search.all`, `bot_operation_logs.list` |
 
-包含精确参数 Schema 的完整列表由代码生成；不要依赖手工转录的版本。可以用 `list-tools` 二进制（无需运行 API）或调用 `tools/list` 获取：
+包含精确参数 Schema 的全部 189 个工具目录直接由代码生成，请勿依赖手工转录。可用 `list-tools` 二进制（无需运行 API）或调用 `tools/list` 查看：
 
 ```bash
 cargo run --bin list-tools

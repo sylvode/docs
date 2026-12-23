@@ -32,7 +32,7 @@ description: Обзор движка каузального дерева (CTE) P
 
 ## Быстрый старт
 
-Добавьте в файл конфигурации PRX (`~/.prx/config.toml`):
+Добавьте в файл конфигурации PRX (`~/.openprx/config.toml`):
 
 ```toml
 [causal_tree]

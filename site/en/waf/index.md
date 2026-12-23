@@ -4,7 +4,11 @@ description: WAF is a high-performance Web Application Firewall built on Pingora
 ---
 # WAF
 
-**WAF** is a production-ready Web Application Firewall proxy built on [Pingora](https://github.com/cloudflare/pingora) (Cloudflare's Rust HTTP proxy library). It combines a 16-phase attack detection pipeline, a Rhai scripting engine, OWASP CRS support, ModSecurity rule import, CrowdSec integration, WASM plugins, and a Vue 3 admin UI into a single deployable binary.
+**WAF** (`v0.4.2`) is a production-ready Web Application Firewall proxy built on [Pingora](https://github.com/cloudflare/pingora) (Cloudflare's Rust HTTP proxy library). It combines a 16-phase attack detection pipeline, a Rhai scripting engine, OWASP CRS support, ModSecurity rule import, CrowdSec integration, sandboxed WASM plugins, multi-tenant isolation, and a Vue 3 admin UI into a single deployable binary (`prx-waf`).
+
+::: info Drop-in Upgrade Compatibility
+The compiled binary (`prx-waf`), workspace CLI crate (`prx-waf`), systemd unit (`prx-waf.service`), Helm chart name, and environment variable prefixes (`PRXWAF_*`, `PRX_WAF_*`) retain their `prx-waf` identifiers for drop-in upgrade compatibility.
+:::
 
 WAF is designed for DevOps engineers, security teams, and platform operators who need a fast, transparent, and extensible WAF -- one that can proxy millions of requests, detect OWASP Top 10 attacks, auto-renew TLS certificates, scale horizontally with cluster mode, and integrate with external threat intelligence feeds -- all without relying on proprietary cloud WAF services.
 
@@ -33,9 +37,13 @@ Traditional WAF products are proprietary, expensive, and difficult to customize.
 
 - **Cluster Mode** -- QUIC-based inter-node communication, Raft-inspired leader election, automatic rule/config/event synchronization, and mTLS certificate management.
 
-- **Vue 3 Admin UI** -- JWT + TOTP authentication, real-time WebSocket monitoring, host management, rule management, and security event dashboards.
+- **Vue 3 Admin UI & Auth Hardening** -- JWT authentication with password-hash revocation (`401` on stale tokens after password changes), OIDC sign-in (`/api/auth/oidc/*`), TOTP two-factor authentication (`/api/account/totp/*`), per-site RBAC, real-time WebSocket monitoring, and `Idempotency-Key` payload-hash `409 Conflict` enforcement.
 
-- **SSL/TLS Automation** -- Let's Encrypt via ACME v2 (instant-acme), automatic certificate renewal, and HTTP/3 QUIC support.
+- **Sandboxed WASM Plugins** -- Run WebAssembly plugins on the live request path after mandatory platform checks with site bindings, memory/fuel/epoch limits, and explicit `fail_open` or `fail_closed` policies.
+
+- **Multi-Tenant Isolation & Operations** -- Tenant-scoped data isolation, tenant cache purge (`DELETE /api/cache/tenant/{tenant_id}`), rule pack source management (`GET /api/rule-packs/sources`), unified change operation receipts (`GET /api/operations`, `GET /api/operations/{id}`) with outbox reconciliation, and split liveness (`GET /health`) / readiness (`GET /ready`) probes.
+
+- **SSL/TLS Automation** -- Let's Encrypt via ACME v2 (instant-acme), automatic certificate renewal, per-SNI live certificate reload, and HTTP/3 QUIC support.
 
 </div>
 
@@ -45,7 +53,7 @@ WAF is organized as a 7-crate Cargo workspace:
 
 | Crate | Role |
 |-------|------|
-| `waf` | Binary: CLI entry point, server bootstrap |
+| `prx-waf` | Binary: CLI entry point, server bootstrap |
 | `gateway` | Pingora proxy, HTTP/3, SSL automation, caching, tunnels |
 | `waf-engine` | Detection pipeline, rules engine, checks, plugins, CrowdSec |
 | `waf-storage` | PostgreSQL layer (sqlx), migrations, models |
@@ -100,15 +108,25 @@ graph TB
 
 ## Quick Install
 
+Prebuilt multi-arch (`linux/amd64`, `linux/arm64`) container images are published to `ghcr.io/sylvode/waf`:
+
 ```bash
 git clone https://github.com/sylvode/waf
 cd waf
-docker compose up -d
+cp .env.example .env
+# Set JWT_SECRET, MASTER_KEY, POSTGRES_PASSWORD, and PRXWAF_DB_PASSWORD in .env
+docker compose up -d          # pulls ghcr.io/sylvode/waf:latest
 ```
 
-Admin UI: `http://localhost:9527` (default credentials: `admin` / `admin`)
+Pin a specific release in production:
 
-See the [Installation Guide](/en/waf/getting-started/installation) for all methods including Cargo install and building from source.
+```bash
+PRX_WAF_VERSION=v0.4.2 docker compose up -d
+```
+
+Admin UI: `http://localhost:16827` (Docker Compose maps host `16827` to container `9527`; bare-metal default is `http://localhost:9527`).
+
+See the [Installation Guide](/en/waf/getting-started/installation) for container verification, source builds, and systemd setup.
 
 ## Documentation Sections
 
@@ -133,9 +151,12 @@ See the [Installation Guide](/en/waf/getting-started/installation) for all metho
 
 ## Project Info
 
+- **Version:** `v0.4.2`
+- **Binary / Service:** `prx-waf` / `prx-waf.service` (env prefixes `PRXWAF_*`, `PRX_WAF_*`)
+- **Container Image:** `ghcr.io/sylvode/waf`
 - **License:** MIT OR Apache-2.0
 - **Language:** Rust (2024 edition)
 - **Repository:** [github.com/sylvode/waf](https://github.com/sylvode/waf)
-- **Minimum Rust:** 1.82.0
+- **Minimum Rust:** 1.95
 - **Admin UI:** Vue 3 + Tailwind CSS
 - **Database:** PostgreSQL 16+
