@@ -4,7 +4,7 @@ description: Dist 是自托管的多平台应用分发平台。上传 iOS、Andr
 ---
 # Dist
 
-**Dist**（分发）是自托管的应用分发平台，支持 iOS、Android、macOS、Windows 和 Linux。上传构建包即可获得安装页面和二维码，通过管理后台统一管理发布 -- 一个 Go 二进制文件内嵌前端，搭配 SQLite 存储，开箱即用。
+**Dist** 是自托管的应用分发平台，支持 iOS、Android、macOS、Windows 和 Linux。上传构建包即可获得安装页面和二维码，通过管理后台统一管理发布 -- 一个 Go 二进制文件内嵌前端，搭配 SQLite 存储，开箱即用。
 
 Dist 面向开发团队、QA 工程师和企业 IT 部门，提供私有可控的应用分发通道 -- 处理 iOS OTA 安装、Android APK 分发和桌面应用交付，无需依赖公开应用商店或第三方服务。
 
